@@ -1,0 +1,440 @@
+import { Ionicons } from '@expo/vector-icons';
+import Constants from 'expo-constants';
+import React, { useState } from 'react';
+import {
+  Alert,
+  Linking,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  Switch,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
+import { useTheme } from '@/context/ThemeContext';
+import type { Lang } from '@/constants/translations';
+
+const APP_VERSION = Constants.expoConfig?.version ?? '1.0.0';
+
+const CHANGELOG: { version: string; date: string; dateEn: string; changes: string[]; changesEn: string[] }[] = [
+  {
+    version: '1.3.0',
+    date: 'Juillet 2025',
+    dateEn: 'July 2025',
+    changes: [
+      'Support bilingue FR/EN — bascule instantanée dans Paramètres',
+      'Mode sombre — activation en un clic, mémorisé entre les sessions',
+      'Décision Récurrence/Métastatique — algorithme multi-lignée complet',
+      'Calculateurs avancés : Olaparib, Capécitabine, T-DM1, Pembrolizumab',
+      'G8 Gériatrique, BRCA, Cancer du sein masculin, Cancer et grossesse',
+    ],
+    changesEn: [
+      'Bilingual FR/EN support — instant switch in Settings',
+      'Dark mode — one-tap toggle, remembered across sessions',
+      'Recurrence/Metastatic Decision — complete multi-line algorithm',
+      'Advanced calculators: Olaparib, Capecitabine, T-DM1, Pembrolizumab',
+      'G8 Geriatric, BRCA, Male breast cancer, Pregnancy & cancer',
+    ],
+  },
+  {
+    version: '1.2.0',
+    date: 'Mai 2025',
+    dateEn: 'May 2025',
+    changes: [
+      'Intégration PREDICT Breast v3 (lien externe, Grootes 2024)',
+      "Ajout de l'onglet Contact avec informations auteur",
+      'Renommage de l\'application en "Cancer du Sein"',
+    ],
+    changesEn: [
+      'PREDICT Breast v3 integration (external link, Grootes 2024)',
+      'Added Contact tab with author information',
+      'Renamed app to "Breast Cancer"',
+    ],
+  },
+  {
+    version: '1.1.0',
+    date: 'Avril 2025',
+    dateEn: 'April 2025',
+    changes: [
+      'Calculateur TNM — Stade AJCC 2018',
+      'Écran cancer du sein masculin',
+      'Surveillance post-traitement et effets indésirables',
+      'Reconstruction mammaire — guide complet',
+      'Estimation pronostique (SG / SSP 5 et 10 ans)',
+    ],
+    changesEn: [
+      'TNM Calculator — AJCC 2018 Stage',
+      'Male breast cancer screen',
+      'Post-treatment surveillance and adverse effects',
+      'Breast reconstruction — complete guide',
+      'Prognostic estimation (OS / PFS 5 and 10 years)',
+    ],
+  },
+  {
+    version: '1.0.0',
+    date: 'Mars 2025',
+    dateEn: 'March 2025',
+    changes: [
+      "Lancement initial de l'application",
+      "Guide d'évaluation clinique (TNM, sous-types, anapath.)",
+      'Protocoles thérapeutiques AC-T, TC, TCH, Tamoxifène, AI',
+      'Historique des évaluations patients',
+      'Référentiel marocain intégré',
+    ],
+    changesEn: [
+      'Initial app launch',
+      'Clinical assessment guide (TNM, subtypes, pathology)',
+      'Therapeutic protocols AC-T, TC, TCH, Tamoxifen, AI',
+      'Patient assessment history',
+      'Moroccan reference integrated',
+    ],
+  },
+];
+
+export default function ContactScreen() {
+  const colors = useColors();
+  const insets = useSafeAreaInsets();
+  const topPad = Platform.OS === 'web' ? 67 : insets.top;
+  const [changelogOpen, setChangelogOpen] = useState(true);
+  const { t, language, setLanguage } = useLanguage();
+  const { isDark, toggleDark } = useTheme();
+
+  const handleEmail = () => {
+    Linking.openURL('mailto:anas.jenfi@gmail.com').catch(() => {
+      Alert.alert(t('common.close'), t('contact.errorEmail'));
+    });
+  };
+
+  const handleBugReport = () => {
+    const platform = Platform.OS === 'ios' ? 'iOS' : Platform.OS === 'android' ? 'Android' : 'Web';
+    const subject = encodeURIComponent(`${t('contact.bugSubjectPrefix')}${APP_VERSION}${t('contact.bugSubjectSuffix')}`);
+    const body = encodeURIComponent(
+      `${t('contact.bugBodyPrefix')}${platform}\n${t('contact.bugBodyVersion')}${APP_VERSION}\n\n` +
+      `${t('contact.bugBodyDescribe')}\n\n` +
+      `${t('contact.bugBodyScreen')}\n\n` +
+      `${t('contact.bugBodySteps')}\n\n` +
+      `${t('contact.bugBodyObserved')}\n\n` +
+      `${t('contact.bugBodyExpected')}\n`
+    );
+    Linking.openURL(`mailto:anas.jenfi@gmail.com?subject=${subject}&body=${body}`).catch(() => {
+      Alert.alert(t('common.close'), t('contact.errorEmail'));
+    });
+  };
+
+  const handleSuggestion = () => {
+    const platform = Platform.OS === 'ios' ? 'iOS' : Platform.OS === 'android' ? 'Android' : 'Web';
+    const subject = encodeURIComponent(`${t('contact.bugSubjectPrefix')}${APP_VERSION}${t('contact.suggestionSubjectSuffix')}`);
+    const body = encodeURIComponent(
+      `${t('contact.bugBodyPrefix')}${platform}\n${t('contact.bugBodyVersion')}${APP_VERSION}\n\n` +
+      `${t('contact.suggestionBodyLabel')}\n\n`
+    );
+    Linking.openURL(`mailto:anas.jenfi@gmail.com?subject=${subject}&body=${body}`).catch(() => {
+      Alert.alert(t('common.close'), t('contact.errorEmail'));
+    });
+  };
+
+  const LANGS: { code: Lang; label: string }[] = [
+    { code: 'fr', label: t('contact.langFr') },
+    { code: 'en', label: t('contact.langEn') },
+  ];
+
+  return (
+    <View style={[styles.root, { backgroundColor: colors.background }]}>
+      <ScrollView
+        contentContainerStyle={[styles.scroll, { paddingTop: topPad + 16, paddingBottom: 100 }]}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.headerSection}>
+          <View style={[styles.iconCircle, { backgroundColor: colors.primary + '18', borderColor: colors.primary + '40', borderWidth: 1 }]}>
+            <Ionicons name="mail-outline" size={24} color={colors.primary} />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={[styles.pageTitle, { color: colors.primary, fontFamily: 'Inter-Bold' }]}>
+              {t('contact.title')}
+            </Text>
+            <Text style={[styles.pageSubtitle, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
+              {t('contact.subtitle')}
+            </Text>
+          </View>
+          <View style={[styles.versionBadge, { backgroundColor: colors.primary + '18', borderColor: colors.primary + '30', borderWidth: 1 }]}>
+            <Text style={[styles.versionText, { color: colors.primary, fontFamily: 'Inter-SemiBold' }]}>
+              v{APP_VERSION}
+            </Text>
+          </View>
+        </View>
+
+        {/* Appearance toggle */}
+        <Text style={[styles.sectionLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium', marginTop: 0 }]}>
+          {t('contact.appearance')}
+        </Text>
+        <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border, marginBottom: 16 }]}>
+          <View style={[styles.cardRow, { justifyContent: 'space-between' }]}>
+            <View style={[styles.cardIconWrap, { backgroundColor: isDark ? '#818CF820' : '#F59E0B20' }]}>
+              <Ionicons
+                name={isDark ? 'moon' : 'sunny-outline'}
+                size={18}
+                color={isDark ? '#818CF8' : '#F59E0B'}
+              />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={[styles.cardValue, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>
+                {t('contact.darkMode')}
+              </Text>
+              <Text style={[styles.cardSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
+                {t('contact.darkModeSub')}
+              </Text>
+            </View>
+            <Switch
+              value={isDark}
+              onValueChange={toggleDark}
+              trackColor={{ false: colors.border, true: colors.primary }}
+              thumbColor="#FFFFFF"
+              ios_backgroundColor={colors.border}
+            />
+          </View>
+        </View>
+
+        {/* Language toggle */}
+        <Text style={[styles.sectionLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>
+          {t('contact.language')}
+        </Text>
+        <View style={[styles.langRow, { marginBottom: 16 }]}>
+          {LANGS.map((l) => (
+            <TouchableOpacity
+              key={l.code}
+              style={[
+                styles.langBtn,
+                {
+                  borderColor: language === l.code ? colors.primary : colors.border,
+                  backgroundColor: language === l.code ? colors.primary + '15' : colors.card,
+                  flex: 1,
+                },
+                l.code === 'fr' && { marginRight: 10 },
+              ]}
+              onPress={() => setLanguage(l.code)}
+              activeOpacity={0.78}
+            >
+              <Text style={[
+                styles.langBtnText,
+                {
+                  color: language === l.code ? colors.primary : colors.mutedForeground,
+                  fontFamily: language === l.code ? 'Inter-Bold' : 'Inter-Medium',
+                },
+              ]}>
+                {l.label}
+              </Text>
+              {language === l.code && (
+                <View style={[styles.langCheck, { backgroundColor: colors.primary }]}>
+                  <Ionicons name="checkmark" size={10} color="#FFF" />
+                </View>
+              )}
+            </TouchableOpacity>
+          ))}
+        </View>
+
+        <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+          <View style={styles.cardRow}>
+            <View style={[styles.cardIconWrap, { backgroundColor: colors.primary + '18' }]}>
+              <Ionicons name="person-outline" size={18} color={colors.primary} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={[styles.cardLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>
+                {t('contact.author')}
+              </Text>
+              <Text style={[styles.cardValue, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>
+                Dr Anas Jenfi
+              </Text>
+              <Text style={[styles.cardSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
+                {t('contact.authorSub')}
+              </Text>
+            </View>
+          </View>
+        </View>
+
+        <TouchableOpacity
+          style={[styles.card, styles.emailCard, { backgroundColor: colors.card, borderColor: colors.primary + '50' }]}
+          onPress={handleEmail}
+          activeOpacity={0.78}
+        >
+          <View style={styles.cardRow}>
+            <View style={[styles.cardIconWrap, { backgroundColor: colors.primary + '18' }]}>
+              <Ionicons name="mail-outline" size={18} color={colors.primary} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={[styles.cardLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>
+                {t('contact.emailLabel')}
+              </Text>
+              <Text style={[styles.cardValue, { color: colors.primary, fontFamily: 'Inter-SemiBold' }]}>
+                anas.jenfi@gmail.com
+              </Text>
+              <Text style={[styles.cardSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
+                {t('contact.emailSub')}
+              </Text>
+            </View>
+            <Ionicons name="open-outline" size={15} color={colors.primary} style={{ marginLeft: 8 }} />
+          </View>
+        </TouchableOpacity>
+
+        <Text style={[styles.sectionLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>
+          {t('contact.quickActions')}
+        </Text>
+
+        <View style={styles.actionRow}>
+          <TouchableOpacity
+            style={[styles.actionBtn, { backgroundColor: '#EF444415', borderColor: '#EF444430', borderWidth: 1 }]}
+            onPress={handleBugReport}
+            activeOpacity={0.78}
+          >
+            <View style={[styles.actionIcon, { backgroundColor: '#EF444420' }]}>
+              <Ionicons name="alert-circle-outline" size={20} color="#EF4444" />
+            </View>
+            <Text style={[styles.actionTitle, { color: '#EF4444', fontFamily: 'Inter-Bold' }]}>
+              {t('contact.bugReport')}
+            </Text>
+            <Text style={[styles.actionSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
+              {t('contact.bugSub')}
+            </Text>
+          </TouchableOpacity>
+
+          <View style={{ width: 10 }} />
+
+          <TouchableOpacity
+            style={[styles.actionBtn, { backgroundColor: colors.primary + '12', borderColor: colors.primary + '30', borderWidth: 1 }]}
+            onPress={handleSuggestion}
+            activeOpacity={0.78}
+          >
+            <View style={[styles.actionIcon, { backgroundColor: colors.primary + '20' }]}>
+              <Ionicons name="chatbox-outline" size={20} color={colors.primary} />
+            </View>
+            <Text style={[styles.actionTitle, { color: colors.primary, fontFamily: 'Inter-Bold' }]}>
+              {t('contact.suggestion')}
+            </Text>
+            <Text style={[styles.actionSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
+              {t('contact.suggestionSub')}
+            </Text>
+          </TouchableOpacity>
+        </View>
+
+        <View style={[styles.aboutCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
+          <Text style={[styles.aboutLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium', letterSpacing: 0.8 }]}>
+            {t('contact.about')}
+          </Text>
+          <Text style={[styles.aboutText, { color: colors.text, fontFamily: 'Inter-Regular' }]}>
+            {t('contact.aboutText')}
+          </Text>
+        </View>
+
+        <TouchableOpacity
+          style={[styles.changelogHeader, { backgroundColor: colors.card, borderColor: colors.border }]}
+          onPress={() => setChangelogOpen(o => !o)}
+          activeOpacity={0.78}
+        >
+          <View style={[styles.cardIconWrap, { backgroundColor: '#8B5CF618' }]}>
+            <Ionicons name="time-outline" size={18} color="#8B5CF6" />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={[styles.changelogTitle, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>
+              {t('contact.changelog')}
+            </Text>
+            <Text style={[styles.cardSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
+              {t('contact.changelogSub')}
+            </Text>
+          </View>
+          <Ionicons
+            name={changelogOpen ? 'chevron-up' : 'chevron-down'}
+            size={18}
+            color={colors.mutedForeground}
+          />
+        </TouchableOpacity>
+
+        {changelogOpen && (
+          <View style={[styles.changelogBody, { backgroundColor: colors.card, borderColor: colors.border }]}>
+            {CHANGELOG.map((entry, ei) => {
+              const changes = language === 'en' ? entry.changesEn : entry.changes;
+              const date = language === 'en' ? entry.dateEn : entry.date;
+              return (
+                <View key={entry.version} style={ei < CHANGELOG.length - 1 ? { marginBottom: 18 } : {}}>
+                  <View style={styles.changelogVersionRow}>
+                    <View style={[styles.versionPill, { backgroundColor: '#8B5CF618', borderColor: '#8B5CF630', borderWidth: 1 }]}>
+                      <Text style={[styles.versionPillText, { color: '#8B5CF6', fontFamily: 'Inter-Bold' }]}>
+                        v{entry.version}
+                      </Text>
+                    </View>
+                    <Text style={[styles.changelogDate, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
+                      {date}
+                    </Text>
+                    {ei === 0 && (
+                      <View style={[styles.latestPill, { backgroundColor: colors.primary + '18' }]}>
+                        <Text style={[styles.latestText, { color: colors.primary, fontFamily: 'Inter-SemiBold' }]}>
+                          {t('contact.current')}
+                        </Text>
+                      </View>
+                    )}
+                  </View>
+                  {changes.map((change, ci) => (
+                    <View key={ci} style={styles.changeRow}>
+                      <View style={[styles.changeDot, { backgroundColor: '#8B5CF6' }]} />
+                      <Text style={[styles.changeText, { color: colors.text, fontFamily: 'Inter-Regular' }]}>
+                        {change}
+                      </Text>
+                    </View>
+                  ))}
+                </View>
+              );
+            })}
+          </View>
+        )}
+      </ScrollView>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1 },
+  scroll: { paddingHorizontal: 20 },
+  headerSection: { flexDirection: 'row', alignItems: 'center', marginBottom: 20 },
+  iconCircle: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', marginRight: 14 },
+  pageTitle: { fontSize: 26, letterSpacing: -0.5 },
+  pageSubtitle: { fontSize: 12, marginTop: 1 },
+  versionBadge: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: 20 },
+  versionText: { fontSize: 12 },
+  card: { borderRadius: 16, borderWidth: 1, padding: 16, marginBottom: 12 },
+  emailCard: { borderWidth: 1.5 },
+  cardRow: { flexDirection: 'row', alignItems: 'center' },
+  cardIconWrap: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center', marginRight: 14 },
+  cardLabel: { fontSize: 10, letterSpacing: 0.8, marginBottom: 2 },
+  cardValue: { fontSize: 15 },
+  cardSub: { fontSize: 12, marginTop: 2 },
+  infoBox: { flexDirection: 'row', padding: 12, borderRadius: 12, alignItems: 'flex-start', marginBottom: 12 },
+  infoText: { flex: 1, fontSize: 12, lineHeight: 18 },
+  aboutCard: { borderRadius: 16, borderWidth: 1, padding: 16, marginBottom: 12 },
+  aboutLabel: { fontSize: 10, marginBottom: 10 },
+  aboutText: { fontSize: 13, lineHeight: 20 },
+  divider: { height: 1, marginVertical: 12 },
+  changelogHeader: { flexDirection: 'row', alignItems: 'center', borderRadius: 16, borderWidth: 1, padding: 16, marginBottom: 2 },
+  changelogTitle: { fontSize: 15 },
+  changelogBody: { borderRadius: 16, borderWidth: 1, padding: 16, marginBottom: 20 },
+  changelogVersionRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 8 },
+  versionPill: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8, marginRight: 8 },
+  versionPillText: { fontSize: 12 },
+  changelogDate: { fontSize: 12, flex: 1 },
+  latestPill: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8 },
+  latestText: { fontSize: 11 },
+  changeRow: { flexDirection: 'row', alignItems: 'flex-start', marginBottom: 5 },
+  changeDot: { width: 6, height: 6, borderRadius: 3, marginTop: 6, marginRight: 8 },
+  changeText: { flex: 1, fontSize: 13, lineHeight: 20 },
+  sectionLabel: { fontSize: 11, letterSpacing: 1, marginBottom: 10, marginTop: 4 },
+  actionRow: { flexDirection: 'row', marginBottom: 12 },
+  actionBtn: { flex: 1, borderRadius: 16, padding: 14, alignItems: 'flex-start' },
+  actionIcon: { width: 38, height: 38, borderRadius: 11, alignItems: 'center', justifyContent: 'center', marginBottom: 10 },
+  actionTitle: { fontSize: 13, marginBottom: 4 },
+  actionSub: { fontSize: 11, lineHeight: 16 },
+  langRow: { flexDirection: 'row' },
+  langBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 12, paddingHorizontal: 16, borderRadius: 14, borderWidth: 1.5 },
+  langBtnText: { fontSize: 14 },
+  langCheck: { width: 16, height: 16, borderRadius: 8, alignItems: 'center', justifyContent: 'center', marginLeft: 8 },
+});

@@ -1,0 +1,21 @@
+{
+  "name": "OncoSein – Guide Clinique Cancer du Sein",
+  "short_name": "OncoSein",
+  "description": "Guide clinique complet pour la prise en charge du cancer du sein — 100% hors-ligne, conçu pour les oncologues et cliniciens marocains.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1A7B6E",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/assets/images/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["medical", "health", "education"],
+  "lang": "fr",
+  "dir": "ltr"
+}

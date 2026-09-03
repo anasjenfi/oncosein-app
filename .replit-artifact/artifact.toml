@@ -1,0 +1,27 @@
+kind = "mobile"
+previewPath = "/"
+title = "OncoSein – Breast Cancer Clinical Guide"
+version = "1.0.0"
+id = "artifacts/oncosein"
+router = "expo-domain"
+
+[[integratedSkills]]
+name = "expo"
+version = "1.0.0"
+
+[[services]]
+ensurePreviewReachable = "/status"
+name = "expo"
+paths = [ "/" ]
+localPort = 18218
+
+[services.development]
+run = "pnpm --filter @workspace/oncosein run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/oncosein", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/oncosein", "run", "serve" ]
+
+[services.env]
+PORT = "18218"
+BASE_PATH = "/"

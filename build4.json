@@ -1,0 +1,48 @@
+{
+  "id": "ef4f8b6f-def9-4f01-8afd-b96f301329b2",
+  "status": "ERRORED",
+  "platform": "ANDROID",
+  "error": {
+    "errorCode": "EAS_BUILD_UNKNOWN_GRADLE_ERROR",
+    "message": "Gradle build failed with unknown error. See logs for the \"Run gradlew\" phase for more information."
+  },
+  "artifacts": {},
+  "fingerprint": {
+    "id": "019f56ec-69e7-73d5-8c4c-daed3a4dea3b",
+    "hash": "b75a79b0ddc246f34a203212e695c58bb3c80ad7"
+  },
+  "initiatingActor": {
+    "id": "cfe19a39-0b5f-44da-87ae-127630a5d063",
+    "displayName": "bazoka"
+  },
+  "logFiles": [
+    "https://storage.googleapis.com/eas-workflows-production/logs/33dcbd18-cf95-463f-b7c7-21c25d96f236/ef4f8b6f-def9-4f01-8afd-b96f301329b2/2026-07-12T15%3A32%3A58Z-5934aea2-4d7d-414d-b06b-7108eea54443.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=www-production%40exponentjs.iam.gserviceaccount.com%2F20260712%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260712T153727Z&X-Goog-Expires=900&X-Goog-SignedHeaders=host&X-Goog-Signature=9286e7cff76ca85dc6cff1bc9c591dd25d84334e3e036ee44cc6be105a0bffb80074475fd52701c1bb9f9d8dad7c10eb29b9784347c435613eca19b05495cb472c912c4ae0735745367339eb408a3068c593806b574a7d2325755c6495fc43b38f9952fe0764b2cec27d8df1cfb859f8c1ada262105a8444006077c370ec260101b9311168ede1d27d20c8cd97e0fcdefba06677b805e545021b7baed9bdbb9f4a70b2bfe5747665f6f3652cd20b8988d9b976688d7e452c60e03c9208973878879f13d0e1fac5bd26f77b346e37ff72ce15d05a537745513edc152c0efd47163a15c68bf89754630f9c3e739e33832adb18d0a1c3188d2e072860db0132468c"
+  ],
+  "project": {
+    "id": "33dcbd18-cf95-463f-b7c7-21c25d96f236",
+    "name": "oncosein",
+    "slug": "oncosein",
+    "ownerAccount": {
+      "id": "60984d05-dece-4f56-b8ee-0b4c362e311b",
+      "name": "bazoka"
+    }
+  },
+  "distribution": "STORE",
+  "buildProfile": "production",
+  "sdkVersion": "54.0.0",
+  "appVersion": "1.3.0",
+  "appBuildVersion": "3",
+  "gitCommitHash": "58fd263aa34f4d15895d7461902ec1207982e107",
+  "gitCommitMessage": "oncosein production build",
+  "priority": "NORMAL",
+  "createdAt": "2026-07-12T15:32:54.416Z",
+  "updatedAt": "2026-07-12T15:36:22.426Z",
+  "completedAt": "2026-07-12T15:36:22.250Z",
+  "expirationDate": "2026-08-11T15:32:54.444Z",
+  "isForIosSimulator": false,
+  "metrics": {
+    "buildWaitTime": 3752,
+    "buildQueueTime": 4679,
+    "buildDuration": 199403
+  }
+}
