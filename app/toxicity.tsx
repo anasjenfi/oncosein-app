@@ -9,6 +9,7 @@ import {
   View,
 } from 'react-native';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 import { TREATMENT_MONITORS, type TreatmentMonitor } from '@/constants/clinical-tools';
 
 const URGENCY_COLOR: Record<string, string> = {
@@ -24,6 +25,7 @@ const URGENCY_LABEL: Record<string, string> = {
 
 export default function ToxicityScreen() {
   const colors = useColors();
+  const { t } = useLanguage();
   const [selected, setSelected] = useState<Set<string>>(new Set());
 
   const toggle = (id: string) => {
@@ -39,17 +41,17 @@ export default function ToxicityScreen() {
 
   return (
     <>
-      <Stack.Screen options={{ title: 'Suivi de Toxicité' }} />
+      <Stack.Screen options={{ title: t('nav.toxicity') }} />
       <ScrollView
         style={[s.root, { backgroundColor: colors.background }]}
         contentContainerStyle={s.scroll}
         showsVerticalScrollIndicator={false}
       >
         <Text style={[s.sectionTitle, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>
-          TRAITEMENTS ACTIFS
+          {t('toolScreens.toxicityActiveAgents')}
         </Text>
         <Text style={[s.hint, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-          Sélectionnez un ou plusieurs agents pour afficher le schéma de surveillance.
+          {t('toolScreens.toxicitySelectAgent')}
         </Text>
 
         <View style={s.chipGrid}>

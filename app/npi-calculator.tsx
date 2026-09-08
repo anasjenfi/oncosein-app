@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 
 const TEAL = '#1A7B6E';
 const AMBER = '#F59E0B';
@@ -69,6 +70,7 @@ function RadioGroup({
 
 export default function NPICalculatorScreen() {
   const colors = useColors();
+  const { t } = useLanguage();
   const insets = useSafeAreaInsets();
   const topPad = Platform.OS === 'web' ? 67 : insets.top;
 
@@ -113,7 +115,7 @@ export default function NPICalculatorScreen() {
         {/* Inputs */}
         <View style={[styles.form, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <Text style={[styles.label, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>
-            Taille tumorale (mm)
+            {t('toolScreens.npiTumorSize')}
           </Text>
           <TextInput
             style={[styles.input, { borderColor: colors.border, color: colors.text, fontFamily: 'Inter-Medium' }]}
@@ -125,7 +127,7 @@ export default function NPICalculatorScreen() {
           />
 
           <RadioGroup
-            label="Grade SBR"
+            label={t('toolScreens.npiGrade')}
             value={grade}
             onChange={setGrade}
             colors={colors}
@@ -137,7 +139,7 @@ export default function NPICalculatorScreen() {
           />
 
           <RadioGroup
-            label="Score ganglionnaire"
+            label={t('toolScreens.npiNodes')}
             value={nodes}
             onChange={setNodes}
             colors={colors}
@@ -155,7 +157,7 @@ export default function NPICalculatorScreen() {
           >
             <Ionicons name="calculator-outline" size={16} color="#FFF" style={{ marginRight: 8 }} />
             <Text style={[styles.calcText, { color: '#FFF', fontFamily: 'Inter-SemiBold' }]}>
-              Calculer le NPI
+              {t('toolScreens.npiCalculate')}
             </Text>
           </TouchableOpacity>
         </View>
@@ -178,7 +180,7 @@ export default function NPICalculatorScreen() {
 
             <View style={[styles.scale, { backgroundColor: colors.muted }]}>
               <Text style={[styles.scaleTitle, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>
-                Échelle de référence
+                {t('toolScreens.npiScale')}
               </Text>
               <View style={styles.scaleRow}>
                 <Text style={[styles.scaleRange, { color: GREEN, fontFamily: 'Inter-SemiBold' }]}>≤ 2,4</Text>

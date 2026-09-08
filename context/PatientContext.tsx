@@ -1,7 +1,12 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import type { AssessmentData, ClinicalResult, NeoadjuvantAdjuvantResult } from '@/constants/clinical';
-import { obfuscate, deobfuscate } from '@/utils/encryption';
+import {
+  decodeLegacyClinicalData,
+  decryptClinicalData,
+  encryptClinicalData,
+  resetClinicalEncryptionKey,
+} from '@/utils/encryption';
 
 export interface SavedCase {
   id: string;
@@ -17,6 +22,8 @@ export interface AccessibilitySettings {
   fontScale: 'normal' | 'large' | 'extraLarge';
   highContrast: boolean;
 }
+
+export type ClinicalStorageError = 'key-missing' | 'corrupt' | 'unsupported' | 'migration-failed' | 'write-failed';
 
 interface PatientContextValue {
   savedCases: SavedCase[];
@@ -34,6 +41,8 @@ interface PatientContextValue {
   favorites: string[];
   toggleFavorite: (toolId: string) => Promise<void>;
   isFavorite: (toolId: string) => boolean;
+  storageError: ClinicalStorageError | null;
+  resetInaccessibleCases: () => Promise<void>;
 }
 
 const PatientContext = createContext<PatientContextValue>({
@@ -52,9 +61,12 @@ const PatientContext = createContext<PatientContextValue>({
   favorites: [],
   toggleFavorite: async () => {},
   isFavorite: () => false,
+  storageError: null,
+  resetInaccessibleCases: async () => {},
 });
 
-const STORAGE_KEY = '@oncosein_cases_v2_enc';
+const STORAGE_KEY = '@oncosein_cases_v3_aesgcm';
+const LEGACY_STORAGE_KEY = '@oncosein_cases_v2_enc';
 const A11Y_KEY = '@oncosein_a11y_v1';
 const TUTORIAL_KEY = '@oncosein_tutorial_v1';
 const FAVORITES_KEY = '@oncosein_favorites_v1';
@@ -67,20 +79,51 @@ export function PatientProvider({ children }: { children: React.ReactNode }) {
   const [hasSeenTutorial, setHasSeenTutorial] = useState(false);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [recentlyUsed, setRecentlyUsed] = useState<string[]>([]);
+  const [storageError, setStorageError] = useState<ClinicalStorageError | null>(null);
 
   useEffect(() => {
     Promise.all([
       AsyncStorage.getItem(STORAGE_KEY),
+      AsyncStorage.getItem(LEGACY_STORAGE_KEY),
       AsyncStorage.getItem(A11Y_KEY),
       AsyncStorage.getItem(TUTORIAL_KEY),
       AsyncStorage.getItem(FAVORITES_KEY),
       AsyncStorage.getItem(RECENT_KEY),
-    ]).then(([casesRaw, a11yRaw, tutorialRaw, favRaw, recentRaw]) => {
+    ]).then(async ([casesRaw, legacyCasesRaw, a11yRaw, tutorialRaw, favRaw, recentRaw]) => {
       if (casesRaw) {
-        try {
-          const decrypted = deobfuscate(casesRaw);
-          if (decrypted) setSavedCases(JSON.parse(decrypted) as SavedCase[]);
-        } catch {}
+        const decrypted = await decryptClinicalData(casesRaw);
+        if (decrypted.status === 'ok') {
+          try {
+            const parsed = JSON.parse(decrypted.plaintext);
+            if (!Array.isArray(parsed)) throw new Error('Saved cases must be an array');
+            setSavedCases(parsed as SavedCase[]);
+            if (legacyCasesRaw) {
+              AsyncStorage.removeItem(LEGACY_STORAGE_KEY).catch(() => {});
+            }
+          } catch {
+            setStorageError('corrupt');
+          }
+        } else {
+          setStorageError(decrypted.status);
+        }
+      } else if (legacyCasesRaw) {
+        const legacyPlaintext = decodeLegacyClinicalData(legacyCasesRaw);
+        if (!legacyPlaintext) {
+          setStorageError('corrupt');
+        } else {
+          try {
+            const parsed = JSON.parse(legacyPlaintext);
+            if (!Array.isArray(parsed)) throw new Error('Saved cases must be an array');
+            const encrypted = await encryptClinicalData(JSON.stringify(parsed));
+            await AsyncStorage.setItem(STORAGE_KEY, encrypted);
+            setSavedCases(parsed as SavedCase[]);
+            setStorageError(null);
+            AsyncStorage.removeItem(LEGACY_STORAGE_KEY).catch(() => {});
+          } catch {
+            // Preserve the legacy record for recovery or a later retry.
+            setStorageError('migration-failed');
+          }
+        }
       }
       if (a11yRaw) {
         try {
@@ -110,8 +153,24 @@ export function PatientProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const persist = useCallback(async (cases: SavedCase[]) => {
-    const encrypted = obfuscate(JSON.stringify(cases));
-    await AsyncStorage.setItem(STORAGE_KEY, encrypted);
+    try {
+      const encrypted = await encryptClinicalData(JSON.stringify(cases));
+      await AsyncStorage.setItem(STORAGE_KEY, encrypted);
+      setStorageError(null);
+      AsyncStorage.removeItem(LEGACY_STORAGE_KEY).catch(() => {});
+    } catch {
+      setStorageError('write-failed');
+    }
+  }, []);
+
+  const resetInaccessibleCases = useCallback(async () => {
+    await Promise.all([
+      AsyncStorage.removeItem(STORAGE_KEY),
+      AsyncStorage.removeItem(LEGACY_STORAGE_KEY),
+      resetClinicalEncryptionKey(),
+    ]);
+    setSavedCases([]);
+    setStorageError(null);
   }, []);
 
   const updateAccessibility = useCallback(async (settings: Partial<AccessibilitySettings>) => {
@@ -185,7 +244,7 @@ export function PatientProvider({ children }: { children: React.ReactNode }) {
   const isFavorite = useCallback((toolId: string) => favorites.includes(toolId), [favorites]);
 
   return (
-    <PatientContext.Provider value={{ savedCases, saveCase, deleteCase, updateCaseNeoadjuvantResult, updateCaseNotes, recentlyUsed, trackRecent, loading, accessibility, updateAccessibility, hasSeenTutorial, markTutorialSeen, favorites, toggleFavorite, isFavorite }}>
+    <PatientContext.Provider value={{ savedCases, saveCase, deleteCase, updateCaseNeoadjuvantResult, updateCaseNotes, recentlyUsed, trackRecent, loading, accessibility, updateAccessibility, hasSeenTutorial, markTutorialSeen, favorites, toggleFavorite, isFavorite, storageError, resetInaccessibleCases }}>
       {children}
     </PatientContext.Provider>
   );

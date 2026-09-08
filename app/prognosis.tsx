@@ -9,6 +9,7 @@ import {
   View,
 } from 'react-native';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 import {
   getPrognosis,
   PROG_STAGE_LABELS,
@@ -84,6 +85,7 @@ function MetricCard({
 
 export default function PrognosisScreen() {
   const colors = useColors();
+  const { t } = useLanguage();
   const [stage, setStage] = useState<ProgStage | null>(null);
   const [subtype, setSubtype] = useState<ProgSubtype | null>(null);
 
@@ -100,7 +102,7 @@ export default function PrognosisScreen() {
 
   return (
     <>
-      <Stack.Screen options={{ title: 'Estimateur de Pronostic' }} />
+      <Stack.Screen options={{ title: t('nav.prognosis') }} />
       <ScrollView
         style={[p.root, { backgroundColor: colors.background }]}
         contentContainerStyle={p.scroll}
@@ -109,12 +111,12 @@ export default function PrognosisScreen() {
         <View style={[p.infoBox, { backgroundColor: '#3B82F610', borderColor: '#3B82F630' }]}>
           <Ionicons name="information-circle-outline" size={13} color="#3B82F6" style={{ marginRight: 8, marginTop: 1 }} />
           <Text style={[p.infoText, { color: '#1E40AF', fontFamily: 'Inter-Regular' }]}>
-            Estimations basées sur données populationnelles (SEER, EBCTCG) pour des patientes traitées selon standards actuels. À titre informatif — ne remplace pas le jugement clinique individuel.
+            {t('toolScreens.prognosisInfoBox')}
           </Text>
         </View>
 
         <Text style={[p.sectionTitle, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>
-          STADE CLINIQUE
+          {t('toolScreens.prognosisClinStage')}
         </Text>
         <View style={p.stageRow}>
           {STAGES.map((st) => {
@@ -150,7 +152,7 @@ export default function PrognosisScreen() {
         </View>
 
         <Text style={[p.sectionTitle, { color: colors.mutedForeground, fontFamily: 'Inter-Medium', marginTop: 20 }]}>
-          SOUS-TYPE MOLÉCULAIRE
+          {t('toolScreens.prognosisSubtype')}
         </Text>
         {SUBTYPES.map((st) => {
           const sc = PROG_SUBTYPE_COLORS[st];
@@ -196,7 +198,7 @@ export default function PrognosisScreen() {
             </View>
 
             <Text style={[p.metricGroupLabel, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold' }]}>
-              SURVIE GLOBALE (SG)
+              {t('toolScreens.prognosisOS')}
             </Text>
             <View style={p.metricRow}>
               <View style={{ flex: 1, marginRight: 10 }}>
@@ -208,7 +210,7 @@ export default function PrognosisScreen() {
             </View>
 
             <Text style={[p.metricGroupLabel, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', marginTop: 14 }]}>
-              SURVIE SANS PROGRESSION (SSP)
+              {t('toolScreens.prognosisPFS')}
             </Text>
             <View style={p.metricRow}>
               <View style={{ flex: 1, marginRight: 10 }}>
@@ -234,7 +236,7 @@ export default function PrognosisScreen() {
 
             <View style={[p.factorsBox, { backgroundColor: colors.card, borderColor: colors.border }]}>
               <Text style={[p.factorsTitle, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>
-                Facteurs modulateurs du pronostic
+                {t('toolScreens.prognosisModulators')}
               </Text>
               {[
                 { icon: 'alert-circle-outline', color: '#EF4444', text: 'Grade SBR III : réduction de survie de 10–20 % vs grade I' },

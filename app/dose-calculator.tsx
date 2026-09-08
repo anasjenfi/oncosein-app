@@ -12,6 +12,7 @@ import {
   View,
 } from 'react-native';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 import {
   PROTOCOLS,
   computeBSA,
@@ -82,6 +83,7 @@ function ResultPill({
 
 export default function DoseCalculatorScreen() {
   const colors = useColors();
+  const { t } = useLanguage();
   const [height, setHeight] = useState('');
   const [weight, setWeight] = useState('');
   const [age, setAge] = useState('');
@@ -108,7 +110,7 @@ export default function DoseCalculatorScreen() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <Stack.Screen options={{ title: 'Calculateur de Doses' }} />
+      <Stack.Screen options={{ title: t('nav.doseCalc') }} />
       <ScrollView
         style={[f.root, { backgroundColor: colors.background }]}
         contentContainerStyle={f.scroll}
@@ -116,23 +118,23 @@ export default function DoseCalculatorScreen() {
         showsVerticalScrollIndicator={false}
       >
         <Text style={[f.sectionTitle, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>
-          PARAMÈTRES PATIENT
+          {t('toolScreens.patientParams')}
         </Text>
 
         <View style={f.inputRow2}>
           <View style={{ flex: 1, marginRight: 10 }}>
-            <InputField label="Taille" value={height} onChange={setHeight} unit="cm" placeholder="ex: 165" colors={colors} />
+            <InputField label={t('quickDose.height')} value={height} onChange={setHeight} unit="cm" placeholder="ex: 165" colors={colors} />
           </View>
           <View style={{ flex: 1 }}>
-            <InputField label="Poids" value={weight} onChange={setWeight} unit="kg" placeholder="ex: 62" colors={colors} />
+            <InputField label={t('quickDose.weight')} value={weight} onChange={setWeight} unit="kg" placeholder="ex: 62" colors={colors} />
           </View>
         </View>
 
         {bsa !== null && (
           <View style={f.pillRow}>
-            <ResultPill label="Surface corporelle (BSA)" value={`${bsa.toFixed(2)} m²`} color="#1A7B6E" colors={colors} />
+            <ResultPill label={t('toolScreens.bsaLabel')} value={`${bsa.toFixed(2)} m²`} color="#1A7B6E" colors={colors} />
             <Text style={[f.formulaHint, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              Formule Mosteller : √(T × P / 3600)
+              {t('toolScreens.bsaFormula')}
             </Text>
           </View>
         )}
@@ -141,15 +143,15 @@ export default function DoseCalculatorScreen() {
           <>
             <View style={[f.separator, { backgroundColor: colors.border }]} />
             <Text style={[f.sectionTitle, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>
-              CALVERT — CARBOPLATINE (AUC)
+              {t('toolScreens.calvertSection')}
             </Text>
 
             <View style={f.inputRow2}>
               <View style={{ flex: 1, marginRight: 10 }}>
-                <InputField label="Âge" value={age} onChange={setAge} unit="ans" placeholder="ex: 52" colors={colors} />
+                <InputField label={t('quickDose.age')} value={age} onChange={setAge} unit="ans" placeholder="ex: 52" colors={colors} />
               </View>
               <View style={{ flex: 1 }}>
-                <InputField label="Créatinine" value={creat} onChange={setCreat} unit="mg/dL" placeholder="ex: 0.82" colors={colors} />
+                <InputField label={t('toolScreens.creatineLabel')} value={creat} onChange={setCreat} unit="mg/dL" placeholder="ex: 0.82" colors={colors} />
               </View>
             </View>
 
@@ -165,7 +167,7 @@ export default function DoseCalculatorScreen() {
                   activeOpacity={0.8}
                 >
                   <Text style={[f.sexBtnText, { color: sex === s ? colors.primary : colors.mutedForeground, fontFamily: sex === s ? 'Inter-SemiBold' : 'Inter-Regular' }]}>
-                    {s === 'female' ? 'Femme' : 'Homme'}
+                    {s === 'female' ? t('quickDose.female') : t('quickDose.male')}
                   </Text>
                 </TouchableOpacity>
               ))}
@@ -173,9 +175,9 @@ export default function DoseCalculatorScreen() {
 
             {crCl !== undefined && (
               <View style={f.pillRow}>
-                <ResultPill label="CrCl (Cockcroft-Gault)" value={`${Math.round(crCl)} mL/min`} color="#3B82F6" colors={colors} />
+                <ResultPill label={t('toolScreens.crclLabel')} value={`${Math.round(crCl)} mL/min`} color="#3B82F6" colors={colors} />
                 <Text style={[f.formulaHint, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-                  Dose Carbo = AUC × ({Math.round(crCl)} + 25)
+                  {t('toolScreens.carboDoseFormula')}
                 </Text>
               </View>
             )}
@@ -184,7 +186,7 @@ export default function DoseCalculatorScreen() {
 
         <View style={[f.separator, { backgroundColor: colors.border }]} />
         <Text style={[f.sectionTitle, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>
-          PROTOCOLE
+          {t('toolScreens.protocol')}
         </Text>
 
         {PROTOCOLS.map((p) => (
@@ -222,7 +224,7 @@ export default function DoseCalculatorScreen() {
           <View style={[f.infoBox, { backgroundColor: '#3B82F610', borderColor: '#3B82F630' }]}>
             <Ionicons name="information-circle-outline" size={14} color="#3B82F6" style={{ marginRight: 8 }} />
             <Text style={[f.infoText, { color: '#3B82F6', fontFamily: 'Inter-Regular' }]}>
-              Ce protocole contient du Carboplatine (AUC) — renseignez âge, créatinine et sexe pour calculer la dose via Calvert.
+              {t('toolScreens.carboInfo')}
             </Text>
           </View>
         )}
@@ -231,14 +233,14 @@ export default function DoseCalculatorScreen() {
           <>
             <View style={[f.separator, { backgroundColor: colors.border }]} />
             <Text style={[f.sectionTitle, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>
-              DOSES CALCULÉES — {selectedProtocol!.shortName}
+              {t('toolScreens.calculatedDoses')} — {selectedProtocol!.shortName}
             </Text>
 
             <View style={[f.doseTable, { backgroundColor: colors.card, borderColor: colors.border }]}>
               <View style={[f.tableHeader, { backgroundColor: colors.muted, borderBottomColor: colors.border }]}>
-                <Text style={[f.thDrug, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold' }]}>MÉDICAMENT</Text>
-                <Text style={[f.thDose, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold' }]}>DOSE CALCULÉE</Text>
-                <Text style={[f.thRoute, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold' }]}>VOIE</Text>
+                <Text style={[f.thDrug, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold' }]}>{t('toolScreens.drug')}</Text>
+                <Text style={[f.thDose, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold' }]}>{t('toolScreens.calculatedDose')}</Text>
+                <Text style={[f.thRoute, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold' }]}>{t('toolScreens.route')}</Text>
               </View>
               {doses.map((drug, i) => (
                 <View key={drug.name} style={[f.tableRow, i < doses.length - 1 && { borderBottomWidth: 1, borderBottomColor: colors.border + '60' }]}>
@@ -280,7 +282,7 @@ export default function DoseCalculatorScreen() {
             {selectedProtocol!.premedication.length > 0 && (
               <View style={[f.premed, { backgroundColor: '#F59E0B10', borderColor: '#F59E0B30' }]}>
                 <Text style={[f.premedTitle, { color: '#B45309', fontFamily: 'Inter-SemiBold' }]}>
-                  Prémédicaments
+                  {t('toolScreens.premedications')}
                 </Text>
                 {selectedProtocol!.premedication.map((m, i) => (
                   <View key={i} style={[f.noteRow, { marginTop: 4 }]}>
@@ -294,7 +296,7 @@ export default function DoseCalculatorScreen() {
             {selectedProtocol!.notes.length > 0 && (
               <View style={[f.notesBox, { backgroundColor: '#3B82F610', borderColor: '#3B82F630' }]}>
                 <Text style={[f.notesTitle, { color: '#1D4ED8', fontFamily: 'Inter-SemiBold' }]}>
-                  Notes importantes
+                  {t('toolScreens.importantNotes')}
                 </Text>
                 {selectedProtocol!.notes.map((n, i) => (
                   <View key={i} style={[f.noteRow, { marginTop: 5 }]}>
@@ -309,10 +311,10 @@ export default function DoseCalculatorScreen() {
 
         <View style={[f.footer, { borderTopColor: colors.border }]}>
           <Text style={[f.footerText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-            BSA — Formule de Mosteller (1987).  CrCl — Cockcroft & Gault (1976).  Calvert et al. (1989).
+            {t('toolScreens.bsaFooter')}
           </Text>
           <Text style={[f.footerText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular', marginTop: 4 }]}>
-            ⚠ Toute dose prescrite engage la responsabilité du médecin. Vérifier les protocoles institutionnels.
+            {t('toolScreens.doseWarning')}
           </Text>
         </View>
       </ScrollView>

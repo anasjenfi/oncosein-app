@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 
 type Option<T extends string> = { value: T; label: string };
 
@@ -293,6 +294,7 @@ function compute(
 
 export default function Tdm1Calculator() {
   const colors = useColors();
+  const { t } = useLanguage();
   const insets = useSafeAreaInsets();
   const router = useRouter();
 
@@ -318,7 +320,7 @@ export default function Tdm1Calculator() {
     <View style={[s.root, { backgroundColor: colors.background }]}>
       <Stack.Screen
         options={{
-          title: 'T-DM1 Adjuvant',
+          title: t('nav.tdm1'),
           headerStyle: { backgroundColor: colors.background },
           headerTintColor: ACCENT,
           headerTitleStyle: { fontFamily: 'Inter-SemiBold', color: colors.text },
@@ -346,11 +348,11 @@ export default function Tdm1Calculator() {
 
         <View style={[s.formCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <Text style={[s.formTitle, { color: colors.text, fontFamily: 'Inter-Bold' }]}>
-            Critères d'éligibilité
+            {t('toolScreens.tdm1Criteria')}
           </Text>
 
           <RadioGroup
-            label="Statut HER2 tumoral"
+            label={t('toolScreens.tdm1HER2')}
             options={[
               { value: 'positive' as Her2, label: 'HER2+ (IHC 3+ ou FISH+)' },
               { value: 'negative' as Her2, label: 'HER2−' },
@@ -363,7 +365,7 @@ export default function Tdm1Calculator() {
 
           {showPcr && (
             <RadioGroup
-              label="Réponse pathologique après néoadjuvant"
+              label={t('toolScreens.tdm1PathResponse')}
               options={[
                 { value: 'non_pcr' as PcrStatus, label: 'Non-pCR (maladie résiduelle invasive)' },
                 { value: 'pcr' as PcrStatus, label: 'pCR (absence de maladie résiduelle)' },
@@ -377,10 +379,10 @@ export default function Tdm1Calculator() {
 
           {showTras && (
             <RadioGroup
-              label="Trastuzumab inclus dans le néoadjuvant ?"
+              label={t('toolScreens.tdm1Trastuzumab')}
               options={[
                 { value: 'yes' as NeoadjTras, label: 'Oui (±pertuzumab)' },
-                { value: 'no' as NeoadjTras, label: 'Non' },
+                { value: 'no' as NeoadjTras, label: t('common.no') },
               ]}
               value={tras}
               onChange={setTras}
@@ -391,10 +393,10 @@ export default function Tdm1Calculator() {
 
           {showPriorTdm1 && (
             <RadioGroup
-              label="T-DM1 reçu dans le schéma néoadjuvant ?"
+              label={t('toolScreens.tdm1PriorLabel')}
               options={[
-                { value: 'no' as PriorTdm1, label: 'Non — trastuzumab ± pertuzumab seulement' },
-                { value: 'yes' as PriorTdm1, label: 'Oui — T-DM1 déjà utilisé' },
+                { value: 'no' as PriorTdm1, label: t('toolScreens.tdm1PriorNo') },
+                { value: 'yes' as PriorTdm1, label: t('toolScreens.tdm1PriorYes') },
               ]}
               value={priorTdm1}
               onChange={setPriorTdm1}
@@ -405,7 +407,7 @@ export default function Tdm1Calculator() {
 
           {showLvef && (
             <RadioGroup
-              label="Fonction cardiaque (FEVG)"
+              label={t('toolScreens.tdm1LVEF')}
               options={[
                 { value: 'adequate' as Lvef, label: 'FEVG ≥ 50 % — normale' },
                 { value: 'low' as Lvef, label: 'FEVG < 50 % ou dysfonction sympt.' },
@@ -419,7 +421,7 @@ export default function Tdm1Calculator() {
 
           {showTiming && (
             <RadioGroup
-              label="Délai depuis la chirurgie"
+              label={t('toolScreens.tdm1Timing')}
               options={[
                 { value: 'within12w' as Timing, label: '≤ 12 semaines' },
                 { value: 'beyond12w' as Timing, label: '> 12 semaines' },
@@ -506,7 +508,7 @@ export default function Tdm1Calculator() {
         >
           <Ionicons name="arrow-back-outline" size={16} color={ACCENT} style={{ marginRight: 8 }} />
           <Text style={[s.backBtnText, { color: ACCENT, fontFamily: 'Inter-SemiBold' }]}>
-            Retour aux outils
+            {t('toolScreens.tdm1BackBtn')}
           </Text>
         </TouchableOpacity>
       </ScrollView>

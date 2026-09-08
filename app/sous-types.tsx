@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 
 const SUBTYPES = [
   {
@@ -116,6 +117,7 @@ const HER2_LOW = [
 
 export default function SousTypesScreen() {
   const colors = useColors();
+  const { t } = useLanguage();
   const [open, setOpen] = useState<string | null>('lumA');
   const toggle = (id: string) => setOpen(p => p === id ? null : id);
 

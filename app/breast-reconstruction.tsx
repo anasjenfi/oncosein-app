@@ -6,6 +6,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 
 const AC = '#BE185D';
 const AL = '#BE185D12';
@@ -63,6 +64,7 @@ function Row({ label, value, sub, warn }: { label: string; value: string; sub?: 
 
 export default function BreastReconstructionScreen() {
   const colors = useColors();
+  const { t } = useLanguage();
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const [tab, setTab] = useState<Tab>('Timing');
@@ -71,7 +73,7 @@ export default function BreastReconstructionScreen() {
   return (
     <View style={[s.root, { backgroundColor: colors.background }]}>
       <Stack.Screen options={{
-        title: 'Reconstruction Mammaire',
+        title: t('nav.reconstruction'),
         headerStyle: { backgroundColor: colors.background },
         headerTintColor: AC,
         headerTitleStyle: { fontFamily: 'Inter-SemiBold', color: colors.text, fontSize: 14 },
@@ -292,7 +294,7 @@ export default function BreastReconstructionScreen() {
 
         <TouchableOpacity style={[s.backBtn, { borderColor: AB, backgroundColor: AL }]} onPress={() => router.back()} activeOpacity={0.8}>
           <Ionicons name="arrow-back-outline" size={15} color={AC} style={{ marginRight: 8 }} />
-          <Text style={[s.backTxt, { color: AC, fontFamily: 'Inter-SemiBold' }]}>Retour</Text>
+          <Text style={[s.backTxt, { color: AC, fontFamily: 'Inter-SemiBold' }]}>{t('toolScreens.back')}</Text>
         </TouchableOpacity>
       </ScrollView>
     </View>

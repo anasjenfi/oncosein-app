@@ -23,7 +23,7 @@ export default function HistoryScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { t, language } = useLanguage();
-  const { savedCases, deleteCase } = usePatient();
+  const { savedCases, deleteCase, storageError, resetInaccessibleCases } = usePatient();
   const [sharingId, setSharingId] = useState<string | null>(null);
   const topPad = Platform.OS === 'web' ? 67 : insets.top;
 
@@ -51,6 +51,24 @@ export default function HistoryScreen() {
     } finally {
       setSharingId(null);
     }
+  };
+
+  const handleResetStorage = () => {
+    Alert.alert(t('history.storageResetTitle'), t('history.storageResetMessage'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      {
+        text: t('history.storageResetAction'),
+        style: 'destructive',
+        onPress: async () => {
+          try {
+            await resetInaccessibleCases();
+            Alert.alert(t('history.storageResetDoneTitle'), t('history.storageResetDoneMessage'));
+          } catch {
+            Alert.alert(t('history.storageResetFailedTitle'), t('history.storageResetFailedMessage'));
+          }
+        },
+      },
+    ]);
   };
 
   const formatDate = (iso: string) => {
@@ -173,6 +191,28 @@ export default function HistoryScreen() {
           styles.list,
           { paddingBottom: Platform.OS === 'web' ? 100 : 80 },
         ]}
+        ListHeaderComponent={storageError ? (
+          <View style={[styles.storageError, { backgroundColor: colors.warning + '12', borderColor: colors.warning + '45' }]}>
+            <View style={styles.storageErrorHeader}>
+              <Ionicons name="lock-closed-outline" size={18} color={colors.warning} />
+              <Text style={[styles.storageErrorTitle, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>
+                {t('history.storageErrorTitle')}
+              </Text>
+            </View>
+            <Text style={[styles.storageErrorText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
+              {t('history.storageErrorText')}
+            </Text>
+            <TouchableOpacity
+              style={[styles.storageResetButton, { borderColor: colors.warning + '70' }]}
+              onPress={handleResetStorage}
+            >
+              <Ionicons name="trash-outline" size={14} color={colors.warning} />
+              <Text style={[styles.storageResetText, { color: colors.warning, fontFamily: 'Inter-SemiBold' }]}>
+                {t('history.storageResetAction')}
+              </Text>
+            </TouchableOpacity>
+          </View>
+        ) : null}
         scrollEnabled={!!savedCases.length}
         ListEmptyComponent={
           <View style={styles.empty}>
@@ -220,4 +260,10 @@ const styles = StyleSheet.create({
   emptyIcon: { width: 72, height: 72, borderRadius: 36, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
   emptyTitle: { fontSize: 17, textAlign: 'center', marginBottom: 8 },
   emptyDesc: { fontSize: 13, textAlign: 'center', lineHeight: 20 },
+  storageError: { borderRadius: 14, borderWidth: 1, padding: 14, marginBottom: 14 },
+  storageErrorHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 7 },
+  storageErrorTitle: { fontSize: 14, marginLeft: 8, flex: 1 },
+  storageErrorText: { fontSize: 12, lineHeight: 18 },
+  storageResetButton: { minHeight: 40, borderRadius: 10, borderWidth: 1, marginTop: 11, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
+  storageResetText: { fontSize: 12, marginLeft: 6 },
 });

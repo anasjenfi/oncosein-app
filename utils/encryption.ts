@@ -1,70 +1,105 @@
-/**
- * Lightweight data obfuscation for AsyncStorage clinical data.
- * Not a substitute for full encryption — prevents casual plaintext reading
- * of patient data from device storage. Uses XOR with a fixed rotating key.
- */
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Crypto from 'expo-crypto';
+import * as SecureStore from 'expo-secure-store';
+import { Platform } from 'react-native';
+import {
+  base64ToBytes,
+  bytesToBase64,
+  CLINICAL_KEY_LENGTH,
+  CLINICAL_NONCE_LENGTH,
+  decodeLegacyClinicalData,
+  decryptClinicalPayload,
+  encryptClinicalPayload,
+  type ClinicalDataDecryptResult,
+} from '@/utils/encryption-core';
 
-const KEY = 'OnCoS3iN_M4R0C_2026_M3D1C4L_S3CUR1TY_K3Y';
+const KEY_ALIAS = 'oncosein_clinical_cases_key_v1';
+const WEB_KEY_ALIAS = '@oncosein_web_clinical_cases_key_v1';
 
-function xorBytes(data: Uint8Array): Uint8Array {
-  const out = new Uint8Array(data.length);
-  for (let i = 0; i < data.length; i++) {
-    out[i] = data[i] ^ KEY.charCodeAt(i % KEY.length);
-  }
-  return out;
+let cachedKey: Uint8Array | null = null;
+let keyCreationPromise: Promise<Uint8Array> | null = null;
+
+async function secureStoreAvailable(): Promise<boolean> {
+  if (Platform.OS === 'web') return false;
+  return SecureStore.isAvailableAsync();
 }
 
-function stringToBytes(str: string): Uint8Array {
-  const encoder = new TextEncoder();
-  return encoder.encode(str);
-}
+async function readStoredKey(): Promise<Uint8Array | null> {
+  if (cachedKey) return cachedKey;
 
-function bytesToString(bytes: Uint8Array): string {
-  const decoder = new TextDecoder();
-  return decoder.decode(bytes);
-}
+  const encoded = await (await secureStoreAvailable()
+    ? SecureStore.getItemAsync(KEY_ALIAS)
+    : Platform.OS === 'web'
+      ? AsyncStorage.getItem(WEB_KEY_ALIAS)
+      : Promise.reject(new Error('Secure key storage is unavailable')));
 
-function bytesToBase64(bytes: Uint8Array): string {
-  let binary = '';
-  for (let i = 0; i < bytes.length; i++) {
-    binary += String.fromCharCode(bytes[i]);
-  }
-  return btoa(binary);
-}
+  if (!encoded) return null;
 
-function base64ToBytes(base64: string): Uint8Array {
-  const binary = atob(base64);
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) {
-    bytes[i] = binary.charCodeAt(i);
-  }
-  return bytes;
-}
-
-/**
- * Obfuscate a JSON string before storing in AsyncStorage.
- * Returns a base64-encoded obfuscated string.
- */
-export function obfuscate(data: string): string {
-  const bytes = stringToBytes(data);
-  const obf = xorBytes(bytes);
-  return bytesToBase64(obf);
-}
-
-/**
- * Deobfuscate a base64 string back to the original JSON.
- * Returns null if decoding fails.
- */
-export function deobfuscate(encoded: string): string | null {
   try {
-    const obf = base64ToBytes(encoded);
-    const decrypted = xorBytes(obf);
-    const text = bytesToString(decrypted);
-    if (text.startsWith('[') || text.startsWith('{')) {
-      return text;
-    }
-    return null;
+    const key = base64ToBytes(encoded);
+    if (key.length !== CLINICAL_KEY_LENGTH) return null;
+    cachedKey = key;
+    return key;
   } catch {
     return null;
   }
 }
+
+async function createAndStoreKey(): Promise<Uint8Array> {
+  if (keyCreationPromise) return keyCreationPromise;
+
+  keyCreationPromise = (async () => {
+    const existing = await readStoredKey();
+    if (existing) return existing;
+
+    const key = await Crypto.getRandomBytesAsync(CLINICAL_KEY_LENGTH);
+    const encoded = bytesToBase64(key);
+
+    if (await secureStoreAvailable()) {
+      await SecureStore.setItemAsync(KEY_ALIAS, encoded, {
+        keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY,
+      });
+    } else if (Platform.OS === 'web') {
+      // Web is a development/preview target. Native releases use OS secure storage.
+      await AsyncStorage.setItem(WEB_KEY_ALIAS, encoded);
+    } else {
+      throw new Error('Secure key storage is unavailable');
+    }
+
+    cachedKey = key;
+    return key;
+  })().finally(() => {
+    keyCreationPromise = null;
+  });
+
+  return keyCreationPromise;
+}
+
+export async function encryptClinicalData(plaintext: string): Promise<string> {
+  const key = await createAndStoreKey();
+  const nonce = await Crypto.getRandomBytesAsync(CLINICAL_NONCE_LENGTH);
+  return encryptClinicalPayload(key, nonce, plaintext);
+}
+
+export async function decryptClinicalData(encoded: string): Promise<ClinicalDataDecryptResult> {
+  let key: Uint8Array | null;
+  try {
+    key = await readStoredKey();
+  } catch {
+    return { status: 'key-missing' };
+  }
+  if (!key) return { status: 'key-missing' };
+  return decryptClinicalPayload(key, encoded);
+}
+
+export async function resetClinicalEncryptionKey(): Promise<void> {
+  cachedKey = null;
+  keyCreationPromise = null;
+  if (await secureStoreAvailable()) {
+    await SecureStore.deleteItemAsync(KEY_ALIAS);
+  }
+  await AsyncStorage.removeItem(WEB_KEY_ALIAS);
+}
+
+export { decodeLegacyClinicalData };
+export type { ClinicalDataDecryptResult };

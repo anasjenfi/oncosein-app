@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 
 const RED = '#EF4444';
 const AMBER = '#F59E0B';
@@ -106,6 +107,7 @@ const PROTOCOLS: Protocol[] = [
 
 export default function RTDoseCalculatorScreen() {
   const colors = useColors();
+  const { t } = useLanguage();
   const insets = useSafeAreaInsets();
   const [selected, setSelected] = useState<number | null>(null);
   const topPad = Platform.OS === 'web' ? 67 : insets.top;
@@ -125,14 +127,14 @@ export default function RTDoseCalculatorScreen() {
               RT — Protocoles & Doses OAR
             </Text>
             <Text style={[styles.headerSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              Fractionnements · Doses aux organes à risque · Alertes
+              {t('toolScreens.rtSubtitle')}
             </Text>
           </View>
         </View>
 
         {/* Protocol list */}
         <Text style={[styles.sectionLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>
-          PROTOCOLES
+          {t('toolScreens.rtProtocolsHeader')}
         </Text>
         {PROTOCOLS.map((proto, i) => {
           const isSel = selected === i;
@@ -170,7 +172,7 @@ export default function RTDoseCalculatorScreen() {
         {p && (
           <View style={[styles.oarCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
             <Text style={[styles.oarTitle, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>
-              <Ionicons name="shield-half-outline" size={14} color={TEAL} />  Organes à Risque (OAR)
+              <Ionicons name="shield-half-outline" size={14} color={TEAL} />  {t('toolScreens.rtOAR')}
             </Text>
             {p.oar.map((o, i) => (
               <View key={i} style={[styles.oarRow, { borderBottomColor: colors.border }]}>
@@ -179,7 +181,7 @@ export default function RTDoseCalculatorScreen() {
                     {o.organ}
                   </Text>
                   <Text style={[styles.oarLimit, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-                    Limite : {o.limit}
+                    {t('toolScreens.rtLimit')} : {o.limit}
                   </Text>
                 </View>
                 {o.warn && (
@@ -201,11 +203,11 @@ export default function RTDoseCalculatorScreen() {
             {/* Dose calculator */}
             <View style={[styles.doseBox, { backgroundColor: TEAL + '08' }]}>
               <Text style={[styles.doseTitle, { color: TEAL, fontFamily: 'Inter-SemiBold' }]}>
-                Calcul rapide
+                {t('toolScreens.rtQuickCalc')}
               </Text>
               <Text style={[styles.doseText, { color: colors.text, fontFamily: 'Inter-Regular' }]}>
-                Dose totale : {p.dose} Gy{'\n'}
-                Fractions : {p.fractions}{'\n'}
+                {t('toolScreens.rtTotalDose')} : {p.dose} Gy{'\n'}
+                {t('toolScreens.rtFractions')} : {p.fractions}{'\n'}
                 Dose par fraction : {p.dosePerFraction} Gy{'\n'}
                 BED (α/β=3) : {((p.dosePerFraction * p.dosePerFraction) / 3 + p.dosePerFraction) * p.fractions} Gy
               </Text>
@@ -216,7 +218,7 @@ export default function RTDoseCalculatorScreen() {
         <View style={[styles.disclaimer, { backgroundColor: colors.warning + '12', borderColor: colors.warning + '40' }]}>
           <Ionicons name="warning-outline" size={14} color={colors.warning} style={{ marginTop: 1, marginRight: 8 }} />
           <Text style={[styles.disclaimerText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-            Les limites OAR sont des recommandations. La planification dosimétrique individuelle (TPS) est indispensable.
+            {t('toolScreens.rtDisclaimer')}
           </Text>
         </View>
       </ScrollView>

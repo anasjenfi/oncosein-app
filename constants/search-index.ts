@@ -381,6 +381,15 @@ const TOOL_ITEMS: SearchableItem[] = [
     keywords: ['protocole', 'protocol', 'ac-t', 'tc', 'tch', 'fec', 'tac', 'tamoxifène', 'tamoxifen', 'ai', 'inhibiteur aromatase', 'aromatase inhibitor', 'chimiothérapie'],
   },
   {
+    id: 'trials',
+    title: 'Essais Cliniques — Breast Cancer',
+    subtitle: 'KEYNOTE-522 · MONARCH · PALOMA · DESTINY-Breast · OLYMPIA · CLEOPATRA',
+    type: 'reference',
+    route: '/trials',
+    color: '#2563EB',
+    keywords: ['trial', 'essai', 'keynote', 'monarch', 'paloma', 'monaleesa', 'destiny', 'olympia', 'cleopatra', 'aphinity', 'katherine', 'emilia', 'hera', 'create-x', 'embraca', 'olympiad', 'palbociclib', 'ribociclib', 'abemaciclib', 'olaparib', 'pertuzumab', 'tdxd', 'tdm1', 'immunothérapie', 'immunotherapy', 'cdk46', 'parp', 'brca'],
+  },
+  {
     id: 'male-breast-cancer',
     title: 'Cancer du Sein Masculin',
     subtitle: 'Particularités · BRCA2 · Tamoxifène · Orchidectomie · Surveillance',
@@ -448,6 +457,25 @@ const DRUG_ITEMS: SearchableItem[] = [
 ];
 
 export const ALL_SEARCHABLE_ITEMS: SearchableItem[] = [...TOOL_ITEMS, ...DRUG_ITEMS];
+
+/**
+ * Returns the full searchable item list with titles/subtitles translated via the
+ * provided `t` function.  Falls back to the static (French) values for any item
+ * whose id is not found in the translation dictionary.
+ */
+export function getSearchableItems(t: (key: string) => string): SearchableItem[] {
+  return ALL_SEARCHABLE_ITEMS.map((item) => {
+    const titleKey = `searchIndex.${item.id}.title`;
+    const subtitleKey = `searchIndex.${item.id}.subtitle`;
+    const translatedTitle = t(titleKey);
+    const translatedSubtitle = t(subtitleKey);
+    return {
+      ...item,
+      title: translatedTitle !== titleKey ? translatedTitle : item.title,
+      subtitle: translatedSubtitle !== subtitleKey ? translatedSubtitle : item.subtitle,
+    };
+  });
+}
 
 /**
  * Normalize a string for search: lowercase, remove accents, trim.

@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 
 const ACCENT = '#BE185D';
 const ACCENT_LIGHT = '#BE185D12';
@@ -291,6 +292,7 @@ function FertiliteContent({ colors }: { colors: ReturnType<typeof useColors> }) 
 
 export default function PregnancyBreastCancer() {
   const colors = useColors();
+  const { t } = useLanguage();
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const [tab, setTab] = useState<Tab>('diag');
@@ -306,7 +308,7 @@ export default function PregnancyBreastCancer() {
     <View style={[g.root, { backgroundColor: colors.background }]}>
       <Stack.Screen
         options={{
-          title: 'Grossesse & Cancer du Sein',
+          title: t('nav.pregnancy'),
           headerStyle: { backgroundColor: colors.background },
           headerTintColor: ACCENT,
           headerTitleStyle: { fontFamily: 'Inter-SemiBold', color: colors.text, fontSize: 14 },
@@ -392,7 +394,7 @@ export default function PregnancyBreastCancer() {
           activeOpacity={0.8}
         >
           <Ionicons name="arrow-back-outline" size={15} color={ACCENT} style={{ marginRight: 8 }} />
-          <Text style={[g.backBtnText, { color: ACCENT, fontFamily: 'Inter-SemiBold' }]}>Retour aux outils</Text>
+          <Text style={[g.backBtnText, { color: ACCENT, fontFamily: 'Inter-SemiBold' }]}>{t('toolScreens.tdm1BackBtn')}</Text>
         </TouchableOpacity>
       </ScrollView>
     </View>

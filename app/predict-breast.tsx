@@ -30,9 +30,9 @@ const FEATURES = [
 
 export default function PredictBreastScreen() {
   const colors = useColors();
+  const { t } = useLanguage();
   const insets = useSafeAreaInsets();
   const { isOffline } = useOffline();
-  const { t } = useLanguage();
   const pb = Platform.OS === "web" ? 100 : insets.bottom + 24;
 
   function openPredict() {
@@ -57,7 +57,7 @@ export default function PredictBreastScreen() {
     <View style={[s.root, { backgroundColor: colors.background }]}>
       <Stack.Screen
         options={{
-          title: "PREDICT Breast",
+          title: t('nav.predict'),
           headerStyle: { backgroundColor: colors.background },
           headerTintColor: AC,
           headerTitleStyle: { fontFamily: "Inter-SemiBold", color: colors.text, fontSize: 14 },
@@ -128,7 +128,7 @@ export default function PredictBreastScreen() {
         >
           <Ionicons name="open-outline" size={18} color="#FFF" style={{ marginRight: 10 }} />
           <Text style={[s.launchTxt, { fontFamily: "Inter-Bold" }]}>
-            Ouvrir PREDICT Breast
+            {t('toolScreens.predictOpenBtn')}
           </Text>
         </TouchableOpacity>
 

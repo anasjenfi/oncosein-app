@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 
 const RED = '#EF4444';
 const AMBER = '#F59E0B';
@@ -149,6 +150,7 @@ const EMERGENCIES = [
 
 export default function OncologyEmergencyScreen() {
   const colors = useColors();
+  const { t } = useLanguage();
   const insets = useSafeAreaInsets();
   const [expanded, setExpanded] = useState<string | null>(null);
   const topPad = Platform.OS === 'web' ? 67 : insets.top;
@@ -168,10 +170,10 @@ export default function OncologyEmergencyScreen() {
           <Ionicons name="medical-outline" size={28} color={RED} />
           <View style={{ marginLeft: 12, flex: 1 }}>
             <Text style={[styles.headerTitle, { color: RED, fontFamily: 'Inter-Bold' }]}>
-              Urgences Oncologiques
+              {t('toolScreens.emergencyTitle')}
             </Text>
             <Text style={[styles.headerSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              Algorithmes de prise en charge immédiate
+              {t('toolScreens.emergencySub')}
             </Text>
           </View>
         </View>
@@ -193,7 +195,7 @@ export default function OncologyEmergencyScreen() {
                     {em.title}
                   </Text>
                   <Text style={[styles.urgencyBadge, { color: em.color, fontFamily: 'Inter-SemiBold' }]}>
-                    {em.urgency}
+                    {em.urgency === 'Urgence absolue' ? t('toolScreens.urgencyAbsolute') : t('toolScreens.urgencyRelative')}
                   </Text>
                 </View>
                 <Ionicons
@@ -208,7 +210,7 @@ export default function OncologyEmergencyScreen() {
                   {/* Évaluation */}
                   <View style={styles.section}>
                     <Text style={[styles.sectionTitle, { color: TEAL, fontFamily: 'Inter-SemiBold' }]}>
-                      <Ionicons name="search-outline" size={12} color={TEAL} />  Évaluation
+                      <Ionicons name="search-outline" size={12} color={TEAL} />  {t('toolScreens.evaluation')}
                     </Text>
                     {em.eval.map((item, i) => (
                       <View key={i} style={styles.bulletRow}>
@@ -223,7 +225,7 @@ export default function OncologyEmergencyScreen() {
                   {/* Traitement */}
                   <View style={styles.section}>
                     <Text style={[styles.sectionTitle, { color: RED, fontFamily: 'Inter-SemiBold' }]}>
-                      <Ionicons name="medical-outline" size={12} color={RED} />  Traitement
+                      <Ionicons name="medical-outline" size={12} color={RED} />  {t('toolScreens.treatment')}
                     </Text>
                     {em.treatment.map((item, i) => (
                       <View key={i} style={styles.bulletRow}>
@@ -246,7 +248,7 @@ export default function OncologyEmergencyScreen() {
                   {/* Pronostic */}
                   <View style={styles.section}>
                     <Text style={[styles.sectionTitle, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold' }]}>
-                      <Ionicons name="trending-up-outline" size={12} color={colors.mutedForeground} />  Pronostic
+                      <Ionicons name="trending-up-outline" size={12} color={colors.mutedForeground} />  {t('toolScreens.prognosis')}
                     </Text>
                     <Text style={[styles.progText, { color: colors.text, fontFamily: 'Inter-Regular' }]}>
                       {em.prognosis}
@@ -261,7 +263,7 @@ export default function OncologyEmergencyScreen() {
         <View style={[styles.disclaimer, { backgroundColor: colors.warning + '12', borderColor: colors.warning + '40' }]}>
           <Ionicons name="alert-circle-outline" size={14} color={colors.warning} style={{ marginTop: 1, marginRight: 8 }} />
           <Text style={[styles.disclaimerText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-            Ces algorithmes sont des guides de référence. La prise en charge doit être adaptée au contexte clinique et validée par l'équipe soignante.
+            {t('toolScreens.emergencyDisclaimer')}
           </Text>
         </View>
       </ScrollView>

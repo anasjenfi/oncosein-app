@@ -6,6 +6,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 
 type T = 'T1' | 'T2' | 'T3' | 'T4' | null;
 type N = 'N0' | 'N1' | 'N2' | 'N3' | null;
@@ -178,6 +179,7 @@ function Picker<Opt extends string>({ label, options, value, onSelect }: {
   onSelect: (v: Opt) => void;
 }) {
   const colors = useColors();
+  const { t } = useLanguage();
   return (
     <View style={p.group}>
       <Text style={[p.label, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>{label}</Text>
@@ -212,24 +214,25 @@ const p = StyleSheet.create({
 
 export default function StageCalculatorScreen() {
   const colors = useColors();
+  const { t } = useLanguage();
   const insets = useSafeAreaInsets();
   const router = useRouter();
-  const [t, setT] = useState<T>(null);
+  const [tTnm, setTTnm] = useState<T>(null);
   const [n, setN] = useState<N>(null);
   const [m, setM] = useState<M>(null);
   const bp = Platform.OS === 'web' ? 100 : insets.bottom + 20;
 
-  const result = computeStage(t, n, m);
-  const progress = [t, n, m].filter(Boolean).length;
+  const result = computeStage(tTnm, n, m);
+  const progress = [tTnm, n, m].filter(Boolean).length;
 
   const stageNum = result ? (result.stage.startsWith('IV') ? 4 : result.stage.startsWith('III') ? 3 : result.stage.startsWith('II') ? 2 : 1) : 0;
 
-  const reset = () => { setT(null); setN(null); setM(null); };
+  const reset = () => { setTTnm(null); setN(null); setM(null); };
 
   return (
     <View style={[s.root, { backgroundColor: colors.background }]}>
       <Stack.Screen options={{
-        title: 'Classificateur TNM — Stade AJCC',
+        title: t('nav.stageCalc'),
         headerStyle: { backgroundColor: colors.background },
         headerTintColor: '#1A7B6E',
         headerTitleStyle: { fontFamily: 'Inter-SemiBold', color: colors.text, fontSize: 14 },
@@ -246,7 +249,7 @@ export default function StageCalculatorScreen() {
           <View style={{ flex: 1 }}>
             <Text style={[s.heroTitle, { color: '#1A7B6E', fontFamily: 'Inter-Bold' }]}>Classificateur de Stade TNM</Text>
             <Text style={[s.heroSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              AJCC 8e édition · Classification anatomique · Sélectionnez T, N, M pour obtenir le stade
+              {t('toolScreens.stageSub')}
             </Text>
           </View>
         </View>
@@ -256,14 +259,14 @@ export default function StageCalculatorScreen() {
           <View style={[s.progressFill, { width: `${(progress / 3) * 100}%` as any, backgroundColor: '#1A7B6E' }]} />
         </View>
         <Text style={[s.progressTxt, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-          {progress}/3 paramètres renseignés
+          {progress}/3 {t('toolScreens.stageProgress')}
         </Text>
 
         {/* Pickers */}
         <View style={[s.pickerCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
-          <Picker label="T — Taille tumorale" options={T_OPTIONS} value={t} onSelect={setT} />
-          <Picker label="N — Ganglions (cN ou pN)" options={N_OPTIONS} value={n} onSelect={setN} />
-          <Picker label="M — Métastases à distance" options={M_OPTIONS} value={m} onSelect={setM} />
+          <Picker label={t('toolScreens.stageT')} options={T_OPTIONS} value={tTnm} onSelect={setTTnm} />
+          <Picker label={t('toolScreens.stageN')} options={N_OPTIONS} value={n} onSelect={setN} />
+          <Picker label={t('toolScreens.stageM')} options={M_OPTIONS} value={m} onSelect={setM} />
         </View>
 
         {/* Result */}
@@ -284,7 +287,7 @@ export default function StageCalculatorScreen() {
 
             {/* Progress bars */}
             <View style={[s.stageMeter, { backgroundColor: colors.muted + '60', borderRadius: 8, padding: 12, marginTop: 12 }]}>
-              <Text style={[s.meterLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>Gravité relative</Text>
+              <Text style={[s.meterLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>{t('toolScreens.stageSeverity')}</Text>
               <View style={[s.meterTrack, { backgroundColor: colors.border }]}>
                 {[1, 2, 3, 4].map((i) => (
                   <View key={i} style={[s.meterSegment, {
@@ -310,7 +313,7 @@ export default function StageCalculatorScreen() {
 
             {/* Key points */}
             <View style={{ marginTop: 12 }}>
-              <Text style={[s.kpTitle, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>Points clés — NCCN 2024 / ESMO 2019</Text>
+              <Text style={[s.kpTitle, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>{t('toolScreens.stageKeyPoints')}</Text>
               {result.keyPoints.map((kp, i) => (
                 <View key={i} style={s.kpRow}>
                   <Ionicons name="chevron-forward" size={12} color={result.color} style={{ marginRight: 7, marginTop: 3 }} />
@@ -357,7 +360,7 @@ export default function StageCalculatorScreen() {
         {result && (
           <TouchableOpacity style={[s.resetBtn, { borderColor: '#1A7B6E30', backgroundColor: '#1A7B6E10' }]} onPress={reset} activeOpacity={0.8}>
             <Ionicons name="refresh-outline" size={14} color="#1A7B6E" style={{ marginRight: 8 }} />
-            <Text style={[s.resetTxt, { color: '#1A7B6E', fontFamily: 'Inter-SemiBold' }]}>Nouveau calcul</Text>
+            <Text style={[s.resetTxt, { color: '#1A7B6E', fontFamily: 'Inter-SemiBold' }]}>{t('toolScreens.stageNewCalc')}</Text>
           </TouchableOpacity>
         )}
 

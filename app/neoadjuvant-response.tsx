@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 import { usePatient } from '@/context/PatientContext';
 import { OptionSelector } from '@/components/OptionSelector';
 import {
@@ -44,6 +45,7 @@ const TREAT_ICON: Record<string, any> = {
 
 export default function NeoadjuvantResponseScreen() {
   const colors = useColors();
+  const { t } = useLanguage();
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { caseId } = useLocalSearchParams<{ caseId: string }>();
@@ -109,7 +111,7 @@ export default function NeoadjuvantResponseScreen() {
     <View style={[styles.root, { backgroundColor: colors.background }]}>
       <Stack.Screen
         options={{
-          title: 'Évaluation Post-Néoadjuvant',
+          title: t('toolScreens.neoScreenTitle'),
           headerStyle: { backgroundColor: colors.background },
           headerTintColor: colors.primary,
           headerTitleStyle: { fontFamily: 'Inter-SemiBold', color: colors.text },
@@ -131,13 +133,13 @@ export default function NeoadjuvantResponseScreen() {
               </Text>
               {subtype && (
                 <Text style={[styles.contextSubtype, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-                  {MOLECULAR_SUBTYPE_LABELS[subtype]} · Néoadjuvant terminé
+                  {MOLECULAR_SUBTYPE_LABELS[subtype]} · {t('toolScreens.neoContextSub')}
                 </Text>
               )}
             </View>
           </View>
           <Text style={[styles.contextDesc, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-            Renseignez le résultat de l'anatomo-pathologie post-chirurgicale pour obtenir le plan de traitement adjuvant adapté à la réponse.
+            {t('toolScreens.neoContextDesc')}
           </Text>
         </View>
 
@@ -165,7 +167,7 @@ export default function NeoadjuvantResponseScreen() {
               <View style={styles.resultSectionHeader}>
                 <Ionicons name="clipboard-outline" size={15} color={colors.primary} style={styles.resultSectionHeaderIcon} />
                 <Text style={[styles.resultSectionTitle, { color: colors.text, fontFamily: 'Inter-Bold' }]}>
-                  Plan adjuvant adapté
+                  {t('toolScreens.neoAdjuvantPlan')}
                 </Text>
               </View>
               {result.adjuvantPlan.map((item, i) => {
@@ -204,7 +206,7 @@ export default function NeoadjuvantResponseScreen() {
               <View style={styles.radioCardHeader}>
                 <Ionicons name="radio-outline" size={15} color={colors.warning} style={styles.radioCardHeaderIcon} />
                 <Text style={[styles.radioTitle, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>
-                  Radiothérapie
+                  {t('toolScreens.neoRadiotherapy')}
                 </Text>
               </View>
               <Text style={[styles.radioText, { color: colors.text, fontFamily: 'Inter-Regular' }]}>
@@ -216,7 +218,7 @@ export default function NeoadjuvantResponseScreen() {
               <View style={styles.monitorHeader}>
                 <Ionicons name="pulse-outline" size={15} color={colors.info} style={styles.monitorHeaderIcon} />
                 <Text style={[styles.monitorTitle, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>
-                  Surveillance
+                  {t('toolScreens.neoSurveillance')}
                 </Text>
               </View>
               {result.monitoring.map((m, i) => (
@@ -234,7 +236,7 @@ export default function NeoadjuvantResponseScreen() {
                 <View style={styles.notesHeader}>
                   <Ionicons name="information-circle-outline" size={13} color={colors.info} style={styles.notesHeaderIcon} />
                   <Text style={[styles.notesTitle, { color: colors.info, fontFamily: 'Inter-SemiBold' }]}>
-                    Notes cliniques
+                    {t('toolScreens.neoClinicalNotes')}
                   </Text>
                 </View>
                 {result.notes.map((n, i) => (
@@ -254,18 +256,18 @@ export default function NeoadjuvantResponseScreen() {
 
             <View style={[styles.dividerLine, { backgroundColor: colors.border }]} />
             <Text style={[styles.modifyPrompt, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              Modifier les paramètres ci-dessous pour recalculer
+              {t('toolScreens.neoModifyPrompt')}
             </Text>
           </View>
         )}
 
         <Text style={[styles.formTitle, { color: colors.text, fontFamily: 'Inter-Bold' }]}>
-          {result ? 'Paramètres saisis' : 'Résultats post-chirurgicaux'}
+          {result ? t('toolScreens.neoFormTitleRecalc') : t('toolScreens.neoFormTitle')}
         </Text>
 
         <View style={styles.form}>
           <OptionSelector
-            label="Type de chirurgie réalisée"
+            label={t('toolScreens.neoSurgeryLabel')}
             required
             value={surgeryType}
             onChange={(v) => setSurgeryType(v as SurgeryType)}
@@ -278,7 +280,7 @@ export default function NeoadjuvantResponseScreen() {
           />
 
           <OptionSelector
-            label="Réponse pathologique (ypTNM)"
+            label={t('toolScreens.neoPathResponse')}
             required
             value={pathResponse}
             onChange={(v) => {
@@ -296,7 +298,7 @@ export default function NeoadjuvantResponseScreen() {
           {hasResidual && (
             <>
               <OptionSelector
-                label="Résidu tumoral (ypT)"
+                label={t('toolScreens.neoYpT')}
                 required
                 value={ypT}
                 onChange={(v) => setYpT(v as YpTStage)}
@@ -311,7 +313,7 @@ export default function NeoadjuvantResponseScreen() {
                 ]}
               />
               <OptionSelector
-                label="Statut ganglionnaire résiduel (ypN)"
+                label={t('toolScreens.neoYpN')}
                 required
                 value={ypN}
                 onChange={(v) => setYpN(v as YpNStage)}
@@ -326,7 +328,7 @@ export default function NeoadjuvantResponseScreen() {
               />
               {isTN && (
                 <OptionSelector
-                  label="Classe RCB (Residual Cancer Burden)"
+                  label={t('toolScreens.neoRCB')}
                   value={rcbClass}
                   onChange={(v) => setRcbClass(v as RCBClass)}
                   columns={3}
@@ -343,7 +345,7 @@ export default function NeoadjuvantResponseScreen() {
 
           {isTN && (
             <OptionSelector
-              label="Pembrolizumab donné en néoadjuvant ?"
+              label={t('toolScreens.neoPembrolizumab')}
               required
               value={pembrolizumabGiven === null ? null : pembrolizumabGiven ? 'yes' : 'no'}
               onChange={(v) => setPembrolizumabGiven(v === 'yes')}
@@ -358,7 +360,7 @@ export default function NeoadjuvantResponseScreen() {
 
           {isHER2pos && (
             <OptionSelector
-              label="Pertuzumab donné en néoadjuvant ?"
+              label={t('toolScreens.neoPertuzumab')}
               required
               value={pertuzumabGiven === null ? null : pertuzumabGiven ? 'yes' : 'no'}
               onChange={(v) => setPertuzumabGiven(v === 'yes')}
@@ -372,7 +374,7 @@ export default function NeoadjuvantResponseScreen() {
           )}
 
           <OptionSelector
-            label="Statut BRCA1/BRCA2 (si connu)"
+            label={t('toolScreens.neoBRCA')}
             value={brcaStatus}
             onChange={(v) => setBrcaStatus(v as BRCAStatus)}
             columns={3}
@@ -408,7 +410,7 @@ export default function NeoadjuvantResponseScreen() {
               },
             ]}
           >
-            {result ? 'Recalculer le plan adjuvant' : 'Générer le plan adjuvant'}
+            {result ? t('toolScreens.neoRecalcBtn') : t('toolScreens.neoGenerateBtn')}
           </Text>
         </TouchableOpacity>
       </ScrollView>

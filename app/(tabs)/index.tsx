@@ -3,7 +3,9 @@ import * as Haptics from 'expo-haptics';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import {
+  Alert,
   Image,
+  Linking,
   Platform,
   ScrollView,
   StyleSheet,
@@ -11,10 +13,12 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
 import { usePatient } from '@/context/PatientContext';
 import { useLanguage } from '@/context/LanguageContext';
+import { useOffline } from '@/context/OfflineContext';
 import { MOLECULAR_SUBTYPE_COLORS } from '@/constants/clinical';
 import { ALL_SEARCHABLE_ITEMS } from '@/constants/search-index';
 import EmergencyFAB from '@/components/EmergencyFAB';
@@ -23,6 +27,7 @@ import QuickDoseWidget from '@/components/QuickDoseWidget';
 import TutorialOverlay from '@/components/TutorialOverlay';
 
 const PINK = '#D64E7B';
+const KOFI_DONATION_URL = 'https://ko-fi.com/oncodev';
 
 const RIBBON_IMG = require('@/assets/images/ribbon.png');
 
@@ -33,7 +38,18 @@ export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { t, language } = useLanguage();
+  const { isOffline } = useOffline();
   const { savedCases, loading, hasSeenTutorial, markTutorialSeen, recentlyUsed, trackRecent } = usePatient();
+
+  const handleDonate = () => {
+    if (isOffline) {
+      Alert.alert(t('donation.offlineTitle'), t('donation.offlineMsg'), [{ text: t('common.close') }]);
+      return;
+    }
+    Linking.openURL(KOFI_DONATION_URL).catch(() => {
+      Alert.alert(t('donation.offlineTitle'), t('offline.linkMsg'), [{ text: t('common.close') }]);
+    });
+  };
   const [sex, setSex] = useState<PatientSex>('female');
   const [showTutorial, setShowTutorial] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -59,6 +75,7 @@ export default function HomeScreen() {
     { title: t('home.infoAnapathTitle'), icon: 'document-text-outline', color: '#8B5CF6', desc: t('home.infoAnapath'), route: '/anatomopathologie' },
     { title: t('home.infoProtocolsTitle'), icon: 'clipboard-outline', color: '#F59E0B', desc: t('home.infoProtocols'), route: '/protocoles' },
   ];
+  const TRIALS_COLOR = '#2563EB';
 
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
@@ -251,6 +268,25 @@ export default function HomeScreen() {
           ))}
         </View>
 
+        <TouchableOpacity
+          style={[styles.trialsCard, { backgroundColor: colors.card, borderColor: TRIALS_COLOR + '40' }]}
+          onPress={() => { trackRecent('/trials'); router.push('/trials' as any); }}
+          activeOpacity={0.78}
+        >
+          <View style={[styles.trialsIconWrap, { backgroundColor: TRIALS_COLOR + '18' }]}>
+            <Ionicons name="flask-outline" size={20} color={TRIALS_COLOR} />
+          </View>
+          <View style={{ flex: 1, marginLeft: 14 }}>
+            <Text style={[styles.trialsTitle, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>
+              {t('home.infoTrialsTitle')}
+            </Text>
+            <Text style={[styles.trialsDesc, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
+              {t('home.infoTrials')}
+            </Text>
+          </View>
+          <Ionicons name="chevron-forward" size={14} color={TRIALS_COLOR} />
+        </TouchableOpacity>
+
         {!loading && recent.length > 0 && (
           <View style={styles.recentSection}>
             <View style={[styles.recentHeader, { marginBottom: 10 }]}>
@@ -302,6 +338,23 @@ export default function HomeScreen() {
             {t('common.disclaimer')}
           </Text>
         </View>
+
+        <TouchableOpacity
+          style={[styles.donationBanner, { backgroundColor: colors.primary + '10', borderColor: colors.primary + '35' }]}
+          onPress={handleDonate}
+          activeOpacity={0.82}
+        >
+          <Ionicons name="heart" size={14} color={colors.primary} style={{ marginRight: 8 }} />
+          <View style={{ flex: 1 }}>
+            <Text style={[styles.donationBannerTitle, { color: colors.primary, fontFamily: 'Inter-SemiBold' }]}>
+              {t('donation.title')}
+            </Text>
+            <Text style={[styles.donationBannerSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
+              {t('donation.cta')}
+            </Text>
+          </View>
+          <Ionicons name="chevron-forward" size={14} color={colors.primary} />
+        </TouchableOpacity>
       </ScrollView>
 
       {showTutorial && (
@@ -365,6 +418,13 @@ const styles = StyleSheet.create({
   searchBtn: { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center', borderWidth: 1, marginLeft: 8 },
   disclaimerBox: { flexDirection: 'row', padding: 12, borderRadius: 12, alignItems: 'flex-start' },
   disclaimer: { flex: 1, fontSize: 11, lineHeight: 16 },
+  donationBanner: { flexDirection: 'row', alignItems: 'center', padding: 12, borderRadius: 12, borderWidth: 1, marginTop: 10 },
+  donationBannerTitle: { fontSize: 12 },
+  donationBannerSub: { fontSize: 11, marginTop: 1 },
+  trialsCard: { flexDirection: 'row', alignItems: 'center', padding: 14, borderRadius: 14, borderWidth: 1, marginTop: 10, marginBottom: 4 },
+  trialsIconWrap: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  trialsTitle: { fontSize: 14 },
+  trialsDesc: { fontSize: 11, marginTop: 2 },
   recentlyUsedSection: { marginBottom: 16 },
   recentlyUsedScroll: { paddingRight: 20, gap: 8 },
   recentlyUsedChip: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10, borderWidth: 1, marginRight: 8 },

@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 
 const ACCENT = '#B45309';
 const ACCENT_LIGHT = '#B4530912';
@@ -343,22 +344,23 @@ function UrgencesContent({ colors }: { colors: ReturnType<typeof useColors> }) {
 
 export default function BoneMetastasis() {
   const colors = useColors();
+  const { t } = useLanguage();
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const [tab, setTab] = useState<Tab>('eval');
   const bottomPad = Platform.OS === 'web' ? 100 : insets.bottom + 20;
 
   const tabs: { id: Tab; label: string }[] = [
-    { id: 'eval', label: 'Évaluation' },
-    { id: 'agents', label: 'Agents osseux' },
-    { id: 'urgences', label: 'Urgences' },
+    { id: 'eval', label: t('toolScreens.evaluation') },
+    { id: 'agents', label: t('toolScreens.boneAgents') },
+    { id: 'urgences', label: t('toolScreens.boneUrgences') },
   ];
 
   return (
     <View style={[s.root, { backgroundColor: colors.background }]}>
       <Stack.Screen
         options={{
-          title: 'Métastases Osseuses — CBS',
+          title: t('nav.bone'),
           headerStyle: { backgroundColor: colors.background },
           headerTintColor: ACCENT,
           headerTitleStyle: { fontFamily: 'Inter-SemiBold', color: colors.text, fontSize: 14 },
@@ -446,7 +448,7 @@ export default function BoneMetastasis() {
           activeOpacity={0.8}
         >
           <Ionicons name="arrow-back-outline" size={15} color={ACCENT} style={{ marginRight: 8 }} />
-          <Text style={[s.backBtnText, { color: ACCENT, fontFamily: 'Inter-SemiBold' }]}>Retour aux outils</Text>
+          <Text style={[s.backBtnText, { color: ACCENT, fontFamily: 'Inter-SemiBold' }]}>{t('toolScreens.tdm1BackBtn')}</Text>
         </TouchableOpacity>
       </ScrollView>
     </View>

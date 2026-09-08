@@ -12,6 +12,7 @@ import {
   View,
 } from 'react-native';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 type NStage = 'N0' | 'N1' | 'N2plus';
@@ -222,6 +223,7 @@ function ResultCard({
   colors: ReturnType<typeof useColors>;
 }) {
   const [expanded, setExpanded] = useState(false);
+  const { t } = useLanguage();
 
   if (!eligibility) {
     return (
@@ -277,7 +279,7 @@ function ResultCard({
           <View style={[s.doseBox, { backgroundColor: color + '08', borderColor: color + '25' }]}>
             <View style={s.doseRow}>
               <Ionicons name="water-outline" size={13} color={color} style={{ marginRight: 6, marginTop: 1 }} />
-              <Text style={[s.doseLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>Dose : </Text>
+              <Text style={[s.doseLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>{t('toolScreens.doseLabel')}</Text>
               <Text style={[s.doseValue, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>{dose}</Text>
             </View>
             <View style={s.doseRow}>
@@ -301,7 +303,7 @@ function ResultCard({
           activeOpacity={0.7}
         >
           <Text style={[s.detailToggleText, { color: color, fontFamily: 'Inter-Medium' }]}>
-            {expanded ? 'Masquer le détail' : 'Voir le détail des critères'}
+            {expanded ? t('toolScreens.hideCriteria') : t('toolScreens.showCriteria')}
           </Text>
           <Ionicons name={expanded ? 'chevron-up' : 'chevron-down'} size={14} color={color} style={{ marginLeft: 4 }} />
         </TouchableOpacity>
@@ -326,6 +328,7 @@ function ResultCard({
 // ─── Main Screen ──────────────────────────────────────────────────────────────
 export default function CDK46Calculator() {
   const colors = useColors();
+  const { t } = useLanguage();
 
   const [nStage, setNStage] = useState<NStage | null>(null);
   const [grade, setGrade] = useState<Grade | null>(null);
@@ -351,7 +354,7 @@ export default function CDK46Calculator() {
     >
       <Stack.Screen
         options={{
-          title: 'CDK4/6 Inhibiteurs Adjuvants',
+          title: t('nav.cdk46'),
           headerBackTitle: 'Outils',
           headerStyle: { backgroundColor: colors.card },
           headerTitleStyle: { fontFamily: 'Inter-SemiBold', color: colors.text, fontSize: 15 },
@@ -371,7 +374,7 @@ export default function CDK46Calculator() {
           </View>
           <View style={{ flex: 1 }}>
             <Text style={[s.headerTitle, { color: colors.text, fontFamily: 'Inter-Bold' }]}>
-              Éligibilité CDK4/6 Adjuvant
+              {t('toolScreens.cdk46EligTitle')}
             </Text>
             <Text style={[s.headerSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
               Abemaciclib (monarchE) · Ribociclib (NATALEE)
@@ -394,12 +397,12 @@ export default function CDK46Calculator() {
 
         {/* Section label */}
         <Text style={[s.sectionLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>
-          PARAMÈTRES ANATOMOPATHOLOGIQUES
+          {t('toolScreens.cdk46Params')}
         </Text>
 
         {/* N stage */}
         <SelectorRow
-          label="Envahissement ganglionnaire (N)"
+          label={t('toolScreens.cdk46NLabel')}
           options={[
             { label: 'N0 (0 ganglion)', value: 'N0' as NStage },
             { label: 'N1 (1–3 N+)', value: 'N1' as NStage },
@@ -413,7 +416,7 @@ export default function CDK46Calculator() {
 
         {/* T stage */}
         <SelectorRow
-          label="Stade tumoral (pT)"
+          label={t('toolScreens.cdk46TLabel')}
           options={[
             { label: 'pT1', value: 'T1' as TStage },
             { label: 'pT2', value: 'T2' as TStage },
@@ -428,7 +431,7 @@ export default function CDK46Calculator() {
 
         {/* Grade */}
         <SelectorRow
-          label="Grade SBR"
+          label={t('toolScreens.cdk46GradeLabel')}
           options={[
             { label: 'Grade I', value: 1 as Grade },
             { label: 'Grade II', value: 2 as Grade },
@@ -487,7 +490,7 @@ export default function CDK46Calculator() {
           <View style={[s.pendingCard, { backgroundColor: colors.muted, borderColor: colors.border }]}>
             <Ionicons name="pencil-outline" size={16} color={colors.mutedForeground} style={{ marginRight: 10 }} />
             <Text style={[s.pendingText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              Renseignez le statut N, le stade T et le grade SBR pour obtenir les résultats
+              {t('toolScreens.cdk46FillParams')}
             </Text>
           </View>
         )}
@@ -496,7 +499,7 @@ export default function CDK46Calculator() {
         {canCompute && (
           <>
             <Text style={[s.sectionLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium', marginTop: 4 }]}>
-              RÉSULTATS D'ÉLIGIBILITÉ
+              {t('toolScreens.cdk46Results')}
             </Text>
 
             <ResultCard
@@ -533,7 +536,7 @@ export default function CDK46Calculator() {
         {/* Sequence reminder */}
         <View style={[s.seqBox, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <Text style={[s.seqTitle, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>
-            Séquence thérapeutique recommandée
+            {t('toolScreens.cdk46Sequence')}
           </Text>
           {[
             ['Chimio (néo)adjuvante', 'EC → Taxanes ou schéma dose-dense'],
@@ -557,7 +560,7 @@ export default function CDK46Calculator() {
         <View style={[s.disclaimer, { backgroundColor: colors.warning + '10', borderColor: colors.warning + '30' }]}>
           <Ionicons name="warning-outline" size={13} color={colors.warning} style={{ marginRight: 8, marginTop: 1 }} />
           <Text style={[s.disclaimerText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-            Outil d'aide à la décision — tout traitement par CDK4/6i doit être validé en RCP. Remboursement et disponibilité selon les recommandations HAS/ANSM en vigueur.
+            {t('toolScreens.cdk46Disclaimer')}
           </Text>
         </View>
       </ScrollView>

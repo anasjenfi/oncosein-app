@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 
 const SBR_CRITERIA = [
   {
@@ -74,6 +75,7 @@ const TYPES_HISTO = [
 
 export default function AnatomopathologieScreen() {
   const colors = useColors();
+  const { t } = useLanguage();
   const [open, setOpen] = useState<string | null>('sbr');
   const toggle = (id: string) => setOpen(p => p === id ? null : id);
 

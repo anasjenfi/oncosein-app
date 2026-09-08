@@ -1,8 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
+import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import {
   Alert,
+  Clipboard,
   Linking,
   Platform,
   ScrollView,
@@ -16,11 +18,38 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
+import { useOffline } from '@/context/OfflineContext';
 import type { Lang } from '@/constants/translations';
+
+const KOFI_DONATION_URL = 'https://ko-fi.com/oncodev';
+
+const BANK_DETAILS = [
+  { key: 'holder', labelKey: 'donation.bankHolder', value: 'ANAS JENFI', icon: 'person-outline' },
+  { key: 'rib', labelKey: 'donation.bankRib', value: '230 570 2608588211030400 37', icon: 'keypad-outline' },
+  { key: 'iban', labelKey: 'donation.bankIban', value: 'MA64 2305 7026 0858 8211 0304 0037', icon: 'card-outline' },
+  { key: 'swift', labelKey: 'donation.bankSwift', value: 'CIHMMAMC', icon: 'globe-outline' },
+] as const;
 
 const APP_VERSION = Constants.expoConfig?.version ?? '1.0.0';
 
 const CHANGELOG: { version: string; date: string; dateEn: string; changes: string[]; changesEn: string[] }[] = [
+  {
+    version: '1.3.1',
+    date: 'Août 2026',
+    dateEn: 'August 2026',
+    changes: [
+      'Soutien du projet via Ko-fi et virement bancaire direct',
+      'Copie instantanée du RIB, de l’IBAN et du code SWIFT',
+      'Retrait des options de don CMI et Stripe',
+      'Chiffrement AES-256-GCM des dossiers enregistrés avec clé protégée par l’appareil',
+    ],
+    changesEn: [
+      'Support the project via Ko-fi and direct bank transfer',
+      'Instant copying of the RIB, IBAN, and SWIFT code',
+      'Removed the CMI and Stripe donation options',
+      'AES-256-GCM encryption for saved cases with a device-protected key',
+    ],
+  },
   {
     version: '1.3.0',
     date: 'Juillet 2025',
@@ -98,10 +127,35 @@ const CHANGELOG: { version: string; date: string; dateEn: string; changes: strin
 export default function ContactScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
+  const router = useRouter();
   const topPad = Platform.OS === 'web' ? 67 : insets.top;
   const [changelogOpen, setChangelogOpen] = useState(true);
   const { t, language, setLanguage } = useLanguage();
   const { isDark, toggleDark } = useTheme();
+  const { isOffline } = useOffline();
+
+  const openDonationUrl = (url: string) => {
+    if (isOffline) {
+      Alert.alert(t('donation.offlineTitle'), t('donation.offlineMsg'), [{ text: t('common.close') }]);
+      return;
+    }
+    if (!url) {
+      Alert.alert(t('donation.title'), t('donation.notConfigured'), [{ text: t('common.close') }]);
+      return;
+    }
+    Linking.openURL(url).catch(() => {
+      Alert.alert(t('donation.offlineTitle'), t('offline.linkMsg'), [{ text: t('common.close') }]);
+    });
+  };
+
+  const handleDonateKofi = () => openDonationUrl(KOFI_DONATION_URL);
+  const [copiedField, setCopiedField] = useState<string | null>(null);
+
+  const handleCopyBankDetail = (field: string, value: string) => {
+    Clipboard.setString(value);
+    setCopiedField(field);
+    setTimeout(() => setCopiedField(null), 1800);
+  };
 
   const handleEmail = () => {
     Linking.openURL('mailto:anas.jenfi@gmail.com').catch(() => {
@@ -167,8 +221,97 @@ export default function ContactScreen() {
           </View>
         </View>
 
-        {/* Appearance toggle */}
+        {/* Donation card */}
         <Text style={[styles.sectionLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium', marginTop: 0 }]}>
+          {t('donation.sectionLabel')}
+        </Text>
+        <View style={[styles.donationCard, { backgroundColor: colors.primary + '12', borderColor: colors.primary + '40' }]}>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <View style={[styles.donationIconWrap, { backgroundColor: colors.primary + '20' }]}>
+              <Ionicons name="heart" size={22} color={colors.primary} />
+            </View>
+            <View style={{ flex: 1, marginLeft: 12 }}>
+              <Text style={[styles.donationTitle, { color: colors.primary, fontFamily: 'Inter-Bold' }]}>
+                {t('donation.title')}
+              </Text>
+              <Text style={[styles.donationSubtitle, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
+                {t('donation.subtitle')}
+              </Text>
+            </View>
+          </View>
+          <TouchableOpacity
+            style={[styles.donationCta, { backgroundColor: colors.accent, alignSelf: 'stretch', justifyContent: 'center' }]}
+            onPress={handleDonateKofi}
+            activeOpacity={0.8}
+            accessibilityRole="button"
+            accessibilityLabel={t('donation.ctaKofi')}
+            testID="donate-kofi"
+          >
+            <Ionicons name="cafe-outline" size={15} color={colors.accentForeground} style={{ marginRight: 6 }} />
+            <Text style={[styles.donationCtaText, { color: colors.accentForeground, fontFamily: 'Inter-SemiBold' }]}>
+              {t('donation.ctaKofi')}
+            </Text>
+          </TouchableOpacity>
+        </View>
+
+        {/* Bank transfer card */}
+        <View style={[styles.bankCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
+          <View style={styles.bankHeader}>
+            <View style={[styles.bankIconWrap, { backgroundColor: colors.info + '18' }]}>
+              <Ionicons name="business-outline" size={21} color={colors.info} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={[styles.bankTitle, { color: colors.text, fontFamily: 'Inter-Bold' }]}>
+                {t('donation.bankTitle')}
+              </Text>
+              <Text style={[styles.bankSubtitle, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
+                {t('donation.bankSubtitle')}
+              </Text>
+            </View>
+          </View>
+
+          <View style={{ gap: 8 }}>
+            {BANK_DETAILS.map((detail) => {
+              const isCopied = copiedField === detail.key;
+              return (
+                <TouchableOpacity
+                  key={detail.key}
+                  style={[styles.bankRow, { backgroundColor: colors.surface, borderColor: colors.border }]}
+                  onPress={() => handleCopyBankDetail(detail.key, detail.value)}
+                  activeOpacity={0.72}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${t(detail.labelKey)}: ${detail.value}`}
+                  accessibilityHint={t('donation.tapToCopy')}
+                  testID={`copy-bank-${detail.key}`}
+                >
+                  <Ionicons name={detail.icon} size={17} color={colors.mutedForeground} style={styles.bankRowIcon} />
+                  <Text style={[styles.bankRowLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>
+                    {t(detail.labelKey)}
+                  </Text>
+                  <Text
+                    selectable
+                    style={[styles.bankRowValue, { color: colors.text, fontFamily: 'Inter-Medium' }]}
+                  >
+                    {detail.value}
+                  </Text>
+                  <View style={styles.bankCopyIcon}>
+                    <Ionicons
+                      name={isCopied ? 'checkmark-circle' : 'copy-outline'}
+                      size={21}
+                      color={isCopied ? colors.success : colors.mutedForeground}
+                    />
+                  </View>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+          <Text style={[styles.bankCopyHint, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
+            {copiedField ? t('donation.copied') : t('donation.tapToCopy')}
+          </Text>
+        </View>
+
+        {/* Appearance toggle */}
+        <Text style={[styles.sectionLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium', marginTop: 4 }]}>
           {t('contact.appearance')}
         </Text>
         <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border, marginBottom: 16 }]}>
@@ -328,6 +471,70 @@ export default function ContactScreen() {
           </Text>
         </View>
 
+        <Text style={[styles.sectionLabel, { color: colors.mutedForeground }]}>
+          {t('contact.privacySection')}
+        </Text>
+        <View style={[styles.privacyCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
+          <View style={styles.privacyHeader}>
+            <View style={[styles.privacyIcon, { backgroundColor: colors.success + '18' }]}>
+              <Ionicons name="shield-checkmark-outline" size={21} color={colors.success} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={[styles.privacyTitle, { color: colors.text, fontFamily: 'Inter-Bold' }]}>
+                {t('contact.privacyTitle')}
+              </Text>
+              <Text style={[styles.privacySummary, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
+                {t('contact.privacySummary')}
+              </Text>
+            </View>
+          </View>
+
+          {[
+            { icon: 'phone-portrait-outline', text: t('contact.privacyStored') },
+            { icon: 'cloud-offline-outline', text: t('contact.privacyNoCloud') },
+            { icon: 'share-outline', text: t('contact.privacySharing') },
+          ].map((item) => (
+            <View key={item.icon} style={styles.privacyPoint}>
+              <Ionicons name={item.icon as any} size={16} color={colors.primary} style={styles.privacyPointIcon} />
+              <Text style={[styles.privacyPointText, { color: colors.text, fontFamily: 'Inter-Regular' }]}>
+                {item.text}
+              </Text>
+            </View>
+          ))}
+
+          <View style={[styles.privacyCaution, { backgroundColor: colors.warning + '12', borderColor: colors.warning + '35' }]}>
+            <Ionicons name="alert-circle-outline" size={16} color={colors.warning} style={styles.privacyPointIcon} />
+            <Text style={[styles.privacyCautionText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
+              {t('contact.privacyCaution')}
+            </Text>
+          </View>
+
+          <View style={styles.privacyActions}>
+            <TouchableOpacity
+              style={[styles.privacyAction, { backgroundColor: colors.primary + '12', borderColor: colors.primary + '35' }]}
+              onPress={() => router.push('/history')}
+              activeOpacity={0.78}
+              accessibilityRole="button"
+            >
+              <Ionicons name="trash-outline" size={16} color={colors.primary} />
+              <Text style={[styles.privacyActionText, { color: colors.primary, fontFamily: 'Inter-SemiBold' }]}>
+                {t('contact.manageCases')}
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.privacyAction, { backgroundColor: colors.info + '12', borderColor: colors.info + '35' }]}
+              onPress={() => router.push('/export-data')}
+              activeOpacity={0.78}
+              accessibilityRole="button"
+            >
+              <Ionicons name="download-outline" size={16} color={colors.info} />
+              <Text style={[styles.privacyActionText, { color: colors.info, fontFamily: 'Inter-SemiBold' }]}>
+                {t('contact.exportData')}
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+
         <TouchableOpacity
           style={[styles.changelogHeader, { backgroundColor: colors.card, borderColor: colors.border }]}
           onPress={() => setChangelogOpen(o => !o)}
@@ -414,6 +621,19 @@ const styles = StyleSheet.create({
   aboutCard: { borderRadius: 16, borderWidth: 1, padding: 16, marginBottom: 12 },
   aboutLabel: { fontSize: 10, marginBottom: 10 },
   aboutText: { fontSize: 13, lineHeight: 20 },
+  privacyCard: { borderRadius: 16, borderWidth: 1, padding: 16, marginBottom: 12 },
+  privacyHeader: { flexDirection: 'row', alignItems: 'flex-start', marginBottom: 14 },
+  privacyIcon: { width: 42, height: 42, borderRadius: 13, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
+  privacyTitle: { fontSize: 15, marginBottom: 3 },
+  privacySummary: { fontSize: 12, lineHeight: 18 },
+  privacyPoint: { flexDirection: 'row', alignItems: 'flex-start', marginBottom: 9 },
+  privacyPointIcon: { width: 22, marginRight: 7, marginTop: 1 },
+  privacyPointText: { flex: 1, fontSize: 12, lineHeight: 18 },
+  privacyCaution: { flexDirection: 'row', alignItems: 'flex-start', borderRadius: 12, borderWidth: 1, padding: 11, marginTop: 3 },
+  privacyCautionText: { flex: 1, fontSize: 11, lineHeight: 17 },
+  privacyActions: { flexDirection: 'row', gap: 8, marginTop: 12 },
+  privacyAction: { flex: 1, minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', borderRadius: 12, borderWidth: 1, paddingHorizontal: 8 },
+  privacyActionText: { fontSize: 11, marginLeft: 6, textAlign: 'center' },
   divider: { height: 1, marginVertical: 12 },
   changelogHeader: { flexDirection: 'row', alignItems: 'center', borderRadius: 16, borderWidth: 1, padding: 16, marginBottom: 2 },
   changelogTitle: { fontSize: 15 },
@@ -437,4 +657,21 @@ const styles = StyleSheet.create({
   langBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 12, paddingHorizontal: 16, borderRadius: 14, borderWidth: 1.5 },
   langBtnText: { fontSize: 14 },
   langCheck: { width: 16, height: 16, borderRadius: 8, alignItems: 'center', justifyContent: 'center', marginLeft: 8 },
+  donationCard: { borderRadius: 16, borderWidth: 1.5, padding: 16, marginBottom: 16, gap: 12 },
+  donationIconWrap: { width: 46, height: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  donationTitle: { fontSize: 15, marginBottom: 4 },
+  donationSubtitle: { fontSize: 12, lineHeight: 18 },
+  donationCta: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', paddingHorizontal: 12, paddingVertical: 7, borderRadius: 10, marginTop: 4 },
+  donationCtaText: { fontSize: 12, color: '#FFF' },
+  bankCard: { borderRadius: 16, borderWidth: 1, padding: 16, marginBottom: 16, gap: 12 },
+  bankHeader: { flexDirection: 'row', alignItems: 'center' },
+  bankIconWrap: { width: 44, height: 44, borderRadius: 13, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
+  bankTitle: { fontSize: 15, marginBottom: 3 },
+  bankSubtitle: { fontSize: 12, lineHeight: 18 },
+  bankRow: { minHeight: 48, flexDirection: 'row', alignItems: 'center', borderRadius: 12, borderWidth: 1, paddingHorizontal: 12, paddingVertical: 8 },
+  bankRowIcon: { width: 22, marginRight: 7 },
+  bankRowLabel: { fontSize: 11, letterSpacing: 0.5, marginRight: 8 },
+  bankRowValue: { flex: 1, flexShrink: 1, fontSize: 13, lineHeight: 18, letterSpacing: 0.3 },
+  bankCopyIcon: { width: 26, alignItems: 'flex-end', marginLeft: 8 },
+  bankCopyHint: { fontSize: 11, textAlign: 'center', marginTop: -2 },
 });

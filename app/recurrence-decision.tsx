@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 import { exportRCPAsPDF } from '@/utils/exportPDF';
 import type { SavedCase } from '@/context/PatientContext';
 
@@ -760,6 +761,7 @@ function computeRecurrence(data: RecurrenceData): RecurrenceResult {
 
 export default function RecurrenceDecisionScreen() {
   const colors = useColors();
+  const { t } = useLanguage();
   const insets = useSafeAreaInsets();
   const router = useRouter();
 
@@ -880,7 +882,7 @@ export default function RecurrenceDecisionScreen() {
     <View style={[styles.root, { backgroundColor: colors.background }]}>
       <Stack.Screen
         options={{
-          title: 'Récurrence / Métastatique',
+          title: t('nav.recurrence'),
           headerStyle: { backgroundColor: colors.background },
           headerTintColor: colors.primary,
           headerTitleStyle: { fontFamily: 'Inter-SemiBold', color: colors.text },
@@ -899,10 +901,10 @@ export default function RecurrenceDecisionScreen() {
           </View>
           <View style={{ flex: 1 }}>
             <Text style={[styles.headerTitle, { color: colors.text, fontFamily: 'Inter-Bold' }]}>
-              Décision Thérapeutique
+              {t('toolScreens.recDecisionTitle')}
             </Text>
             <Text style={[styles.headerSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              Récurrence locale ou métastatique — Sous-type · Ligne · Options validées
+              {t('toolScreens.recDecisionSub')}
             </Text>
           </View>
         </View>
@@ -953,7 +955,7 @@ export default function RecurrenceDecisionScreen() {
                           {line.isPreferred && (
                             <View style={[styles.preferredBadge, { backgroundColor: line.color + '18' }]}>
                               <Text style={[styles.preferredBadgeText, { color: line.color, fontFamily: 'Inter-SemiBold' }]}>
-                                Préféré
+                                {t('toolScreens.preferred')}
                               </Text>
                             </View>
                           )}
@@ -1002,7 +1004,7 @@ export default function RecurrenceDecisionScreen() {
                 <View style={styles.supportiveHeader}>
                   <Ionicons name="heart-outline" size={15} color={colors.warning} style={{ marginRight: 8 }} />
                   <Text style={[styles.supportiveTitle, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>
-                    Soins de Support
+                    {t('toolScreens.recSupport')}
                   </Text>
                 </View>
                 {result.supportive.map((s, i) => (
@@ -1022,7 +1024,7 @@ export default function RecurrenceDecisionScreen() {
                 <View style={styles.monitorHeader}>
                   <Ionicons name="pulse-outline" size={15} color={colors.info} style={{ marginRight: 8 }} />
                   <Text style={[styles.monitorTitle, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>
-                    Surveillance
+                    {t('toolScreens.surveillanceLabel')}
                   </Text>
                 </View>
                 {result.monitoring.map((m, i) => (
@@ -1067,7 +1069,7 @@ export default function RecurrenceDecisionScreen() {
               >
                 <Ionicons name="trash-outline" size={15} color={colors.mutedForeground} style={{ marginRight: 6 }} />
                 <Text style={[styles.actionBtnText, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold' }]}>
-                  Réinitialiser
+                  {t('toolScreens.reset')}
                 </Text>
               </TouchableOpacity>
               <View style={{ width: 10 }} />
@@ -1078,7 +1080,7 @@ export default function RecurrenceDecisionScreen() {
               >
                 <Ionicons name="copy-outline" size={15} color="#FFFFFF" style={{ marginRight: 6 }} />
                 <Text style={[styles.actionBtnText, { color: '#FFFFFF', fontFamily: 'Inter-SemiBold' }]}>
-                  Copier le plan
+                  {t('toolScreens.copyPlan')}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -1087,12 +1089,12 @@ export default function RecurrenceDecisionScreen() {
 
         {/* Form */}
         <Text style={[styles.formTitle, { color: colors.text, fontFamily: 'Inter-Bold' }]}>
-          {result ? 'Paramètres' : 'Caractéristiques de la rechute'}
+          {result ? t('toolScreens.params') : t('toolScreens.relapseChars')}
         </Text>
 
         <View style={styles.form}>
           <RadioGroup
-            label="Sous-type moléculaire"
+            label={t('toolScreens.olapSubtype')}
             required
             value={subtype}
             onChange={(v) => {
@@ -1166,8 +1168,8 @@ export default function RecurrenceDecisionScreen() {
             accent="#B91C1C"
             columns={2}
             options={[
-              { value: 'no', label: 'Non', sublabel: 'Stable / Lente' },
-              { value: 'yes', label: 'Oui', sublabel: 'Instable / Rapide', color: '#EF4444' },
+              { value: 'no', label: t('common.no'), sublabel: 'Stable / Lente' },
+              { value: 'yes', label: t('common.yes'), sublabel: 'Instable / Rapide', color: '#EF4444' },
             ]}
           />
 
@@ -1179,8 +1181,8 @@ export default function RecurrenceDecisionScreen() {
             accent="#B91C1C"
             columns={3}
             options={[
-              { value: 'no', label: 'Non' },
-              { value: 'yes', label: 'Oui', sublabel: 'Associées', color: '#4F46E5' },
+              { value: 'no', label: t('common.no') },
+              { value: 'yes', label: t('common.yes'), sublabel: 'Associées', color: '#4F46E5' },
               { value: 'only', label: 'Uniquement', sublabel: 'Seules', color: '#4F46E5' },
             ]}
           />

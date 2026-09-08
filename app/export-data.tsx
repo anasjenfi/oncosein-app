@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 import { usePatient } from '@/context/PatientContext';
 
 const TEAL = '#1A7B6E';
@@ -21,15 +22,17 @@ export default function ExportDataScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const { savedCases } = usePatient();
+  const { t } = useLanguage();
   const [exported, setExported] = useState(false);
   const topPad = Platform.OS === 'web' ? 67 : insets.top;
 
   const exportCSV = () => {
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-    const headers = 'Date,Age,Stade,Sous-type,BRCA,Traitement\n';
+    const headers = t('exportData.csvHeaders') + '\n';
+    const unknown = t('exportData.unknownLabel');
     const rows = savedCases.map(c => {
       const r = c.result;
-      return `${c.date.substring(0,10)},${c.data.patientAge},${r.stage || 'N/A'},${r.molecularSubtype || 'N/A'},${c.data.brcaStatus || 'N/A'},${r.treatmentPlan.map(t => t.title).join(';')}`;
+      return `${c.date.substring(0,10)},${c.data.patientAge},${r.stage || 'N/A'},${r.molecularSubtype || 'N/A'},${c.data.brcaStatus || 'N/A'},${r.treatmentPlan.map(tx => tx.title).join(';')}`;
     }).join('\n');
     const csv = headers + rows;
     Clipboard.setString(csv);
@@ -49,13 +52,14 @@ export default function ExportDataScreen() {
       tStage: c.data.tStage,
       nStage: c.data.nStage,
       mStage: c.data.mStage,
-      treatments: c.result.treatmentPlan.map(t => t.type),
+      treatments: c.result.treatmentPlan.map(tx => tx.type),
     }));
     Clipboard.setString(JSON.stringify(anonymized, null, 2));
     setExported(true);
     setTimeout(() => setExported(false), 3000);
   };
 
+  const unknown = t('exportData.unknownLabel');
   const stats = {
     total: savedCases.length,
     byStage: {} as Record<string, number>,
@@ -63,11 +67,11 @@ export default function ExportDataScreen() {
     byBrca: {} as Record<string, number>,
   };
   savedCases.forEach(c => {
-    const s = c.result.stage || 'Inconnu';
+    const s = c.result.stage || unknown;
     stats.byStage[s] = (stats.byStage[s] || 0) + 1;
-    const sub = c.result.molecularSubtype || 'Inconnu';
+    const sub = c.result.molecularSubtype || unknown;
     stats.bySubtype[sub] = (stats.bySubtype[sub] || 0) + 1;
-    const b = c.data.brcaStatus || 'Inconnu';
+    const b = c.data.brcaStatus || unknown;
     stats.byBrca[b] = (stats.byBrca[b] || 0) + 1;
   });
 
@@ -81,33 +85,36 @@ export default function ExportDataScreen() {
           <Ionicons name="cloud-upload-outline" size={28} color={TEAL} />
           <View style={{ marginLeft: 12, flex: 1 }}>
             <Text style={[styles.headerTitle, { color: TEAL, fontFamily: 'Inter-Bold' }]}>
-              Export & Statistiques
+              {t('exportData.screenTitle')}
             </Text>
             <Text style={[styles.headerSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              Données anonymisées · Export CSV/JSON
+              {t('exportData.headerSub')}
             </Text>
           </View>
         </View>
 
-        {/* Stats */}
         <View style={[styles.statsCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <Text style={[styles.statsTitle, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>
             <Ionicons name="stats-chart-outline" size={14} color={TEAL} style={{ marginRight: 6 }} />
-            Statistiques des cas
+            {t('exportData.statsTitle')}
           </Text>
           <Text style={[styles.statsSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-            {stats.total} cas enregistré(s)
+            {stats.total} {t('exportData.statsSubPrefix')}
           </Text>
 
           <View style={styles.statGrid}>
             <View style={[styles.statBox, { backgroundColor: colors.muted }]}>
               <Text style={[styles.statValue, { color: colors.text, fontFamily: 'Inter-Bold' }]}>{stats.total}</Text>
-              <Text style={[styles.statLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>Total</Text>
+              <Text style={[styles.statLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
+                {t('exportData.totalLabel')}
+              </Text>
             </View>
             {Object.entries(stats.byStage).map(([k, v]) => (
               <View key={k} style={[styles.statBox, { backgroundColor: colors.muted }]}>
                 <Text style={[styles.statValue, { color: colors.text, fontFamily: 'Inter-Bold' }]}>{v}</Text>
-                <Text style={[styles.statLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>Stade {k}</Text>
+                <Text style={[styles.statLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
+                  {t('exportData.stagePrefix')} {k}
+                </Text>
               </View>
             ))}
             {Object.entries(stats.bySubtype).map(([k, v]) => (
@@ -119,13 +126,12 @@ export default function ExportDataScreen() {
           </View>
         </View>
 
-        {/* Export buttons */}
         <View style={[styles.exportCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <Text style={[styles.exportTitle, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>
-            Export des données
+            {t('exportData.exportTitle')}
           </Text>
           <Text style={[styles.exportDesc, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-            Les données sont anonymisées (pas de nom, pas de numéro). Copiez-les dans le presse-papiers pour les coller dans Excel ou un analyseur.
+            {t('exportData.exportDesc')}
           </Text>
 
           <TouchableOpacity
@@ -135,7 +141,7 @@ export default function ExportDataScreen() {
           >
             <Ionicons name="document-text-outline" size={16} color="#FFF" style={{ marginRight: 8 }} />
             <Text style={[styles.btnText, { color: '#FFF', fontFamily: 'Inter-SemiBold' }]}>
-              Exporter CSV
+              {t('exportData.exportCSV')}
             </Text>
           </TouchableOpacity>
 
@@ -146,7 +152,7 @@ export default function ExportDataScreen() {
           >
             <Ionicons name="code-outline" size={16} color="#FFF" style={{ marginRight: 8 }} />
             <Text style={[styles.btnText, { color: '#FFF', fontFamily: 'Inter-SemiBold' }]}>
-              Exporter JSON
+              {t('exportData.exportJSON')}
             </Text>
           </TouchableOpacity>
 
@@ -154,17 +160,17 @@ export default function ExportDataScreen() {
             <View style={[styles.success, { backgroundColor: colors.success + '15' }]}>
               <Ionicons name="checkmark-circle-outline" size={16} color={colors.success} style={{ marginRight: 6 }} />
               <Text style={[styles.successText, { color: colors.success, fontFamily: 'Inter-SemiBold' }]}>
-                Copié dans le presse-papiers !
+                {t('exportData.copied')}
               </Text>
             </View>
           )}
         </View>
 
-        {/* Security note */}
         <View style={[styles.secure, { backgroundColor: colors.warning + '12', borderColor: colors.warning + '40' }]}>
           <Ionicons name="shield-checkmark-outline" size={14} color={colors.warning} style={{ marginTop: 1, marginRight: 8 }} />
           <Text style={[styles.secureText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-            <Text style={{ fontFamily: 'Inter-SemiBold' }}>Sécurité :</Text> Les données restent sur votre appareil. Aucune transmission à un serveur externe. Les exports sont anonymisés (pas d'identifiants patients).
+            <Text style={{ fontFamily: 'Inter-SemiBold' }}>{t('exportData.securityLabel')} </Text>
+            {t('exportData.securityText')}
           </Text>
         </View>
       </ScrollView>

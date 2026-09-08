@@ -6,6 +6,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 
 const AC = '#EA580C';
 const AL = '#EA580C12';
@@ -63,6 +64,7 @@ function Bullet({ text, color }: { text: string; color?: string }) {
 
 export default function RadiotherapyScreen() {
   const colors = useColors();
+  const { t } = useLanguage();
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const [tab, setTab] = useState<Tab>('Indications');
@@ -71,7 +73,7 @@ export default function RadiotherapyScreen() {
   return (
     <View style={[s.root, { backgroundColor: colors.background }]}>
       <Stack.Screen options={{
-        title: 'Radiothérapie du Sein',
+        title: t('nav.radiotherapy'),
         headerStyle: { backgroundColor: colors.background },
         headerTintColor: AC,
         headerTitleStyle: { fontFamily: 'Inter-SemiBold', color: colors.text, fontSize: 14 },

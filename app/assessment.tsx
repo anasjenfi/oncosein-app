@@ -3,7 +3,6 @@ import * as Haptics from 'expo-haptics';
 import { Stack, useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import {
-  Alert,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -15,6 +14,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 import { OptionSelector } from '@/components/OptionSelector';
 import { StepProgress } from '@/components/StepProgress';
 import { computeClinicalResult } from '@/constants/clinical';
@@ -34,29 +34,7 @@ import type {
 } from '@/constants/clinical';
 import { usePatient } from '@/context/PatientContext';
 
-const STEPS = ['Patiente', 'Imagerie', 'Anapath.', 'Staging'];
-
 const NEED_ANAPATH_BIRADS: BiRads[] = ['4A', '4B', '4C', '5', '6'];
-
-const BIRADS_OPTIONS: { value: BiRads; label: string; sublabel: string }[] = [
-  { value: '0', label: 'ACR 0', sublabel: 'Incomplet' },
-  { value: '1', label: 'ACR 1', sublabel: 'Normal' },
-  { value: '2', label: 'ACR 2', sublabel: 'Bénin' },
-  { value: '3', label: 'ACR 3', sublabel: 'Probab. bénin' },
-  { value: '4A', label: 'ACR 4A', sublabel: 'Suspect faible' },
-  { value: '4B', label: 'ACR 4B', sublabel: 'Suspect inter.' },
-  { value: '4C', label: 'ACR 4C', sublabel: 'Suspect fort' },
-  { value: '5', label: 'ACR 5', sublabel: '≥95% malin' },
-  { value: '6', label: 'ACR 6', sublabel: 'Prouvé malin' },
-];
-
-const HISTOTYPE_OPTIONS: { value: Histotype; label: string; sublabel?: string }[] = [
-  { value: 'cci', label: 'Carcinome canalaire invasif', sublabel: 'CCI — type le plus fréquent' },
-  { value: 'cli', label: 'Carcinome lobulaire invasif', sublabel: 'CLI — IRM recommandée' },
-  { value: 'dcis', label: 'Carcinome in situ (CCIS)', sublabel: 'Non invasif' },
-  { value: 'lcis', label: 'Carcinome lobulaire in situ', sublabel: 'Lésion à risque' },
-  { value: 'other_invasive', label: 'Autre carcinome invasif', sublabel: 'Mucineux, tubuleux…' },
-];
 
 const initialData = (): AssessmentData => ({
   patientAge: 0,
@@ -81,6 +59,7 @@ export default function AssessmentScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { saveCase } = usePatient();
+  const { t } = useLanguage();
 
   const [step, setStep] = useState(0);
   const [data, setData] = useState<AssessmentData>(initialData());
@@ -88,6 +67,35 @@ export default function AssessmentScreen() {
 
   const needsAnapath = NEED_ANAPATH_BIRADS.includes(data.birads);
   const maxStep = needsAnapath ? 3 : 1;
+
+  const STEPS = [
+    t('assessment.stepPatient'),
+    t('assessment.stepImaging'),
+    t('assessment.stepAnapath'),
+    t('assessment.stepStaging'),
+  ];
+
+  const BIRADS_OPTIONS: { value: BiRads; label: string; sublabel: string }[] = [
+    { value: '0', label: 'ACR 0', sublabel: t('assessment.birads0Sub') },
+    { value: '1', label: 'ACR 1', sublabel: t('assessment.birads1Sub') },
+    { value: '2', label: 'ACR 2', sublabel: t('assessment.birads2Sub') },
+    { value: '3', label: 'ACR 3', sublabel: t('assessment.birads3Sub') },
+    { value: '4A', label: 'ACR 4A', sublabel: t('assessment.birads4aSub') },
+    { value: '4B', label: 'ACR 4B', sublabel: t('assessment.birads4bSub') },
+    { value: '4C', label: 'ACR 4C', sublabel: t('assessment.birads4cSub') },
+    { value: '5', label: 'ACR 5', sublabel: t('assessment.birads5Sub') },
+    { value: '6', label: 'ACR 6', sublabel: t('assessment.birads6Sub') },
+  ];
+
+  const HISTOTYPE_OPTIONS: { value: Histotype; label: string; sublabel?: string }[] = [
+    { value: 'cci', label: t('assessment.cciLabel'), sublabel: t('assessment.cciSub') },
+    { value: 'cli', label: t('assessment.cliLabel'), sublabel: t('assessment.cliSub') },
+    { value: 'dcis', label: t('assessment.dcisLabel'), sublabel: t('assessment.dcisSub') },
+    { value: 'lcis', label: t('assessment.lcisLabel'), sublabel: t('assessment.lcisSub') },
+    { value: 'other_invasive', label: t('assessment.otherInvasiveLabel'), sublabel: t('assessment.otherInvasiveSub') },
+  ];
+
+  const visibleSteps = needsAnapath ? STEPS : [STEPS[0], STEPS[1]];
 
   const set = <K extends keyof AssessmentData>(key: K, val: AssessmentData[K]) => {
     setData((prev) => ({ ...prev, [key]: val }));
@@ -135,14 +143,13 @@ export default function AssessmentScreen() {
   const handleFinish = async () => {
     const age = Number(ageText);
     const finalData: AssessmentData = { ...data, patientAge: age };
-    const result = computeClinicalResult(finalData);
+    const result = computeClinicalResult(finalData, t);
     const ref = `Patient #${Date.now().toString().slice(-5)}`;
     await saveCase(ref, finalData, result);
     router.replace({ pathname: '/result', params: { caseId: 'latest' } });
   };
 
   const topPad = Platform.OS === 'web' ? 67 : insets.top;
-  const visibleSteps = needsAnapath ? STEPS : ['Patiente', 'Imagerie'];
 
   return (
     <KeyboardAvoidingView
@@ -152,7 +159,7 @@ export default function AssessmentScreen() {
     >
       <Stack.Screen
         options={{
-          title: 'Nouvelle évaluation',
+          title: t('assessment.title'),
           headerStyle: { backgroundColor: colors.background },
           headerTintColor: colors.primary,
           headerTitleStyle: { fontFamily: 'Inter-SemiBold', color: colors.text },
@@ -173,16 +180,16 @@ export default function AssessmentScreen() {
         {step === 0 && (
           <View style={styles.stepContent}>
             <Text style={[styles.stepTitle, { color: colors.text, fontFamily: 'Inter-Bold' }]}>
-              Informations patient
+              {t('assessment.patientInfoTitle')}
             </Text>
 
             <View style={styles.field}>
               <Text style={[styles.fieldLabel, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>
-                Âge de la patiente <Text style={{ color: colors.accent }}>*</Text>
+                {t('assessment.ageLabel')} <Text style={{ color: colors.accent }}>*</Text>
               </Text>
               <TextInput
                 style={[styles.input, { backgroundColor: colors.card, borderColor: colors.border, color: colors.text, fontFamily: 'Inter-Regular' }]}
-                placeholder="Ex: 45"
+                placeholder={t('assessment.agePlaceholder')}
                 placeholderTextColor={colors.mutedForeground}
                 keyboardType="number-pad"
                 value={ageText}
@@ -202,10 +209,10 @@ export default function AssessmentScreen() {
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={[styles.geriatricBannerTitle, { color: '#0D9488', fontFamily: 'Inter-Bold' }]}>
-                    Patiente ≥ 65 ans — Évaluation Gériatrique Requise
+                    {t('assessment.geriatricTitle')}
                   </Text>
                   <Text style={[styles.geriatricBannerSub, { color: '#0D9488CC', fontFamily: 'Inter-Regular' }]}>
-                    SIOG/ESMO Grade A · Score G8 ≤ 14/17 = EGS complète · Appuyer pour ouvrir le calculateur G8
+                    {t('assessment.geriatricSub')}
                   </Text>
                 </View>
                 <Ionicons name="chevron-forward" size={16} color="#0D9488" />
@@ -213,51 +220,51 @@ export default function AssessmentScreen() {
             )}
 
             <OptionSelector
-              label="Statut ménopausique"
+              label={t('assessment.menoStatusLabel')}
               required
               value={data.menoStatus}
               onChange={(v) => set('menoStatus', v as MenoStatus)}
               columns={2}
               style={{ marginBottom: 20 }}
               options={[
-                { value: 'premenopausal', label: 'Préménopausée' },
-                { value: 'postmenopausal', label: 'Postménopausée' },
+                { value: 'premenopausal', label: t('assessment.premenopausal') },
+                { value: 'postmenopausal', label: t('assessment.postmenopausal') },
               ]}
             />
 
             <OptionSelector
-              label="Antécédents familiaux"
+              label={t('assessment.familyHistoryLabel')}
               value={data.familyHistory ? 'yes' : 'no'}
               onChange={(v) => set('familyHistory', v === 'yes')}
               columns={2}
               style={{ marginBottom: 20 }}
               options={[
-                { value: 'no', label: 'Non', sublabel: 'Pas d\'ATCD connu' },
-                { value: 'yes', label: 'Oui', sublabel: 'Cancer sein/ovaire familial', color: '#F59E0B' },
+                { value: 'no', label: t('common.no'), sublabel: t('assessment.familyHistoryNo') },
+                { value: 'yes', label: t('common.yes'), sublabel: t('assessment.familyHistoryYes'), color: '#F59E0B' },
               ]}
             />
 
             <OptionSelector
-              label="ATCD personnel de cancer du sein"
+              label={t('assessment.personalHistoryLabel')}
               value={data.personalHistory ? 'yes' : 'no'}
               onChange={(v) => set('personalHistory', v === 'yes')}
               columns={2}
               style={{ marginBottom: 20 }}
               options={[
-                { value: 'no', label: 'Non' },
-                { value: 'yes', label: 'Oui', color: '#EF4444' },
+                { value: 'no', label: t('common.no') },
+                { value: 'yes', label: t('common.yes'), color: '#EF4444' },
               ]}
             />
 
             <OptionSelector
-              label="Statut BRCA (si disponible)"
+              label={t('assessment.brcaStatusLabel')}
               value={data.brcaStatus ?? 'unknown'}
               onChange={(v) => set('brcaStatus', v as BRCAStatus)}
               columns={3}
               options={[
-                { value: 'unknown', label: 'Non testé', sublabel: 'Inconnu' },
-                { value: 'negative', label: 'BRCA–', sublabel: 'Test négatif', color: '#22C55E' },
-                { value: 'positive', label: 'BRCA+', sublabel: 'Muté', color: '#EF4444' },
+                { value: 'unknown', label: t('assessment.brcaUnknownLabel'), sublabel: t('assessment.brcaUnknownSub') },
+                { value: 'negative', label: 'BRCA–', sublabel: t('assessment.brcaNegSub'), color: '#22C55E' },
+                { value: 'positive', label: 'BRCA+', sublabel: t('assessment.brcaPosSub'), color: '#EF4444' },
               ]}
             />
           </View>
@@ -266,10 +273,10 @@ export default function AssessmentScreen() {
         {step === 1 && (
           <View style={styles.stepContent}>
             <Text style={[styles.stepTitle, { color: colors.text, fontFamily: 'Inter-Bold' }]}>
-              Classification BI-RADS
+              {t('assessment.biradsTitle')}
             </Text>
             <Text style={[styles.stepDesc, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              Sélectionnez la classification BI-RADS du bilan d'imagerie mammaire (mammographie + échographie).
+              {t('assessment.biradsDesc')}
             </Text>
 
             <OptionSelector
@@ -284,7 +291,7 @@ export default function AssessmentScreen() {
               <View style={[styles.infoBox, { backgroundColor: colors.primary + '12', borderColor: colors.primary + '30', borderWidth: 1 }]}>
                 <Ionicons name="information-circle-outline" size={16} color={colors.primary} style={styles.infoBoxIcon} />
                 <Text style={[styles.infoText, { color: colors.text, fontFamily: 'Inter-Regular' }]}>
-                  BI-RADS {data.birads} : pas de biopsie indiquée. Les recommandations de suivi seront générées directement.
+                  {t('assessment.biradsNoAnapath').replace('{n}', data.birads)}
                 </Text>
               </View>
             )}
@@ -293,7 +300,7 @@ export default function AssessmentScreen() {
               <View style={[styles.infoBox, { backgroundColor: colors.warning + '12', borderColor: colors.warning + '30', borderWidth: 1 }]}>
                 <Ionicons name="alert-circle-outline" size={16} color={colors.warning} style={styles.infoBoxIcon} />
                 <Text style={[styles.infoText, { color: colors.text, fontFamily: 'Inter-Regular' }]}>
-                  BI-RADS {data.birads} : biopsie indiquée. Veuillez compléter les données anatomopathologiques.
+                  {t('assessment.biradsNeedAnapath').replace('{n}', data.birads)}
                 </Text>
               </View>
             )}
@@ -303,11 +310,11 @@ export default function AssessmentScreen() {
         {step === 2 && (
           <View style={styles.stepContent}>
             <Text style={[styles.stepTitle, { color: colors.text, fontFamily: 'Inter-Bold' }]}>
-              Anatomopathologie
+              {t('assessment.anapathTitle')}
             </Text>
 
             <OptionSelector
-              label="Type histologique"
+              label={t('assessment.histotypeLabel')}
               required
               value={data.histotype}
               onChange={(v) => set('histotype', v as Histotype)}
@@ -317,69 +324,69 @@ export default function AssessmentScreen() {
             />
 
             <OptionSelector
-              label="Grade SBR"
+              label={t('assessment.gradeSBRLabel')}
               required
               value={data.gradeSBR}
               onChange={(v) => set('gradeSBR', Number(v) as GradeSBR)}
               columns={3}
               style={{ marginBottom: 20 }}
               options={[
-                { value: 1, label: 'Grade I', sublabel: 'Bien diff.' },
-                { value: 2, label: 'Grade II', sublabel: 'Moyen. diff.', color: '#F59E0B' },
-                { value: 3, label: 'Grade III', sublabel: 'Peu diff.', color: '#EF4444' },
+                { value: 1, label: 'Grade I', sublabel: t('assessment.gradeLowSub') },
+                { value: 2, label: 'Grade II', sublabel: t('assessment.gradeMidSub'), color: '#F59E0B' },
+                { value: 3, label: 'Grade III', sublabel: t('assessment.gradeHighSub'), color: '#EF4444' },
               ]}
             />
 
             <OptionSelector
-              label="Récepteurs Estrogènes (RE)"
+              label={t('assessment.reLabel')}
               required
               value={data.reStatus}
               onChange={(v) => set('reStatus', v as HormonalStatus)}
               columns={2}
               style={{ marginBottom: 20 }}
               options={[
-                { value: 'positive', label: 'RE+', sublabel: 'Positif', color: '#22C55E' },
-                { value: 'negative', label: 'RE−', sublabel: 'Négatif', color: '#EF4444' },
+                { value: 'positive', label: 'RE+', sublabel: t('assessment.positiveLabel'), color: '#22C55E' },
+                { value: 'negative', label: 'RE−', sublabel: t('assessment.negativeLabel'), color: '#EF4444' },
               ]}
             />
 
             <OptionSelector
-              label="Récepteurs Progestérone (RP)"
+              label={t('assessment.rpLabel')}
               required
               value={data.rpStatus}
               onChange={(v) => set('rpStatus', v as HormonalStatus)}
               columns={2}
               style={{ marginBottom: 20 }}
               options={[
-                { value: 'positive', label: 'RP+', sublabel: 'Positif', color: '#22C55E' },
-                { value: 'negative', label: 'RP−', sublabel: 'Négatif', color: '#EF4444' },
+                { value: 'positive', label: 'RP+', sublabel: t('assessment.positiveLabel'), color: '#22C55E' },
+                { value: 'negative', label: 'RP−', sublabel: t('assessment.negativeLabel'), color: '#EF4444' },
               ]}
             />
 
             <OptionSelector
-              label="Statut HER2 (IHC)"
+              label={t('assessment.her2Label')}
               required
               value={data.her2Status}
               onChange={(v) => set('her2Status', v as Her2Status)}
               columns={3}
               style={{ marginBottom: 20 }}
               options={[
-                { value: 'negative', label: 'HER2−', sublabel: '0 ou 1+', color: '#22C55E' },
-                { value: 'equivocal', label: 'Équivoque', sublabel: '2+ → FISH', color: '#F59E0B' },
+                { value: 'negative', label: 'HER2−', sublabel: '0 / 1+', color: '#22C55E' },
+                { value: 'equivocal', label: t('assessment.equivocalLabel'), sublabel: t('assessment.equivocalSub'), color: '#F59E0B' },
                 { value: 'positive', label: 'HER2+', sublabel: '3+', color: '#EF4444' },
               ]}
             />
 
             <OptionSelector
-              label="Ki67"
+              label={t('assessment.ki67Label')}
               required
               value={data.ki67}
               onChange={(v) => set('ki67', v as Ki67Level)}
               columns={3}
               options={[
-                { value: 'low', label: 'Bas', sublabel: '<14%', color: '#22C55E' },
-                { value: 'intermediate', label: 'Interméd.', sublabel: '14-20%', color: '#F59E0B' },
-                { value: 'high', label: 'Élevé', sublabel: '>20%', color: '#EF4444' },
+                { value: 'low', label: t('assessment.ki67LowLabel'), sublabel: '<14%', color: '#22C55E' },
+                { value: 'intermediate', label: t('assessment.ki67MidLabel'), sublabel: '14-20%', color: '#F59E0B' },
+                { value: 'high', label: t('assessment.ki67HighLabel'), sublabel: '>20%', color: '#EF4444' },
               ]}
             />
           </View>
@@ -388,14 +395,14 @@ export default function AssessmentScreen() {
         {step === 3 && (
           <View style={styles.stepContent}>
             <Text style={[styles.stepTitle, { color: colors.text, fontFamily: 'Inter-Bold' }]}>
-              Classification TNM
+              {t('assessment.tnmTitle')}
             </Text>
             <Text style={[styles.stepDesc, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              Selon l'examen clinique, l'imagerie et les résultats histologiques.
+              {t('assessment.tnmDesc')}
             </Text>
 
             <OptionSelector
-              label="Taille tumorale (T)"
+              label={t('assessment.tumorSizeLabel')}
               required
               value={data.tStage}
               onChange={(v) => set('tStage', v as TStage)}
@@ -405,66 +412,68 @@ export default function AssessmentScreen() {
                 { value: 'T1', label: 'T1', sublabel: '≤ 2 cm' },
                 { value: 'T2', label: 'T2', sublabel: '2 - 5 cm', color: '#F59E0B' },
                 { value: 'T3', label: 'T3', sublabel: '> 5 cm', color: '#F97316' },
-                { value: 'T4', label: 'T4', sublabel: 'Paroi / peau / inflamm.', color: '#EF4444' },
+                { value: 'T4', label: 'T4', sublabel: t('assessment.t4Sub'), color: '#EF4444' },
               ]}
             />
 
             <OptionSelector
-              label="Ganglions axillaires (N)"
+              label={t('assessment.nodesLabel')}
               required
               value={data.nStage}
               onChange={(v) => set('nStage', v as NStage)}
               columns={2}
               style={{ marginBottom: 20 }}
               options={[
-                { value: 'N0', label: 'N0', sublabel: 'Aucun ganglion' },
-                { value: 'N1', label: 'N1', sublabel: '1 à 3 ganglions', color: '#F59E0B' },
-                { value: 'N2', label: 'N2', sublabel: '4 à 9 ganglions', color: '#F97316' },
-                { value: 'N3', label: 'N3', sublabel: '≥10 / sus-clav.', color: '#EF4444' },
+                { value: 'N0', label: 'N0', sublabel: t('assessment.n0Sub') },
+                { value: 'N1', label: 'N1', sublabel: t('assessment.n1Sub'), color: '#F59E0B' },
+                { value: 'N2', label: 'N2', sublabel: t('assessment.n2Sub'), color: '#F97316' },
+                { value: 'N3', label: 'N3', sublabel: t('assessment.n3Sub'), color: '#EF4444' },
               ]}
             />
 
             <OptionSelector
-              label="Métastases à distance (M)"
+              label={t('assessment.metLabel')}
               required
               value={data.mStage}
               onChange={(v) => set('mStage', v as MStage)}
               columns={2}
               style={{ marginBottom: 20 }}
               options={[
-                { value: 'M0', label: 'M0', sublabel: 'Pas de métastase' },
-                { value: 'M1', label: 'M1', sublabel: 'Métastase à distance', color: '#EF4444' },
+                { value: 'M0', label: 'M0', sublabel: t('assessment.m0Sub') },
+                { value: 'M1', label: 'M1', sublabel: t('assessment.m1Sub'), color: '#EF4444' },
               ]}
             />
 
             {data.tStage && data.nStage && data.mStage && (() => {
-              const t = data.tStage;
+              const tS = data.tStage;
               const n = data.nStage;
               const m = data.mStage;
               let stage = '';
               let color = '#16A34A';
               let survie = '';
               if (m === 'M1') { stage = 'IV'; color = '#EF4444'; survie = '~28 %'; }
-              else if (t === 'T4' && n === 'N3') { stage = 'IIIC'; color = '#F97316'; survie = '~40 %'; }
-              else if (t === 'T4') { stage = 'IIIB'; color = '#F97316'; survie = '~46 %'; }
+              else if (tS === 'T4' && n === 'N3') { stage = 'IIIC'; color = '#F97316'; survie = '~40 %'; }
+              else if (tS === 'T4') { stage = 'IIIB'; color = '#F97316'; survie = '~46 %'; }
               else if (n === 'N3') { stage = 'IIIC'; color = '#F97316'; survie = '~40 %'; }
               else if (n === 'N2') { stage = 'IIIA'; color = '#F97316'; survie = '~57 %'; }
-              else if (t === 'T3' && n === 'N1') { stage = 'IIIA'; color = '#F97316'; survie = '~57 %'; }
-              else if ((t === 'T2' && n === 'N1') || (t === 'T3' && n === 'N0')) { stage = 'IIB'; color = '#F59E0B'; survie = '~72 %'; }
-              else if ((t === 'T1' && n === 'N1') || (t === 'T2' && n === 'N0')) { stage = 'IIA'; color = '#F59E0B'; survie = '~81 %'; }
+              else if (tS === 'T3' && n === 'N1') { stage = 'IIIA'; color = '#F97316'; survie = '~57 %'; }
+              else if ((tS === 'T2' && n === 'N1') || (tS === 'T3' && n === 'N0')) { stage = 'IIB'; color = '#F59E0B'; survie = '~72 %'; }
+              else if ((tS === 'T1' && n === 'N1') || (tS === 'T2' && n === 'N0')) { stage = 'IIA'; color = '#F59E0B'; survie = '~81 %'; }
               else { stage = 'IA'; color = '#16A34A'; survie = '~99 %'; }
               return (
                 <View style={[styles.stageBanner, { backgroundColor: color + '12', borderColor: color + '40' }]}>
                   <View style={[styles.stageBadge, { backgroundColor: color }]}>
-                    <Text style={[styles.stageBadgeLabel, { fontFamily: 'Inter-SemiBold' }]}>STADE</Text>
+                    <Text style={[styles.stageBadgeLabel, { fontFamily: 'Inter-SemiBold' }]}>
+                      {t('assessment.stageBadge')}
+                    </Text>
                     <Text style={[styles.stageBadgeNum, { fontFamily: 'Inter-Bold' }]}>{stage}</Text>
                   </View>
                   <View style={{ flex: 1 }}>
                     <Text style={[styles.stageBannerTitle, { color, fontFamily: 'Inter-Bold' }]}>
-                      Stade {stage} — AJCC 8e édition
+                      {t('assessment.stageOf')} {stage} — {t('assessment.stageEdition')}
                     </Text>
                     <Text style={[styles.stageBannerSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-                      {t} · {n} · {m} · SG à 5 ans : {survie}
+                      {tS} · {n} · {m} · {t('assessment.stageSurvival5y')} : {survie}
                     </Text>
                   </View>
                 </View>
@@ -491,7 +500,7 @@ export default function AssessmentScreen() {
         >
           <Ionicons name="chevron-back" size={20} color={colors.text} style={styles.backBtnIcon} />
           <Text style={[styles.backBtnText, { color: colors.text, fontFamily: 'Inter-Medium' }]}>
-            {step === 0 ? 'Annuler' : 'Retour'}
+            {step === 0 ? t('assessment.cancelBtn') : t('nav.back')}
           </Text>
         </TouchableOpacity>
 
@@ -505,7 +514,7 @@ export default function AssessmentScreen() {
           activeOpacity={0.85}
         >
           <Text style={[styles.nextBtnText, { color: canAdvance() ? '#FFFFFF' : colors.mutedForeground, fontFamily: 'Inter-SemiBold' }]}>
-            {step >= maxStep ? 'Générer le plan' : 'Suivant'}
+            {step >= maxStep ? t('assessment.generatePlanBtn') : t('assessment.nextBtn')}
           </Text>
           {step >= maxStep ? (
             <Ionicons name="checkmark-circle-outline" size={18} color={canAdvance() ? '#FFFFFF' : colors.mutedForeground} />

@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 
 const TEAL = '#1A7B6E';
 const AMBER = '#F59E0B';
@@ -80,6 +81,7 @@ const SECTIONS = [
 
 export default function ImagingGuideScreen() {
   const colors = useColors();
+  const { t } = useLanguage();
   const insets = useSafeAreaInsets();
   const [expanded, setExpanded] = useState<string | null>(null);
   const topPad = Platform.OS === 'web' ? 67 : insets.top;

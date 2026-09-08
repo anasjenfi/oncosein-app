@@ -12,11 +12,13 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 import { useFontScale } from '@/hooks/useFontScale';
 import { usePatient } from '@/context/PatientContext';
 
 export default function AccessibilityScreen() {
   const colors = useColors();
+  const { t } = useLanguage();
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { accessibility, updateAccessibility } = usePatient();

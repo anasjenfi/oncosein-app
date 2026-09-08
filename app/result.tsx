@@ -14,13 +14,13 @@ import {
 import { exportCaseAsPDF, exportRCPAsPDF, shareCase } from '@/utils/exportPDF';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 import { usePatient } from '@/context/PatientContext';
 import type { SavedCase } from '@/context/PatientContext';
 import {
   MOLECULAR_SUBTYPE_COLORS,
-  MOLECULAR_SUBTYPE_LABELS,
   TREATMENT_TYPE_COLORS,
-  TREATMENT_TYPE_LABELS,
+  computeClinicalResult,
   type AssessmentData,
   type ClinicalResult,
   type FollowUpPhase,
@@ -40,24 +40,10 @@ function hasNeoadjuvantInPlan(result: ClinicalResult): boolean {
   );
 }
 
-const HISTOTYPE_LABELS: Record<string, string> = {
-  dcis: 'Carcinome canalaire in situ (DCIS)',
-  lcis: 'Carcinome lobulaire in situ (LCIS)',
-  cci: 'Carcinome canalaire infiltrant (CCI)',
-  cli: 'Carcinome lobulaire infiltrant (CLI)',
-  other_invasive: 'Carcinome invasif — autre type',
-};
-
-const MENO_LABELS: Record<string, string> = {
-  premenopausal: 'Pré-ménopausée',
-  postmenopausal: 'Post-ménopausée',
-  unknown: 'Statut ménopausique inconnu',
-};
-
-const KI67_LABELS: Record<string, string> = {
-  low: 'Ki67 Bas < 14 %',
-  intermediate: 'Ki67 Intermédiaire',
-  high: 'Ki67 Élevé > 20 %',
+const URGENCY_COLORS: Record<string, string> = {
+  urgent: '#EF4444',
+  semi_urgent: '#F59E0B',
+  routine: '#22C55E',
 };
 
 const GRADE_ROMAN = ['I', 'II', 'III'];
@@ -71,6 +57,28 @@ function PatientSummaryCard({
   stage?: string;
   colors: ReturnType<typeof useColors>;
 }) {
+  const { t } = useLanguage();
+
+  const histotypeLabels: Record<string, string> = {
+    dcis: t('result.histotypeDcis'),
+    lcis: t('result.histotypeLcis'),
+    cci: t('result.histotypeCci'),
+    cli: t('result.histotypeCli'),
+    other_invasive: t('result.histotypeOther'),
+  };
+
+  const menoLabels: Record<string, string> = {
+    premenopausal: t('result.menoPremenopause'),
+    postmenopausal: t('result.menoPostmenopause'),
+    unknown: t('result.menoUnknown'),
+  };
+
+  const ki67Labels: Record<string, string> = {
+    low: t('result.ki67Low'),
+    intermediate: t('result.ki67Mid'),
+    high: t('result.ki67High'),
+  };
+
   type Chip = { label: string; color: string };
   const chips: Chip[] = [];
 
@@ -85,7 +93,7 @@ function PatientSummaryCard({
   }
   if (data.ki67) {
     const col = data.ki67 === 'high' ? '#EF4444' : data.ki67 === 'intermediate' ? '#F59E0B' : '#22C55E';
-    chips.push({ label: KI67_LABELS[data.ki67], color: col });
+    chips.push({ label: ki67Labels[data.ki67], color: col });
   }
   if (data.gradeSBR) {
     const col = data.gradeSBR === 3 ? '#EF4444' : data.gradeSBR === 2 ? '#F59E0B' : '#22C55E';
@@ -96,28 +104,28 @@ function PatientSummaryCard({
 
   type RiskFlag = { icon: string; label: string; color: string };
   const riskFlags: RiskFlag[] = [];
-  if (data.familyHistory) riskFlags.push({ icon: 'people-outline', label: 'ATCD familiaux', color: '#F59E0B' });
-  if (data.personalHistory) riskFlags.push({ icon: 'person-outline', label: 'ATCD personnels', color: '#F97316' });
-  if (data.brcaStatus === 'positive') riskFlags.push({ icon: 'git-branch', label: 'BRCA1/2 muté', color: '#8B5CF6' });
-  else if (data.brcaStatus === 'unknown') riskFlags.push({ icon: 'help-circle', label: 'BRCA non testé', color: '#6B7280' });
+  if (data.familyHistory) riskFlags.push({ icon: 'people-outline', label: t('result.familyHistoryFlag'), color: '#F59E0B' });
+  if (data.personalHistory) riskFlags.push({ icon: 'person-outline', label: t('result.personalHistoryFlag'), color: '#F97316' });
+  if (data.brcaStatus === 'positive') riskFlags.push({ icon: 'git-branch', label: t('result.brcaMutated'), color: '#8B5CF6' });
+  else if (data.brcaStatus === 'unknown') riskFlags.push({ icon: 'help-circle', label: t('result.brcaUnknownFlag'), color: '#6B7280' });
 
   return (
     <View style={[sc.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
       <View style={[sc.header, { borderBottomColor: colors.border }]}>
         <Ionicons name="clipboard-outline" size={13} color={colors.primary} style={{ marginRight: 7 }} />
         <Text style={[sc.headerLabel, { color: colors.primary, fontFamily: 'Inter-SemiBold' }]}>
-          RÉSUMÉ CLINIQUE
+          {t('result.clinicalSummary')}
         </Text>
       </View>
 
       <View style={sc.body}>
         <Text style={[sc.patientLine, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>
-          Patiente de {data.patientAge} ans  ·  {MENO_LABELS[data.menoStatus]}
+          {t('result.patientAgePrefix')} {data.patientAge} {t('result.patientAgeSuffix')}  ·  {menoLabels[data.menoStatus]}
         </Text>
 
         {data.histotype && (
           <Text style={[sc.histotype, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-            {HISTOTYPE_LABELS[data.histotype]}
+            {histotypeLabels[data.histotype]}
           </Text>
         )}
 
@@ -138,9 +146,9 @@ function PatientSummaryCard({
 
         {tnmParts.length > 0 && (
           <View style={[sc.tnmRow, { borderTopColor: colors.border }]}>
-            {tnmParts.map((t, i) => (
+            {tnmParts.map((tn, i) => (
               <View key={i} style={[sc.tnmPill, { backgroundColor: colors.muted, marginRight: 6 }]}>
-                <Text style={[sc.tnmText, { color: colors.text, fontFamily: 'Inter-Bold' }]}>{t}</Text>
+                <Text style={[sc.tnmText, { color: colors.text, fontFamily: 'Inter-Bold' }]}>{tn}</Text>
               </View>
             ))}
             {stage && (
@@ -198,22 +206,11 @@ const CATEGORY_ICON: Record<string, string> = {
   fertility: 'sun',
 };
 
-const URGENCY_COLORS: Record<string, string> = {
-  urgent: '#EF4444',
-  semi_urgent: '#F59E0B',
-  routine: '#22C55E',
-};
-
-const URGENCY_LABELS: Record<string, string> = {
-  urgent: 'Urgent',
-  semi_urgent: 'Semi-urgent',
-  routine: 'Routinier',
-};
-
 export default function ResultScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const router = useRouter();
+  const { t, language } = useLanguage();
   const { caseId } = useLocalSearchParams<{ caseId: string }>();
   const { savedCases, updateCaseNotes } = usePatient();
   const [currentCase, setCurrentCase] = useState<SavedCase | null>(null);
@@ -221,6 +218,12 @@ export default function ResultScreen() {
   const [followupView, setFollowupView] = useState<'doctor' | 'patient'>('doctor');
   const [exporting, setExporting] = useState(false);
   const [sharing, setSharing] = useState(false);
+
+  const urgencyLabel = (level: string): string => {
+    if (level === 'urgent') return t('result.urgentLabel');
+    if (level === 'semi_urgent') return t('result.semiUrgentLabel');
+    return t('result.routineLabel');
+  };
 
   useEffect(() => {
     if (caseId === 'latest') {
@@ -235,6 +238,25 @@ export default function ResultScreen() {
   }, [currentCase?.id]);
 
   const result = currentCase?.result;
+  const displayResult = currentCase ? computeClinicalResult(currentCase.data, t) : null;
+
+  const subtypeLabels: Record<string, string> = {
+    luminal_a: t('clinical.subtype.luminalA'),
+    luminal_b_her2_neg: t('clinical.subtype.luminalBNeg'),
+    luminal_b_her2_pos: t('clinical.subtype.luminalBPos'),
+    her2_enriched: t('clinical.subtype.her2Enriched'),
+    triple_negative: t('clinical.subtype.tripleNeg'),
+  };
+
+  const treatTypeLabels: Record<string, string> = {
+    surgery: t('clinical.treatType.surgery'),
+    chemo: t('clinical.treatType.chemo'),
+    radio: t('clinical.treatType.radio'),
+    hormone: t('clinical.treatType.hormone'),
+    targeted: t('clinical.treatType.targeted'),
+    immuno: t('clinical.treatType.immuno'),
+    supportive: t('clinical.treatType.supportive'),
+  };
 
   useEffect(() => {
     if (result) {
@@ -249,7 +271,7 @@ export default function ResultScreen() {
     return (
       <View style={[styles.root, { backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center' }]}>
         <Text style={[styles.loading, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-          Chargement...
+          {t('result.loading')}
         </Text>
       </View>
     );
@@ -259,16 +281,17 @@ export default function ResultScreen() {
     ? MOLECULAR_SUBTYPE_COLORS[result.molecularSubtype]
     : colors.primary;
   const subLabel = result.molecularSubtype
-    ? MOLECULAR_SUBTYPE_LABELS[result.molecularSubtype]
+    ? subtypeLabels[result.molecularSubtype]
     : null;
 
-  const formatDate = (iso: string) => new Date(iso).toLocaleDateString('fr-MA', { day: '2-digit', month: 'long', year: 'numeric' });
+  const formatDate = (iso: string) =>
+    new Date(iso).toLocaleDateString(language === 'en' ? 'en-GB' : 'fr-MA', { day: '2-digit', month: 'long', year: 'numeric' });
 
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
       <Stack.Screen
         options={{
-          title: 'Résultats',
+          title: t('result.screenTitle'),
           headerStyle: { backgroundColor: colors.background },
           headerTintColor: colors.primary,
           headerTitleStyle: { fontFamily: 'Inter-SemiBold', color: colors.text },
@@ -293,7 +316,7 @@ export default function ResultScreen() {
             <View style={[styles.urgencyBadge, { backgroundColor: URGENCY_COLORS[result.urgencyLevel] + '18' }]}>
               <View style={[styles.urgencyDot, { backgroundColor: URGENCY_COLORS[result.urgencyLevel] }]} />
               <Text style={[styles.urgencyText, { color: URGENCY_COLORS[result.urgencyLevel], fontFamily: 'Inter-SemiBold' }]}>
-                {URGENCY_LABELS[result.urgencyLevel]}
+                {urgencyLabel(result.urgencyLevel)}
               </Text>
             </View>
           </View>
@@ -305,9 +328,9 @@ export default function ResultScreen() {
                 <Text style={[styles.subtypeLabel, { color: subColor, fontFamily: 'Inter-Bold' }]}>
                   {subLabel}
                 </Text>
-                {result.stage && (
+                {displayResult?.stage && (
                   <Text style={[styles.stageText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-                    {result.stage}
+                    {displayResult.stage}
                   </Text>
                 )}
               </View>
@@ -322,10 +345,10 @@ export default function ResultScreen() {
                 </View>
                 <View>
                   <Text style={[styles.brcaBannerTitle, { color: '#8B5CF6', fontFamily: 'Inter-Bold' }]}>
-                    BRCA1/2 Muté — Risque Héréditaire
+                    {t('result.brcaBannerTitle')}
                   </Text>
                   <Text style={[styles.brcaBannerSub, { color: '#8B5CF6CC', fontFamily: 'Inter-Regular' }]}>
-                    Chirurgie contralat. · Surveillance ovaires · Olaparib
+                    {t('result.brcaBannerSub')}
                   </Text>
                 </View>
               </View>
@@ -340,27 +363,27 @@ export default function ResultScreen() {
                 </View>
                 <View>
                   <Text style={[styles.youngRiskTitle, { color: '#EF4444', fontFamily: 'Inter-Bold' }]}>
-                    Haut Risque — Patiente Jeune (&lt; 40 ans)
+                    {t('result.youngRiskTitle')}
                   </Text>
                   <Text style={[styles.youngRiskSub, { color: '#EF4444CC', fontFamily: 'Inter-Regular' }]}>
-                    BRCA · Fertilité · OFS · IRM annuelle
+                    {t('result.youngRiskSub')}
                   </Text>
                 </View>
               </View>
             </View>
           )}
 
-          {result.imagingManagement && (
+          {displayResult?.imagingManagement && (
             <View style={[styles.managementBox, { backgroundColor: colors.primary + '10', borderRadius: 10, padding: 12 }]}>
               <Text style={[styles.managementTitle, { color: colors.primary, fontFamily: 'Inter-SemiBold' }]}>
-                Conduite à tenir
+                {t('result.managementTitle')}
               </Text>
               <Text style={[styles.managementText, { color: colors.text, fontFamily: 'Inter-Regular' }]}>
-                {result.imagingManagement}
+                {displayResult.imagingManagement}
               </Text>
-              {result.followUpRecommendation && (
+              {displayResult.followUpRecommendation && (
                 <Text style={[styles.followupText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-                  {result.followUpRecommendation}
+                  {displayResult.followUpRecommendation}
                 </Text>
               )}
             </View>
@@ -370,13 +393,13 @@ export default function ResultScreen() {
             <View style={[styles.rcpBanner, { backgroundColor: colors.accent + '12', borderColor: colors.accent + '30' }]}>
               <Ionicons name="people-outline" size={16} color={colors.accent} style={styles.rcpBannerIcon} />
               <Text style={[styles.rcpText, { color: colors.accent, fontFamily: 'Inter-SemiBold' }]}>
-                Présentation en RCP obligatoire
+                {t('result.rcpRequired')}
               </Text>
             </View>
           )}
         </View>
 
-        <PatientSummaryCard data={currentCase.data} stage={result.stage} colors={colors} />
+        <PatientSummaryCard data={currentCase.data} stage={displayResult?.stage} colors={colors} />
 
         {currentCase.data.patientAge >= 65 && (
           <TouchableOpacity
@@ -390,10 +413,10 @@ export default function ResultScreen() {
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={[styles.geriatricAlertTitle, { color: '#0D9488', fontFamily: 'Inter-Bold' }]}>
-                  Patiente ≥ 65 ans — Score G8 Recommandé
+                  {t('result.geriatricAlertTitle')}
                 </Text>
                 <Text style={[styles.geriatricAlertSub, { color: '#0D9488BB', fontFamily: 'Inter-Regular' }]}>
-                  SIOG/ESMO Grade A · G8 ≤ 14/17 → EGS complète → Adaptation du traitement · Appuyer pour calculer
+                  {t('result.geriatricAlertSub')}
                 </Text>
               </View>
             </View>
@@ -403,21 +426,21 @@ export default function ResultScreen() {
           </TouchableOpacity>
         )}
 
-        {result.additionalExams.length > 0 && (
+        {(displayResult?.additionalExams ?? []).length > 0 && (
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
               <Ionicons name="search-outline" size={16} color={colors.warning} style={styles.sectionHeaderIcon} />
               <Text style={[styles.sectionTitle, { color: colors.text, fontFamily: 'Inter-Bold' }]}>
-                Examens complémentaires
+                {t('result.additionalExams')}
               </Text>
               <View style={[styles.countPill, { backgroundColor: colors.warning + '18' }]}>
                 <Text style={[styles.countPillText, { color: colors.warning, fontFamily: 'Inter-SemiBold' }]}>
-                  {result.additionalExams.length}
+                  {(displayResult?.additionalExams ?? []).length}
                 </Text>
               </View>
             </View>
 
-            {result.additionalExams.map((exam, i) => (
+            {(displayResult?.additionalExams ?? []).map((exam, i) => (
               <View
                 key={i}
                 style={[styles.examCard, { backgroundColor: colors.card, borderColor: colors.border }]}
@@ -432,7 +455,7 @@ export default function ResultScreen() {
                     </Text>
                     <View style={[styles.urgencyMini, { backgroundColor: URGENCY_COLORS[exam.urgency] + '18' }]}>
                       <Text style={[styles.urgencyMiniText, { color: URGENCY_COLORS[exam.urgency], fontFamily: 'Inter-Medium' }]}>
-                        {URGENCY_LABELS[exam.urgency]}
+                        {urgencyLabel(exam.urgency)}
                       </Text>
                     </View>
                   </View>
@@ -445,24 +468,24 @@ export default function ResultScreen() {
           </View>
         )}
 
-        {result.treatmentPlan.length > 0 && (
+        {(displayResult?.treatmentPlan ?? []).length > 0 && (
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
               <Ionicons name="git-commit-outline" size={16} color={colors.primary} style={styles.sectionHeaderIcon} />
               <Text style={[styles.sectionTitle, { color: colors.text, fontFamily: 'Inter-Bold' }]}>
-                Séquence thérapeutique
+                {t('result.treatmentSequence')}
               </Text>
               <View style={[styles.countPill, { backgroundColor: colors.primary + '18' }]}>
                 <Text style={[styles.countPillText, { color: colors.primary, fontFamily: 'Inter-SemiBold' }]}>
-                  {result.treatmentPlan.length} étapes
+                  {(displayResult?.treatmentPlan ?? []).length} {t('result.stepsLabel')}
                 </Text>
               </View>
             </View>
 
-            {result.treatmentPlan.map((item, i) => {
+            {(displayResult?.treatmentPlan ?? []).map((item, i) => {
               const typeColor = TREATMENT_TYPE_COLORS[item.type];
               const isFirst = i === 0;
-              const isLast = i === result.treatmentPlan.length - 1;
+              const isLast = i === (displayResult?.treatmentPlan ?? []).length - 1;
               return (
                 <View key={i} style={[styles.treatStep, isLast ? {} : { marginBottom: 0 }]}>
                   <View style={styles.stepLeft}>
@@ -494,14 +517,14 @@ export default function ResultScreen() {
                       <View style={[styles.priorityBanner, { backgroundColor: typeColor + '12', borderBottomColor: typeColor + '25' }]}>
                         <View style={[styles.priorityDot, { backgroundColor: typeColor }]} />
                         <Text style={[styles.priorityText, { color: typeColor, fontFamily: 'Inter-SemiBold' }]}>
-                          PRIORITÉ — Initier en premier
+                          {t('result.priorityLabel')}
                         </Text>
                       </View>
                     )}
                     {!isFirst && (
                       <View style={[styles.sequenceBanner, { backgroundColor: colors.muted, borderBottomColor: colors.border }]}>
                         <Text style={[styles.sequenceText, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>
-                          Étape {i + 1} — Après étape {i}
+                          {t('result.stepPrefix')} {i + 1} — {t('result.afterStepPrefix')} {i}
                         </Text>
                       </View>
                     )}
@@ -511,7 +534,7 @@ export default function ResultScreen() {
                       </View>
                       <View>
                         <Text style={[styles.treatType, { color: typeColor, fontFamily: 'Inter-Medium' }]}>
-                          {TREATMENT_TYPE_LABELS[item.type]}
+                          {treatTypeLabels[item.type]}
                         </Text>
                         <Text style={[styles.treatTitle, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>
                           {item.title}
@@ -540,7 +563,7 @@ export default function ResultScreen() {
             <View style={styles.sectionHeader}>
               <Ionicons name="calendar-outline" size={16} color="#3B82F6" style={styles.sectionHeaderIcon} />
               <Text style={[styles.sectionTitle, { color: colors.text, fontFamily: 'Inter-Bold' }]}>
-                Suivi & Surveillance
+                {t('result.followupTitle')}
               </Text>
             </View>
 
@@ -552,7 +575,7 @@ export default function ResultScreen() {
               >
                 <Ionicons name="person-circle-outline" size={13} color={followupView === 'doctor' ? colors.primary : colors.mutedForeground} style={{ marginRight: 5 }} />
                 <Text style={[styles.toggleBtnText, { color: followupView === 'doctor' ? colors.primary : colors.mutedForeground, fontFamily: followupView === 'doctor' ? 'Inter-SemiBold' : 'Inter-Regular' }]}>
-                  Médecin
+                  {t('result.doctorView')}
                 </Text>
               </TouchableOpacity>
               <TouchableOpacity
@@ -562,7 +585,7 @@ export default function ResultScreen() {
               >
                 <Ionicons name="heart-outline" size={13} color={followupView === 'patient' ? '#EC4899' : colors.mutedForeground} style={{ marginRight: 5 }} />
                 <Text style={[styles.toggleBtnText, { color: followupView === 'patient' ? '#EC4899' : colors.mutedForeground, fontFamily: followupView === 'patient' ? 'Inter-SemiBold' : 'Inter-Regular' }]}>
-                  Patient
+                  {t('result.patientView')}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -604,7 +627,7 @@ export default function ResultScreen() {
             <View style={styles.notesHeader}>
               <Ionicons name="information-circle-outline" size={14} color={colors.info} style={styles.notesHeaderIcon} />
               <Text style={[styles.notesTitle, { color: colors.info, fontFamily: 'Inter-SemiBold' }]}>
-                Notes cliniques
+                {t('result.clinicalNotes')}
               </Text>
             </View>
             {result.notes.map((n, i) => (
@@ -636,10 +659,10 @@ export default function ResultScreen() {
             <Ionicons name="refresh-outline" size={18} color="#FFFFFF" style={styles.neoadjBtnIcon} />
             <View style={{ flex: 1 }}>
               <Text style={[styles.neoadjBtnTitle, { fontFamily: 'Inter-SemiBold' }]}>
-                Évaluation post-néoadjuvante
+                {t('result.neoadjTitle')}
               </Text>
               <Text style={[styles.neoadjBtnSub, { fontFamily: 'Inter-Regular' }]}>
-                Saisir la réponse pathologique → adapter le plan adjuvant
+                {t('result.neoadjSub')}
               </Text>
             </View>
             <Ionicons name="chevron-forward" size={18} color="rgba(255,255,255,0.75)" style={styles.neoadjChevron} />
@@ -664,7 +687,7 @@ export default function ResultScreen() {
             >
               <Ionicons name="download-outline" size={17} color={colors.primary} style={{ marginRight: 9 }} />
               <Text style={[styles.exportBtnText, { color: colors.primary, fontFamily: 'Inter-SemiBold' }]}>
-                {exporting ? 'Génération…' : 'Exporter le rapport PDF'}
+                {exporting ? t('result.exporting') : t('result.exportPDF')}
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
@@ -683,7 +706,7 @@ export default function ResultScreen() {
             >
               <Ionicons name="airplane-outline" size={17} color="#1A7B6E" style={{ marginRight: 9 }} />
               <Text style={[styles.exportBtnText, { color: '#1A7B6E', fontFamily: 'Inter-SemiBold' }]}>
-                {exporting ? 'Génération…' : 'Exporter RCP (QR Code)'}
+                {exporting ? t('result.exporting') : t('result.exportRCP')}
               </Text>
             </TouchableOpacity>
           </>
@@ -706,18 +729,17 @@ export default function ResultScreen() {
           >
             <Ionicons name="share-social-outline" size={17} color={colors.primary} style={{ marginRight: 9 }} />
             <Text style={[styles.exportBtnText, { color: colors.primary, fontFamily: 'Inter-SemiBold' }]}>
-              {sharing ? 'Partage en cours…' : 'Partager le rapport'}
+              {sharing ? t('result.sharing') : t('result.shareReport')}
             </Text>
           </TouchableOpacity>
         )}
 
-        {/* Clinical notes editor */}
         {currentCase && (
           <View style={[styles.notesEditor, { backgroundColor: colors.card, borderColor: colors.border, borderWidth: 1 }]}>
             <View style={styles.notesEditorHeader}>
               <Ionicons name="create-outline" size={14} color={colors.primary} style={{ marginRight: 6 }} />
               <Text style={[styles.notesEditorTitle, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>
-                Notes cliniques
+                {t('result.clinicalNotes')}
               </Text>
             </View>
             <TextInput
@@ -732,7 +754,7 @@ export default function ResultScreen() {
               ]}
               multiline
               numberOfLines={3}
-              placeholder="Ajouter des observations cliniques, réflexions thérapeutiques, remarques RCP..."
+              placeholder={t('result.notesPlaceholder')}
               placeholderTextColor={colors.mutedForeground}
               value={noteDraft}
               onChangeText={setNoteDraft}
@@ -748,7 +770,7 @@ export default function ResultScreen() {
             >
               <Ionicons name="checkmark-outline" size={14} color="#FFFFFF" style={{ marginRight: 6 }} />
               <Text style={[styles.notesSaveText, { fontFamily: 'Inter-SemiBold' }]}>
-                Enregistrer la note
+                {t('result.saveNote')}
               </Text>
             </TouchableOpacity>
           </View>
@@ -761,7 +783,7 @@ export default function ResultScreen() {
         >
           <Ionicons name="add-circle-outline" size={18} color="#FFFFFF" style={styles.newBtnIcon} />
           <Text style={[styles.newBtnText, { fontFamily: 'Inter-SemiBold' }]}>
-            Nouvelle évaluation
+            {t('result.newAssessment')}
           </Text>
         </TouchableOpacity>
       </ScrollView>

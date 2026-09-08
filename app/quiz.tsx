@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 
 const TEAL = '#1A7B6E';
 const AMBER = '#F59E0B';
@@ -211,6 +212,7 @@ const QUESTIONS: QuizQuestion[] = [
 
 export default function QuizScreen() {
   const colors = useColors();
+  const { t } = useLanguage();
   const insets = useSafeAreaInsets();
   const [current, setCurrent] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);

@@ -12,6 +12,7 @@ import {
   View,
 } from 'react-native';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 type BRCAStatus = 'positive' | 'negative' | 'unknown';
@@ -325,6 +326,7 @@ const ACCENT = '#E05A8C';
 
 export default function OlaparibCalculator() {
   const colors = useColors();
+  const { t } = useLanguage();
 
   const [brca, setBrca] = useState<BRCAStatus | null>(null);
   const [her2, setHer2] = useState<HER2Status | null>(null);
@@ -381,7 +383,7 @@ export default function OlaparibCalculator() {
     >
       <Stack.Screen
         options={{
-          title: 'Olaparib Adjuvant — OlympiA',
+          title: t('nav.olaparib'),
           headerBackTitle: 'Outils',
           headerStyle: { backgroundColor: colors.card },
           headerTitleStyle: { fontFamily: 'Inter-SemiBold', color: colors.text, fontSize: 15 },
@@ -401,7 +403,7 @@ export default function OlaparibCalculator() {
           </View>
           <View style={{ flex: 1 }}>
             <Text style={[s.headerTitle, { color: colors.text, fontFamily: 'Inter-Bold' }]}>
-              Éligibilité Olaparib Adjuvant
+              {t('toolScreens.olapHeroTitle')}
             </Text>
             <Text style={[s.headerSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
               OlympiA trial — gBRCA1/2 · HER2- · SENORIF 2026
@@ -434,11 +436,11 @@ export default function OlaparibCalculator() {
 
         {/* BRCA status */}
         <Text style={[s.sectionLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>
-          PARAMÈTRES CLINIQUES
+          {t('toolScreens.olapParams')}
         </Text>
 
         <SelectorRow
-          label="Statut BRCA germinale (gBRCA1/2)"
+          label={t('toolScreens.olapGBRCA')}
           hint="Test en sang périphérique — mutation germinale pathogène confirmée"
           options={[
             { label: 'MUTÉ', value: 'positive' as BRCAStatus, sublabel: 'gBRCA1 ou gBRCA2' },
@@ -453,7 +455,7 @@ export default function OlaparibCalculator() {
 
         {brca === 'positive' && (
           <SelectorRow
-            label="Statut HER2"
+            label={t('toolScreens.olapHER2')}
             options={[
               { label: 'HER2 négatif', value: 'negative' as HER2Status, sublabel: 'IHC 0-1 ou FISH-' },
               { label: 'HER2 positif', value: 'positive' as HER2Status, sublabel: 'IHC 3+ ou FISH+' },
@@ -467,7 +469,7 @@ export default function OlaparibCalculator() {
 
         {showSubtype && (
           <SelectorRow
-            label="Sous-type moléculaire"
+            label={t('toolScreens.olapSubtype')}
             options={[
               { label: 'Triple Négatif', value: 'triple_negative' as TumorSubtype, sublabel: 'RE-/RP-/HER2-' },
               { label: 'Luminal RH+', value: 'luminal_rh_pos' as TumorSubtype, sublabel: 'RE+ ou RP+, HER2-' },
@@ -481,7 +483,7 @@ export default function OlaparibCalculator() {
 
         {showSetting && (
           <SelectorRow
-            label="Contexte de chimiothérapie"
+            label={t('toolScreens.olapChemoCtx')}
             options={[
               { label: 'Néoadjuvante', value: 'neoadjuvant' as ChemoSetting, sublabel: 'Avant chirurgie' },
               { label: 'Adjuvante', value: 'adjuvant' as ChemoSetting, sublabel: 'Après chirurgie' },
@@ -496,7 +498,7 @@ export default function OlaparibCalculator() {
 
         {showPCR && (
           <SelectorRow
-            label="Réponse histologique complète (pCR)"
+            label={t('toolScreens.olapPCR')}
             hint="ypT0ypN0 ou ypT0/is ypN0 selon définition de l'essai"
             options={[
               { label: 'pCR obtenu', value: 'yes' as PCRStatus, sublabel: 'ypT0/is ypN0' },
@@ -512,7 +514,7 @@ export default function OlaparibCalculator() {
         {showCpseEG && (
           <View style={[s.inputCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
             <Text style={[s.inputLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>
-              Score CPS-EG (Clinical Pathological Stage + ER + Grade)
+              {t('toolScreens.olapCPSEG')}
             </Text>
             <View style={s.inputRow}>
               <TextInput

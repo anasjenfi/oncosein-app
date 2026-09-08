@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 
 const ACCENT = '#0D9488';
 const ACCENT_LIGHT = '#0D948812';
@@ -291,13 +292,14 @@ function ChemoContent({ colors }: { colors: ReturnType<typeof useColors> }) {
 
 export default function GeriatricBreastCancer() {
   const colors = useColors();
+  const { t } = useLanguage();
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const [tab, setTab] = useState<Tab>('eval');
   const bottomPad = Platform.OS === 'web' ? 100 : insets.bottom + 20;
 
   const tabs: { id: Tab; label: string }[] = [
-    { id: 'eval', label: 'Évaluation' },
+    { id: 'eval', label: t('toolScreens.evaluation') },
     { id: 'hormo', label: 'Chirurgie/Hormo.' },
     { id: 'chemo', label: 'Chimio/Ciblé' },
   ];
@@ -306,7 +308,7 @@ export default function GeriatricBreastCancer() {
     <View style={[s.root, { backgroundColor: colors.background }]}>
       <Stack.Screen
         options={{
-          title: 'Oncogériatrie — Cancer du Sein',
+          title: t('nav.geriatric'),
           headerStyle: { backgroundColor: colors.background },
           headerTintColor: ACCENT,
           headerTitleStyle: { fontFamily: 'Inter-SemiBold', color: colors.text, fontSize: 14 },
@@ -396,7 +398,7 @@ export default function GeriatricBreastCancer() {
           activeOpacity={0.8}
         >
           <Ionicons name="arrow-back-outline" size={15} color={ACCENT} style={{ marginRight: 8 }} />
-          <Text style={[s.backBtnText, { color: ACCENT, fontFamily: 'Inter-SemiBold' }]}>Retour aux outils</Text>
+          <Text style={[s.backBtnText, { color: ACCENT, fontFamily: 'Inter-SemiBold' }]}>{t('toolScreens.tdm1BackBtn')}</Text>
         </TouchableOpacity>
       </ScrollView>
     </View>

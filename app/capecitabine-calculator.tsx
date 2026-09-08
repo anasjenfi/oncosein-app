@@ -12,6 +12,7 @@ import {
   View,
 } from 'react-native';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 type HER2Status = 'negative' | 'positive';
@@ -292,6 +293,7 @@ const ACCENT = '#0EA8A0';
 
 export default function CapecitabineCalculator() {
   const colors = useColors();
+  const { t } = useLanguage();
 
   const [her2, setHer2] = useState<HER2Status | null>(null);
   const [subtype, setSubtype] = useState<TumorSubtype | null>(null);
@@ -329,7 +331,7 @@ export default function CapecitabineCalculator() {
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: colors.background }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Stack.Screen
         options={{
-          title: 'Capécitabine Post-Néoadj.',
+          title: t('nav.capecitabine'),
           headerBackTitle: 'Outils',
           headerStyle: { backgroundColor: colors.card },
           headerTitleStyle: { fontFamily: 'Inter-SemiBold', color: colors.text, fontSize: 15 },
@@ -370,9 +372,9 @@ export default function CapecitabineCalculator() {
         </View>
 
         {/* Inputs */}
-        <Text style={[s.sectionLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>PARAMÈTRES CLINIQUES</Text>
+        <Text style={[s.sectionLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>{t('toolScreens.olapParams')}</Text>
 
-        <SelectorRow label="Statut HER2"
+        <SelectorRow label={t('toolScreens.capeHER2')}
           options={[
             { label: 'HER2 négatif', value: 'negative' as HER2Status, sublabel: 'IHC 0-1 ou FISH-' },
             { label: 'HER2 positif', value: 'positive' as HER2Status, sublabel: 'IHC 3+ ou FISH+' },
@@ -380,7 +382,7 @@ export default function CapecitabineCalculator() {
           value={her2} onChange={handleHer2Change} colors={colors} accentColor={ACCENT} />
 
         {showSubtype && (
-          <SelectorRow label="Sous-type moléculaire"
+          <SelectorRow label={t('toolScreens.capeSubtype')}
             options={[
               { label: 'Triple Négatif', value: 'triple_negative' as TumorSubtype, sublabel: 'RE-/RP-/HER2-' },
               { label: 'Luminal RH+', value: 'luminal_rh_pos' as TumorSubtype, sublabel: 'RE+ ou RP+, HER2-' },
@@ -389,7 +391,7 @@ export default function CapecitabineCalculator() {
         )}
 
         {showChemo && (
-          <SelectorRow label="Protocole néoadjuvant reçu"
+          <SelectorRow label={t('toolScreens.capeNeoProto')}
             options={[
               { label: 'Anthracycline + Taxane', value: 'anthracycline_taxane' as PriorChemo, sublabel: 'AC-T, FEC-T, ddAC-T, TCH' },
               { label: 'Taxane seul', value: 'taxane_only' as PriorChemo, sublabel: 'TC × 4-6, Taxol ×12' },
@@ -400,7 +402,7 @@ export default function CapecitabineCalculator() {
         )}
 
         {showPCR && (
-          <SelectorRow label="Réponse histologique complète (pCR)"
+          <SelectorRow label={t('toolScreens.capePCR')}
             hint="ypT0/is ypN0 — évaluée sur la pièce opératoire"
             options={[
               { label: 'pCR obtenu', value: 'yes' as PCRStatus, sublabel: 'ypT0/is ypN0' },
@@ -410,7 +412,7 @@ export default function CapecitabineCalculator() {
         )}
 
         {showBRCA && (
-          <SelectorRow label="Statut BRCA germinale (gBRCA1/2)"
+          <SelectorRow label={t('toolScreens.olapGBRCA')}
             hint="Permet de hiérarchiser Olaparib vs Capécitabine si TN non-pCR"
             options={[
               { label: 'MUTÉ', value: 'positive' as BRCAStatus, sublabel: 'gBRCA1/2+' },
@@ -423,7 +425,7 @@ export default function CapecitabineCalculator() {
         {/* Dose calculation section */}
         <TouchableOpacity onPress={() => setShowBSA(!showBSA)} style={[s.bsaToggle, { backgroundColor: colors.card, borderColor: colors.border }]} activeOpacity={0.75}>
           <Ionicons name="options-outline" size={15} color={ACCENT} style={{ marginRight: 8 }} />
-          <Text style={[s.bsaToggleText, { color: colors.text, fontFamily: 'Inter-Medium' }]}>Calcul de dose (BSA Mosteller + CrCl)</Text>
+          <Text style={[s.bsaToggleText, { color: colors.text, fontFamily: 'Inter-Medium' }]}>{t('toolScreens.capeDoseCalc')}</Text>
           <Ionicons name={showBSA ? 'chevron-up' : 'chevron-down'} size={15} color={colors.mutedForeground} style={{ marginLeft: 'auto' }} />
         </TouchableOpacity>
 

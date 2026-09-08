@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 
 const ACCENT = '#2563EB';
 
@@ -147,6 +148,7 @@ const SECTIONS: Section[] = [
 
 export default function MaleBreastCancer() {
   const colors = useColors();
+  const { t } = useLanguage();
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const [expandedSections, setExpandedSections] = useState<Set<string>>(
@@ -169,7 +171,7 @@ export default function MaleBreastCancer() {
     <View style={[s.root, { backgroundColor: colors.background }]}>
       <Stack.Screen
         options={{
-          title: 'Cancer du Sein Masculin',
+          title: t('nav.maleCancer'),
           headerStyle: { backgroundColor: colors.background },
           headerTintColor: ACCENT,
           headerTitleStyle: { fontFamily: 'Inter-SemiBold', color: colors.text },

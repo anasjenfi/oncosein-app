@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 
 type Option<T extends string> = { value: T; label: string };
 
@@ -420,6 +421,7 @@ function computeResult(
 
 export default function Her2MetastaticCalculator() {
   const colors = useColors();
+  const { t } = useLanguage();
   const insets = useSafeAreaInsets();
   const router = useRouter();
 
@@ -449,7 +451,7 @@ export default function Her2MetastaticCalculator() {
     <View style={[s.root, { backgroundColor: colors.background }]}>
       <Stack.Screen
         options={{
-          title: 'HER2+ Métastatique',
+          title: t('nav.her2Metastatic'),
           headerStyle: { backgroundColor: colors.background },
           headerTintColor: ACCENT,
           headerTitleStyle: { fontFamily: 'Inter-SemiBold', color: colors.text },
@@ -467,10 +469,10 @@ export default function Her2MetastaticCalculator() {
           </View>
           <View style={{ flex: 1 }}>
             <Text style={[s.heroTitle, { color: ACCENT, fontFamily: 'Inter-Bold' }]}>
-              HER2+ / HER2-Low Métastatique
+              {t('toolScreens.her2HeroTitle')}
             </Text>
             <Text style={[s.heroSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              Séquence thérapeutique · CLEOPATRA · DESTINY-Breast03/04 · HER2CLIMB
+              {t('toolScreens.her2HeroSub')}
             </Text>
           </View>
         </View>
@@ -491,11 +493,11 @@ export default function Her2MetastaticCalculator() {
 
         <View style={[s.formCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <Text style={[s.formTitle, { color: colors.text, fontFamily: 'Inter-Bold' }]}>
-            Profil HER2
+            {t('toolScreens.her2ProfileLabel')}
           </Text>
 
           <RadioGroup
-            label="Statut HER2 (biopsie la plus récente)"
+            label={t('toolScreens.her2StatusLabel')}
             sublabel="Réévaluer sur biopsie métastatique si possible — discordance tissu primitif / métastase possible"
             options={[
               { value: 'her2pos' as Her2Cat, label: 'HER2+ (IHC 3+ ou FISH+)' },
@@ -510,7 +512,7 @@ export default function Her2MetastaticCalculator() {
 
           {showRh && (
             <RadioGroup
-              label="Récepteurs hormonaux"
+              label={t('toolScreens.her2RhLabel')}
               options={[
                 { value: 'positive' as RhStatus, label: 'RH+ (RE+ et/ou RP+)' },
                 { value: 'negative' as RhStatus, label: 'RH−' },
@@ -524,7 +526,7 @@ export default function Her2MetastaticCalculator() {
 
           {showLine && (
             <RadioGroup
-              label="Ligne de traitement"
+              label={t('toolScreens.her2LineLabel')}
               options={[
                 { value: 'first' as Line, label: '1ère ligne métastatique' },
                 { value: 'second' as Line, label: '2ème ligne' },
@@ -539,11 +541,11 @@ export default function Her2MetastaticCalculator() {
 
           {showBrainMets && (
             <RadioGroup
-              label="Métastases cérébrales"
+              label={t('toolScreens.her2BrainMets')}
               sublabel="Actives = non traitées ou en progression après radiothérapie"
               options={[
-                { value: 'yes' as BrainMets, label: 'Oui — actives ou symptomatiques' },
-                { value: 'no_or_stable' as BrainMets, label: 'Non ou stables après RT' },
+                { value: 'yes' as BrainMets, label: t('toolScreens.her2BrainMetsYes') },
+                { value: 'no_or_stable' as BrainMets, label: t('toolScreens.her2BrainMetsNo') },
               ]}
               value={brainMets}
               onChange={setBrainMets}
@@ -554,7 +556,7 @@ export default function Her2MetastaticCalculator() {
 
           {showPriorPertu && (
             <RadioGroup
-              label="Pertuzumab + Trastuzumab reçu en 1ère ligne ?"
+              label={t('toolScreens.her2PriorPertuzumab')}
               options={[
                 { value: 'yes' as PriorPertu, label: 'Oui (CLEOPATRA-like)' },
                 { value: 'no' as PriorPertu, label: 'Non (ex : trastuzumab seul)' },
@@ -570,8 +572,8 @@ export default function Her2MetastaticCalculator() {
             <RadioGroup
               label="T-DXd (trastuzumab déruxtécan) déjà reçu ?"
               options={[
-                { value: 'no' as PriorTdxd, label: 'Non' },
-                { value: 'yes' as PriorTdxd, label: 'Oui' },
+                { value: 'no' as PriorTdxd, label: t('common.no') },
+                { value: 'yes' as PriorTdxd, label: t('common.yes') },
               ]}
               value={priorTdxd}
               onChange={setPriorTdxd}
@@ -584,8 +586,8 @@ export default function Her2MetastaticCalculator() {
             <RadioGroup
               label="T-DM1 (trastuzumab emtansine) déjà reçu ?"
               options={[
-                { value: 'no' as PriorTdm1, label: 'Non' },
-                { value: 'yes' as PriorTdm1, label: 'Oui' },
+                { value: 'no' as PriorTdm1, label: t('common.no') },
+                { value: 'yes' as PriorTdm1, label: t('common.yes') },
               ]}
               value={priorTdm1}
               onChange={setPriorTdm1}
@@ -598,8 +600,8 @@ export default function Her2MetastaticCalculator() {
             <RadioGroup
               label="Tucatinib déjà reçu ?"
               options={[
-                { value: 'no' as PriorTucatinib, label: 'Non' },
-                { value: 'yes' as PriorTucatinib, label: 'Oui' },
+                { value: 'no' as PriorTucatinib, label: t('common.no') },
+                { value: 'yes' as PriorTucatinib, label: t('common.yes') },
               ]}
               value={priorTucatinib}
               onChange={setPriorTucatinib}
@@ -769,7 +771,7 @@ export default function Her2MetastaticCalculator() {
         >
           <Ionicons name="arrow-back-outline" size={16} color={ACCENT} style={{ marginRight: 8 }} />
           <Text style={[s.backBtnText, { color: ACCENT, fontFamily: 'Inter-SemiBold' }]}>
-            Retour aux outils
+            {t('toolScreens.tdm1BackBtn')}
           </Text>
         </TouchableOpacity>
       </ScrollView>

@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 
 type ToxCategory = 'hemato' | 'digestif' | 'cardio' | 'neuro' | 'cutane' | 'pulmo' | 'immuno' | 'hepato' | 'metabo';
 
@@ -27,18 +28,6 @@ type ToxEntry = {
   agents: string;
   grades: { g1: Grade; g2: Grade; g3: Grade; g4: Grade };
   doseReductions?: { drug: string; levels: string[] }[];
-};
-
-const CAT_LABELS: Record<ToxCategory, string> = {
-  hemato: 'Hématologie',
-  digestif: 'Digestif',
-  cardio: 'Cardiologie',
-  neuro: 'Neurologie',
-  cutane: 'Cutané',
-  pulmo: 'Pulmonaire',
-  immuno: 'Immunologie',
-  hepato: 'Hépatique',
-  metabo: 'Métabolique',
 };
 
 const CAT_COLORS: Record<ToxCategory, string> = {
@@ -337,21 +326,10 @@ const TOXICITIES: ToxEntry[] = [
   },
 ];
 
-const FILTERS: { key: ToxCategory | 'all'; label: string }[] = [
-  { key: 'all', label: 'Tout' },
-  { key: 'hemato', label: 'Hémato' },
-  { key: 'digestif', label: 'Digestif' },
-  { key: 'cardio', label: 'Cardio' },
-  { key: 'neuro', label: 'Neuro' },
-  { key: 'cutane', label: 'Cutané' },
-  { key: 'pulmo', label: 'Pulmonaire' },
-  { key: 'immuno', label: 'Immuno' },
-  { key: 'hepato', label: 'Hépatique' },
-  { key: 'metabo', label: 'Métabo' },
-];
 
 function GradeRow({ label, grade, idx }: { label: string; grade: Grade; idx: number }) {
   const colors = useColors();
+  const { t } = useLanguage();
   const c = GRADE_COLORS[idx];
   const bg = GRADE_BG[idx];
   return (
@@ -364,11 +342,11 @@ function GradeRow({ label, grade, idx }: { label: string; grade: Grade; idx: num
       </View>
       <View style={s.gradeParts}>
         <View style={s.gradePart}>
-          <Text style={[s.gradePartTitle, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold' }]}>Définition</Text>
+          <Text style={[s.gradePartTitle, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold' }]}>{t('toolScreens.definition')}</Text>
           <Text style={[s.gradePartTxt, { color: colors.text, fontFamily: 'Inter-Regular' }]}>{grade.desc}</Text>
         </View>
         <View style={[s.gradePart, { borderTopWidth: 1, borderTopColor: colors.border }]}>
-          <Text style={[s.gradePartTitle, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold' }]}>Prise en charge</Text>
+          <Text style={[s.gradePartTitle, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold' }]}>{t('toolScreens.management')}</Text>
           <Text style={[s.gradePartTxt, { color: colors.text, fontFamily: 'Inter-Regular' }]}>{grade.mgmt}</Text>
         </View>
       </View>
@@ -379,7 +357,19 @@ function GradeRow({ label, grade, idx }: { label: string; grade: Grade; idx: num
 function ToxCard({ entry }: { entry: ToxEntry }) {
   const [open, setOpen] = useState(false);
   const colors = useColors();
+  const { t } = useLanguage();
   const ac = CAT_COLORS[entry.category];
+  const CAT_LABELS: Record<ToxCategory, string> = {
+    hemato: t('toolScreens.catHemato'),
+    digestif: t('toolScreens.catDigestif'),
+    cardio: t('toolScreens.catCardio'),
+    neuro: t('toolScreens.catNeuro'),
+    cutane: t('toolScreens.catCutane'),
+    pulmo: t('toolScreens.catPulmo'),
+    immuno: t('toolScreens.catImmuno'),
+    hepato: t('toolScreens.catHepato'),
+    metabo: t('toolScreens.catMetabo'),
+  };
 
   return (
     <TouchableOpacity
@@ -415,7 +405,7 @@ function ToxCard({ entry }: { entry: ToxEntry }) {
               <View style={s.reductionHeader}>
                 <Ionicons name="git-commit-outline" size={13} color="#7C3AED" />
                 <Text style={[s.reductionTitle, { color: '#7C3AED', fontFamily: 'Inter-SemiBold' }]}>
-                  Réductions de dose
+                  {t('toolScreens.doseReductionsLabel')}
                 </Text>
               </View>
               {entry.doseReductions.map((dr, i) => (
@@ -439,39 +429,65 @@ function ToxCard({ entry }: { entry: ToxEntry }) {
 
 export default function CtcaeGradingScreen() {
   const colors = useColors();
+  const { t } = useLanguage();
   const insets = useSafeAreaInsets();
   const [query, setQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<ToxCategory | 'all'>('all');
 
+  const FILTERS: { key: ToxCategory | 'all'; label: string }[] = [
+    { key: 'all', label: t('toolScreens.filterAll') },
+    { key: 'hemato', label: t('toolScreens.catHematoShort') },
+    { key: 'digestif', label: t('toolScreens.catDigestifShort') },
+    { key: 'cardio', label: t('toolScreens.catCardioShort') },
+    { key: 'neuro', label: t('toolScreens.catNeuroShort') },
+    { key: 'cutane', label: t('toolScreens.catCutaneShort') },
+    { key: 'pulmo', label: t('toolScreens.catPulmoShort') },
+    { key: 'immuno', label: t('toolScreens.catImmunoShort') },
+    { key: 'hepato', label: t('toolScreens.catHepatoShort') },
+    { key: 'metabo', label: t('toolScreens.catMetaboShort') },
+  ];
+
+  const catLabels: Record<ToxCategory, string> = {
+    hemato: t('toolScreens.catHemato'),
+    digestif: t('toolScreens.catDigestif'),
+    cardio: t('toolScreens.catCardio'),
+    neuro: t('toolScreens.catNeuro'),
+    cutane: t('toolScreens.catCutane'),
+    pulmo: t('toolScreens.catPulmo'),
+    immuno: t('toolScreens.catImmuno'),
+    hepato: t('toolScreens.catHepato'),
+    metabo: t('toolScreens.catMetabo'),
+  };
+
   const filtered = useMemo(() => {
     const q = query.toLowerCase().trim();
-    return TOXICITIES.filter(t => {
-      if (activeFilter !== 'all' && t.category !== activeFilter) return false;
+    return TOXICITIES.filter(tox => {
+      if (activeFilter !== 'all' && tox.category !== activeFilter) return false;
       if (!q) return true;
       return (
-        t.name.toLowerCase().includes(q) ||
-        t.agents.toLowerCase().includes(q) ||
-        CAT_LABELS[t.category].toLowerCase().includes(q) ||
-        t.grades.g3.mgmt.toLowerCase().includes(q) ||
-        t.grades.g4.mgmt.toLowerCase().includes(q)
+        tox.name.toLowerCase().includes(q) ||
+        tox.agents.toLowerCase().includes(q) ||
+        catLabels[tox.category].toLowerCase().includes(q) ||
+        tox.grades.g3.mgmt.toLowerCase().includes(q) ||
+        tox.grades.g4.mgmt.toLowerCase().includes(q)
       );
     });
-  }, [query, activeFilter]);
+  }, [query, activeFilter, catLabels]);
 
   return (
     <View style={[s.root, { backgroundColor: colors.background }]}>
       <View style={[s.topBar, { paddingTop: insets.top + 8, backgroundColor: colors.background, borderBottomColor: colors.border }]}>
         <Text style={[s.title, { color: colors.text, fontFamily: 'Inter-Bold' }]}>
-          Toxicités NCI-CTCAE v6
+          {t('nav.ctcae')}
         </Text>
         <Text style={[s.subtitle, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-          {TOXICITIES.length} toxicités · Grades 1-4 · CTCAE v6.0 (MedDRA 28.0) · Juillet 2025
+          {TOXICITIES.length} {t('toolScreens.ctcaeSub')}
         </Text>
         <View style={[s.searchBox, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <Ionicons name="search-outline" size={16} color={colors.mutedForeground} style={{ marginRight: 8 }} />
           <TextInput
             style={[s.searchInput, { color: colors.text, fontFamily: 'Inter-Regular' }]}
-            placeholder="Chercher une toxicité, un agent…"
+            placeholder={t('toolScreens.searchToxPlaceholder')}
             placeholderTextColor={colors.mutedForeground}
             value={query}
             onChangeText={setQuery}
@@ -520,7 +536,7 @@ export default function CtcaeGradingScreen() {
           <View style={s.empty}>
             <Ionicons name="search-outline" size={32} color={colors.mutedForeground} />
             <Text style={[s.emptyTxt, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              Aucun résultat pour « {query} »
+              {t('toolScreens.noResultsFor')} « {query} »
             </Text>
           </View>
         ) : (

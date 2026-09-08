@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 
 const ACCENT = '#0D9488';
 const ACCENT_LIGHT = '#0D948812';
@@ -139,6 +140,7 @@ function interpretG8(score: number): {
 // ─── Main Component ───────────────────────────────────────────────────────────
 export default function G8Calculator() {
   const colors = useColors();
+  const { t } = useLanguage();
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const bottomPad = Platform.OS === 'web' ? 100 : insets.bottom + 20;
@@ -184,7 +186,7 @@ export default function G8Calculator() {
     <View style={[s.root, { backgroundColor: colors.background }]}>
       <Stack.Screen
         options={{
-          title: 'Score G8 — Dépistage Gériatrique',
+          title: t('nav.g8'),
           headerStyle: { backgroundColor: colors.background },
           headerTintColor: ACCENT,
           headerTitleStyle: { fontFamily: 'Inter-SemiBold', color: colors.text, fontSize: 14 },
@@ -203,7 +205,7 @@ export default function G8Calculator() {
           </View>
           <View style={{ flex: 1 }}>
             <Text style={[s.heroTitle, { color: ACCENT, fontFamily: 'Inter-Bold' }]}>
-              Outil de Dépistage G8
+              {t('toolScreens.g8HeroTitle')}
             </Text>
             <Text style={[s.heroSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
               Bellera CA, et al. — Eur J Cancer 2012 · SIOG/ESMO Grade A · Score max : 17 · Seuil : ≤ 14 → EGS
@@ -216,14 +218,14 @@ export default function G8Calculator() {
           <View style={[s.progressBar, { backgroundColor: ACCENT, width: `${(answered / totalItems) * 100}%` as any }]} />
         </View>
         <Text style={[s.progressLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-          {answered}/{totalItems} questions répondues
+          {answered}/{totalItems} {t('toolScreens.g8QuestionsAnswered')}
         </Text>
 
         {/* Score display */}
         <View style={[s.scoreBox, { backgroundColor: colors.card, borderColor: allAnswered ? scoreColor + '50' : colors.border }]}>
           <View style={{ flex: 1 }}>
             <Text style={[s.scoreLbl, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>
-              SCORE G8 ACTUEL
+              {t('toolScreens.g8CurrentScore')}
             </Text>
             <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
               <Text style={[s.scoreVal, { color: scoreColor, fontFamily: 'Inter-Bold' }]}>
@@ -235,7 +237,7 @@ export default function G8Calculator() {
             </View>
           </View>
           <View style={[s.thresholdBox, { backgroundColor: RED + '12', borderColor: RED + '30' }]}>
-            <Text style={[s.thresholdLbl, { color: RED, fontFamily: 'Inter-SemiBold' }]}>Seuil</Text>
+            <Text style={[s.thresholdLbl, { color: RED, fontFamily: 'Inter-SemiBold' }]}>{t('toolScreens.g8Threshold')}</Text>
             <Text style={[s.thresholdVal, { color: RED, fontFamily: 'Inter-Bold' }]}>≤ 14</Text>
           </View>
         </View>
@@ -318,7 +320,7 @@ export default function G8Calculator() {
                 <View style={[s.pointsRow, { backgroundColor: ACCENT_LIGHT, borderColor: ACCENT_BORDER }]}>
                   <Ionicons name="checkmark-circle-outline" size={11} color={ACCENT} style={{ marginRight: 5 }} />
                   <Text style={[s.pointsTxt, { color: ACCENT, fontFamily: 'Inter-Medium' }]}>
-                    Item {item.id} : {selected} point{selected !== 1 ? 's' : ''}
+                    Item {item.id} : {selected} {selected !== 1 ? t('toolScreens.gPoints') : t('toolScreens.gPoint')}
                   </Text>
                 </View>
               )}
@@ -341,7 +343,7 @@ export default function G8Calculator() {
             color: allAnswered ? '#FFF' : colors.mutedForeground,
             fontFamily: 'Inter-Bold',
           }]}>
-            {allAnswered ? 'Calculer le Score G8' : `Répondre aux ${totalItems - answered} question(s) restante(s)`}
+            {allAnswered ? t('toolScreens.g8CalculateBtn') : `${t('toolScreens.g8AnswerRemaining')} ${totalItems - answered} ${t('toolScreens.g8QuestionsLeft')}`}
           </Text>
         </TouchableOpacity>
 
@@ -361,7 +363,7 @@ export default function G8Calculator() {
                   {result.label}
                 </Text>
                 <Text style={[s.resultSeuil, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-                  Seuil de dépistage : ≤ 14/17
+                  {t('toolScreens.g8ScreeningThreshold')}
                 </Text>
               </View>
             </View>
@@ -371,7 +373,7 @@ export default function G8Calculator() {
             {/* Recommendation */}
             <View style={s.resultSection}>
               <Text style={[s.resultSectionTitle, { color: result.color, fontFamily: 'Inter-SemiBold' }]}>
-                Conduite à tenir
+                {t('toolScreens.g8Conduct')}
               </Text>
               <Text style={[s.resultText, { color: colors.text, fontFamily: 'Inter-Medium' }]}>
                 {result.recommendation}
@@ -383,7 +385,7 @@ export default function G8Calculator() {
             {/* SIOG classification */}
             <View style={s.resultSection}>
               <Text style={[s.resultSectionTitle, { color: result.color, fontFamily: 'Inter-SemiBold' }]}>
-                Classification SIOG indicative
+                {t('toolScreens.g8SiogClass')}
               </Text>
               <Text style={[s.resultText, { color: colors.text, fontFamily: 'Inter-Regular' }]}>
                 {result.siog}
@@ -395,7 +397,7 @@ export default function G8Calculator() {
                 <View style={[s.resultDivider, { backgroundColor: result.color + '30' }]} />
                 <View style={s.resultSection}>
                   <Text style={[s.resultSectionTitle, { color: result.color, fontFamily: 'Inter-SemiBold' }]}>
-                    Domaines EGS à évaluer
+                    {t('toolScreens.g8EgsDomains')}
                   </Text>
                   {[
                     'ADL / IADL (Katz, Lawton) — autonomie',
@@ -434,7 +436,7 @@ export default function G8Calculator() {
           >
             <Ionicons name="refresh-outline" size={14} color={colors.mutedForeground} style={{ marginRight: 8 }} />
             <Text style={[s.resetTxt, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>
-              Réinitialiser
+              {t('toolScreens.reset')} 
             </Text>
           </TouchableOpacity>
         )}
@@ -442,7 +444,7 @@ export default function G8Calculator() {
         <View style={[s.disclaimer, { backgroundColor: colors.muted }]}>
           <Ionicons name="information-circle-outline" size={11} color={colors.mutedForeground} style={{ marginRight: 7, marginTop: 1 }} />
           <Text style={[s.disclaimerTxt, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-            Outil de dépistage — ne remplace pas l'évaluation clinique complète. Un G8 {'>'} 14 n'exclut pas une fragilité. À interpréter dans le contexte clinique global.
+            {t('toolScreens.g8Disclaimer')}
           </Text>
         </View>
 
@@ -452,7 +454,7 @@ export default function G8Calculator() {
           activeOpacity={0.8}
         >
           <Ionicons name="arrow-back-outline" size={15} color={ACCENT} style={{ marginRight: 8 }} />
-          <Text style={[s.backBtnTxt, { color: ACCENT, fontFamily: 'Inter-SemiBold' }]}>Retour</Text>
+          <Text style={[s.backBtnTxt, { color: ACCENT, fontFamily: 'Inter-SemiBold' }]}>{t('toolScreens.back')}</Text>
         </TouchableOpacity>
       </ScrollView>
     </View>

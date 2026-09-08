@@ -18,7 +18,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
 import { usePatient } from '@/context/PatientContext';
 import {
-  ALL_SEARCHABLE_ITEMS,
+  getSearchableItems,
   groupByType,
   searchItems,
   SEARCH_TYPE_ICONS,
@@ -65,10 +65,12 @@ export default function GlobalSearchModal({ visible, onClose }: Props) {
     }
   }, [visible]);
 
+  const translatedItems = useMemo(() => getSearchableItems(t), [t]);
+
   const results = useMemo(() => {
     if (query.trim().length < 2) return null;
-    return searchItems(query, ALL_SEARCHABLE_ITEMS);
-  }, [query]);
+    return searchItems(query, translatedItems);
+  }, [query, translatedItems]);
 
   const grouped = useMemo(() => {
     if (!results) return null;

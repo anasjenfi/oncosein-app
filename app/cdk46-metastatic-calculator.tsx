@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 
 type Option<T extends string> = { value: T; label: string };
 
@@ -340,6 +341,7 @@ function computeResult(
 
 export default function Cdk46MetastaticCalculator() {
   const colors = useColors();
+  const { t } = useLanguage();
   const insets = useSafeAreaInsets();
   const router = useRouter();
 
@@ -366,7 +368,7 @@ export default function Cdk46MetastaticCalculator() {
     <View style={[s.root, { backgroundColor: colors.background }]}>
       <Stack.Screen
         options={{
-          title: 'CDK4/6i Métastatique',
+          title: t('nav.cdk46Metastatic'),
           headerStyle: { backgroundColor: colors.background },
           headerTintColor: ACCENT,
           headerTitleStyle: { fontFamily: 'Inter-SemiBold', color: colors.text },
@@ -384,7 +386,7 @@ export default function Cdk46MetastaticCalculator() {
           </View>
           <View style={{ flex: 1 }}>
             <Text style={[s.heroTitle, { color: ACCENT, fontFamily: 'Inter-Bold' }]}>
-              CDK4/6 Inhibiteurs — Sein Métastatique
+              {t('toolScreens.cdk46mHeroTitle')}
             </Text>
             <Text style={[s.heroSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
               RH+/HER2- · Palbociclib · Ribociclib · Abemaciclib · Post-CDK4/6i
@@ -408,12 +410,12 @@ export default function Cdk46MetastaticCalculator() {
 
         <View style={[s.formCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <Text style={[s.formTitle, { color: colors.text, fontFamily: 'Inter-Bold' }]}>
-            Profil de la patiente
+            {t('toolScreens.cdk46mProfileTitle')}
           </Text>
 
           <RadioGroup
-            label="Récepteurs hormonaux (RH)"
-            sublabel="RE+ et/ou RP+ — seuil ≥ 1 % IHC"
+            label={t('toolScreens.cdk46mRH')}
+            sublabel={t('toolScreens.cdk46mRHsub')}
             options={[
               { value: 'positive' as RhStatus, label: 'RH+ (RE+ et/ou RP+)' },
               { value: 'negative' as RhStatus, label: 'RH−' },
@@ -426,7 +428,7 @@ export default function Cdk46MetastaticCalculator() {
 
           {showHer2 && (
             <RadioGroup
-              label="Statut HER2"
+              label={t('toolScreens.cdk46mHER2')}
               options={[
                 { value: 'negative' as Her2Status, label: 'HER2− (IHC 0–1+ ou FISH−)' },
                 { value: 'positive' as Her2Status, label: 'HER2+ (IHC 3+ ou FISH+)' },
@@ -440,8 +442,8 @@ export default function Cdk46MetastaticCalculator() {
 
           {showMeno && (
             <RadioGroup
-              label="Statut ménopausique"
-              sublabel="Pré-ménopausée : OFS (goséréline) obligatoire avant NSAI"
+              label={t('toolScreens.cdk46mMeno')}
+              sublabel={t('toolScreens.cdk46mMenoSub')}
               options={[
                 { value: 'post' as MenoStatus, label: 'Post-ménopausée' },
                 { value: 'pre' as MenoStatus, label: 'Pré / peri-ménopausée' },
@@ -455,7 +457,7 @@ export default function Cdk46MetastaticCalculator() {
 
           {showLine && (
             <RadioGroup
-              label="Ligne de traitement"
+              label={t('toolScreens.cdk46mLine')}
               options={[
                 { value: 'first' as LineOfTherapy, label: '1ère ligne métastatique' },
                 { value: 'second' as LineOfTherapy, label: '2ème ligne — après IA (sans CDK4/6i préalable)' },
@@ -470,8 +472,8 @@ export default function Cdk46MetastaticCalculator() {
 
           {showEsr && (
             <RadioGroup
-              label="Mutation ESR1 (ctDNA ou tissu)"
-              sublabel="Séquençage plasmatique ddPCR/NGS recommandé à la progression"
+              label={t('toolScreens.cdk46mESR')}
+              sublabel={t('toolScreens.cdk46mESRsub')}
               options={[
                 { value: 'mutated' as EsrMut, label: 'ESR1 muté (D538G, Y537S, etc.)' },
                 { value: 'wildtype' as EsrMut, label: 'ESR1 non muté' },
@@ -486,8 +488,8 @@ export default function Cdk46MetastaticCalculator() {
 
           {showPik3ca && (
             <RadioGroup
-              label="Mutation PIK3CA"
-              sublabel="Tissu tumoral (NGS) ou ctDNA"
+              label={t('toolScreens.cdk46mPIK3CA')}
+              sublabel={t('toolScreens.cdk46mPIK3CAsub')}
               options={[
                 { value: 'mutated' as Pik3caMut, label: 'PIK3CA muté' },
                 { value: 'wildtype' as Pik3caMut, label: 'PIK3CA non muté / PTEN perte' },
@@ -558,7 +560,7 @@ export default function Cdk46MetastaticCalculator() {
             </View>
             <View style={{ padding: 16 }}>
               <Text style={[s.sectionHeading, { color: '#EF4444', fontFamily: 'Inter-SemiBold', marginBottom: 10 }]}>
-                OPTIONS THÉRAPEUTIQUES
+                {t('toolScreens.cdk46mOptions')}
               </Text>
               {(result.alternativeItems ?? []).map((item, i) => (
                 <View key={i} style={s.altRow}>
@@ -677,7 +679,7 @@ export default function Cdk46MetastaticCalculator() {
         >
           <Ionicons name="arrow-back-outline" size={16} color={ACCENT} style={{ marginRight: 8 }} />
           <Text style={[s.backBtnText, { color: ACCENT, fontFamily: 'Inter-SemiBold' }]}>
-            Retour aux outils
+            {t('toolScreens.tdm1BackBtn')}
           </Text>
         </TouchableOpacity>
       </ScrollView>

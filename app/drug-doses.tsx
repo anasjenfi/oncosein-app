@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 
 type DrugClass = 'chimio' | 'anti-her2' | 'cdk46' | 'parp' | 'immuno' | 'ht' | 'cible';
 
@@ -25,16 +26,6 @@ type DrugEntry = {
   indication: string;
   monitoring: string[];
   cautions: string[];
-};
-
-const CLASS_LABELS: Record<DrugClass, string> = {
-  chimio: 'Chimiothérapie',
-  'anti-her2': 'Anti-HER2',
-  cdk46: 'CDK4/6i',
-  parp: 'PARP',
-  immuno: 'Immunothérapie',
-  ht: 'Hormonothérapie',
-  cible: 'Thérapies ciblées',
 };
 
 const CLASS_COLORS: Record<DrugClass, string> = {
@@ -477,16 +468,6 @@ const DRUGS: DrugEntry[] = [
   },
 ];
 
-const FILTERS: { key: DrugClass | 'all'; label: string }[] = [
-  { key: 'all', label: 'Tout' },
-  { key: 'chimio', label: 'Chimio' },
-  { key: 'anti-her2', label: 'Anti-HER2' },
-  { key: 'cdk46', label: 'CDK4/6i' },
-  { key: 'parp', label: 'PARP' },
-  { key: 'immuno', label: 'Immuno' },
-  { key: 'ht', label: 'HT' },
-  { key: 'cible', label: 'Ciblés' },
-];
 
 function RouteChip({ route }: { route: DrugEntry['route'] }) {
   const bg = route === 'IV' ? '#0EA5E920' : route === 'PO' ? '#16A34A20' : route === 'SC' ? '#F59E0B20' : '#D64E7B20';
@@ -501,7 +482,17 @@ function RouteChip({ route }: { route: DrugEntry['route'] }) {
 function DrugCard({ drug }: { drug: DrugEntry }) {
   const [open, setOpen] = useState(false);
   const colors = useColors();
+  const { t } = useLanguage();
   const ac = CLASS_COLORS[drug.class];
+  const CLASS_LABELS: Record<DrugClass, string> = {
+    chimio: t('toolScreens.classChem'),
+    'anti-her2': t('toolScreens.classAntiHer2'),
+    cdk46: t('toolScreens.classCdk46'),
+    parp: t('toolScreens.classParp'),
+    immuno: t('toolScreens.classImmuno'),
+    ht: t('toolScreens.classHt'),
+    cible: t('toolScreens.classCible'),
+  };
 
   return (
     <TouchableOpacity
@@ -576,9 +567,31 @@ function Row({ label, value, ac, colors }: { label: string; value: string; ac: s
 
 export default function DrugDosesScreen() {
   const colors = useColors();
+  const { t } = useLanguage();
   const insets = useSafeAreaInsets();
   const [query, setQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<DrugClass | 'all'>('all');
+
+  const FILTERS: { key: DrugClass | 'all'; label: string }[] = [
+    { key: 'all', label: t('toolScreens.filterAll') },
+    { key: 'chimio', label: t('toolScreens.filterChimio') },
+    { key: 'anti-her2', label: t('toolScreens.filterAntiHer2') },
+    { key: 'cdk46', label: t('toolScreens.filterCdk46') },
+    { key: 'parp', label: t('toolScreens.filterParp') },
+    { key: 'immuno', label: t('toolScreens.filterImmuno') },
+    { key: 'ht', label: t('toolScreens.filterHT') },
+    { key: 'cible', label: t('toolScreens.filterCible') },
+  ];
+
+  const classLabels: Record<DrugClass, string> = {
+    chimio: t('toolScreens.classChem'),
+    'anti-her2': t('toolScreens.classAntiHer2'),
+    cdk46: t('toolScreens.classCdk46'),
+    parp: t('toolScreens.classParp'),
+    immuno: t('toolScreens.classImmuno'),
+    ht: t('toolScreens.classHt'),
+    cible: t('toolScreens.classCible'),
+  };
 
   const filtered = useMemo(() => {
     const q = query.toLowerCase().trim();
@@ -590,25 +603,25 @@ export default function DrugDosesScreen() {
         d.brandName.toLowerCase().includes(q) ||
         d.indication.toLowerCase().includes(q) ||
         d.dose.toLowerCase().includes(q) ||
-        CLASS_LABELS[d.class].toLowerCase().includes(q)
+        classLabels[d.class].toLowerCase().includes(q)
       );
     });
-  }, [query, activeFilter]);
+  }, [query, activeFilter, classLabels]);
 
   return (
     <View style={[s.root, { backgroundColor: colors.background }]}>
       <View style={[s.topBar, { paddingTop: insets.top + 8, backgroundColor: colors.background, borderBottomColor: colors.border }]}>
         <Text style={[s.title, { color: colors.text, fontFamily: 'Inter-Bold' }]}>
-          Référence Doses
+          {t('nav.drugDoses')}
         </Text>
         <Text style={[s.subtitle, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-          {DRUGS.length} agents · Hors ligne · NCCN/ESMO/SENOREF 2025-2026
+          {DRUGS.length} {t('toolScreens.drugDosesSub')}
         </Text>
         <View style={[s.searchBox, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <Ionicons name="search-outline" size={16} color={colors.mutedForeground} style={{ marginRight: 8 }} />
           <TextInput
             style={[s.searchInput, { color: colors.text, fontFamily: 'Inter-Regular' }]}
-            placeholder="Chercher un médicament, indication…"
+            placeholder={t('toolScreens.searchDrugPlaceholder')}
             placeholderTextColor={colors.mutedForeground}
             value={query}
             onChangeText={setQuery}
@@ -657,7 +670,7 @@ export default function DrugDosesScreen() {
           <View style={s.empty}>
             <Ionicons name="search-outline" size={32} color={colors.mutedForeground} />
             <Text style={[s.emptyTxt, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              Aucun résultat pour « {query} »
+              {t('toolScreens.noResultsFor')} « {query} »
             </Text>
           </View>
         ) : (

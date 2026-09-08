@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 
 const T_CAT = [
   { code: 'Tx', desc: 'Tumeur primitive non évaluable' },
@@ -56,6 +57,7 @@ const BILAN_EXTENSION = [
 
 export default function StagingTNMScreen() {
   const colors = useColors();
+  const { t } = useLanguage();
   const [open, setOpen] = useState<string | null>('T');
   const toggle = (s: string) => setOpen(p => p === s ? null : s);
 

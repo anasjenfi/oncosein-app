@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 
 type Option<T extends string> = { value: T; label: string };
 
@@ -315,6 +316,7 @@ function compute(
 
 export default function PembrolizumabCalculator() {
   const colors = useColors();
+  const { t } = useLanguage();
   const insets = useSafeAreaInsets();
   const router = useRouter();
 
@@ -342,7 +344,7 @@ export default function PembrolizumabCalculator() {
     <View style={[s.root, { backgroundColor: colors.background }]}>
       <Stack.Screen
         options={{
-          title: 'Pembrolizumab Adjuvant',
+          title: t('nav.pembrolizumab'),
           headerStyle: { backgroundColor: colors.background },
           headerTintColor: ACCENT,
           headerTitleStyle: { fontFamily: 'Inter-SemiBold', color: colors.text },
@@ -384,11 +386,11 @@ export default function PembrolizumabCalculator() {
 
         <View style={[s.formCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <Text style={[s.formTitle, { color: colors.text, fontFamily: 'Inter-Bold' }]}>
-            Critères d'éligibilité
+            {t('toolScreens.tdm1Criteria')}
           </Text>
 
           <RadioGroup
-            label="Statut HER2"
+            label={t('toolScreens.olapHER2')}
             options={[
               { value: 'negative' as Her2, label: 'HER2− (IHC 1+/2+ FISH−, ou IHC 0)' },
               { value: 'positive' as Her2, label: 'HER2+' },
@@ -401,7 +403,7 @@ export default function PembrolizumabCalculator() {
 
           {showTn && (
             <RadioGroup
-              label="Statut récepteurs hormonaux"
+              label={t('toolScreens.pembroRH')}
               sublabel="Triple négatif = RE− ET RP− (seuil ≤ 1 % recommandé)"
               options={[
                 { value: 'yes' as TripleNeg, label: 'RE− / RP− (Triple Négatif)' },
@@ -416,7 +418,7 @@ export default function PembrolizumabCalculator() {
 
           {showSetting && (
             <RadioGroup
-              label="Contexte thérapeutique"
+              label={t('toolScreens.pembroClinCtx')}
               options={[
                 { value: 'neoadjuvant' as Setting, label: 'Traitement néoadjuvant prévu ou en cours' },
                 { value: 'adjuvant_only' as Setting, label: 'Adjuvant pur (chirurgie première)' },
@@ -476,7 +478,7 @@ export default function PembrolizumabCalculator() {
 
           {showPcr && (
             <RadioGroup
-              label="Réponse pathologique post-néoadjuvant"
+              label={t('toolScreens.pembroPathResponse')}
               sublabel="Si chirurgie déjà réalisée"
               options={[
                 { value: 'unknown' as PcrStatus, label: 'Pré-opératoire / inconnue' },
@@ -565,7 +567,7 @@ export default function PembrolizumabCalculator() {
         >
           <Ionicons name="arrow-back-outline" size={16} color={ACCENT} style={{ marginRight: 8 }} />
           <Text style={[s.backBtnText, { color: ACCENT, fontFamily: 'Inter-SemiBold' }]}>
-            Retour aux outils
+            {t('toolScreens.tdm1BackBtn')}
           </Text>
         </TouchableOpacity>
       </ScrollView>

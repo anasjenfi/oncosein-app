@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
+import { useLanguage } from '@/context/LanguageContext';
 
 type Option<T extends string> = { value: T; label: string };
 
@@ -378,6 +379,7 @@ function computeResult(
 
 export default function BrcaPathway() {
   const colors = useColors();
+  const { t } = useLanguage();
   const insets = useSafeAreaInsets();
   const router = useRouter();
 
@@ -402,7 +404,7 @@ export default function BrcaPathway() {
     <View style={[s.root, { backgroundColor: colors.background }]}>
       <Stack.Screen
         options={{
-          title: 'BRCA & PARP Inhibiteurs',
+          title: t('nav.brca'),
           headerStyle: { backgroundColor: colors.background },
           headerTintColor: ACCENT,
           headerTitleStyle: { fontFamily: 'Inter-SemiBold', color: colors.text },
@@ -513,7 +515,7 @@ export default function BrcaPathway() {
               label="Chimiothérapie à base de platine antérieure ?"
               sublabel="Carboplatine ou cisplatine — sensibilité croisée avec les PARP inhibiteurs"
               options={[
-                { value: 'no' as PriorPlat, label: 'Non' },
+                { value: 'no' as PriorPlat, label: t('common.no') },
                 { value: 'yes' as PriorPlat, label: 'Oui — sans résistance documentée au platine' },
               ]}
               value={priorPlat}
@@ -752,7 +754,7 @@ export default function BrcaPathway() {
         >
           <Ionicons name="arrow-back-outline" size={16} color={ACCENT} style={{ marginRight: 8 }} />
           <Text style={[s.backBtnText, { color: ACCENT, fontFamily: 'Inter-SemiBold' }]}>
-            Retour aux outils
+            {t('toolScreens.tdm1BackBtn')}
           </Text>
         </TouchableOpacity>
       </ScrollView>
