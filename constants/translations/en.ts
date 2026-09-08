@@ -413,7 +413,7 @@ export const en = {
     cdk46mRHsub: 'ER+ and/or PR+ — threshold ≥ 1% IHC',
     cdk46mHER2: 'HER2 Status',
     cdk46mMeno: 'Menopausal Status',
-    cdk46mMenoSub: 'Pre-menopausal: OFS (gosérelin) required before NSAI',
+    cdk46mMenoSub: 'Pre-menopausal: OFS (goserelin) required before NSAI',
     cdk46mLine: 'Line of Treatment',
     cdk46mESR: 'ESR1 Mutation (ctDNA or tissue)',
     cdk46mESRsub: 'Plasma sequencing ddPCR/NGS recommended at progression',
