@@ -15,6 +15,11 @@ export function t(lang: Lang, key: string): string {
     val = val[part];
   }
   if (typeof val === 'string') return val;
+
+  if (__DEV__ && lang !== 'fr') {
+    console.warn(`[i18n] MISSING ${lang}: ${key} — falling back to fr`);
+  }
+
   // fallback to French
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let fb: any = TRANSLATIONS.fr;
