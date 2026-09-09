@@ -217,7 +217,9 @@ Mistranslation here changes clinical instruction. Note `pauser`.
 | pauser | **hold** | "pause" is not the clinical verb |
 | Tout irAE grade ≥ 2 : pauser | Any grade ≥ 2 irAE: hold therapy | |
 | Réduire si | Reduce dose if | |
-| Interrompre | Discontinue | permanent |
+| interrompre / interruption | interrupt (temporary) | resume after recovery — NOT permanent; distinct from `arrêt définitif` |
+| arrêt définitif | permanent discontinuation | stop for good |
+| stopper | hold | context-dependent — flag if ambiguous |
 | Continuer traitement | Continue treatment | |
 | Aucune modification | No dose modification | |
 | Envisager | Consider | |

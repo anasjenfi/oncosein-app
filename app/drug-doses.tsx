@@ -281,87 +281,151 @@ const buildDrugs = (t: (key: string) => string): DrugEntry[] => [
   // ── ANTI-HER2 ───────────────────────────────────────────────────────────────
   {
     id: 'trast',
-    name: 'Trastuzumab',
-    brandName: 'Herceptin',
+    name: t('drugDoses.trast.name'),
+    brandName: t('drugDoses.trast.brandName'),
     class: 'anti-her2',
     route: 'IV',
-    dose: 'Dose de charge 8 mg/kg · Entretien 6 mg/kg q3sem\nou 4 mg/kg · Entretien 2 mg/kg/sem',
-    schedule: 'q3sem ou hebdomadaire · 1 an (adjuvant)',
-    indication: 'HER2+ adjuvant (1 an) · Néoadjuvant ± Pertuzumab · 1ère ligne MBC (CLEOPATRA)',
-    monitoring: ['LVEF à M0, M3, M6, M9, M12 (échocardiographie)', 'Réaction perfusion (1ère dose ++)'],
-    cautions: ['CI si LVEF < 50 % ou chute ≥ 10 pts et < LLN', 'Pause si LVEF < 45 % (reprendre si > 50 % à M4)', 'Cardiotoxicité réversible (≠ Anthracyclines)', 'Fièvre/frissons perf — ralentir débit · Prémédication si ATCD'],
+    dose: t('drugDoses.trast.dose'),
+    schedule: t('drugDoses.trast.schedule'),
+    indication: t('drugDoses.trast.indication'),
+    monitoring: [
+      t('drugDoses.trast.monitoring.lvef'),
+      t('drugDoses.trast.monitoring.infusionReaction'),
+    ],
+    cautions: [
+      t('drugDoses.trast.cautions.ciLvef'),
+      t('drugDoses.trast.cautions.holdLvef'),
+      t('drugDoses.trast.cautions.reversible'),
+      t('drugDoses.trast.cautions.infusion'),
+    ],
   },
   {
     id: 'pertu',
-    name: 'Pertuzumab',
-    brandName: 'Perjeta',
+    name: t('drugDoses.pertu.name'),
+    brandName: t('drugDoses.pertu.brandName'),
     class: 'anti-her2',
     route: 'IV',
-    dose: 'Charge 840 mg · Entretien 420 mg q3sem',
-    schedule: 'En association avec Trastuzumab + Taxane',
-    indication: 'HER2+ MBC 1ère ligne (CLEOPATRA) · Néoadjuvant HER2+ (NeoSphere/BERENICE)',
-    monitoring: ['LVEF q3 mois (idem Trastuzumab)', 'Diarrhée (traitement symptomatique — Lopéramide)', 'NFS (additivité chimio)'],
-    cautions: ['Diarrhée grade 3-4 : réduire ou interrompre', 'Ne pas utiliser en monothérapie', 'CI si LVEF < 50 %', 'Données grossesse insuffisantes — CI'],
+    dose: t('drugDoses.pertu.dose'),
+    schedule: t('drugDoses.pertu.schedule'),
+    indication: t('drugDoses.pertu.indication'),
+    monitoring: [
+      t('drugDoses.pertu.monitoring.lvef'),
+      t('drugDoses.pertu.monitoring.diarrhea'),
+      t('drugDoses.pertu.monitoring.cbc'),
+    ],
+    cautions: [
+      t('drugDoses.pertu.cautions.diarrhea34'),
+      t('drugDoses.pertu.cautions.notMono'),
+      t('drugDoses.pertu.cautions.ciLvef'),
+      t('drugDoses.pertu.cautions.pregnancy'),
+    ],
   },
   {
     id: 'tdm1',
-    name: 'Trastuzumab emtansine (T-DM1)',
-    brandName: 'Kadcyla',
+    name: t('drugDoses.tdm1.name'),
+    brandName: t('drugDoses.tdm1.brandName'),
     class: 'anti-her2',
     route: 'IV',
-    dose: '3.6 mg/kg q3sem',
-    schedule: 'q3sem · 14 cycles (adjuvant KATHERINE) · Jusqu\'à progression (MBC)',
-    indication: 'Adjuvant HER2+ non-pCR (KATHERINE iDFS HR 0,50) · MBC 2ème ligne (EMILIA)',
-    monitoring: ['Thrombopénie (NFS avant chaque cycle — nadir J8)', 'Transaminases/bilirubine (hépatotoxicité — peut être sévère)', 'LVEF q3 mois', 'Neuropathie périphérique'],
-    cautions: ['Thrombopénie grade 3-4 : réduire (2.4 mg/kg) ou stopper', 'Hépatotoxicité — NCI-CTCAE grade ≥ 3 → arrêt définitif', 'Ne pas substituer au Trastuzumab (doses différentes)', 'Interstitiopathie pulmonaire (rare mais grave)'],
+    dose: t('drugDoses.tdm1.dose'),
+    schedule: t('drugDoses.tdm1.schedule'),
+    indication: t('drugDoses.tdm1.indication'),
+    monitoring: [
+      t('drugDoses.tdm1.monitoring.thrombocytopenia'),
+      t('drugDoses.tdm1.monitoring.lfts'),
+      t('drugDoses.tdm1.monitoring.lvef'),
+      t('drugDoses.tdm1.monitoring.neuropathy'),
+    ],
+    cautions: [
+      t('drugDoses.tdm1.cautions.thrombocytopenia34'),
+      t('drugDoses.tdm1.cautions.hepatotox'),
+      t('drugDoses.tdm1.cautions.noSubstitute'),
+      t('drugDoses.tdm1.cautions.ild'),
+    ],
   },
   {
     id: 'tdxd',
-    name: 'Trastuzumab déruxtécan (T-DXd)',
-    brandName: 'Enhertu',
+    name: t('drugDoses.tdxd.name'),
+    brandName: t('drugDoses.tdxd.brandName'),
     class: 'anti-her2',
     route: 'IV',
-    dose: '5.4 mg/kg q3sem',
-    schedule: 'q3sem · Jusqu\'à progression ou toxicité inacceptable',
-    indication: 'HER2+ MBC 2ème ligne (DESTINY-Breast03) · HER2-Low MBC (DESTINY-Breast04) · TNBC HER2-Ultralow (DB06)',
-    monitoring: ['Pneumopathie interstitielle (ILD) — TOMODENSITOMÉTRIE si symptômes respiratoires', 'NFS · Nausées (antiémétiques systématiques)', 'Bilan hépatique'],
-    cautions: ['ILD/pneumopathie interstitielle FATALE — diagnostic précoce impératif', 'Grade 1 ILD : pause · Grade ≥ 2 : arrêt définitif + Corticostéroïdes', 'Nausées souvent sévères — antiémétiques 5-HT3 + NK1', 'CI grossesse — contraception efficace obligatoire'],
+    dose: t('drugDoses.tdxd.dose'),
+    schedule: t('drugDoses.tdxd.schedule'),
+    indication: t('drugDoses.tdxd.indication'),
+    monitoring: [
+      t('drugDoses.tdxd.monitoring.ild'),
+      t('drugDoses.tdxd.monitoring.cbcNausea'),
+      t('drugDoses.tdxd.monitoring.lfts'),
+    ],
+    cautions: [
+      t('drugDoses.tdxd.cautions.ildFatal'),
+      t('drugDoses.tdxd.cautions.ildGrades'),
+      t('drugDoses.tdxd.cautions.nausea'),
+      t('drugDoses.tdxd.cautions.pregnancy'),
+    ],
   },
   {
     id: 'lapatinib',
-    name: 'Lapatinib',
-    brandName: 'Tykerb',
+    name: t('drugDoses.lapatinib.name'),
+    brandName: t('drugDoses.lapatinib.brandName'),
     class: 'anti-her2',
     route: 'PO',
-    dose: '1 250 mg/j + Capécitabine · 1 500 mg/j + Trastuzumab',
-    schedule: 'J1-21 continu · À jeun (1h avant ou après repas)',
-    indication: 'HER2+ MBC après Trastuzumab (EGF100151) · Métastases cérébrales HER2+',
-    monitoring: ['Diarrhée (grade 3-4 : réduire/interrompre)', 'LVEF avant et pendant', 'Allongement QTc — ECG', 'Bilan hépatique (hépatotoxicité)'],
-    cautions: ['Diarrhée sévère — lopéramide préventif · Hydratation', 'Allongement QTc — corriger électrolytes', 'Éviter inhibiteurs/inducteurs CYP3A4 forts', 'Rash acnéiforme cutané fréquent'],
+    dose: t('drugDoses.lapatinib.dose'),
+    schedule: t('drugDoses.lapatinib.schedule'),
+    indication: t('drugDoses.lapatinib.indication'),
+    monitoring: [
+      t('drugDoses.lapatinib.monitoring.diarrhea'),
+      t('drugDoses.lapatinib.monitoring.lvef'),
+      t('drugDoses.lapatinib.monitoring.qtc'),
+      t('drugDoses.lapatinib.monitoring.lfts'),
+    ],
+    cautions: [
+      t('drugDoses.lapatinib.cautions.diarrhea'),
+      t('drugDoses.lapatinib.cautions.qtc'),
+      t('drugDoses.lapatinib.cautions.cyp3a4'),
+      t('drugDoses.lapatinib.cautions.rash'),
+    ],
   },
   {
     id: 'tucatinib',
-    name: 'Tucatinib',
-    brandName: 'Tukysa',
+    name: t('drugDoses.tucatinib.name'),
+    brandName: t('drugDoses.tucatinib.brandName'),
     class: 'anti-her2',
     route: 'PO',
-    dose: '300 mg 2×/j + Trastuzumab + Capécitabine',
-    schedule: 'Continu (cycles de 21j) — HER2CLIMB',
-    indication: 'HER2+ MBC ≥ 1 ligne anti-HER2 (HER2CLIMB) · Métastases cérébrales (activité SNC)',
-    monitoring: ['Bilan hépatique (hépatotoxicité — AST/ALT ++ avec Capécitabine)', 'Diarrhée grade 3-4', 'Surveillance NFS (Capécitabine)'],
-    cautions: ['Hépatotoxicité : AST/ALT grade ≥ 3 → réduire dose', 'Diarrhée ++ sévère : antidiarrhéiques précoces', 'Inhibiteur CYP3A4 — interactions médicamenteuses nombreuses', 'Pénétrance BHE : efficace sur métastases cérébrales actives'],
+    dose: t('drugDoses.tucatinib.dose'),
+    schedule: t('drugDoses.tucatinib.schedule'),
+    indication: t('drugDoses.tucatinib.indication'),
+    monitoring: [
+      t('drugDoses.tucatinib.monitoring.lfts'),
+      t('drugDoses.tucatinib.monitoring.diarrhea'),
+      t('drugDoses.tucatinib.monitoring.cbc'),
+    ],
+    cautions: [
+      t('drugDoses.tucatinib.cautions.hepatotox'),
+      t('drugDoses.tucatinib.cautions.diarrhea'),
+      t('drugDoses.tucatinib.cautions.cyp3a4'),
+      t('drugDoses.tucatinib.cautions.bbb'),
+    ],
   },
   {
     id: 'neratinib',
-    name: 'Nératinib',
-    brandName: 'Nerlynx',
+    name: t('drugDoses.neratinib.name'),
+    brandName: t('drugDoses.neratinib.brandName'),
     class: 'anti-her2',
     route: 'PO',
-    dose: '240 mg/j × 12 mois',
-    schedule: 'Continu × 1 an · Après Trastuzumab adjuvant (ExteNET)',
-    indication: 'HER2+ adjuvant étendu après Trastuzumab 1 an (ExteNET iDFS HR 0,73)',
-    monitoring: ['Diarrhée (jusqu\'à 40 % grade 3 — prophylaxie OBLIGATOIRE)', 'Bilan hépatique (mensuel les 3 premiers mois)', 'Nausées/vomissements'],
-    cautions: ['PROPHYLAXIE DIARRHÉE OBLIGATOIRE : Lopéramide 4 mg J1 puis 2 mg × 2/j × 2 sem puis ajuster', 'Diarrhée profuse — déshydratation à prévenir', 'Réduire dose si diarrhée grade ≥ 3 persistante', 'À prendre avec repas (améliore tolérance digestive)'],
+    dose: t('drugDoses.neratinib.dose'),
+    schedule: t('drugDoses.neratinib.schedule'),
+    indication: t('drugDoses.neratinib.indication'),
+    monitoring: [
+      t('drugDoses.neratinib.monitoring.diarrhea'),
+      t('drugDoses.neratinib.monitoring.lfts'),
+      t('drugDoses.neratinib.monitoring.nauseaVomiting'),
+    ],
+    cautions: [
+      t('drugDoses.neratinib.cautions.prophylaxis'),
+      t('drugDoses.neratinib.cautions.dehydration'),
+      t('drugDoses.neratinib.cautions.doseReduce'),
+      t('drugDoses.neratinib.cautions.withFood'),
+    ],
   },
   // ── CDK4/6 INHIBITEURS ───────────────────────────────────────────────────────
   {
@@ -629,13 +693,13 @@ function DrugCard({ drug }: { drug: DrugEntry }) {
 
       {open && (
         <View style={[s.detail, { borderTopColor: colors.border }]}>
-          <Row label="Dose" value={drug.dose} ac={ac} colors={colors} />
-          <Row label="Rythme" value={drug.schedule} ac={ac} colors={colors} />
-          <Row label="Indication" value={drug.indication} ac={ac} colors={colors} />
+          <Row label={t('drugDoses.labels.dose')} value={drug.dose} ac={ac} colors={colors} />
+          <Row label={t('drugDoses.labels.schedule')} value={drug.schedule} ac={ac} colors={colors} />
+          <Row label={t('drugDoses.labels.indication')} value={drug.indication} ac={ac} colors={colors} />
 
           <View style={s.section}>
             <Text style={[s.sectionLabel, { color: ac, fontFamily: 'Inter-SemiBold' }]}>
-              <Ionicons name="eye-outline" size={11} color={ac} /> Surveillance
+              <Ionicons name="eye-outline" size={11} color={ac} /> {t('drugDoses.labels.monitoring')}
             </Text>
             {drug.monitoring.map((m, i) => (
               <View key={i} style={s.bullet}>
@@ -647,7 +711,7 @@ function DrugCard({ drug }: { drug: DrugEntry }) {
 
           <View style={[s.section, s.cautionBox, { backgroundColor: '#EF444410', borderColor: '#EF444430' }]}>
             <Text style={[s.sectionLabel, { color: '#DC2626', fontFamily: 'Inter-SemiBold' }]}>
-              <Ionicons name="warning-outline" size={11} color="#DC2626" /> Points clés / Précautions
+              <Ionicons name="warning-outline" size={11} color="#DC2626" /> {t('drugDoses.labels.keyPoints')}
             </Text>
             {drug.cautions.map((c, i) => (
               <View key={i} style={s.bullet}>
