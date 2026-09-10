@@ -842,7 +842,7 @@ export default function RecurrenceDecisionScreen() {
       },
       result: result as any,
     };
-    await exportRCPAsPDF(sc, sc.result);
+    await exportRCPAsPDF(sc, sc.result, t);
   };
 
   const isLuminal = subtype === 'luminal_a' || subtype === 'luminal_b_her2_neg' || subtype === 'luminal_b_her2_pos';

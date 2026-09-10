@@ -39,21 +39,26 @@ function Alert({ text, level = 'warn' }: { text: string; level?: 'warn' | 'info'
   );
 }
 
+// Severity grades are stable data discriminants (also key RL_COLOR); only the
+// badge label is localized.
 type RLevel = 'CI' | 'Éviter' | 'Précaution' | 'OK';
 const RL_COLOR: Record<RLevel, string> = {
   CI: '#EF4444', Éviter: '#F97316', Précaution: '#F59E0B', OK: '#16A34A',
 };
+const severityLabel = (a: RLevel, t: (k: string) => string): string =>
+  a === 'CI' ? 'CI' : a === 'OK' ? 'OK' : a === 'Éviter' ? t('drugInteractions.sevAvoid') : t('drugInteractions.sevCaution');
 
 function InterTable({ rows }: {
   rows: { drug: string; molecule: string; effect: string; action: RLevel }[]
 }) {
   const colors = useColors();
+  const { t } = useLanguage();
   return (
     <View>
       <View style={[s.tableHead, { backgroundColor: colors.muted }]}>
-        <Text style={[s.th, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 2 }]}>Médicament</Text>
-        <Text style={[s.th, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 3 }]}>Effet</Text>
-        <Text style={[s.th, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 1 }]}>Action</Text>
+        <Text style={[s.th, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 2 }]}>{t('drugInteractions.thDrug')}</Text>
+        <Text style={[s.th, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 3 }]}>{t('drugInteractions.thEffect')}</Text>
+        <Text style={[s.th, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 1 }]}>{t('drugInteractions.thAction')}</Text>
       </View>
       {rows.map((r, i) => (
         <View key={i} style={[s.tableRow, { borderBottomColor: colors.border }, i % 2 === 0 ? { backgroundColor: colors.muted + '40' } : {}]}>
@@ -63,7 +68,7 @@ function InterTable({ rows }: {
           </View>
           <Text style={[s.td, { color: colors.mutedForeground, fontFamily: 'Inter-Regular', flex: 3, lineHeight: 16 }]}>{r.effect}</Text>
           <View style={[s.actionBadge, { backgroundColor: RL_COLOR[r.action] + '20' }]}>
-            <Text style={[s.actionTxt, { color: RL_COLOR[r.action], fontFamily: 'Inter-Bold' }]}>{r.action}</Text>
+            <Text style={[s.actionTxt, { color: RL_COLOR[r.action], fontFamily: 'Inter-Bold' }]}>{severityLabel(r.action, t)}</Text>
           </View>
         </View>
       ))}
@@ -96,9 +101,9 @@ export default function DrugInteractionsScreen() {
             <Ionicons name="flash-outline" size={20} color="#FFF" />
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={[s.heroTitle, { color: AC, fontFamily: 'Inter-Bold' }]}>Interactions Médicamenteuses</Text>
+            <Text style={[s.heroTitle, { color: AC, fontFamily: 'Inter-Bold' }]}>{t('drugInteractions.heroTitle')}</Text>
             <Text style={[s.heroSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              CYP3A4 · CYP2D6 · Tamoxifène · Interactions urgentes · Oncologie
+              {t('drugInteractions.heroSub')}
             </Text>
           </View>
         </View>
@@ -115,34 +120,34 @@ export default function DrugInteractionsScreen() {
         {/* ── CYP3A4 ─── */}
         {tab === 'CYP3A4' && (
           <>
-            <Alert text="Palbociclib, ribociclib et abemaciclib sont des substrats CYP3A4. Les inhibiteurs augmentent leur exposition plasmatique (toxicité) · les inducteurs la réduisent (perte d'efficacité)." level="warn" />
+            <Alert text={t('drugInteractions.cyp3a4.intro')} level="warn" />
 
-            <SCard title="Inhibiteurs Puissants CYP3A4 — À ÉVITER avec CDK4/6i" icon="warning-outline" >
+            <SCard title={t('drugInteractions.cyp3a4.inhibTitle')} icon="warning-outline" >
               <InterTable rows={[
-                { drug: 'Azithromycine', molecule: 'Macrolide antibiotique', effect: 'Allongement QTc ADDITIF avec ribociclib (pharmacodynamique, pas CYP3A4) → risque torsades de pointes. Alternative : amoxicilline.', action: 'Éviter' },
-                { drug: 'Clarithromycine', molecule: 'Macrolide — Inhib. CYP3A4 puissant', effect: 'Inhib. CYP3A4 puissant ET allongement QTc → double interaction avec ribociclib : accumulation + QTc', action: 'CI' },
-                { drug: 'Kétoconazole / Itraconazole', molecule: 'Antifongique azolé', effect: 'Augmente AUC palbociclib × 3,7 → neutropénie sévère', action: 'CI' },
-                { drug: 'Voriconazole', molecule: 'Antifongique', effect: 'Inhibiteur CYP3A4/2C19 — accumulation majeure', action: 'CI' },
-                { drug: 'Ritonavir / Cobicistat', molecule: 'Antirétroviral', effect: 'Inhibiteur puissant, combinaisons HIV fréquentes', action: 'CI' },
-                { drug: 'Fluconazole', molecule: 'Antifongique', effect: 'Inhibiteur modéré, surveiller — candidose vaginale fréquente', action: 'Précaution' },
-                { drug: 'Vérapamil / Diltiazem', molecule: 'Cardio Ca²⁺', effect: 'Inhibiteur modéré + allongement QTc (ribociclib)', action: 'Éviter' },
-                { drug: 'Pamplemousse', molecule: 'Aliment', effect: 'Inhibiteur furanocoumarines → accumulation variable', action: 'Éviter' },
+                { drug: t('drugInteractions.cyp3a4.i1d'), molecule: t('drugInteractions.cyp3a4.i1m'), effect: t('drugInteractions.cyp3a4.i1e'), action: 'Éviter' },
+                { drug: t('drugInteractions.cyp3a4.i2d'), molecule: t('drugInteractions.cyp3a4.i2m'), effect: t('drugInteractions.cyp3a4.i2e'), action: 'CI' },
+                { drug: t('drugInteractions.cyp3a4.i3d'), molecule: t('drugInteractions.cyp3a4.i3m'), effect: t('drugInteractions.cyp3a4.i3e'), action: 'CI' },
+                { drug: t('drugInteractions.cyp3a4.i4d'), molecule: t('drugInteractions.cyp3a4.i4m'), effect: t('drugInteractions.cyp3a4.i4e'), action: 'CI' },
+                { drug: t('drugInteractions.cyp3a4.i5d'), molecule: t('drugInteractions.cyp3a4.i5m'), effect: t('drugInteractions.cyp3a4.i5e'), action: 'CI' },
+                { drug: t('drugInteractions.cyp3a4.i6d'), molecule: t('drugInteractions.cyp3a4.i6m'), effect: t('drugInteractions.cyp3a4.i6e'), action: 'Précaution' },
+                { drug: t('drugInteractions.cyp3a4.i7d'), molecule: t('drugInteractions.cyp3a4.i7m'), effect: t('drugInteractions.cyp3a4.i7e'), action: 'Éviter' },
+                { drug: t('drugInteractions.cyp3a4.i8d'), molecule: t('drugInteractions.cyp3a4.i8m'), effect: t('drugInteractions.cyp3a4.i8e'), action: 'Éviter' },
               ]} />
             </SCard>
 
-            <SCard title="Inducteurs Puissants CYP3A4 — Réduction Efficacité" icon="trending-down-outline" >
+            <SCard title={t('drugInteractions.cyp3a4.indTitle')} icon="trending-down-outline" >
               <InterTable rows={[
-                { drug: 'Rifampicine', molecule: 'Antibiotique', effect: 'Réduit AUC palbociclib de 85 % — perte totale efficacité', action: 'CI' },
-                { drug: 'Phénytoïne / Carbamazépine', molecule: 'Antiépileptique', effect: 'Inducteur puissant — sous-exposition CDK4/6i', action: 'Éviter' },
-                { drug: 'Phénobarbital', molecule: 'Antiépileptique', effect: 'Inducteur puissant — préférer lévétiracétam (non inducteur)', action: 'Éviter' },
-                { drug: 'Millepertuis (St. John)', molecule: 'Phytothérapie', effect: 'Inducteur CYP3A4 — souvent non déclaré par le patient', action: 'CI' },
-                { drug: 'Dexaméthasone (haute dose)', molecule: 'Corticoïde', effect: 'Inducteur modéré à haute dose > 2 semaines', action: 'Précaution' },
+                { drug: t('drugInteractions.cyp3a4.n1d'), molecule: t('drugInteractions.cyp3a4.n1m'), effect: t('drugInteractions.cyp3a4.n1e'), action: 'CI' },
+                { drug: t('drugInteractions.cyp3a4.n2d'), molecule: t('drugInteractions.cyp3a4.n2m'), effect: t('drugInteractions.cyp3a4.n2e'), action: 'Éviter' },
+                { drug: t('drugInteractions.cyp3a4.n3d'), molecule: t('drugInteractions.cyp3a4.n3m'), effect: t('drugInteractions.cyp3a4.n3e'), action: 'Éviter' },
+                { drug: t('drugInteractions.cyp3a4.n4d'), molecule: t('drugInteractions.cyp3a4.n4m'), effect: t('drugInteractions.cyp3a4.n4e'), action: 'CI' },
+                { drug: t('drugInteractions.cyp3a4.n5d'), molecule: t('drugInteractions.cyp3a4.n5m'), effect: t('drugInteractions.cyp3a4.n5e'), action: 'Précaution' },
               ]} />
-              <Alert text="Toujours interroger sur les antiépileptiques : préférer lévétiracétam, lacosamide ou valproate (vérifier interactions) chez les patientes avec métastases cérébrales." level="info" />
+              <Alert text={t('drugInteractions.cyp3a4.indAlert')} level="info" />
             </SCard>
 
-            <SCard title="Abemaciclib — Particularités" icon="pulse-outline" >
-              <Alert text="Abemaciclib est aussi substrat CYP3A4 mais dose ajustée recommandée si inhibiteur puissant inévitable : réduire à 100 mg × 2/j (dose adulte pleine : 150 mg × 2/j)." level="info" />
+            <SCard title={t('drugInteractions.cyp3a4.abemaTitle')} icon="pulse-outline" >
+              <Alert text={t('drugInteractions.cyp3a4.abemaAlert')} level="info" />
             </SCard>
           </>
         )}
@@ -150,29 +155,29 @@ export default function DrugInteractionsScreen() {
         {/* ── CYP2D6 ─── */}
         {tab === 'CYP2D6' && (
           <>
-            <Alert text="Le tamoxifène nécessite un métabolisme CYP2D6 pour être activé en endoxifène (métabolite actif). Les inhibiteurs CYP2D6 réduisent significativement l'efficacité du tamoxifène." level="warn" />
+            <Alert text={t('drugInteractions.cyp2d6.intro')} level="warn" />
 
-            <SCard title="Inhibiteurs CYP2D6 — Impact sur Tamoxifène" icon="warning-outline" >
+            <SCard title={t('drugInteractions.cyp2d6.tableTitle')} icon="warning-outline" >
               <InterTable rows={[
-                { drug: 'Paroxétine', molecule: 'ISRS antidépresseur', effect: 'Inhibiteur puissant CYP2D6 → endoxifène -64 % → perte efficacité tamox.', action: 'CI' },
-                { drug: 'Fluoxétine', molecule: 'ISRS antidépresseur', effect: 'Inhibiteur puissant · récupération endoxifène < 50 % après arrêt', action: 'CI' },
-                { drug: 'Bupropion', molecule: 'Antidépresseur NDRI', effect: 'Inhibiteur modéré-puissant CYP2D6', action: 'Éviter' },
-                { drug: 'Duloxétine', molecule: 'IRSNA', effect: 'Inhibiteur modéré · préférer venlafaxine (substrat, pas inhibiteur)', action: 'Précaution' },
-                { drug: 'Sertraline', molecule: 'ISRS', effect: 'Inhibiteur modéré · alternativement citalopram (faible inhibiteur)', action: 'Précaution' },
-                { drug: 'Venlafaxine', molecule: 'IRSNA', effect: 'Substrat CYP2D6, pas inhibiteur → ISRS de choix avec tamox.', action: 'OK' },
-                { drug: 'Citalopram / Escitalopram', molecule: 'ISRS', effect: 'Faible inhibiteur CYP2D6 · surveiller QTc (allongement léger)', action: 'Précaution' },
-                { drug: 'Métoclopramide', molecule: 'Antiémétique', effect: 'Inhibiteur modéré CYP2D6 · usage chronique à éviter', action: 'Précaution' },
-                { drug: 'Cinacalcet', molecule: 'Calcimimétique', effect: 'Inhibiteur puissant CYP2D6', action: 'Éviter' },
-                { drug: 'Tamoxifène + Codéine', molecule: 'Opioïde', effect: 'Codéine pro-drogue CYP2D6 → analgésie réduite', action: 'Précaution' },
+                { drug: t('drugInteractions.cyp2d6.r1d'), molecule: t('drugInteractions.cyp2d6.r1m'), effect: t('drugInteractions.cyp2d6.r1e'), action: 'CI' },
+                { drug: t('drugInteractions.cyp2d6.r2d'), molecule: t('drugInteractions.cyp2d6.r2m'), effect: t('drugInteractions.cyp2d6.r2e'), action: 'CI' },
+                { drug: t('drugInteractions.cyp2d6.r3d'), molecule: t('drugInteractions.cyp2d6.r3m'), effect: t('drugInteractions.cyp2d6.r3e'), action: 'Éviter' },
+                { drug: t('drugInteractions.cyp2d6.r4d'), molecule: t('drugInteractions.cyp2d6.r4m'), effect: t('drugInteractions.cyp2d6.r4e'), action: 'Précaution' },
+                { drug: t('drugInteractions.cyp2d6.r5d'), molecule: t('drugInteractions.cyp2d6.r5m'), effect: t('drugInteractions.cyp2d6.r5e'), action: 'Précaution' },
+                { drug: t('drugInteractions.cyp2d6.r6d'), molecule: t('drugInteractions.cyp2d6.r6m'), effect: t('drugInteractions.cyp2d6.r6e'), action: 'OK' },
+                { drug: t('drugInteractions.cyp2d6.r7d'), molecule: t('drugInteractions.cyp2d6.r7m'), effect: t('drugInteractions.cyp2d6.r7e'), action: 'Précaution' },
+                { drug: t('drugInteractions.cyp2d6.r8d'), molecule: t('drugInteractions.cyp2d6.r8m'), effect: t('drugInteractions.cyp2d6.r8e'), action: 'Précaution' },
+                { drug: t('drugInteractions.cyp2d6.r9d'), molecule: t('drugInteractions.cyp2d6.r9m'), effect: t('drugInteractions.cyp2d6.r9e'), action: 'Éviter' },
+                { drug: t('drugInteractions.cyp2d6.r10d'), molecule: t('drugInteractions.cyp2d6.r10m'), effect: t('drugInteractions.cyp2d6.r10e'), action: 'Précaution' },
               ]} />
             </SCard>
 
-            <SCard title="Antidépresseurs Recommandés Sous Tamoxifène" icon="checkmark-circle-outline" >
+            <SCard title={t('drugInteractions.cyp2d6.recTitle')} icon="checkmark-circle-outline" >
               {[
-                { drug: 'Venlafaxine 37,5–75 mg/j', note: '1er choix · non inhibiteur CYP2D6 · efficace sur bouffées de chaleur', color: '#16A34A' },
-                { drug: 'Désvenlafaxine', note: 'Non inhibiteur · bonne tolérance', color: '#16A34A' },
-                { drug: 'Mirtazapine', note: 'Non inhibiteur CYP2D6 · utile si insomnie et perte de poids', color: '#16A34A' },
-                { drug: 'Citalopram / Escitalopram', note: 'Acceptables si nécessaire · surveiller QTc', color: '#F59E0B' },
+                { drug: t('drugInteractions.cyp2d6.rec1d'), note: t('drugInteractions.cyp2d6.rec1n'), color: '#16A34A' },
+                { drug: t('drugInteractions.cyp2d6.rec2d'), note: t('drugInteractions.cyp2d6.rec2n'), color: '#16A34A' },
+                { drug: t('drugInteractions.cyp2d6.rec3d'), note: t('drugInteractions.cyp2d6.rec3n'), color: '#16A34A' },
+                { drug: t('drugInteractions.cyp2d6.rec4d'), note: t('drugInteractions.cyp2d6.rec4n'), color: '#F59E0B' },
               ].map((r, i) => (
                 <View key={i} style={[s.recRow, { borderBottomColor: colors.border }]}>
                   <View style={[s.recDot, { backgroundColor: r.color }]} />
@@ -189,25 +194,25 @@ export default function DrugInteractionsScreen() {
         {/* ── Tamoxifène ─── */}
         {tab === 'Tamox.' && (
           <>
-            <Alert text="Le tamoxifène est métabolisé en N-desmethyltamoxifène (CYP3A4/2C9) puis en endoxifène (CYP2D6). L'endoxifène est 30–100 × plus actif. Les gènes CYP2D6 PM (poor metabolizer) réduisent l'efficacité." level="info" />
+            <Alert text={t('drugInteractions.tamox.intro')} level="info" />
 
-            <SCard title="Interactions Spécifiques au Tamoxifène" icon="layers" >
+            <SCard title={t('drugInteractions.tamox.tableTitle')} icon="layers" >
               <InterTable rows={[
-                { drug: 'Anticoagulants AVK (warfarine)', molecule: 'Anticoagulant', effect: 'Tamoxifène inhibe CYP2C9 → augmentation INR → hémorragie', action: 'Précaution' },
-                { drug: 'Létrozole / Anastrozole', molecule: 'Inhibiteur aromatase', effect: 'Association déconseillée (antagonisme potentiel — ATAC trial)', action: 'CI' },
-                { drug: 'Contraceptifs oraux', molecule: 'Hormones', effect: 'Oestrogènes exogènes contre-indiqués avec tamoxifène', action: 'CI' },
-                { drug: 'Rifampicine', molecule: 'Antibiotique', effect: 'Inducteur CYP3A4 → réduction tamoxifène + endoxifène', action: 'CI' },
-                { drug: 'AINS (ibuprofène, kétoprofène)', molecule: 'AINS', effect: 'Risque thromboembolique additif — surveillance', action: 'Précaution' },
-                { drug: 'Médicaments sérotoninergiques', molecule: 'Divers', effect: 'Syndrome sérotoninergique si association ISRS à fortes doses', action: 'Précaution' },
+                { drug: t('drugInteractions.tamox.r1d'), molecule: t('drugInteractions.tamox.r1m'), effect: t('drugInteractions.tamox.r1e'), action: 'Précaution' },
+                { drug: t('drugInteractions.tamox.r2d'), molecule: t('drugInteractions.tamox.r2m'), effect: t('drugInteractions.tamox.r2e'), action: 'CI' },
+                { drug: t('drugInteractions.tamox.r3d'), molecule: t('drugInteractions.tamox.r3m'), effect: t('drugInteractions.tamox.r3e'), action: 'CI' },
+                { drug: t('drugInteractions.tamox.r4d'), molecule: t('drugInteractions.tamox.r4m'), effect: t('drugInteractions.tamox.r4e'), action: 'CI' },
+                { drug: t('drugInteractions.tamox.r5d'), molecule: t('drugInteractions.tamox.r5m'), effect: t('drugInteractions.tamox.r5e'), action: 'Précaution' },
+                { drug: t('drugInteractions.tamox.r6d'), molecule: t('drugInteractions.tamox.r6m'), effect: t('drugInteractions.tamox.r6e'), action: 'Précaution' },
               ]} />
             </SCard>
 
-            <SCard title="Inhibiteurs d'Aromatase — Interactions" icon="pulse-outline" >
+            <SCard title={t('drugInteractions.aiTable.title')} icon="pulse-outline" >
               <InterTable rows={[
-                { drug: 'Tamoxifène', molecule: 'Anti-oestrogène', effect: 'Association antagoniste — pas de bénéfice démontré, perte efficacité IA', action: 'CI' },
-                { drug: 'Oestrogènes (THM)', molecule: 'Hormones exogènes', effect: 'Contre-indication absolue — antagonisme thérapeutique direct', action: 'CI' },
-                { drug: 'Rifampicine', molecule: 'Antibiotique', effect: 'Réduit AUC létrozole 37 % — sous-exposition', action: 'Éviter' },
-                { drug: 'Raloxifène', molecule: 'SERM', effect: 'Association déconseillée — pas de données, risque concurrence récepteurs', action: 'Éviter' },
+                { drug: t('drugInteractions.aiTable.r1d'), molecule: t('drugInteractions.aiTable.r1m'), effect: t('drugInteractions.aiTable.r1e'), action: 'CI' },
+                { drug: t('drugInteractions.aiTable.r2d'), molecule: t('drugInteractions.aiTable.r2m'), effect: t('drugInteractions.aiTable.r2e'), action: 'CI' },
+                { drug: t('drugInteractions.aiTable.r3d'), molecule: t('drugInteractions.aiTable.r3m'), effect: t('drugInteractions.aiTable.r3e'), action: 'Éviter' },
+                { drug: t('drugInteractions.aiTable.r4d'), molecule: t('drugInteractions.aiTable.r4m'), effect: t('drugInteractions.aiTable.r4e'), action: 'Éviter' },
               ]} />
             </SCard>
           </>
@@ -216,58 +221,58 @@ export default function DrugInteractionsScreen() {
         {/* ── Urgences ─── */}
         {tab === 'Urgences' && (
           <>
-            <Alert text="Ces interactions nécessitent une décision rapide et une modification immédiate du traitement. À vérifier systématiquement à l'initiation de tout nouveau médicament." level="red" />
+            <Alert text={t('drugInteractions.urg.intro')} level="red" />
 
-            <SCard title="Interactions à Risque Vital — Action Immédiate" icon="warning-outline" >
+            <SCard title={t('drugInteractions.urg.title')} icon="warning-outline" >
               {[
                 {
-                  title: 'Ribociclib + Azithromycine / Clarithromycine',
-                  risk: 'Torsades de pointes — QTcF > 500 ms',
-                  action: 'ARRÊTER ribociclib jusqu\'à résolution. ECG. Alternative antibiotique : amoxicilline, ceftriaxone.',
+                  title: t('drugInteractions.urg.u1t'),
+                  risk: t('drugInteractions.urg.u1r'),
+                  action: t('drugInteractions.urg.u1a'),
                   color: '#EF4444',
                 },
                 {
-                  title: 'Tamoxifène + Paroxétine / Fluoxétine',
-                  risk: 'Endoxifène < 30 % valeur normale → perte efficacité anti-tumorale',
-                  action: 'CHANGER antidépresseur : venlafaxine ou mirtazapine en 1er choix.',
+                  title: t('drugInteractions.urg.u2t'),
+                  risk: t('drugInteractions.urg.u2r'),
+                  action: t('drugInteractions.urg.u2a'),
                   color: '#EF4444',
                 },
                 {
-                  title: 'CDK4/6i + Rifampicine / Phénytoïne',
-                  risk: 'Sous-exposition majeure → absence d\'effet anti-tumoral',
-                  action: 'CI absolue. Changer antibiotique ou antiépileptique (lévétiracétam, lacosamide).',
+                  title: t('drugInteractions.urg.u3t'),
+                  risk: t('drugInteractions.urg.u3r'),
+                  action: t('drugInteractions.urg.u3a'),
                   color: '#EF4444',
                 },
                 {
-                  title: 'CDK4/6i + Kétoconazole / Itraconazole',
-                  risk: 'Toxicité hématologique sévère — neutropénie grade 4',
-                  action: 'CI absolue. Alternative antifongique : fluconazole avec surveillance renforcée NFS.',
+                  title: t('drugInteractions.urg.u4t'),
+                  risk: t('drugInteractions.urg.u4r'),
+                  action: t('drugInteractions.urg.u4a'),
                   color: '#EF4444',
                 },
                 {
-                  title: 'T-DXd + Inhibiteurs CYP3A4 puissants',
-                  risk: 'Accumulation deruxtecan libre → ILD accélérée',
-                  action: 'Éviter absolument. Surveillance pulmonaire renforcée si exposition inévitable.',
+                  title: t('drugInteractions.urg.u5t'),
+                  risk: t('drugInteractions.urg.u5r'),
+                  action: t('drugInteractions.urg.u5a'),
                   color: '#F97316',
                 },
                 {
-                  title: 'Tamoxifène + AVK (warfarine)',
-                  risk: 'Augmentation INR significative → hémorragie',
-                  action: 'Contrôle INR hebdomadaire au début + ajustement dose AVK. Préférer HBPM si anticoagulation nécessaire.',
+                  title: t('drugInteractions.urg.u6t'),
+                  risk: t('drugInteractions.urg.u6r'),
+                  action: t('drugInteractions.urg.u6a'),
                   color: '#F59E0B',
                 },
               ].map((item, i) => (
                 <View key={i} style={[s.urgCard, { borderLeftColor: item.color, borderLeftWidth: 4, backgroundColor: item.color + '08', marginBottom: 10, borderRadius: 10, padding: 12 }]}>
                   <Text style={[s.urgTitle, { color: item.color, fontFamily: 'Inter-Bold' }]}>{item.title}</Text>
-                  <Text style={[s.urgRisk, { color: colors.text, fontFamily: 'Inter-Medium' }]}>Risque : {item.risk}</Text>
-                  <Text style={[s.urgAction, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>Action : {item.action}</Text>
+                  <Text style={[s.urgRisk, { color: colors.text, fontFamily: 'Inter-Medium' }]}>{t('drugInteractions.urg.riskLabel')} {item.risk}</Text>
+                  <Text style={[s.urgAction, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>{t('drugInteractions.urg.actionLabel')} {item.action}</Text>
                 </View>
               ))}
             </SCard>
 
             <View style={[s.refBox, { backgroundColor: colors.muted }]}>
               <Text style={[s.refTxt, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-                Ref : Lim SH, et al. — Drugs 2019 · Sideras K, et al. J Natl Cancer Inst 2010 · Prescribing Information Palbociclib/Ribociclib/Abemaciclib FDA/EMA · Credible Meds QTdrugs.org
+                {t('drugInteractions.ref')}
               </Text>
             </View>
           </>

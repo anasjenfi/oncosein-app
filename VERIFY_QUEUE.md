@@ -40,3 +40,53 @@ confirm. Format: `key` · FR · EN (as written) · reason.
 - `imagingGuide.birads.d3`–`d5` risk percentages (< 2%, 2–10%, 10–50%, 50–95%, ≥ 95%) · reason: BI-RADS malignancy-risk bands copied verbatim.
 - `stagingTnm.stages.s0`–`sIV` (treatment-by-stage column) and `stagingTnm.stages` `sg5` values (`~99 %` … `~28 %`, left as literals per DATA rule) · reason: per-stage 5-year OS estimates and treatment recommendations copied verbatim; not verified against SEER / a guideline.
 - `rtDose.p1`–`p6` OAR constraints (`Cœur V25 < 10%`, `Poumon V20 < 20%`, FAST-Forward `< 5%` / `< 15%`, etc.) and `p5.evidence` "4% local recurrence reduction" (EORTC 22881) · reason: organ-at-risk dose limits and the boost-trial recurrence figure copied verbatim; not independently verified.
+
+---
+
+## Group C (tools/reference/sous-types/quiz/trials/adverse-effects/drug-interactions)
+
+### Likely source errors — translated faithfully, NOT corrected
+
+- `quiz.q11.q` · FR: "Quelle toxicité cardiaque doit être surveillée avec le trastuzumab déruxtécan (T-DXd)?" · EN: "Which cardiac toxicity should be monitored with trastuzumab deruxtecan (T-DXd)?" · reason: the dose-limiting T-DXd toxicity is pulmonary (ILD/pneumonitis), not cardiac; `QUIZ_CORRECT[10]` and the option/explanation text point to ILD. Word "cardiaque"/"cardiac" in the stem looks like a source error — left verbatim per the "log it, don't correct" rule.
+
+### Trial-claim numbers copied verbatim (never recomputed)
+
+- `trials.luminal.monarch3.res` · FR: "PFS 28,2 vs 14,8 mois · OS HR 0,675 (immature) · Abémaciclib 150 mg ×2" · EN: "PFS 28.2 vs 14.8 months · OS HR 0.675 (immature) · Abemaciclib 150 mg " · reason: 3-decimal HR trips the check-i18n `numeric-locale` heuristic; value + "immature" qualifier copied as-is. NB: EN string appears truncated in source ("150 mg " with no "×2") — copied verbatim, not repaired.
+- `trials.brca.bylieve.res` · contains "Hyperglycémie ++ (52 %)" / EN "Marked hyperglycemia (52%)" · reason: BYLieve alpelisib hyperglycemia incidence copied verbatim; `++` intensity spelled out as "Marked" per glossary.
+- `trials.*` keyResult / ebm strings across TNBC/HER2/luminal/BRCA categories carry HR, %, median-PFS/OS figures (KEYNOTE-522, CLEOPATRA, APHINITY, KATHERINE, DESTINY-Breast03/04, PALOMA-2/3, MONARCH-2/3, monarchE, MONALEESA-2/3/7, OlympiA, OlympiAD, EMBRACA) · reason: bulk trial efficacy claims extracted verbatim; not individually re-verified against primary publications.
+- `reference.esmo.s1.i1` · FR: "OS HR 0,64 (DESTINY-Breast03)" · EN: "OS HR 0.64 (DESTINY-Breast03)" · reason: DESTINY-Breast03 OS HR copied verbatim.
+- `reference.nccn.s4.i0` / `reference.esmo.*` · reason: guideline bullet points with embedded thresholds (RS < 26, Ki67, LVEF < 50%, QTcF > 500 ms, discordance ~20%) copied verbatim; not re-verified.
+
+### Doses / thresholds / interaction severities copied verbatim
+
+- `drugInteractions.cyp3a4.i3e` · FR: "Augmente AUC palbociclib × 3,7 → neutropénie sévère" · EN: "Increases palbociclib AUC × 3.7 → severe neutropenia" · reason: ketoconazole/itraconazole AUC-fold-increase figure copied verbatim.
+- `drugInteractions.cyp3a4.n1e` · FR: "Réduit AUC palbociclib de 85 %" · EN: "Reduces palbociclib AUC by 85%" · reason: rifampin AUC-reduction figure copied verbatim.
+- `drugInteractions.cyp3a4.abemaAlert` · FR: "réduire à 100 mg × 2/j (dose adulte pleine : 150 mg × 2/j)" · EN: "reduce to 100 mg twice daily (full adult dose: 150 mg twice daily)" · reason: abemaciclib dose-adjustment values copied verbatim.
+- `drugInteractions.cyp2d6.r1e` · FR: "endoxifène -64 %" · EN: "endoxifen -64%" · reason: paroxetine endoxifen-reduction figure copied verbatim.
+- `drugInteractions.cyp2d6.rec1d` · FR: "Venlafaxine 37,5–75 mg/j" · EN: "Venlafaxine 37.5–75 mg/day" · reason: dose range copied verbatim.
+- `drugInteractions.aiTable.r3e` · FR: "Réduit AUC létrozole 37 %" · EN: "Reduces letrozole AUC 37%" · reason: rifampin/letrozole AUC-reduction figure copied verbatim.
+- `drugInteractions.tamox.*` / `aiTable.*` / `cyp3a4.i*` / `cyp2d6.r*` `action` discriminants (`CI` / `Éviter` / `Précaution` / `OK`) · reason: interaction severity grades are DATA — kept as raw `RLevel` discriminants; only the badge label is localized via `severityLabel()`. Grades themselves copied verbatim, never re-graded.
+- `drugInteractions.urg.u1a`–`u6a` · reason: emergency-action strings carry drug substitutions and monitoring intervals (weekly INR, ECG, corticosteroid regimens) — copied verbatim.
+- `adverseEffects.*` r*m management strings (palbo/ribo/abema/tam/ai/ofs/tras/tdxd/tuca/pembro/irae) · reason: dose-hold/reduction thresholds, corticosteroid mg/kg regimens, monitoring frequencies and grade cut-offs copied verbatim; `grade` GradeColor values ('1'–'4') kept as DATA.
+- `reference.sec.protocols.r1v` · FR: "Docétaxel 75 mg/m² + Cyclophosphamide 600 mg/m²" · EN: same INN, US spelling · reason: regimen doses copied verbatim.
+- `reference.sec.birads.r*r` / `reference.sec.ajcc_stages.r*r` · risk bands ("0%", "<2%", "2-10%", "≥95%", "~99 %"…) · reason: BI-RADS malignancy-risk bands and per-stage 5-year OS estimates copied verbatim, not verified.
+
+---
+
+## utils/exportPDF.ts (PDF / RCP / text report generators)
+
+No dose, threshold, eligibility criterion, interaction severity or trial claim is
+authored in this file — all clinical content is interpolated verbatim from
+`SavedCase` / `ClinicalResult` (`result.reference`, `e.name`, `e.indication`,
+`item.title`, `item.details`, `p.period`, `p.interval`, `p.doctorTasks`,
+`p.patientAlerts`, `result.notes`, `result.imagingManagement`) and was left
+untouched. Only presentational chrome was routed through `t()`.
+
+### Translation choices to confirm (wording only — no clinical data)
+
+- `exportPdf.cat.biology` · FR "Biologie" → EN "Laboratory" · reason: the exam-category label; "Biologie" here means lab/blood work, not "Biology". Confirm preferred term ("Laboratory" vs "Blood work" vs "Biology").
+- `exportPdf.rcp.header` / `rcp.sec*` / `badge.rcpRequired` / `text.rcpLine` · FR uses "RCP" / "Réunion de Concertation Pluridisciplinaire" → EN rendered as "MDT" / "multidisciplinary team meeting" following the existing en.ts convention (e.g. `result.rcpRequired = 'MDT presentation required'`, `stagingTnm.disclaimer`). Confirm MDT is the intended house term throughout the PDF.
+- `exportPdf.dateLocale` · FR "fr-FR" → EN "en-US" · reason: drives `toLocaleDateString`/`toLocaleString`; "en-US" yields "September 09, 2026" ordering. Switch to "en-GB" if day-month order is preferred.
+- `exportPdf.treat.hormone` · FR "Hormonothérapie" → EN "Endocrine therapy" (per glossary v1.1 hormonothérapie → endocrine therapy). Rendered uppercase in headings ("ENDOCRINE THERAPY").
+- `exportPdf.rcp.participants` · FR "Oncologue, Chirurgien, Radiothérapeute, Anatomopathologiste, Radiologue, Biologiste" → EN "Oncologist, Surgeon, Radiation oncologist, Pathologist, Radiologist, Biologist" · reason: RCP attendee list; confirm role names match local usage.
+- `exportPdf.badge.highRisk` / `badge.under40` / `text.youngLine` carry the "&lt; 40 ans" / "&lt; 40 years" age cut-off — this is a fixed UI label, not a computed threshold; `result.youngPatientRisk` (the boolean that gates it) is computed upstream and unchanged.

@@ -27,188 +27,20 @@ interface QuizQuestion {
   category: string;
 }
 
-const QUESTIONS: QuizQuestion[] = [
-  {
-    question: "Quel est le traitement de 1ère ligne standard pour un cancer du sein HER2+ métastatique ?",
-    options: [
-      "Trastuzumab + Pertuzumab + Taxane (CLEOPATRA)",
-      "T-DXd seul",
-      "T-DM1",
-      "Chimiothérapie seule",
-    ],
-    correct: 0,
-    explanation: "CLEOPATRA (NEJM 2012) : pertuzumab + trastuzumab + docétaxel = OS > 57 mois. T-DXd est réservé à la 2ème ligne (DESTINY-Breast03).",
-    category: "HER2+ Métastatique",
-  },
-  {
-    question: "Dans quel sous-type peut-on utiliser un CDK4/6 inhibiteur en 1ère ligne métastatique ?",
-    options: [
-      "HER2+",
-      "Triple Négatif",
-      "Luminal A ou B (RH+/HER2-)",
-      "Tous les sous-types",
-    ],
-    correct: 2,
-    explanation: "PALOMA-2, MONALEESA-2/7, MONARCH-3 : CDK4/6i + IA/Fulvestrant en 1ère ligne pour RH+/HER2- métastatique. Pas d'indication en HER2+ ou TN.",
-    category: "Luminal Métastatique",
-  },
-  {
-    question: "Quelle est la valeur seuil du score CPS (PD-L1) pour l'indication du pembrolizumab en 1ère ligne TN ?",
-    options: [
-      "CPS ≥ 1",
-      "CPS ≥ 10",
-      "CPS ≥ 50",
-      "N'importe quelle valeur",
-    ],
-    correct: 1,
-    explanation: "KEYNOTE-355 (NEJM 2020) : pembrolizumab + chimiothérapie améliore PFS et OS si CPS ≥ 10. Aucun bénéfice si CPS < 10.",
-    category: "Triple Négatif",
-  },
-  {
-    question: "Quel est le critère d'éligibilité pour l'olaparib adjuvant (OlympiA) ?",
-    options: [
-      "gBRCA1/2 muté + stade II-III + HER2-",
-      "gBRCA1/2 muté + stade I",
-      "Tous les sous-types BRCA+",
-      "Uniquement TN métastatique",
-    ],
-    correct: 0,
-    explanation: "OlympiA (NEJM 2021) : gBRCA1/2 muté + HER2- + stade II-III (haut risque) → iDFS HR 0,63. Inclus TN et RH+/HER2-.",
-    category: "gBRCA & PARP",
-  },
-  {
-    question: "Quelle est la définition de la pCR (réponse pathologique complète) après chimiothérapie néoadjuvante ?",
-    options: [
-      "Absence de tumeur résiduelle à l'imagerie",
-      "Absence de tumeur invasive + absence de métastases ganglionnaires (ypT0/is ypN0)",
-      "Réduction de 50% de la taille tumorale",
-      "Absence de tumeur invasive uniquement",
-    ],
-    correct: 1,
-    explanation: "ypT0/is ypN0 = pas de tumeur invasive résiduelle (DCIS autorisé) + pas de métastases ganglionnaires. C'est le critère standard (CTNeoBC).",
-    category: "Néoadjuvant",
-  },
-  {
-    question: "Quel médicament doit être administré à une patiente HER2+ non-pCR après chimiothérapie néoadjuvante ?",
-    options: [
-      "T-DXd",
-      "T-DM1 (KATHERINE)",
-      "Trastuzumab seul",
-      "Pertuzumab seul",
-    ],
-    correct: 1,
-    explanation: "KATHERINE (NEJM 2019) : T-DM1 14 cycles en adjuvant après non-pCR → iDFS HR 0,50 vs trastuzumab seul. Standard de soins.",
-    category: "Adjuvant HER2+",
-  },
-  {
-    question: "Quel est le traitement de choix pour le syndrome médullaire compressif oncologique ?",
-    options: [
-      "Chimiothérapie systémique seule",
-      "Dexaméthasone + radiothérapie urgente (à 24h)",
-      "Chirurgie systématique",
-      "Biphosphonate seul",
-    ],
-    correct: 1,
-    explanation: "SMC : dexaméthasone 10 mg IV 4×/j + RT 20 Gy/5 fr ou 30 Gy/10 fr dans les 24h. Chirurgie seulement si échec RT ou compression unique.",
-    category: "Urgences",
-  },
-  {
-    question: "Quelle est la dose de radiothérapie conventionnelle pour le cancer du sein après tumorectomie ?",
-    options: [
-      "40 Gy en 15 fractions (FAST-Forward)",
-      "50 Gy en 25 fractions + boost 10-16 Gy",
-      "26 Gy en 5 fractions (FAST-Forward)",
-      "Toutes les réponses sont correctes",
-    ],
-    correct: 3,
-    explanation: "50 Gy/25 fr + boost = standard historique. 40 Gy/15 fr (START B) et 26 Gy/5 fr (FAST-Forward) sont également validés (non-infériorité).",
-    category: "Radiothérapie",
-  },
-  {
-    question: "Dans quel cas peut-on proposer de l'abemaciclib en adjuvant ?",
-    options: [
-      "Tout patient RH+/HER2- stade II-III",
-      "monarchE : N+ ≥ 4, grade 3, ou T ≥ 5 cm + Ki67 ≥ 20%",
-      "Seulement si non-pCR",
-      "Uniquement en métastatique",
-    ],
-    correct: 1,
-    explanation: "monarchE (JCO 2021) : abemaciclib 2 ans + endocrine adjuvant si N+ ≥ 4, grade 3, ou T ≥ 5 cm + Ki67 ≥ 20%. iDFS HR 0,70.",
-    category: "Adjuvant Luminal",
-  },
-  {
-    question: "Quel est le mécanisme de résistance au tamoxifène lié au CYP2D6 ?",
-    options: [
-      "Tamoxifène est inactivé par le CYP2D6",
-      "Tamoxifène est converti en endoxifène (actif) par le CYP2D6",
-      "CYP2D6 augmente la clairance du tamoxifène",
-      "Aucun lien entre CYP2D6 et tamoxifène",
-    ],
-    correct: 1,
-    explanation: "Tamoxifène est un prodrug : CYP2D6 le convertit en endoxifène (100x plus puissant). Métaboliseurs lents (PM) = moins d'endoxifène = moins d'efficacité.",
-    category: "Pharmacologie",
-  },
-  {
-    question: "Quelle toxicité cardiaque doit être surveillée avec le trastuzumab déruxtecan (T-DXd) ?",
-    options: [
-      "Hypertension artérielle",
-      "Fibrillation auriculaire",
-      "Pneumopathie interstitielle (ILD)",
-      "Embolie pulmonaire",
-    ],
-    correct: 2,
-    explanation: "T-DXd : ILD/pneumopathie interstitielle dans 10-15% (grade ≥ 3 dans 2-3%). Surveillance radiologique + arrêt si suspicion. Cardiotoxicité moins fréquente qu'avec trastuzumab.",
-    category: "Toxicité",
-  },
-  {
-    question: "Quel est le stade AJCC d'un cancer T2 N1 M0 ?",
-    options: [
-      "Stade IIA",
-      "Stade IIB",
-      "Stade IIIA",
-      "Stade I",
-    ],
-    correct: 0,
-    explanation: "AJCC 8e : T2 N1 M0 = Stade IIA. T2 = 2-5 cm, N1 = 1-3 ganglions axillaires, M0 = pas de métastase à distance.",
-    category: "Staging",
-  },
-  {
-    question: "Pourquoi une femme ≥ 65 ans avec cancer du sein doit-elle avoir un score G8 ?",
-    options: [
-      "Pour évaluer l'éligibilité à la chimiothérapie",
-      "Pour détecter la fragilité gériatrique (SIOG Fit/Vulnérable/Fragile)",
-      "Pour calculer la dose de chimiothérapie",
-      "Pour évaluer le risque cardiaque",
-    ],
-    correct: 1,
-    explanation: "G8 ≤ 14 → EGS complète (SIOG/ESMO). Classifie Fit/Vulnérable/Fragile. Impacte la décision de chimio vs endocrine seule et la tolérance.",
-    category: "Oncogériatrie",
-  },
-  {
-    question: "Quel est le traitement de 2ème ligne recommandé dans un TN métastatique BRCA+ ?",
-    options: [
-      "Sacituzumab govitecan",
-      "Olaparib (OlympiAD) — PFS 7,0 mois",
-      "Pembrolizumab",
-      "Capécitabine",
-    ],
-    correct: 1,
-    explanation: "OlympiAD (NEJM 2017) : olaparib 300 mg × 2/j en TN métastatique BRCA+ → PFS 7,0 mois vs 4,2 mois chimiothérapie (HR 0,58). Alternative : talazoparib.",
-    category: "Triple Négatif",
-  },
-  {
-    question: "Quel est l'intervalle de surveillance recommandé après traitement d'un cancer du sein pendant les 2 premières années ?",
-    options: [
-      "Tous les 3 mois",
-      "Tous les 6 mois",
-      "Tous les 12 mois",
-      "Uniquement si symptômes",
-    ],
-    correct: 0,
-    explanation: "ESMO/NCCN : surveillance clinique + mammographie tous les 3-6 mois les 2 premières années, puis 6 mois années 3-5, puis annuel. Échographie si besoin.",
-    category: "Surveillance",
-  },
-];
+const buildQuestions = (t: (k: string) => string): QuizQuestion[] =>
+  Array.from({ length: 15 }, (_, n) => {
+    const i = n + 1;
+    return {
+      question: t(`quiz.q${i}.q`),
+      options: [t(`quiz.q${i}.o1`), t(`quiz.q${i}.o2`), t(`quiz.q${i}.o3`), t(`quiz.q${i}.o4`)],
+      correct: QUIZ_CORRECT[n],
+      explanation: t(`quiz.q${i}.exp`),
+      category: t(`quiz.q${i}.cat`),
+    };
+  });
+
+// Correct-answer indices are stable data — never derived from translated text.
+const QUIZ_CORRECT = [0, 2, 1, 0, 1, 1, 1, 3, 1, 1, 2, 0, 1, 1, 0];
 
 export default function QuizScreen() {
   const colors = useColors();
@@ -221,6 +53,7 @@ export default function QuizScreen() {
   const [finished, setFinished] = useState(false);
   const topPad = Platform.OS === 'web' ? 67 : insets.top;
 
+  const QUESTIONS = buildQuestions(t);
   const q = QUESTIONS[current];
 
   const handleSelect = (idx: number) => {
@@ -275,7 +108,7 @@ export default function QuizScreen() {
               </Text>
             </View>
             <Text style={[styles.scoreMsg, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>
-              {pct >= 80 ? 'Excellent ! Vous maîtrisez les guidelines.' : pct >= 50 ? 'Bon résultat. Quelques révisions nécessaires.' : 'Continuez à vous entraîner. Les guidelines évoluent constamment.'}
+              {pct >= 80 ? t('quiz.msgHigh') : pct >= 50 ? t('quiz.msgMid') : t('quiz.msgLow')}
             </Text>
           </View>
 
@@ -286,7 +119,7 @@ export default function QuizScreen() {
           >
             <Ionicons name="refresh-outline" size={16} color="#FFF" style={{ marginRight: 8 }} />
             <Text style={[styles.restartText, { color: '#FFF', fontFamily: 'Inter-SemiBold' }]}>
-              Recommencer
+              {t('quiz.restart')}
             </Text>
           </TouchableOpacity>
         </ScrollView>
@@ -305,7 +138,7 @@ export default function QuizScreen() {
           <View style={[styles.progressFill, { backgroundColor: TEAL, width: `${((current) / QUESTIONS.length) * 100}%` }]} />
         </View>
         <Text style={[styles.progressText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-          Question {current + 1} / {QUESTIONS.length}
+          {t('quiz.questionWord')} {current + 1} / {QUESTIONS.length}
         </Text>
 
         {/* Category */}
@@ -355,7 +188,7 @@ export default function QuizScreen() {
         {showAnswer && (
           <View style={[styles.explanation, { backgroundColor: colors.muted }]}>
             <Text style={[styles.explTitle, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>
-              <Ionicons name="bulb-outline" size={14} color={AMBER} />  Explication
+              <Ionicons name="bulb-outline" size={14} color={AMBER} />  {t('quiz.explanation')}
             </Text>
             <Text style={[styles.explText, { color: colors.text, fontFamily: 'Inter-Regular' }]}>
               {q.explanation}
@@ -374,7 +207,7 @@ export default function QuizScreen() {
             activeOpacity={0.85}
           >
             <Text style={[styles.validateText, { color: selected !== null ? '#FFF' : colors.mutedForeground, fontFamily: 'Inter-SemiBold' }]}>
-              Valider
+              {t('quiz.validate')}
             </Text>
           </TouchableOpacity>
         ) : (
@@ -384,7 +217,7 @@ export default function QuizScreen() {
             activeOpacity={0.85}
           >
             <Text style={[styles.validateText, { color: '#FFF', fontFamily: 'Inter-SemiBold' }]}>
-              {current < QUESTIONS.length - 1 ? 'Question suivante' : 'Voir le résultat'}
+              {current < QUESTIONS.length - 1 ? t('quiz.nextQuestion') : t('quiz.seeResult')}
             </Text>
             <Ionicons name="chevron-forward" size={16} color="#FFF" style={{ marginLeft: 6 }} />
           </TouchableOpacity>

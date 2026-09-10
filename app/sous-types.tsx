@@ -4,115 +4,53 @@ import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-nati
 import { useColors } from '@/hooks/useColors';
 import { useLanguage } from '@/context/LanguageContext';
 
-const SUBTYPES = [
+const buildSubtypes = (t: (k: string) => string) => [
   {
     id: 'lumA',
-    label: 'Luminal A',
+    label: t('sousTypes.lumA.label'),
     color: '#16A34A',
-    criteria: [
-      'RE [Récepteurs aux Estrogènes] positif et/ou RP [Récepteurs à la Progestérone] positif (≥ 1 % de cellules marquées)',
-      'HER2 [Human Epidermal Growth Factor Receptor 2] négatif — IHC [Immunohistochimie] 0 ou 1+, ou FISH [Hybridation Fluorescente In Situ] non amplifié',
-      'Ki67 [Indice de Prolifération Cellulaire] bas : < 14 % (seuil SENOREF [Référentiel Marocain] / St-Gallen [Consensus International])',
-      'Grade SBR [Scarff-Bloom-Richardson] I ou II',
-      'RP [Récepteurs à la Progestérone] > 20 % : argument supplémentaire en faveur du sous-type Luminal A',
-    ],
-    treatment: [
-      'Hormonothérapie 5 à 10 ans : traitement pivot du Luminal A',
-      'Tamoxifène 20 mg/j si préménopausée (5 à 10 ans selon le risque)',
-      'IA [Inhibiteur d\'Aromatase] (Létrozole, Anastrozole, Exémestane) si postménopausée',
-      'Chimiothérapie : non recommandée si N0 [ganglions négatifs] et score génomique bas',
-      'Oncotype DX : RS [Recurrence Score] < 26 → pas de chimio (essai TAILORX)',
-      'CDK4/6i [Inhibiteur des Kinases CDK4/6] adjuvant si N2–N3 ou N1 à haut risque (essai monarchE)',
-    ],
+    criteria: [t('sousTypes.lumA.c1'), t('sousTypes.lumA.c2'), t('sousTypes.lumA.c3'), t('sousTypes.lumA.c4'), t('sousTypes.lumA.c5')],
+    treatment: [t('sousTypes.lumA.x1'), t('sousTypes.lumA.x2'), t('sousTypes.lumA.x3'), t('sousTypes.lumA.x4'), t('sousTypes.lumA.x5'), t('sousTypes.lumA.x6')],
   },
   {
     id: 'lumBm',
-    label: 'Luminal B HER2 négatif',
+    label: t('sousTypes.lumBm.label'),
     color: '#F59E0B',
-    criteria: [
-      'RE [Récepteurs aux Estrogènes] positif et/ou RP [Récepteurs à la Progestérone] positif (≥ 1 %)',
-      'HER2 [Récepteur HER2] négatif',
-      'Ki67 [Indice de Prolifération] élevé : ≥ 20 % (ou 14–20 % avec grade SBR [Scarff-Bloom-Richardson] III)',
-      'Grade SBR II ou III',
-      'RP [Récepteurs à la Progestérone] faible (< 20 %) : facteur péjoratif supplémentaire',
-    ],
-    treatment: [
-      'Chimiothérapie adjuvante recommandée : AC-T [Adriamycine-Cyclophosphamide → Taxane] ou TC [Docétaxel-Cyclophosphamide]',
-      'Hormonothérapie 5 à 10 ans obligatoire (IA [Inhibiteur d\'Aromatase] ou tamoxifène)',
-      'NAC [Chimio Néoadjuvante] si tumeur ≥ 2 cm ou N+ [ganglions positifs] — évalue la chimiosensibilité in vivo',
-      'Si résidu tumoral après NAC : capécitabine × 8 cycles (essai CREATE-X)',
-      'CDK4/6i [Inhibiteur CDK4/6] adjuvant si N+ haut risque — abemaciclib (essai monarchE)',
-    ],
+    criteria: [t('sousTypes.lumBm.c1'), t('sousTypes.lumBm.c2'), t('sousTypes.lumBm.c3'), t('sousTypes.lumBm.c4'), t('sousTypes.lumBm.c5')],
+    treatment: [t('sousTypes.lumBm.x1'), t('sousTypes.lumBm.x2'), t('sousTypes.lumBm.x3'), t('sousTypes.lumBm.x4'), t('sousTypes.lumBm.x5')],
   },
   {
     id: 'lumBp',
-    label: 'Luminal B HER2 positif',
+    label: t('sousTypes.lumBp.label'),
     color: '#8B5CF6',
-    criteria: [
-      'RE [Récepteurs aux Estrogènes] positif et/ou RP [Récepteurs à la Progestérone] positif (≥ 1 %)',
-      'HER2 [Human Epidermal Growth Factor Receptor 2] positif — IHC [Immunohistochimie] 3+ ou FISH [Hybridation In Situ] amplifié',
-      'Ki67 [Indice de Prolifération] variable',
-    ],
-    treatment: [
-      'Chimiothérapie + trastuzumab [anti-HER2] ± pertuzumab [double blocage HER2]',
-      'NAC [Chimio Néoadjuvante] si stade II–III : TCbHP [Docétaxel-Carboplatine-Herceptin-Pertuzumab] ou AC → THP',
-      'pCR [Réponse Pathologique Complète] → trastuzumab + pertuzumab adjuvant (1 an)',
-      'Non-pCR [pas de réponse complète] → T-DM1 [Trastuzumab emtansine] × 14 cycles (essai KATHERINE)',
-      'Hormonothérapie 5 à 10 ans obligatoire après chimio',
-    ],
+    criteria: [t('sousTypes.lumBp.c1'), t('sousTypes.lumBp.c2'), t('sousTypes.lumBp.c3')],
+    treatment: [t('sousTypes.lumBp.x1'), t('sousTypes.lumBp.x2'), t('sousTypes.lumBp.x3'), t('sousTypes.lumBp.x4'), t('sousTypes.lumBp.x5')],
   },
   {
     id: 'her2',
-    label: 'HER2 [Récepteur HER2] enrichi',
+    label: t('sousTypes.her2.label'),
     color: '#7C3AED',
-    criteria: [
-      'RE [Récepteurs aux Estrogènes] négatif, RP [Récepteurs à la Progestérone] négatif',
-      'HER2 [Human Epidermal Growth Factor Receptor 2] positif — IHC [Immunohistochimie] 3+ ou FISH [Hybridation In Situ] amplifié',
-      'Sous-type le plus chimiosensible — taux de pCR [Réponse Complète] élevé sous traitement anti-HER2',
-    ],
-    treatment: [
-      'Chimiothérapie + double blocage HER2 : trastuzumab [Herceptin] + pertuzumab [Perjeta]',
-      'NAC [Chimio Néoadjuvante] systématique si stade ≥ IIA : TCbHP [Docétaxel-Carboplatine-Herceptin-Pertuzumab] × 6',
-      'pCR [Réponse Complète] : trastuzumab + pertuzumab adjuvant × 1 an',
-      'Non-pCR : T-DM1 [Trastuzumab emtansine] × 14 cycles (essai KATHERINE)',
-      'T-DXd [Trastuzumab déruxtécan — Enhertu] si rechute après ≥ 1 ligne anti-HER2',
-      'LVEF [Fraction d\'Éjection Ventriculaire Gauche] : surveillance trimestrielle obligatoire sous anti-HER2',
-    ],
+    criteria: [t('sousTypes.her2.c1'), t('sousTypes.her2.c2'), t('sousTypes.her2.c3')],
+    treatment: [t('sousTypes.her2.x1'), t('sousTypes.her2.x2'), t('sousTypes.her2.x3'), t('sousTypes.her2.x4'), t('sousTypes.her2.x5'), t('sousTypes.her2.x6')],
   },
   {
     id: 'tnbc',
-    label: 'Triple Négatif — TNBC [Triple Negative Breast Cancer]',
+    label: t('sousTypes.tnbc.label'),
     color: '#EF4444',
-    criteria: [
-      'RE [Récepteurs aux Estrogènes] négatif (< 1 % de cellules marquées)',
-      'RP [Récepteurs à la Progestérone] négatif (< 1 %)',
-      'HER2 [Récepteur HER2] négatif — IHC [Immunohistochimie] 0/1+ ou FISH [Hybridation In Situ] non amplifié',
-      'Ki67 [Indice de Prolifération] souvent très élevé (> 30 %)',
-      'Grade SBR [Scarff-Bloom-Richardson] III dans la majorité des cas',
-    ],
-    treatment: [
-      'NAC [Chimio Néoadjuvante] : pembrolizumab [anti-PD-1] + carboplatine + AC-T [Adriamycine-Cyclo → Taxane] (essai KEYNOTE-522) — stades II–III',
-      'pCR [Réponse Complète] : pembrolizumab × 9 cycles adjuvant (1 an)',
-      'Non-pCR : capécitabine × 8 cycles (CREATE-X) ± olaparib [PARP-i, Inhibiteur PARP] si gBRCA+ [mutation BRCA germinale]',
-      'Test gBRCA [BRCA Germinal] systématique chez toute patiente TNBC',
-      'Olaparib [Inhibiteur PARP] 12 mois adjuvant si gBRCA+ haut risque (essai OlympiA)',
-      'PD-L1 [Ligand PD-1] CPS [Combined Positive Score] ≥ 10 → pembrolizumab si maladie métastatique (essai KEYNOTE-355)',
-    ],
+    criteria: [t('sousTypes.tnbc.c1'), t('sousTypes.tnbc.c2'), t('sousTypes.tnbc.c3'), t('sousTypes.tnbc.c4'), t('sousTypes.tnbc.c5')],
+    treatment: [t('sousTypes.tnbc.x1'), t('sousTypes.tnbc.x2'), t('sousTypes.tnbc.x3'), t('sousTypes.tnbc.x4'), t('sousTypes.tnbc.x5'), t('sousTypes.tnbc.x6')],
   },
 ];
 
-const GENOMIC_TESTS = [
-  { test: 'Oncotype DX (RS [Recurrence Score])', indication: 'RH+ [Récepteurs Hormonaux+] HER2− N0–N1 · RS < 26 → pas de chimio (TAILORX / RxPONDER)', pays: 'USA/FR' },
-  { test: 'MammaPrint (70 gènes)', indication: 'RH+ HER2− N0–N1 · Faible risque génomique → pas de chimio (essai MINDACT)', pays: 'EU' },
-  { test: 'Prosigna (PAM50 [Panel 50 gènes])', indication: 'Classification moléculaire intrinsèque · score ROR [Risk of Recurrence]', pays: 'EU/USA' },
-  { test: 'EndoPredict (score EPclin [EndoPredict Clinique])', indication: 'RH+ HER2− · combinaison score EP + paramètres cliniques', pays: 'EU' },
+const buildGenomic = (t: (k: string) => string) => [
+  { test: t('sousTypes.genomic.t1'), indication: t('sousTypes.genomic.i1'), pays: 'USA/FR' },
+  { test: t('sousTypes.genomic.t2'), indication: t('sousTypes.genomic.i2'), pays: 'EU' },
+  { test: t('sousTypes.genomic.t3'), indication: t('sousTypes.genomic.i3'), pays: 'EU/USA' },
+  { test: t('sousTypes.genomic.t4'), indication: t('sousTypes.genomic.i4'), pays: 'EU' },
 ];
 
-const HER2_LOW = [
-  'HER2-low [HER2 faiblement exprimé] = IHC [Immunohistochimie] 1+ ou IHC 2+ avec FISH [Hybridation In Situ] non amplifié',
-  'T-DXd [Trastuzumab déruxtécan — Enhertu] : doublement de la survie vs chimiothérapie standard (essai DESTINY-Breast04)',
-  'Reconnu comme catégorie thérapeutique distincte par ESMO [Société Européenne d\'Oncologie Médicale] depuis 2023',
-  'À reclasser systématiquement sur la biopsie de rechute métastatique — le statut HER2-low peut changer',
+const buildHer2Low = (t: (k: string) => string) => [
+  t('sousTypes.her2low.p1'), t('sousTypes.her2low.p2'), t('sousTypes.her2low.p3'), t('sousTypes.her2low.p4'),
 ];
 
 export default function SousTypesScreen() {
@@ -120,15 +58,18 @@ export default function SousTypesScreen() {
   const { t } = useLanguage();
   const [open, setOpen] = useState<string | null>('lumA');
   const toggle = (id: string) => setOpen(p => p === id ? null : id);
+  const SUBTYPES = buildSubtypes(t);
+  const GENOMIC_TESTS = buildGenomic(t);
+  const HER2_LOW = buildHer2Low(t);
 
   return (
     <ScrollView style={[styles.root, { backgroundColor: colors.background }]} contentContainerStyle={styles.scroll}>
       <View style={[styles.heroBadge, { backgroundColor: '#D64E7B12', borderColor: '#D64E7B30', borderWidth: 1 }]}>
         <Text style={[styles.heroText, { color: '#D64E7B', fontFamily: 'Inter-SemiBold' }]}>
-          Classification moléculaire par IHC [Immunohistochimie] — Consensus St-Gallen [Conférence Internationale] 2023
+          {t('sousTypes.heroTitle')}
         </Text>
         <Text style={[styles.heroSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-          RE [Estrogènes], RP [Progestérone], HER2 [Récepteur HER2], Ki67 [Prolifération] : 4 marqueurs définissent le sous-type et guident le traitement
+          {t('sousTypes.heroSub')}
         </Text>
       </View>
 
@@ -145,7 +86,7 @@ export default function SousTypesScreen() {
           </TouchableOpacity>
           {open === st.id && (
             <View style={styles.cardBody}>
-              <Text style={[styles.subHead, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold' }]}>CRITÈRES IHC [IMMUNOHISTOCHIMIE]</Text>
+              <Text style={[styles.subHead, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold' }]}>{t('sousTypes.criteriaHead')}</Text>
               {st.criteria.map((c, i) => (
                 <View key={i} style={styles.bullet}>
                   <View style={[styles.dot, { backgroundColor: st.color }]} />
@@ -153,7 +94,7 @@ export default function SousTypesScreen() {
                 </View>
               ))}
               <View style={[styles.divider, { backgroundColor: colors.border }]} />
-              <Text style={[styles.subHead, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold' }]}>STRATÉGIE THÉRAPEUTIQUE</Text>
+              <Text style={[styles.subHead, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold' }]}>{t('sousTypes.treatmentHead')}</Text>
               {st.treatment.map((t, i) => (
                 <View key={i} style={styles.bullet}>
                   <Ionicons name="checkmark" size={12} color={st.color} style={{ marginTop: 3, marginRight: 8 }} />
@@ -166,17 +107,17 @@ export default function SousTypesScreen() {
       ))}
 
       <View style={[styles.section, { backgroundColor: colors.card, borderColor: colors.border }]}>
-        <Text style={[styles.sectionTitle, { color: '#0369A1', fontFamily: 'Inter-Bold' }]}>HER2-Low [HER2 Faiblement Exprimé] — Nouvelle entité ESMO [Société Européenne d\'Oncologie Médicale] 2023</Text>
-        {HER2_LOW.map((t, i) => (
+        <Text style={[styles.sectionTitle, { color: '#0369A1', fontFamily: 'Inter-Bold' }]}>{t('sousTypes.her2lowTitle')}</Text>
+        {HER2_LOW.map((item, i) => (
           <View key={i} style={styles.bullet}>
             <View style={[styles.dot, { backgroundColor: '#0369A1' }]} />
-            <Text style={[styles.bulletText, { color: colors.text, fontFamily: 'Inter-Regular' }]}>{t}</Text>
+            <Text style={[styles.bulletText, { color: colors.text, fontFamily: 'Inter-Regular' }]}>{item}</Text>
           </View>
         ))}
       </View>
 
       <View style={[styles.section, { backgroundColor: colors.card, borderColor: colors.border }]}>
-        <Text style={[styles.sectionTitle, { color: '#7C3AED', fontFamily: 'Inter-Bold' }]}>Tests génomiques (si disponibles)</Text>
+        <Text style={[styles.sectionTitle, { color: '#7C3AED', fontFamily: 'Inter-Bold' }]}>{t('sousTypes.genomicTitle')}</Text>
         {GENOMIC_TESTS.map(g => (
           <View key={g.test} style={[styles.genomicRow, { borderBottomColor: colors.border }]}>
             <Text style={[styles.genomicName, { color: '#7C3AED', fontFamily: 'Inter-SemiBold' }]}>{g.test}</Text>

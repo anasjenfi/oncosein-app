@@ -44,9 +44,9 @@ export default function HistoryScreen() {
     setSharingId(c.id);
     try {
       if (Platform.OS === 'web') {
-        await exportCaseAsPDF(c, c.result);
+        await exportCaseAsPDF(c, c.result, t);
       } else {
-        await shareCase(c, c.result);
+        await shareCase(c, c.result, t);
       }
     } finally {
       setSharingId(null);

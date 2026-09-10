@@ -46,12 +46,13 @@ function ToxTable({ rows }: {
   rows: { tox: string; freq: string; grade: GradeColor; management: string }[]
 }) {
   const colors = useColors();
+  const { t } = useLanguage();
   return (
     <View>
       <View style={[s.tableHead, { backgroundColor: colors.muted }]}>
-        <Text style={[s.th, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 2 }]}>Toxicité</Text>
-        <Text style={[s.th, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 1 }]}>Fréq.</Text>
-        <Text style={[s.th, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 1 }]}>Grade</Text>
+        <Text style={[s.th, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 2 }]}>{t('adverseEffects.thTox')}</Text>
+        <Text style={[s.th, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 1 }]}>{t('adverseEffects.thFreq')}</Text>
+        <Text style={[s.th, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 1 }]}>{t('adverseEffects.thGrade')}</Text>
       </View>
       {rows.map((r, i) => (
         <View key={i}>
@@ -97,9 +98,9 @@ export default function AdverseEffectsScreen() {
             <Ionicons name="shield-outline" size={20} color="#FFF" />
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={[s.heroTitle, { color: AC, fontFamily: 'Inter-Bold' }]}>Effets Indésirables — Gestion Ciblée</Text>
+            <Text style={[s.heroTitle, { color: AC, fontFamily: 'Inter-Bold' }]}>{t('adverseEffects.heroTitle')}</Text>
             <Text style={[s.heroSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              NCI-CTCAE v6 · CDK4/6i · Hormonothérapie · Anti-HER2 · Immunothérapie
+              {t('adverseEffects.heroSub')}
             </Text>
           </View>
         </View>
@@ -115,34 +116,34 @@ export default function AdverseEffectsScreen() {
 
         {tab === 'CDK4/6i' && (
           <>
-            <SCard title="Palbociclib (Ibrance) — Toxicités" icon="pulse-outline" >
+            <SCard title={t('adverseEffects.palbo.title')} icon="pulse-outline" >
               <ToxTable rows={[
-                { tox: 'Neutropénie', freq: '~80 %', grade: '3', management: 'NFS J1 C1, J14–15 C1-C2, puis J1 chaque cycle. Grade 3 : pause 7j → reprendre dose identique. Grade 4 : réduire d\'1 palier (125→100→75 mg)' },
-                { tox: 'Fatigue', freq: '~40 %', grade: '2', management: 'Activité physique adaptée. Grade 3 : TSH, NFS, glycémie. Réduire si impact vie quotidienne' },
-                { tox: 'Nausées / Vomissements', freq: '~25 %', grade: '1', management: 'Prendre avec nourriture. Antiémétique si nécessaire. Rarement dose-limitant' },
-                { tox: 'Alopécie', freq: '~18 %', grade: '1', management: 'Soins capillaires. Pas de réduction de dose. Réversible à l\'arrêt' },
-                { tox: 'Infection', freq: '~5 %', grade: '3', management: 'Neutropénie fébrile grade 3–4 : hospitalisation + G-CSF + antibiotiques empiriques' },
+                { tox: t('adverseEffects.palbo.r1t'), freq: '~80 %', grade: '3', management: t('adverseEffects.palbo.r1m') },
+                { tox: t('adverseEffects.palbo.r2t'), freq: '~40 %', grade: '2', management: t('adverseEffects.palbo.r2m') },
+                { tox: t('adverseEffects.palbo.r3t'), freq: '~25 %', grade: '1', management: t('adverseEffects.palbo.r3m') },
+                { tox: t('adverseEffects.palbo.r4t'), freq: '~18 %', grade: '1', management: t('adverseEffects.palbo.r4m') },
+                { tox: t('adverseEffects.palbo.r5t'), freq: '~5 %', grade: '3', management: t('adverseEffects.palbo.r5m') },
               ]} />
             </SCard>
 
-            <SCard title="Ribociclib (Kisqali) — Toxicités Spécifiques" icon="pulse-outline" >
-              <Alert text="Ribociclib : risque QTc supérieur aux autres CDK4/6i. Surveillance ECG obligatoire (J15 C1, C2, puis si symptômes). NE PAS INITIER si QTcF > 450 ms au baseline (SmPC/FDA). Seuils d'interruption en cours de traitement : 481–500 ms = réduire ; > 500 ms = arrêt définitif." level="warn" />
+            <SCard title={t('adverseEffects.ribo.title')} icon="pulse-outline" >
+              <Alert text={t('adverseEffects.ribo.alert')} level="warn" />
               <ToxTable rows={[
-                { tox: 'Allongement QTc', freq: '~5 % Gr ≥3', grade: '3', management: 'ECG J15 C1 · Arrêt si QTcF > 500 ms ou Δ > 60 ms. Éviter médicaments allongeant QT' },
-                { tox: 'Neutropénie', freq: '~75 %', grade: '3', management: 'Identique palbociclib. Dose 600→400→200 mg si réduction nécessaire' },
-                { tox: 'Élévation transaminases', freq: '~10 %', grade: '2', management: 'Bilan hépatique J1 C1, q2 semaines C1-C2, puis q2 cycles. Arrêt si Gr 3 persistant > 2 semaines' },
-                { tox: 'Éruption cutanée', freq: '~20 %', grade: '2', management: 'Dermocorticoïdes topiques grade 1–2. Antihistaminiques. Grade 3 : pause + corticoïdes oraux' },
+                { tox: t('adverseEffects.ribo.r1t'), freq: t('adverseEffects.ribo.r1f'), grade: '3', management: t('adverseEffects.ribo.r1m') },
+                { tox: t('adverseEffects.ribo.r2t'), freq: '~75 %', grade: '3', management: t('adverseEffects.ribo.r2m') },
+                { tox: t('adverseEffects.ribo.r3t'), freq: '~10 %', grade: '2', management: t('adverseEffects.ribo.r3m') },
+                { tox: t('adverseEffects.ribo.r4t'), freq: '~20 %', grade: '2', management: t('adverseEffects.ribo.r4m') },
               ]} />
             </SCard>
 
-            <SCard title="Abemaciclib (Verzenios) — Toxicités Spécifiques" icon="pulse-outline" >
-              <Alert text="Abemaciclib : diarrhée grade 3 chez 10–20 % des patientes. Prophylaxie lopéramide recommandée dès J1. Principal effet limitant l'adhérence." level="warn" />
+            <SCard title={t('adverseEffects.abema.title')} icon="pulse-outline" >
+              <Alert text={t('adverseEffects.abema.alert')} level="warn" />
               <ToxTable rows={[
-                { tox: 'Diarrhée', freq: '~90 % Gr 1-2, ~10–20 % Gr 3', grade: '3', management: 'Lopéramide 4 mg dès 1ère selle molle → 2 mg après chaque selle non formée (max 16 mg/j). Grade 3 : pause traitement + hydratation IV si nécessaire' },
-                { tox: 'Neutropénie', freq: '~40 %', grade: '2', management: 'Moins sévère qu\'avec palbociclib/ribociclib. NFS régulière. Réduction paliers : 150→100→50 mg × 2' },
-                { tox: 'Thromboembolie veineuse', freq: '~3 %', grade: '3', management: 'Sensibiliser la patiente. En cas de TVP/EP : anticoagulation + maintien abemaciclib si bénéfice > risque' },
-                { tox: 'Pneumopathie interstitielle', freq: '~3 %', grade: '2', management: 'Toute dyspnée : TDM thoracique. Arrêt si ILD grade 2+ confirmée · Corticoïdes si modérée' },
-                { tox: 'Élévation créatinine', freq: '~98 %', grade: '1', management: 'Faux positif : abemaciclib inhibe sécrétion tubulaire créatinine. Vérifier clairance réelle (cystatine C). Pas de modification dose nécessaire si DFG stable' },
+                { tox: t('adverseEffects.abema.r1t'), freq: t('adverseEffects.abema.r1f'), grade: '3', management: t('adverseEffects.abema.r1m') },
+                { tox: t('adverseEffects.abema.r2t'), freq: '~40 %', grade: '2', management: t('adverseEffects.abema.r2m') },
+                { tox: t('adverseEffects.abema.r3t'), freq: '~3 %', grade: '3', management: t('adverseEffects.abema.r3m') },
+                { tox: t('adverseEffects.abema.r4t'), freq: '~3 %', grade: '2', management: t('adverseEffects.abema.r4m') },
+                { tox: t('adverseEffects.abema.r5t'), freq: '~98 %', grade: '1', management: t('adverseEffects.abema.r5m') },
               ]} />
             </SCard>
           </>
@@ -150,33 +151,33 @@ export default function AdverseEffectsScreen() {
 
         {tab === 'HT' && (
           <>
-            <SCard title="Tamoxifène — Effets Indésirables Spécifiques" icon="thermometer-outline" >
+            <SCard title={t('adverseEffects.tam.title')} icon="thermometer-outline" >
               <ToxTable rows={[
-                { tox: 'Bouffées de chaleur', freq: '~50 %', grade: '2', management: 'Venlafaxine 37,5–75 mg/j (1er choix). Éviter paroxétine/fluoxétine (inhib. CYP2D6). Acupuncture.' },
-                { tox: 'Cancer endomètre', freq: 'x2–3 risque', grade: '3', management: 'Écho pelvienne si saignements post-méno. Pas de dépistage systématique si asymptomatique.' },
-                { tox: 'Thromboembolie (TVP/EP)', freq: '~0,5 %/an', grade: '4', management: 'ATCD TVP = évaluer switch vers IA. Mobilisation, bas de contention pendant voyages.' },
-                { tox: 'Troubles de la libido', freq: '~30 %', grade: '2', management: 'Lubrifiant vaginal. Hyaluronate vaginal topique. Ospémifène (attention : SERM).' },
-                { tox: 'Troubles visuels (rare)', freq: '< 1 %', grade: '2', management: 'Bilan ophtalmologique si symptômes (rétinopathie tamoxifène rare > 5 ans).' },
+                { tox: t('adverseEffects.tam.r1t'), freq: '~50 %', grade: '2', management: t('adverseEffects.tam.r1m') },
+                { tox: t('adverseEffects.tam.r2t'), freq: t('adverseEffects.tam.r2f'), grade: '3', management: t('adverseEffects.tam.r2m') },
+                { tox: t('adverseEffects.tam.r3t'), freq: t('adverseEffects.tam.r3f'), grade: '4', management: t('adverseEffects.tam.r3m') },
+                { tox: t('adverseEffects.tam.r4t'), freq: '~30 %', grade: '2', management: t('adverseEffects.tam.r4m') },
+                { tox: t('adverseEffects.tam.r5t'), freq: '< 1 %', grade: '2', management: t('adverseEffects.tam.r5m') },
               ]} />
             </SCard>
 
-            <SCard title="Inhibiteurs d'Aromatase — Effets Indésirables" icon="thermometer-outline" >
+            <SCard title={t('adverseEffects.ai.title')} icon="thermometer-outline" >
               <ToxTable rows={[
-                { tox: 'Arthralgies / Myalgies', freq: '~47 %', grade: '2', management: 'Activité physique +++ . Acupuncture (SWOG S0927). Switch autre IA ou tamoxifène si invalidant. AINS ponctuels.' },
-                { tox: 'Ostéoporose / Fractures', freq: 'T-score annuel', grade: '2', management: 'DXA basale + /2 ans. Si T < −2,5 : ZA 4 mg/6 mois ou alendronate hebdo. Ca + VitD systématique.' },
-                { tox: 'Sécheresse vaginale', freq: '~40 %', grade: '2', management: 'Lubrifiants non hormonaux. Laser Er:YAG vaginal. Ospémifène si symptômes sévères.' },
-                { tox: 'Bouffées de chaleur', freq: '~35 %', grade: '1', management: 'Venlafaxine. Désvenlafaxine. Moins sévères que tamoxifène en général.' },
-                { tox: 'Dyslipidémie', freq: '~20 % anastrozole', grade: '1', management: 'Bilan lipidique annuel. Statine si indiqué. Létrozole légèrement moins lipidotoxique.' },
+                { tox: t('adverseEffects.ai.r1t'), freq: '~47 %', grade: '2', management: t('adverseEffects.ai.r1m') },
+                { tox: t('adverseEffects.ai.r2t'), freq: t('adverseEffects.ai.r2f'), grade: '2', management: t('adverseEffects.ai.r2m') },
+                { tox: t('adverseEffects.ai.r3t'), freq: '~40 %', grade: '2', management: t('adverseEffects.ai.r3m') },
+                { tox: t('adverseEffects.ai.r4t'), freq: '~35 %', grade: '1', management: t('adverseEffects.ai.r4m') },
+                { tox: t('adverseEffects.ai.r5t'), freq: t('adverseEffects.ai.r5f'), grade: '1', management: t('adverseEffects.ai.r5m') },
               ]} />
             </SCard>
 
-            <SCard title="OFS — Suppression Ovarienne (GnRH agoniste)" icon="flash-outline" >
-              <Alert text="Goséréline / leuproréline : ménopause chimique complète. Effets indésirables plus sévères que tamoxifène seul chez la femme jeune." level="warn" />
+            <SCard title={t('adverseEffects.ofs.title')} icon="flash-outline" >
+              <Alert text={t('adverseEffects.ofs.alert')} level="warn" />
               <ToxTable rows={[
-                { tox: 'Bouffées de chaleur sévères', freq: '~70 %', grade: '3', management: 'Venlafaxine 75 mg (1er choix). Gabapentine 300–900 mg/j nocturne. Acupuncture.' },
-                { tox: 'Ostéoporose accélérée', freq: '~20 %', grade: '2', management: 'DXA au démarrage puis /1–2 ans. Supplémentation Ca + VitD. ZA si T < −2.' },
-                { tox: 'Dépression / Humeur', freq: '~25 %', grade: '2', management: 'Évaluation PHQ-9 régulière. Soutien psychologique. Venlafaxine (double bénéfice).' },
-                { tox: 'Douleur injection site', freq: '~30 %', grade: '1', management: 'Alternance sites. Application glace locale. EMLA préalable si besoin.' },
+                { tox: t('adverseEffects.ofs.r1t'), freq: '~70 %', grade: '3', management: t('adverseEffects.ofs.r1m') },
+                { tox: t('adverseEffects.ofs.r2t'), freq: '~20 %', grade: '2', management: t('adverseEffects.ofs.r2m') },
+                { tox: t('adverseEffects.ofs.r3t'), freq: '~25 %', grade: '2', management: t('adverseEffects.ofs.r3m') },
+                { tox: t('adverseEffects.ofs.r4t'), freq: '~30 %', grade: '1', management: t('adverseEffects.ofs.r4m') },
               ]} />
             </SCard>
           </>
@@ -184,31 +185,31 @@ export default function AdverseEffectsScreen() {
 
         {tab === 'Anti-HER2' && (
           <>
-            <SCard title="Trastuzumab — Toxicités Principales" icon="flash-outline" >
+            <SCard title={t('adverseEffects.tras.title')} icon="flash-outline" >
               <ToxTable rows={[
-                { tox: 'Cardiotoxicité (LVEF)', freq: '~4–7 %', grade: '3', management: 'LVEF q3 mois. Arrêt si < 50 % ou chute ≥ 10 pts < 55 %. Réversible à l\'arrêt dans ~70 %. IEC + BB si nécessaire.' },
-                { tox: 'Réaction perfusion', freq: '~40 % C1', grade: '2', management: 'Surtout 1ère perfusion. Ralentir débit. Paracétamol + antihistaminique prophylactique. SC si IV non toléré.' },
-                { tox: 'Fatigue', freq: '~25 %', grade: '1', management: 'Activité physique adaptée. Traiter anémie concomitante.' },
+                { tox: t('adverseEffects.tras.r1t'), freq: '~4–7 %', grade: '3', management: t('adverseEffects.tras.r1m') },
+                { tox: t('adverseEffects.tras.r2t'), freq: t('adverseEffects.tras.r2f'), grade: '2', management: t('adverseEffects.tras.r2m') },
+                { tox: t('adverseEffects.tras.r3t'), freq: '~25 %', grade: '1', management: t('adverseEffects.tras.r3m') },
               ]} />
             </SCard>
 
-            <SCard title="T-DXd (Trastuzumab Déruxtécan) — ILD : Urgence" icon="warning-outline" >
-              <Alert text="ILD/pneumopathie interstitielle : toxicité dose-limitante du T-DXd. Peut être fatale. Surveillance pulmonaire à chaque cycle obligatoire." level="red" />
+            <SCard title={t('adverseEffects.tdxd.title')} icon="warning-outline" >
+              <Alert text={t('adverseEffects.tdxd.alert')} level="red" />
               <ToxTable rows={[
-                { tox: 'ILD (Pneumopathie interstitielle)', freq: '~15 % tout grade · 1–2 % fatal', grade: '4', management: 'Gr1 : pause + corticoïdes 0,5–1 mg/kg/j × 4 semaines min. Gr 2+ : arrêt définitif + corticoïdes 1 mg/kg/j. Gr3–4 : hospitalisation, méthylprednisolone IV.' },
-                { tox: 'Nausées', freq: '~75 %', grade: '2', management: 'Ondansétron prophylactique. Dexaméthasone + métoclopramide. Adapter selon profil patient.' },
-                { tox: 'Alopécie', freq: '~25 %', grade: '2', management: 'Casque réfrigérant (scalp cooling) à proposer. Réversible à l\'arrêt.' },
-                { tox: 'Fatigue', freq: '~45 %', grade: '2', management: 'NFS + bilan thyroïde si sévère. Activité physique adaptée.' },
-                { tox: 'Thrombopénie', freq: '~20 %', grade: '2', management: 'NFS avant chaque cycle. Grade 3 : pause. Grade 4 : arrêt ou réduction dose.' },
+                { tox: t('adverseEffects.tdxd.r1t'), freq: t('adverseEffects.tdxd.r1f'), grade: '4', management: t('adverseEffects.tdxd.r1m') },
+                { tox: t('adverseEffects.tdxd.r2t'), freq: '~75 %', grade: '2', management: t('adverseEffects.tdxd.r2m') },
+                { tox: t('adverseEffects.tdxd.r3t'), freq: '~25 %', grade: '2', management: t('adverseEffects.tdxd.r3m') },
+                { tox: t('adverseEffects.tdxd.r4t'), freq: '~45 %', grade: '2', management: t('adverseEffects.tdxd.r4m') },
+                { tox: t('adverseEffects.tdxd.r5t'), freq: '~20 %', grade: '2', management: t('adverseEffects.tdxd.r5m') },
               ]} />
             </SCard>
 
-            <SCard title="Tucatinib + Trastuzumab + Capécitabine" icon="locate-outline" >
+            <SCard title={t('adverseEffects.tuca.title')} icon="locate-outline" >
               <ToxTable rows={[
-                { tox: 'Diarrhée', freq: '~81 %', grade: '3', management: 'Lopéramide préventif + curatif. Hydratation. Grade 3 persistant > 24h : hospitalisation. Attention déshydratation + HER2CLIMB.' },
-                { tox: 'Syndrome mains-pieds (capé)', freq: '~63 %', grade: '3', management: 'Crème urée 10–20 % prophylactique. Éviter pression mécanique. Gr3 : pause capécitabine 1–2 semaines. Réduction 25 % à reprise.' },
-                { tox: 'Élévation bilirubine', freq: '~15 %', grade: '2', management: 'Tucatinib inhibe OATP1B1/1B3. Faux positif biliaire. Pas de dose-modification si hyperbilirubinémie isolée sans autre signe hépatique.' },
-                { tox: 'Nausées', freq: '~58 %', grade: '1', management: 'Antiémétiques. Prendre capécitabine avec repas. Fractionner les prises.' },
+                { tox: t('adverseEffects.tuca.r1t'), freq: '~81 %', grade: '3', management: t('adverseEffects.tuca.r1m') },
+                { tox: t('adverseEffects.tuca.r2t'), freq: '~63 %', grade: '3', management: t('adverseEffects.tuca.r2m') },
+                { tox: t('adverseEffects.tuca.r3t'), freq: '~15 %', grade: '2', management: t('adverseEffects.tuca.r3m') },
+                { tox: t('adverseEffects.tuca.r4t'), freq: '~58 %', grade: '1', management: t('adverseEffects.tuca.r4m') },
               ]} />
             </SCard>
           </>
@@ -216,25 +217,25 @@ export default function AdverseEffectsScreen() {
 
         {tab === 'Immuno' && (
           <>
-            <Alert text="Les effets indésirables immuno-médiés (irAE) peuvent survenir à tout moment — pendant le traitement et jusqu'à 12 mois après l'arrêt. Toujours y penser." level="warn" />
+            <Alert text={t('adverseEffects.immunoIntro')} level="warn" />
 
-            <SCard title="Pembrolizumab — irAE Fréquents" icon="shield" >
+            <SCard title={t('adverseEffects.pembro.title')} icon="shield" >
               <ToxTable rows={[
-                { tox: 'Hypothyroïdie', freq: '~13 %', grade: '2', management: 'TSH + T4L à chaque cycle. Grade 2 : lévothyroxine. Pas d\'arrêt pembrolizumab nécessaire.' },
-                { tox: 'Éruption / Prurit cutané', freq: '~20 %', grade: '2', management: 'Dermocorticoïdes topiques. Antihistaminiques. Grade 3 : corticoïdes oraux 1 mg/kg/j + suspension pembro.' },
-                { tox: 'Colite (diarrhée)', freq: '~5 %', grade: '3', management: 'Coloscopie si grade 2+. Grade 2 : corticoïdes 1 mg/kg. Grade 3–4 : méthylprednisolone IV + infliximab si réfractaire.' },
-                { tox: 'Pneumopathie immuno-médiée', freq: '~5 %', grade: '3', management: 'TDM thoracique si dyspnée. Arrêt pembro + méthylprednisolone 1–2 mg/kg. Bronchoscopie si diagnostic incertain.' },
-                { tox: 'Hépatite auto-immune', freq: '~3 %', grade: '2', management: 'Bilan hépatique à chaque cycle. Gr 3 : arrêt définitif + corticoïdes. Gr 4 : MMF si corticorésistant.' },
-                { tox: 'Insuffisance surrénale', freq: '~1 %', grade: '3', management: 'Dosage cortisol basal + ACTH si fatigue intense, hypotension, hyponatrémie. Hydrocortisone substitutive à vie.' },
+                { tox: t('adverseEffects.pembro.r1t'), freq: '~13 %', grade: '2', management: t('adverseEffects.pembro.r1m') },
+                { tox: t('adverseEffects.pembro.r2t'), freq: '~20 %', grade: '2', management: t('adverseEffects.pembro.r2m') },
+                { tox: t('adverseEffects.pembro.r3t'), freq: '~5 %', grade: '3', management: t('adverseEffects.pembro.r3m') },
+                { tox: t('adverseEffects.pembro.r4t'), freq: '~5 %', grade: '3', management: t('adverseEffects.pembro.r4m') },
+                { tox: t('adverseEffects.pembro.r5t'), freq: '~3 %', grade: '2', management: t('adverseEffects.pembro.r5m') },
+                { tox: t('adverseEffects.pembro.r6t'), freq: '~1 %', grade: '3', management: t('adverseEffects.pembro.r6m') },
               ]} />
             </SCard>
 
-            <SCard title="Algorithme irAE — Gradation et Action" icon="git-branch" >
+            <SCard title={t('adverseEffects.irae.title')} icon="git-branch" >
               {[
-                { grade: 'Grade 1', action: 'Continuer pembrolizumab. Surveillance rapprochée. Traitement symptomatique.', color: '#16A34A' },
-                { grade: 'Grade 2', action: 'Suspendre pembrolizumab. Prednisone 1 mg/kg/j. Reprendre si amélioration ≤ Grade 1 et corticoïdes ≤ 10 mg/j prednisone.', color: '#F59E0B' },
-                { grade: 'Grade 3', action: 'Arrêt pembrolizumab (temporaire ou définitif selon organe). Méthylprednisolone IV 1–2 mg/kg/j. Avis spécialiste organe concerné.', color: '#F97316' },
-                { grade: 'Grade 4', action: 'ARRÊT DÉFINITIF. Méthylprednisolone IV haute dose. Immunosuppresseurs additionnels (infliximab, MMF, cyclophosphamide). Hospitalisation.', color: '#EF4444' },
+                { grade: t('adverseEffects.irae.g1'), action: t('adverseEffects.irae.a1'), color: '#16A34A' },
+                { grade: t('adverseEffects.irae.g2'), action: t('adverseEffects.irae.a2'), color: '#F59E0B' },
+                { grade: t('adverseEffects.irae.g3'), action: t('adverseEffects.irae.a3'), color: '#F97316' },
+                { grade: t('adverseEffects.irae.g4'), action: t('adverseEffects.irae.a4'), color: '#EF4444' },
               ].map((r, i) => (
                 <View key={i} style={[s.gradeBlock, { borderLeftColor: r.color, borderLeftWidth: 3, backgroundColor: r.color + '08', marginBottom: 8, borderRadius: 10, padding: 11 }]}>
                   <Text style={[s.gradeLabel, { color: r.color, fontFamily: 'Inter-Bold' }]}>{r.grade}</Text>
@@ -245,7 +246,7 @@ export default function AdverseEffectsScreen() {
 
             <View style={[s.refBox, { backgroundColor: colors.muted }]}>
               <Text style={[s.refTxt, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-                Ref : NCI-CTCAE v6.0 (MedDRA 28.0, juillet 2025) · prescribing info Kisqali/Ibrance/Verzenios · ESMO iO Toxicity Guidelines 2017 · Haanen JBAG, et al. Ann Oncol 2022
+                {t('adverseEffects.ref')}
               </Text>
             </View>
           </>

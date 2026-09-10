@@ -677,7 +677,7 @@ export default function ResultScreen() {
                 if (!currentCase) return;
                 setExporting(true);
                 try {
-                  await exportCaseAsPDF(currentCase, currentCase.result);
+                  await exportCaseAsPDF(currentCase, currentCase.result, t);
                 } finally {
                   setExporting(false);
                 }
@@ -696,7 +696,7 @@ export default function ResultScreen() {
                 if (!currentCase) return;
                 setExporting(true);
                 try {
-                  await exportRCPAsPDF(currentCase, currentCase.result);
+                  await exportRCPAsPDF(currentCase, currentCase.result, t);
                 } finally {
                   setExporting(false);
                 }
@@ -719,7 +719,7 @@ export default function ResultScreen() {
               if (!currentCase) return;
               setSharing(true);
               try {
-                await shareCase(currentCase, currentCase.result);
+                await shareCase(currentCase, currentCase.result, t);
               } finally {
                 setSharing(false);
               }
