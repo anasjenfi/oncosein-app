@@ -1747,7 +1747,7 @@ export const en = {
       indication: 'HER2+ adjuvant (1 year) · Neoadjuvant ± Pertuzumab · First-line MBC (CLEOPATRA)',
       monitoring: {
         lvef: 'LVEF at baseline, months 3, 6, 9, 12 (echocardiogram)',
-        infusionReaction: 'Infusion reaction (first dose ++)',
+        infusionReaction: 'Infusion reaction (especially with the first dose)',
       },
       cautions: {
         ciLvef: 'Contraindicated if LVEF < 50% or a ≥ 10-point drop to below LLN',
@@ -2172,7 +2172,7 @@ export const en = {
       schedule: 'Monthly (Xgeva) · Every 6 months (Prolia)',
       indication: 'Bone metastases (SREs), superior to Zometa (STUDY 20050136) · Osteoporosis prevention on an AI',
       monitoring: {
-        calcium: 'Serum calcium (hypocalcemia is common — monitor ++) · calcium + magnesium + phosphate',
+        calcium: 'Serum calcium (hypocalcemia is common — monitor closely) · calcium + magnesium + phosphate',
         dental: 'Dental evaluation every 6 months (ONJ)',
         noRenalAdjust: 'No renal dose adjustment required (unlike Zometa)',
       },

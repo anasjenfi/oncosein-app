@@ -1275,7 +1275,7 @@ export const fr = {
         chemoDRxponder: "Non-ménopausée N1 : pas de désescalade par signature génomique (RxPONDER/MINDACT) — chimiothérapie recommandée",
         cdk46Title: 'Inhibiteur CDK4/6 adjuvant — Abemaciclib (monarchE)',
         cdk46D1: "Indication (AMM) : RH+/HER2- N+ haut risque — ≥ 4 ganglions envahis (pN2+) OU 1-3 N+ + [grade III ou pT3+] (SENORIF 2026)",
-        cdk46D2: 'Abemaciclib (Verzenio) 150 mg × 2/j en continu × 2 ans — démarrer après la radiothérapie',
+        cdk46D2: 'Abemaciclib (Verzenios) 150 mg × 2/j en continu × 2 ans — démarrer après la radiothérapie',
         cdk46D3: "En association obligatoire avec l'hormonothérapie (tamoxifène, IA ou LH-RH + IA)",
         cdk46D4: "Réduction risque récidive invasive à distance de 34% à 5 ans (monarchE — IDFS HR 0,66)",
         cdk46D5: "NB : Palbociclib n'a aucune indication en situation adjuvante (Grade A)",
@@ -1295,7 +1295,7 @@ export const fr = {
         hormoneDPostMeno: "Inhibiteur d'aromatase × 5 ans minimum — extension à 7-10 ans si stade II-III (INCa 2025 Grade A) ; guider par score CTS5",
         hormoneDBisphos: "Bisphosphonate adjuvant : zolédronate 4 mg IV q6m × 3 ans — femme ménopausée N+ (prémén. sous OFS incluses) (EBCTCG 2015)",
         cdk46Title: 'Inhibiteur CDK4/6 adjuvant — Abemaciclib / Ribociclib',
-        cdk46D1: "Abemaciclib (Verzenio) 150 mg × 2/j × 2 ans — AMM : ≥ pN2 (≥ 4 ganglions) OU pN1 + [grade III ou pT3+] — monarchE (iDFS HR 0,66)",
+        cdk46D1: "Abemaciclib (Verzenios) 150 mg × 2/j × 2 ans — AMM : ≥ pN2 (≥ 4 ganglions) OU pN1 + [grade III ou pT3+] — monarchE (iDFS HR 0,66)",
         cdk46D2: "Ribociclib (Kisqali) 400 mg/j 3S/4 × 3 ans — AMM étendue NATALEE : ≥ pN1, ou ≥ pT3, ou pT2N0 + [grade 3 / Ki67 > 20% / Oncotype ≥ 26] — (sous réserve remboursement)",
         cdk46D3: "Démarrer après la fin de la radiothérapie — en association avec l'hormonothérapie",
         cdk46D4: "NB : Palbociclib n'a aucune indication en situation adjuvante (Grade A — PALLAS/PENELOPE-B)",
@@ -1510,7 +1510,7 @@ export const fr = {
     'nerat': { title: 'Nératiniib', subtitle: 'Nerlynx · 240 mg/j PO · HER2+ · ExteNET · Diarrhée' },
     'palbo': { title: 'Palbociclib', subtitle: 'Ibrance · 125 mg/j PO · CDK4/6i · Neutropénie · CYP3A4' },
     'ribo': { title: 'Ribociclib', subtitle: 'Kisqali · 600 mg/j PO · CDK4/6i · QTc · NATALEE · MONALEESA' },
-    'abema': { title: 'Abemaciclib', subtitle: 'Verzenio · 150 mg 2×/j PO · CDK4/6i · Diarrhée · monarchE' },
+    'abema': { title: 'Abemaciclib', subtitle: 'Verzenios · 150 mg 2×/j PO · CDK4/6i · Diarrhée · monarchE' },
     'olapa': { title: 'Olaparib', subtitle: 'Lynparza · 300 mg 2×/j PO · PARP · gBRCA · OlympiA · Anémie' },
     'talazo': { title: 'Talazoparib', subtitle: 'Talzenna · 1 mg/j PO · PARP · gBRCA · EMBRACA · Anémie' },
     'pembro-drug': { title: 'Pembrolizumab', subtitle: 'Keytruda · 400 mg q6sem IV · PD-1 · TNBC · KEYNOTE-522' },
@@ -1704,7 +1704,7 @@ export const fr = {
     erib: {
       name: 'Éribuline',
       brandName: 'Halaven',
-      dose: '1.23 mg/m² J1, J8',
+      dose: '1,23 mg/m² J1, J8',
       schedule: 'J1, J8 q3sem · ≥ 2 lignes MBC',
       indication: 'Métastatique ≥ 2 lignes prétraitées (EMBRACE) · TNBC : bénéfice OS',
       monitoring: {
@@ -1777,7 +1777,7 @@ export const fr = {
     tdm1: {
       name: 'Trastuzumab emtansine (T-DM1)',
       brandName: 'Kadcyla',
-      dose: '3.6 mg/kg q3sem',
+      dose: '3,6 mg/kg q3sem',
       schedule: 'q3sem · 14 cycles (adjuvant KATHERINE) · Jusqu\'à progression (MBC)',
       indication: 'Adjuvant HER2+ non-pCR (KATHERINE iDFS HR 0,50) · MBC 2ème ligne (EMILIA)',
       monitoring: {
@@ -1787,7 +1787,7 @@ export const fr = {
         neuropathy: 'Neuropathie périphérique',
       },
       cautions: {
-        thrombocytopenia34: 'Thrombopénie grade 3-4 : réduire (2.4 mg/kg) ou stopper',
+        thrombocytopenia34: 'Thrombopénie grade 3-4 : réduire (2,4 mg/kg) ou stopper',
         hepatotox: 'Hépatotoxicité — NCI-CTCAE grade ≥ 3 → arrêt définitif',
         noSubstitute: 'Ne pas substituer au Trastuzumab (doses différentes)',
         ild: 'Interstitiopathie pulmonaire (rare mais grave)',
@@ -1796,7 +1796,7 @@ export const fr = {
     tdxd: {
       name: 'Trastuzumab déruxtécan (T-DXd)',
       brandName: 'Enhertu',
-      dose: '5.4 mg/kg q3sem',
+      dose: '5,4 mg/kg q3sem',
       schedule: 'q3sem · Jusqu\'à progression ou toxicité inacceptable',
       indication: 'HER2+ MBC 2ème ligne (DESTINY-Breast03) · HER2-Low MBC (DESTINY-Breast04) · TNBC HER2-Ultralow (DB06)',
       monitoring: {
@@ -1998,7 +1998,7 @@ export const fr = {
     letro: {
       name: 'Létrozole',
       brandName: 'Femara',
-      dose: '2.5 mg/j',
+      dose: '2,5 mg/j',
       schedule: 'Continu · 5 ans (adjuvant standard) · ± Extension jusqu\'à 10 ans',
       indication: 'Adjuvant RH+ postménopause · MBC RH+/HER2- ± CDK4/6i · Néoadjuvant',
       monitoring: {
@@ -2070,11 +2070,11 @@ export const fr = {
     leupro: {
       name: 'Leuproréline (OFS)',
       brandName: 'Enantone',
-      dose: '3.75 mg IM q4sem · 11.25 mg IM q3 mois',
+      dose: '3,75 mg IM q4sem · 11,25 mg IM q3 mois',
       schedule: 'Injections régulières + Tamoxifène ou IA · Durée : 2-5 ans selon risque',
       indication: 'OFS (Ovarian Function Suppression) préménopause RH+ N+ · + Tamoxifène (SOFT) · + IA (SOFT/TEXT)',
       monitoring: {
-        hormones: 'FSH/LH/E2 (confirmer castration — E2 < 2.72 pg/mL)',
+        hormones: 'FSH/LH/E2 (confirmer castration — E2 < 2,72 pg/mL)',
         dexa: 'DEXA (ostéoporose accélérée + IA)',
         menopausal: 'Symptômes climatériques',
       },
