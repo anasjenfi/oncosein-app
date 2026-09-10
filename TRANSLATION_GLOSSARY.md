@@ -3,7 +3,7 @@
 **Target register:** US clinical oncology, NCCN/ASCO-aligned.
 **Audience:** practising oncologists, radiation oncologists, oncology residents.
 **Status:** authoritative. The agent may not improvise terms outside this file.
-**Version:** 1.0 — 2026-09-08
+**Version:** 1.1 — 2026-09-10
 
 ---
 
@@ -26,6 +26,15 @@ These are identical in every language. Modifying them corrupts clinical meaning.
 `Anastrozole → Anastrozole` · `Tamoxifène → Tamoxifen` · `Goséréline → Goserelin` ·
 `Kétoconazole → Ketoconazole` · `Prednisone → Prednisone` · `Lopéramide → Loperamide`
 
+**INN spelling follows the US register.** Where USAN and rINN differ, use the USAN
+form: `Leuproréline → Leuprolide` (**not** *leuprorelin*). Likewise `paracétamol →
+acetaminophen` (not *paracetamol*).
+
+**Brand names are the US brand.** `Farmorubicine → Ellence` · `Endoxan → Cytoxan` ·
+`Paraplatine → Paraplatin` · `Aromasine → Aromasin` · `Verzenios → Verzenio` ·
+`Enantone → Lupron Depot`. The French dictionary keeps the French brand; only the
+English value takes the US brand.
+
 ---
 
 ## 1. NUMBER AND UNIT NORMALIZATION — highest clinical risk
@@ -38,6 +47,7 @@ French typographic conventions are misread by anglophone clinicians. These are
 | Decimal separator: comma → period | `HR 0,50` · `3,6 mg/kg` · `<1,5 × 10⁹/L` | `HR 0.50` · `3.6 mg/kg` · `<1.5 × 10⁹/L` |
 | Thousands: thin space → comma | `<1 500/mm³` · `1 000 – 500/mm³` | `<1,500/mm³` · `1,000–500/mm³` |
 | No space before percent sign | `24 %` · `LVEF < 50 %` | `24%` · `LVEF < 50%` |
+| Difference of two percentages → **points** | `pCR +13,6 points` · `écart de 24 points` | `pCR +13.6 percentage points` · never `+13.6%` |
 | No space before colon/semicolon | `Dose : 200 mg` | `Dose: 200 mg` |
 | Range dash | `1-3 ganglions` · `4-6 mois` | `1–3 nodes` · `4–6 months` (en dash) |
 | Keep the space in units | `200 mg` · `60 mg/m²` | unchanged — `200 mg`, `60 mg/m²` |
@@ -47,7 +57,7 @@ French typographic conventions are misread by anglophone clinicians. These are
 
 - `KATHERINE iDFS HR 0,50` → `KATHERINE iDFS HR 0.50`
 - `ANC <1 500 – 1 000/mm³ ; <1,5 – 1,0 × 10⁹/L` → `ANC <1,500–1,000/mm³; <1.5–1.0 × 10⁹/L`
-- `TNBC néoadjuvant stade II-III (KEYNOTE-522 pCR+24 %)` → `Neoadjuvant TNBC, stage II–III (KEYNOTE-522, pCR +24%)`
+- `écart de 1 250,5` → `a difference of 1,250.5` (thin-space thousands → comma; decimal comma → period)
 - `Dose cumulative ≤ 360 mg/m²` → `Cumulative dose ≤ 360 mg/m²`
 
 ---
@@ -74,6 +84,7 @@ acronym and is not one. It must never survive into English output.
 | MBC | MBC | metastatic breast cancer — unchanged |
 | CI | Contraindicated / Contraindication | expand; `CI` alone is ambiguous in English |
 | IA | AI (aromatase inhibitor) | expand on first use per screen |
+| NSAI | non-steroidal aromatase inhibitor / non-steroidal AI | **never leave bare in English** — one character from `NSAID`, which is co-prescribed in this population |
 | HT | ET (endocrine therapy) | |
 | RH+ / RH− | HR+ / HR− | hormone receptor |
 | TN | TNBC | triple-negative breast cancer |
@@ -321,4 +332,8 @@ The agent MUST leave these as `[VERIFY: <french>]` and stop. Do not guess.
 - Do not soften clinical imperatives. `obligatoire` → `required`, not `recommended`.
 - Do not add hedging the French does not contain.
 - Preserve all `·` separators, `→` arrows, `±`, `≥`, `≤`, `×` exactly.
+- **`≠` renders as the word "unlike"** in a clinical sentence
+  (`Cardiotoxicité réversible (≠ anthracyclines)` → `Reversible cardiotoxicity, unlike anthracyclines`).
+  Keep the `≠` glyph only in a genuinely mathematical or side-by-side comparative
+  expression (e.g. a table cell `A ≠ B`), never in prose.
 - Preserve emoji/icon props, colour props, and all non-text JSX attributes untouched.
