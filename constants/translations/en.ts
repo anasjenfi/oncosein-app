@@ -1788,7 +1788,7 @@ export const en = {
       },
       cautions: {
         thrombocytopenia34: 'Grade 3–4 thrombocytopenia: reduce dose (2.4 mg/kg) or hold',
-        hepatotox: 'Hepatotoxicity — NCI-CTCAE grade ≥ 3 → permanent discontinuation',
+        hepatotox: 'Hepatotoxicity: grade 3 (AST/ALT > 5–20 × ULN) — withhold until ≤ grade 2, then reduce one dose level · grade 4 — permanent discontinuation',
         noSubstitute: 'Do not substitute for Trastuzumab (different dosing)',
         ild: 'Interstitial lung disease (rare but serious)',
       },
@@ -1798,7 +1798,7 @@ export const en = {
       brandName: 'Enhertu',
       dose: '5.4 mg/kg q3w',
       schedule: 'q3w · Until progression or unacceptable toxicity',
-      indication: 'Second-line HER2+ MBC (DESTINY-Breast03) · HER2-low MBC (DESTINY-Breast04) · TNBC HER2-ultralow (DB06)',
+      indication: 'Second-line HER2+ MBC (DESTINY-Breast03) · HER2-low MBC (DESTINY-Breast04) · HR+/HER2-low or -ultralow MBC, chemo-naive, after ≥ 1 line of endocrine therapy (DB06)',
       monitoring: {
         ild: 'Interstitial lung disease (ILD) — CT SCAN if respiratory symptoms',
         cbcNausea: 'CBC · Nausea (routine antiemetics)',
@@ -1860,7 +1860,7 @@ export const en = {
         nauseaVomiting: 'Nausea/vomiting',
       },
       cautions: {
-        prophylaxis: 'MANDATORY DIARRHEA PROPHYLAXIS: Loperamide 4 mg on D1, then 2 mg BID × 2 weeks, then adjust',
+        prophylaxis: 'Mandatory loperamide prophylaxis: 4 mg TID days 1–14, then 4 mg BID days 15–56, then 4 mg as needed',
         dehydration: 'Profuse diarrhea — prevent dehydration',
         doseReduce: 'Reduce dose if persistent grade ≥ 3 diarrhea',
         withFood: 'Take with food (improves GI tolerability)',
