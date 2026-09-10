@@ -4,55 +4,55 @@ import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-nati
 import { useColors } from '@/hooks/useColors';
 import { useLanguage } from '@/context/LanguageContext';
 
-const T_CAT = [
-  { code: 'Tx', desc: 'Tumeur primitive non évaluable' },
-  { code: 'T0', desc: 'Pas de tumeur primitive décelable' },
-  { code: 'Tis', desc: 'Carcinome in situ : DCIS [Carcinome Canalaire In Situ] / LCIS [Carcinome Lobulaire In Situ] / maladie de Paget sans tumeur associée' },
-  { code: 'T1', desc: 'Tumeur ≤ 2 cm dans sa plus grande dimension' },
-  { code: '  T1mi', desc: 'Micro-invasion ≤ 0,1 cm' },
-  { code: '  T1a', desc: '0,1 cm < tumeur ≤ 0,5 cm' },
-  { code: '  T1b', desc: '0,5 cm < tumeur ≤ 1 cm' },
-  { code: '  T1c', desc: '1 cm < tumeur ≤ 2 cm' },
-  { code: 'T2', desc: '2 cm < tumeur ≤ 5 cm' },
-  { code: 'T3', desc: 'Tumeur > 5 cm' },
-  { code: 'T4', desc: 'Extension à la paroi thoracique et/ou à la peau (ulcération ou nodules cutanés)' },
-  { code: '  T4a', desc: 'Extension à la paroi thoracique (hors muscle pectoral)' },
-  { code: '  T4b', desc: 'Ulcération, nodules satellites cutanés homolatéraux, peau d\'orange' },
-  { code: '  T4c', desc: 'T4a + T4b associés' },
-  { code: '  T4d', desc: 'Cancer inflammatoire : érythème + œdème couvrant ≥ 1/3 du sein' },
+const buildT = (t: (k: string) => string) => [
+  { code: 'Tx', desc: t('stagingTnm.t.tx') },
+  { code: 'T0', desc: t('stagingTnm.t.t0') },
+  { code: 'Tis', desc: t('stagingTnm.t.tis') },
+  { code: 'T1', desc: t('stagingTnm.t.t1') },
+  { code: '  T1mi', desc: t('stagingTnm.t.t1mi') },
+  { code: '  T1a', desc: t('stagingTnm.t.t1a') },
+  { code: '  T1b', desc: t('stagingTnm.t.t1b') },
+  { code: '  T1c', desc: t('stagingTnm.t.t1c') },
+  { code: 'T2', desc: t('stagingTnm.t.t2') },
+  { code: 'T3', desc: t('stagingTnm.t.t3') },
+  { code: 'T4', desc: t('stagingTnm.t.t4') },
+  { code: '  T4a', desc: t('stagingTnm.t.t4a') },
+  { code: '  T4b', desc: t('stagingTnm.t.t4b') },
+  { code: '  T4c', desc: t('stagingTnm.t.t4c') },
+  { code: '  T4d', desc: t('stagingTnm.t.t4d') },
 ];
 
-const N_CAT = [
-  { code: 'N0', desc: 'Pas d\'envahissement ganglionnaire régional' },
-  { code: 'N1', desc: '1 à 3 ganglions axillaires homolatéraux positifs, ou mammaire interne avec micrométastase détectée par ganglion sentinelle' },
-  { code: 'N2', desc: '4 à 9 ganglions axillaires homolatéraux positifs, ou mammaire interne cliniquement détectable sans ganglion axillaire (N2b)' },
-  { code: 'N3', desc: '≥ 10 ganglions axillaires, ou ganglions sous-claviculaires [niveau III axillaire], ou sus-claviculaires homolatéraux' },
+const buildN = (t: (k: string) => string) => [
+  { code: 'N0', desc: t('stagingTnm.n.n0') },
+  { code: 'N1', desc: t('stagingTnm.n.n1') },
+  { code: 'N2', desc: t('stagingTnm.n.n2') },
+  { code: 'N3', desc: t('stagingTnm.n.n3') },
 ];
 
-const M_CAT = [
-  { code: 'M0', desc: 'Pas de métastase à distance détectable' },
-  { code: 'cM0(i+)', desc: 'Cellules tumorales circulantes [CTC] ou disséminées [CTD] sans signe clinique ou radiologique de métastase' },
-  { code: 'M1', desc: 'Métastases à distance décelables (os, foie, poumon, cerveau, etc.)' },
+const buildM = (t: (k: string) => string) => [
+  { code: 'M0', desc: t('stagingTnm.m.m0') },
+  { code: 'cM0(i+)', desc: t('stagingTnm.m.cm0') },
+  { code: 'M1', desc: t('stagingTnm.m.m1') },
 ];
 
-const STAGES = [
-  { stade: '0', tnm: 'Tis · N0 · M0', sg5: '~99 %', ttt: 'Chirurgie + RT [Radiothérapie] ± tamoxifène (DCIS [Carcinome Canalaire In Situ])' },
-  { stade: 'IA', tnm: 'T1 · N0 · M0', sg5: '~99 %', ttt: 'Chirurgie ± RT ± HT [Hormonothérapie] selon biologie tumorale' },
-  { stade: 'IB', tnm: 'T0–T1 · N1mi · M0', sg5: '~99 %', ttt: 'Chirurgie · biopsie du ganglion sentinelle obligatoire' },
-  { stade: 'IIA', tnm: 'T1N1 ou T2N0 · M0', sg5: '~81 %', ttt: 'Chimio ± RT · conservation chirurgicale possible' },
-  { stade: 'IIB', tnm: 'T2N1 ou T3N0 · M0', sg5: '~72 %', ttt: 'NAC [Chimio Néoadjuvante] si TNBC [Triple Négatif] ou HER2+ · PMRT [RT Pariétale Post-Mastectomie] si N+' },
-  { stade: 'IIIA', tnm: 'T3N1 · T1–T3N2 · M0', sg5: '~57 %', ttt: 'NAC [Chimio Néoadjuvante] recommandée · PMRT Grade A' },
-  { stade: 'IIIB', tnm: 'T4 N0–N2 · M0', sg5: '~46 %', ttt: 'NAC [Chimio Néoadjuvante] obligatoire · PMRT · cancer inflammatoire inclus' },
-  { stade: 'IIIC', tnm: 'Tout T · N3 · M0', sg5: '~40 %', ttt: 'NAC · PMRT · RCP [Réunion de Concertation Pluridisciplinaire] obligatoire' },
-  { stade: 'IV', tnm: 'Tout T · Tout N · M1', sg5: '~28 %', ttt: 'Traitement systémique · soins palliatifs · bilan d\'extension complet' },
+const buildStages = (t: (k: string) => string) => [
+  { stade: '0', tnm: 'Tis · N0 · M0', sg5: '~99 %', ttt: t('stagingTnm.stages.s0') },
+  { stade: 'IA', tnm: 'T1 · N0 · M0', sg5: '~99 %', ttt: t('stagingTnm.stages.sIA') },
+  { stade: 'IB', tnm: 'T0–T1 · N1mi · M0', sg5: '~99 %', ttt: t('stagingTnm.stages.sIB') },
+  { stade: 'IIA', tnm: 'T1N1 ou T2N0 · M0', sg5: '~81 %', ttt: t('stagingTnm.stages.sIIA') },
+  { stade: 'IIB', tnm: 'T2N1 ou T3N0 · M0', sg5: '~72 %', ttt: t('stagingTnm.stages.sIIB') },
+  { stade: 'IIIA', tnm: 'T3N1 · T1–T3N2 · M0', sg5: '~57 %', ttt: t('stagingTnm.stages.sIIIA') },
+  { stade: 'IIIB', tnm: 'T4 N0–N2 · M0', sg5: '~46 %', ttt: t('stagingTnm.stages.sIIIB') },
+  { stade: 'IIIC', tnm: 'Tout T · N3 · M0', sg5: '~40 %', ttt: t('stagingTnm.stages.sIIIC') },
+  { stade: 'IV', tnm: 'Tout T · Tout N · M1', sg5: '~28 %', ttt: t('stagingTnm.stages.sIV') },
 ];
 
-const BILAN_EXTENSION = [
-  { exam: 'TDM [Scanner] TAP [Thorax-Abdomen-Pelvis] + cérébral', indication: 'Stade III–IV systématique ; stade II si symptômes évocateurs' },
-  { exam: 'Scintigraphie osseuse', indication: 'N+ ou T ≥ 3 cm ou signes cliniques osseux (douleurs, fractures)' },
-  { exam: 'TEP-TDM [Tomographie par Émission de Positons] au ¹⁸F-FDG', indication: 'Alternative au bilan standard · recommandé si HER2+ stade II–IV' },
-  { exam: 'IRM [Imagerie par Résonance Magnétique] mammaire', indication: 'Sein dense, carcinome lobulaire, BRCA+, discordance radio-anatomopathologique' },
-  { exam: 'Échographie hépatique + Radiographie pulmonaire', indication: 'Bilan minimum si TDM [Scanner] non disponible' },
+const buildBilan = (t: (k: string) => string) => [
+  { exam: t('stagingTnm.bilan.e1'), indication: t('stagingTnm.bilan.i1') },
+  { exam: t('stagingTnm.bilan.e2'), indication: t('stagingTnm.bilan.i2') },
+  { exam: t('stagingTnm.bilan.e3'), indication: t('stagingTnm.bilan.i3') },
+  { exam: t('stagingTnm.bilan.e4'), indication: t('stagingTnm.bilan.i4') },
+  { exam: t('stagingTnm.bilan.e5'), indication: t('stagingTnm.bilan.i5') },
 ];
 
 export default function StagingTNMScreen() {
@@ -60,6 +60,11 @@ export default function StagingTNMScreen() {
   const { t } = useLanguage();
   const [open, setOpen] = useState<string | null>('T');
   const toggle = (s: string) => setOpen(p => p === s ? null : s);
+  const T_CAT = buildT(t);
+  const N_CAT = buildN(t);
+  const M_CAT = buildM(t);
+  const STAGES = buildStages(t);
+  const BILAN_EXTENSION = buildBilan(t);
 
   const Section = ({ id, title, color, children }: { id: string; title: string; color: string; children: React.ReactNode }) => (
     <View style={[styles.section, { borderColor: colors.border }]}>
@@ -75,11 +80,11 @@ export default function StagingTNMScreen() {
     <ScrollView style={[styles.root, { backgroundColor: colors.background }]} contentContainerStyle={styles.scroll}>
       <View style={[styles.heroBadge, { backgroundColor: '#1A7B6E18', borderColor: '#1A7B6E40', borderWidth: 1 }]}>
         <Text style={[styles.heroText, { color: '#1A7B6E', fontFamily: 'Inter-Regular' }]}>
-          Classification TNM [Tumeur · Ganglion · Métastase] — AJCC [American Joint Committee on Cancer] Cancer Staging Manual 8e édition (2018)
+          {t('stagingTnm.hero')}
         </Text>
       </View>
 
-      <Section id="T" title="Tumeur primitive (T)" color="#1A7B6E">
+      <Section id="T" title={t('stagingTnm.sectionT')} color="#1A7B6E">
         {T_CAT.map(r => (
           <View key={r.code} style={[styles.row, { borderBottomColor: colors.border }]}>
             <Text style={[styles.code, { color: '#1A7B6E', fontFamily: 'Inter-Bold' }]}>{r.code}</Text>
@@ -88,7 +93,7 @@ export default function StagingTNMScreen() {
         ))}
       </Section>
 
-      <Section id="N" title="Ganglions régionaux (N)" color="#0369A1">
+      <Section id="N" title={t('stagingTnm.sectionN')} color="#0369A1">
         {N_CAT.map(r => (
           <View key={r.code} style={[styles.row, { borderBottomColor: colors.border }]}>
             <Text style={[styles.code, { color: '#0369A1', fontFamily: 'Inter-Bold' }]}>{r.code}</Text>
@@ -97,7 +102,7 @@ export default function StagingTNMScreen() {
         ))}
       </Section>
 
-      <Section id="M" title="Métastases à distance (M)" color="#7C3AED">
+      <Section id="M" title={t('stagingTnm.sectionM')} color="#7C3AED">
         {M_CAT.map(r => (
           <View key={r.code} style={[styles.row, { borderBottomColor: colors.border }]}>
             <Text style={[styles.code, { color: '#7C3AED', fontFamily: 'Inter-Bold' }]}>{r.code}</Text>
@@ -106,11 +111,11 @@ export default function StagingTNMScreen() {
         ))}
       </Section>
 
-      <Section id="stages" title="Groupes de stades AJCC 8e — SG [Survie Globale] à 5 ans (SEER [USA])" color="#D64E7B">
+      <Section id="stages" title={t('stagingTnm.sectionStages')} color="#D64E7B">
         <View style={styles.tableHeader}>
-          <Text style={[styles.th, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 0.6 }]}>Stade</Text>
+          <Text style={[styles.th, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 0.6 }]}>{t('stagingTnm.thStage')}</Text>
           <Text style={[styles.th, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 1.4 }]}>T·N·M</Text>
-          <Text style={[styles.th, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 0.6 }]}>SG 5 ans</Text>
+          <Text style={[styles.th, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 0.6 }]}>{t('stagingTnm.thOs5')}</Text>
         </View>
         {STAGES.map(s => (
           <View key={s.stade} style={[styles.tableRow, { borderBottomColor: colors.border }]}>
@@ -123,18 +128,18 @@ export default function StagingTNMScreen() {
         ))}
         <View style={{ paddingHorizontal: 14, paddingTop: 6, paddingBottom: 10 }}>
           <Text style={[styles.desc, { color: colors.mutedForeground, fontFamily: 'Inter-Regular', fontSize: 11 }]}>
-            Traitement par stade : voir colonne ci-dessous (appuyer pour déplier)
+            {t('stagingTnm.tttHint')}
           </Text>
           {STAGES.map(s => (
             <View key={s.stade + '_ttt'} style={[styles.row, { borderBottomColor: colors.border }]}>
-              <Text style={[styles.code, { color: '#D64E7B', fontFamily: 'Inter-Bold' }]}>Stade {s.stade}</Text>
+              <Text style={[styles.code, { color: '#D64E7B', fontFamily: 'Inter-Bold' }]}>{t('stagingTnm.stageWord')} {s.stade}</Text>
               <Text style={[styles.desc, { color: colors.text, fontFamily: 'Inter-Regular' }]}>{s.ttt}</Text>
             </View>
           ))}
         </View>
       </Section>
 
-      <Section id="bilan" title="Bilan d'extension recommandé — SENOREF [Référentiel Marocain] / NCCN [National Comprehensive Cancer Network]" color="#F59E0B">
+      <Section id="bilan" title={t('stagingTnm.sectionBilan')} color="#F59E0B">
         {BILAN_EXTENSION.map(b => (
           <View key={b.exam} style={[styles.bilanRow, { borderBottomColor: colors.border }]}>
             <Text style={[styles.bilanExam, { color: '#F59E0B', fontFamily: 'Inter-SemiBold' }]}>{b.exam}</Text>
@@ -146,7 +151,7 @@ export default function StagingTNMScreen() {
       <View style={[styles.disclaimer, { backgroundColor: colors.warning + '12', borderColor: colors.warning + '40' }]}>
         <Ionicons name="warning-outline" size={13} color={colors.warning} style={{ marginRight: 8, marginTop: 1 }} />
         <Text style={[styles.disclaimerText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-          La classification pTNM [anatomopathologique] prime sur la cTNM [clinique]. Toute décision thérapeutique doit être validée en RCP [Réunion de Concertation Pluridisciplinaire].
+          {t('stagingTnm.disclaimer')}
         </Text>
       </View>
     </ScrollView>

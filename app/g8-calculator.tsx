@@ -32,108 +32,108 @@ type G8Item = {
   options: { label: string; sub?: string; value: number }[];
 };
 
-const G8_ITEMS: G8Item[] = [
+const buildG8Items = (t: (k: string) => string): G8Item[] => [
   {
     id: 'A',
-    label: 'A — Prise alimentaire',
-    sublabel: 'A-t-elle diminué ces 3 derniers mois (anorexie, troubles digestifs, difficultés de mastication/déglutition) ?',
+    label: t('g8Calc.itemA.label'),
+    sublabel: t('g8Calc.itemA.sub'),
     options: [
-      { label: 'Sévèrement diminuée', sub: 'Très peu ou rien mangé', value: 0 },
-      { label: 'Modérément diminuée', sub: "Mangeait moins qu'avant", value: 1 },
-      { label: 'Pas de diminution', sub: 'Alimentation normale', value: 2 },
+      { label: t('g8Calc.itemA.o1'), sub: t('g8Calc.itemA.o1s'), value: 0 },
+      { label: t('g8Calc.itemA.o2'), sub: t('g8Calc.itemA.o2s'), value: 1 },
+      { label: t('g8Calc.itemA.o3'), sub: t('g8Calc.itemA.o3s'), value: 2 },
     ],
   },
   {
     id: 'B',
-    label: 'B — Perte de poids',
-    sublabel: 'Perte de poids au cours des 3 derniers mois ?',
+    label: t('g8Calc.itemB.label'),
+    sublabel: t('g8Calc.itemB.sub'),
     options: [
-      { label: '> 3 kg', sub: 'Perte de poids importante', value: 0 },
-      { label: 'Ne sait pas', sub: 'Non connu', value: 1 },
-      { label: '1 à 3 kg', sub: 'Perte modérée', value: 2 },
-      { label: 'Pas de perte de poids', sub: 'Poids stable', value: 3 },
+      { label: t('g8Calc.itemB.o1'), sub: t('g8Calc.itemB.o1s'), value: 0 },
+      { label: t('g8Calc.itemB.o2'), sub: t('g8Calc.itemB.o2s'), value: 1 },
+      { label: t('g8Calc.itemB.o3'), sub: t('g8Calc.itemB.o3s'), value: 2 },
+      { label: t('g8Calc.itemB.o4'), sub: t('g8Calc.itemB.o4s'), value: 3 },
     ],
   },
   {
     id: 'C',
-    label: 'C — Mobilité',
-    sublabel: 'Capacité de déplacement du patient ?',
+    label: t('g8Calc.itemC.label'),
+    sublabel: t('g8Calc.itemC.sub'),
     options: [
-      { label: 'Alité ou en fauteuil', sub: 'Grabataire', value: 0 },
-      { label: 'Peut se lever, ne sort pas', sub: 'Limité au domicile', value: 1 },
-      { label: 'Sort de chez lui/elle', sub: 'Mobilité conservée', value: 2 },
+      { label: t('g8Calc.itemC.o1'), sub: t('g8Calc.itemC.o1s'), value: 0 },
+      { label: t('g8Calc.itemC.o2'), sub: t('g8Calc.itemC.o2s'), value: 1 },
+      { label: t('g8Calc.itemC.o3'), sub: t('g8Calc.itemC.o3s'), value: 2 },
     ],
   },
   {
     id: 'D',
-    label: 'D — Problèmes neuropsychologiques',
-    sublabel: 'Présence de démence ou de dépression ?',
+    label: t('g8Calc.itemD.label'),
+    sublabel: t('g8Calc.itemD.sub'),
     options: [
-      { label: 'Démence ou dépression sévère', sub: 'Retentissement fonctionnel majeur', value: 0 },
-      { label: 'Démence ou dépression légère', sub: 'Retentissement limité', value: 1 },
-      { label: 'Pas de problème psychologique', sub: 'État cognitif normal', value: 2 },
+      { label: t('g8Calc.itemD.o1'), sub: t('g8Calc.itemD.o1s'), value: 0 },
+      { label: t('g8Calc.itemD.o2'), sub: t('g8Calc.itemD.o2s'), value: 1 },
+      { label: t('g8Calc.itemD.o3'), sub: t('g8Calc.itemD.o3s'), value: 2 },
     ],
   },
   {
     id: 'E',
-    label: 'E — Indice de Masse Corporelle (IMC)',
-    sublabel: 'IMC = poids (kg) / taille² (m)',
+    label: t('g8Calc.itemE.label'),
+    sublabel: t('g8Calc.itemE.sub'),
     options: [
-      { label: 'IMC < 19', sub: 'Dénutrition probable', value: 0 },
-      { label: 'IMC 19 à < 21', sub: 'Légèrement insuffisant', value: 1 },
-      { label: 'IMC 21 à < 23', sub: 'Normal bas', value: 2 },
-      { label: 'IMC ≥ 23', sub: 'Normal ou surpoids', value: 3 },
+      { label: t('g8Calc.itemE.o1'), sub: t('g8Calc.itemE.o1s'), value: 0 },
+      { label: t('g8Calc.itemE.o2'), sub: t('g8Calc.itemE.o2s'), value: 1 },
+      { label: t('g8Calc.itemE.o3'), sub: t('g8Calc.itemE.o3s'), value: 2 },
+      { label: t('g8Calc.itemE.o4'), sub: t('g8Calc.itemE.o4s'), value: 3 },
     ],
   },
   {
     id: 'F',
-    label: 'F — Polypharmacie',
-    sublabel: 'Le patient prend-il plus de 3 médicaments par jour ?',
+    label: t('g8Calc.itemF.label'),
+    sublabel: t('g8Calc.itemF.sub'),
     options: [
-      { label: 'Oui', sub: 'Plus de 3 médicaments/j', value: 0 },
-      { label: 'Non', sub: '3 médicaments ou moins/j', value: 1 },
+      { label: t('g8Calc.itemF.o1'), sub: t('g8Calc.itemF.o1s'), value: 0 },
+      { label: t('g8Calc.itemF.o2'), sub: t('g8Calc.itemF.o2s'), value: 1 },
     ],
   },
   {
     id: 'G',
-    label: 'G — Santé perçue comparée',
-    sublabel: 'Par rapport aux autres personnes du même âge, comment le patient évalue-t-il son état de santé ?',
+    label: t('g8Calc.itemG.label'),
+    sublabel: t('g8Calc.itemG.sub'),
     options: [
-      { label: 'Moins bonne', sub: 'Plus malade que les autres', value: 0 },
-      { label: 'Ne sait pas', sub: 'Incertain', value: 0.5 },
-      { label: 'Aussi bonne', sub: 'Comparable aux autres', value: 1 },
-      { label: 'Meilleure', sub: 'Meilleure que les autres', value: 2 },
+      { label: t('g8Calc.itemG.o1'), sub: t('g8Calc.itemG.o1s'), value: 0 },
+      { label: t('g8Calc.itemG.o2'), sub: t('g8Calc.itemG.o2s'), value: 0.5 },
+      { label: t('g8Calc.itemG.o3'), sub: t('g8Calc.itemG.o3s'), value: 1 },
+      { label: t('g8Calc.itemG.o4'), sub: t('g8Calc.itemG.o4s'), value: 2 },
     ],
   },
   {
     id: 'H',
-    label: 'H — Âge',
-    sublabel: 'Âge du patient',
+    label: t('g8Calc.itemH.label'),
+    sublabel: t('g8Calc.itemH.sub'),
     options: [
-      { label: 'Plus de 85 ans', value: 0 },
-      { label: '80 à 85 ans', value: 1 },
-      { label: 'Moins de 80 ans', value: 2 },
+      { label: t('g8Calc.itemH.o1'), value: 0 },
+      { label: t('g8Calc.itemH.o2'), value: 1 },
+      { label: t('g8Calc.itemH.o3'), value: 2 },
     ],
   },
 ];
 
 // ─── G8 Interpretation ───────────────────────────────────────────────────────
-function interpretG8(score: number): {
+function interpretG8(score: number, t: (k: string) => string): {
   label: string; color: string; recommendation: string; siog: string;
 } {
   if (score <= 14) {
     return {
-      label: 'Dépistage POSITIF',
+      label: t('g8Calc.positiveLabel'),
       color: RED,
-      recommendation: 'EGS complète recommandée avant décision thérapeutique (ESMO/SIOG Grade A).',
-      siog: 'Patiente potentiellement Vulnérable ou Fragile → Évaluation Gériatrique Standardisée par gériatre',
+      recommendation: t('g8Calc.positiveRecommendation'),
+      siog: t('g8Calc.positiveSiog'),
     };
   }
   return {
-    label: 'Dépistage NÉGATIF',
+    label: t('g8Calc.negativeLabel'),
     color: GREEN,
-    recommendation: 'Pas d\'anomalie détectée. Traitement standard applicable (patiente potentiellement FIT).',
-    siog: 'Patiente potentiellement FIT → Traitement oncologique standard sans adaptation préalable',
+    recommendation: t('g8Calc.negativeRecommendation'),
+    siog: t('g8Calc.negativeSiog'),
   };
 }
 
@@ -145,8 +145,9 @@ export default function G8Calculator() {
   const router = useRouter();
   const bottomPad = Platform.OS === 'web' ? 100 : insets.bottom + 20;
 
+  const G8_ITEMS = buildG8Items(t);
   const [answers, setAnswers] = useState<Record<string, number | null>>(
-    Object.fromEntries(G8_ITEMS.map((item) => [item.id, null]))
+    Object.fromEntries(buildG8Items(t).map((item) => [item.id, null]))
   );
   const [showResult, setShowResult] = useState(false);
 
@@ -158,7 +159,7 @@ export default function G8Calculator() {
     (sum, v) => sum + (v ?? 0), 0
   );
 
-  const result = allAnswered ? interpretG8(totalScore) : null;
+  const result = allAnswered ? interpretG8(totalScore, t) : null;
 
   const handleAnswer = (itemId: string, value: number) => {
     Haptics.selectionAsync();
@@ -208,7 +209,7 @@ export default function G8Calculator() {
               {t('toolScreens.g8HeroTitle')}
             </Text>
             <Text style={[s.heroSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              Bellera CA, et al. — Eur J Cancer 2012 · SIOG/ESMO Grade A · Score max : 17 · Seuil : ≤ 14 → EGS
+              {t('g8Calc.heroSub')}
             </Text>
           </View>
         </View>
@@ -400,14 +401,14 @@ export default function G8Calculator() {
                     {t('toolScreens.g8EgsDomains')}
                   </Text>
                   {[
-                    'ADL / IADL (Katz, Lawton) — autonomie',
-                    'CIRS-G — comorbidités',
-                    'MoCA ou MMSE — cognition',
-                    'MNA + albuminémie — nutrition',
-                    'TUG — mobilité / chutes',
-                    'GDS-15 — dépression',
-                    'Liste médicaments — polypharmacie (STOPP/START)',
-                    'Soutien social — entourage, aidant',
+                    t('g8Calc.egs1'),
+                    t('g8Calc.egs2'),
+                    t('g8Calc.egs3'),
+                    t('g8Calc.egs4'),
+                    t('g8Calc.egs5'),
+                    t('g8Calc.egs6'),
+                    t('g8Calc.egs7'),
+                    t('g8Calc.egs8'),
                   ].map((d, i) => (
                     <View key={i} style={s.egsRow}>
                       <View style={[s.egsDot, { backgroundColor: RED }]} />

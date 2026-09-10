@@ -28,80 +28,80 @@ interface Protocol {
   evidence: string;
 }
 
-const PROTOCOLS: Protocol[] = [
+const buildProtocols = (t: (k: string) => string): Protocol[] => [
   {
-    name: 'Conventionnel (50 Gy + boost)',
+    name: t('rtDose.p1.name'),
     dose: 50,
     fractions: 25,
     dosePerFraction: 2,
-    indication: 'Standard après tumorectomie (tous stades)',
+    indication: t('rtDose.p1.ind'),
     oar: [
-      { organ: 'Cœur (V25)', limit: '< 10%', warn: false },
-      { organ: 'Poumon (V20)', limit: '< 20%', warn: false },
-      { organ: 'Thyroïde (V5)', limit: '< 30%', warn: false },
+      { organ: t('rtDose.oarHeartV25'), limit: '< 10%', warn: false },
+      { organ: t('rtDose.oarLungV20'), limit: '< 20%', warn: false },
+      { organ: t('rtDose.oarThyroidV5'), limit: '< 30%', warn: false },
     ],
     evidence: 'START A/B · Whelan et al. 2002',
   },
   {
-    name: 'Hypofractionnée START B (40 Gy/15 fr)',
+    name: t('rtDose.p2.name'),
     dose: 40,
     fractions: 15,
     dosePerFraction: 2.67,
-    indication: 'Conservation mammaire (stade I-II, ≥ 50 ans)',
+    indication: t('rtDose.p2.ind'),
     oar: [
-      { organ: 'Cœur (V25)', limit: '< 10%', warn: false },
-      { organ: 'Poumon (V20)', limit: '< 20%', warn: false },
+      { organ: t('rtDose.oarHeartV25'), limit: '< 10%', warn: false },
+      { organ: t('rtDose.oarLungV20'), limit: '< 20%', warn: false },
     ],
     evidence: 'START B (Lancet 2008) · 10-yr non-inferiority',
   },
   {
-    name: 'Hypofractionnée FAST-Forward (26 Gy/5 fr)',
+    name: t('rtDose.p3.name'),
     dose: 26,
     fractions: 5,
     dosePerFraction: 5.2,
-    indication: 'Conservation mammaire (stade I-II, post-ménopausée)',
+    indication: t('rtDose.p3.ind'),
     oar: [
-      { organ: 'Cœur (V25)', limit: '< 5%', warn: true },
-      { organ: 'Poumon (V20)', limit: '< 15%', warn: false },
+      { organ: t('rtDose.oarHeartV25'), limit: '< 5%', warn: true },
+      { organ: t('rtDose.oarLungV20'), limit: '< 15%', warn: false },
     ],
     evidence: 'FAST-Forward (Lancet 2020) · 5-yr non-inferiority',
   },
   {
-    name: 'PMRT (50 Gy/25 fr) + boost ganglionnaire',
+    name: t('rtDose.p4.name'),
     dose: 50,
     fractions: 25,
     dosePerFraction: 2,
-    indication: 'Post-mastectomie (N+ ≥ 4, T ≥ 5 cm, T3-4)',
+    indication: t('rtDose.p4.ind'),
     oar: [
-      { organ: 'Cœur (V25)', limit: '< 5%', warn: true },
-      { organ: 'Poumon (V20)', limit: '< 15%', warn: true },
-      { organ: 'Thyroïde', limit: 'Dose minimale', warn: false },
+      { organ: t('rtDose.oarHeartV25'), limit: '< 5%', warn: true },
+      { organ: t('rtDose.oarLungV20'), limit: '< 15%', warn: true },
+      { organ: t('rtDose.oarThyroid'), limit: t('rtDose.limitMinimalDose'), warn: false },
     ],
     evidence: 'Overgaard et al. · PMRT meta-analysis',
   },
   {
-    name: 'Boost tumorectomie (10-16 Gy/5-8 fr)',
+    name: t('rtDose.p5.name'),
     dose: 16,
     fractions: 8,
     dosePerFraction: 2,
-    indication: 'Boost sur le lit tumoral après 50 Gy/25 fr',
+    indication: t('rtDose.p5.ind'),
     oar: [
-      { organ: 'Peau (grade 3)', limit: '< 5%', warn: false },
-      { organ: 'Cœur (proximité)', limit: 'DIBH si gauche', warn: true },
+      { organ: t('rtDose.oarSkinG3'), limit: '< 5%', warn: false },
+      { organ: t('rtDose.oarHeartProximity'), limit: t('rtDose.limitDibhLeft'), warn: true },
     ],
-    evidence: 'EORTC 22881 · 4% réduction récidive locale',
+    evidence: t('rtDose.p5.evidence'),
   },
   {
-    name: 'Post-néoadjuvant (50 Gy/25 fr)',
+    name: t('rtDose.p6.name'),
     dose: 50,
     fractions: 25,
     dosePerFraction: 2,
-    indication: 'Tumorectomie après NAC (stade II-III)',
+    indication: t('rtDose.p6.ind'),
     oar: [
-      { organ: 'Cœur (V25)', limit: '< 10%', warn: false },
-      { organ: 'Poumon (V20)', limit: '< 20%', warn: false },
+      { organ: t('rtDose.oarHeartV25'), limit: '< 10%', warn: false },
+      { organ: t('rtDose.oarLungV20'), limit: '< 20%', warn: false },
     ],
-    evidence: 'NCCN/ESMO 2024 · même indications qu\'adjuvant',
+    evidence: t('rtDose.p6.evidence'),
   },
 ];
 
@@ -111,6 +111,7 @@ export default function RTDoseCalculatorScreen() {
   const insets = useSafeAreaInsets();
   const [selected, setSelected] = useState<number | null>(null);
   const topPad = Platform.OS === 'web' ? 67 : insets.top;
+  const PROTOCOLS = buildProtocols(t);
 
   const p = selected !== null ? PROTOCOLS[selected] : null;
 
@@ -124,7 +125,7 @@ export default function RTDoseCalculatorScreen() {
           <Ionicons name="nuclear-outline" size={28} color="#EA580C" />
           <View style={{ marginLeft: 12, flex: 1 }}>
             <Text style={[styles.headerTitle, { color: '#EA580C', fontFamily: 'Inter-Bold' }]}>
-              RT — Protocoles & Doses OAR
+              {t('rtDose.headerTitle')}
             </Text>
             <Text style={[styles.headerSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
               {t('toolScreens.rtSubtitle')}
@@ -187,7 +188,7 @@ export default function RTDoseCalculatorScreen() {
                 {o.warn && (
                   <View style={[styles.oarWarn, { backgroundColor: AMBER + '18' }]}>
                     <Text style={[styles.oarWarnText, { color: AMBER, fontFamily: 'Inter-SemiBold' }]}>
-                      Alert
+                      {t('rtDose.alert')}
                     </Text>
                   </View>
                 )}
@@ -208,7 +209,7 @@ export default function RTDoseCalculatorScreen() {
               <Text style={[styles.doseText, { color: colors.text, fontFamily: 'Inter-Regular' }]}>
                 {t('toolScreens.rtTotalDose')} : {p.dose} Gy{'\n'}
                 {t('toolScreens.rtFractions')} : {p.fractions}{'\n'}
-                Dose par fraction : {p.dosePerFraction} Gy{'\n'}
+                {t('rtDose.dosePerFraction')} : {p.dosePerFraction} Gy{'\n'}
                 BED (α/β=3) : {((p.dosePerFraction * p.dosePerFraction) / 3 + p.dosePerFraction) * p.fractions} Gy
               </Text>
             </View>

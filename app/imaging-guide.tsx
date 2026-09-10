@@ -17,64 +17,64 @@ import { useLanguage } from '@/context/LanguageContext';
 const TEAL = '#1A7B6E';
 const AMBER = '#F59E0B';
 
-const SECTIONS = [
+const buildSections = (t: (k: string) => string) => [
   {
     id: 'birads',
-    title: 'BI-RADS — Classification ACR',
+    title: t('imagingGuide.birads.title'),
     icon: 'scan-outline',
     items: [
-      { label: 'BI-RADS 0', desc: 'Incomplet — besoin d\'imagerie complémentaire', color: '#F59E0B' },
-      { label: 'BI-RADS 1', desc: 'Négatif — pas d\'anomalie', color: '#22C55E' },
-      { label: 'BI-RADS 2', desc: 'Bénign — anomalie bénigne (kyste, fibroadénome)', color: '#22C55E' },
-      { label: 'BI-RADS 3', desc: 'Probablement bénign — < 2% risque · suivi 6 mois', color: '#3B82F6' },
-      { label: 'BI-RADS 4A', desc: 'Suspicion faible — 2-10% risque · biopsie', color: '#F59E0B' },
-      { label: 'BI-RADS 4B', desc: 'Suspicion intermédiaire — 10-50% risque', color: '#F59E0B' },
-      { label: 'BI-RADS 4C', desc: 'Suspicion modérée — 50-95% risque', color: '#EF4444' },
-      { label: 'BI-RADS 5', desc: 'Suspicion élevée — ≥ 95% risque · maligne', color: '#EF4444' },
-      { label: 'BI-RADS 6', desc: 'Biopsie maligne prouvée — connu maligne', color: '#7C3AED' },
+      { label: 'BI-RADS 0', desc: t('imagingGuide.birads.d0'), color: '#F59E0B' },
+      { label: 'BI-RADS 1', desc: t('imagingGuide.birads.d1'), color: '#22C55E' },
+      { label: 'BI-RADS 2', desc: t('imagingGuide.birads.d2'), color: '#22C55E' },
+      { label: 'BI-RADS 3', desc: t('imagingGuide.birads.d3'), color: '#3B82F6' },
+      { label: 'BI-RADS 4A', desc: t('imagingGuide.birads.d4a'), color: '#F59E0B' },
+      { label: 'BI-RADS 4B', desc: t('imagingGuide.birads.d4b'), color: '#F59E0B' },
+      { label: 'BI-RADS 4C', desc: t('imagingGuide.birads.d4c'), color: '#EF4444' },
+      { label: 'BI-RADS 5', desc: t('imagingGuide.birads.d5'), color: '#EF4444' },
+      { label: 'BI-RADS 6', desc: t('imagingGuide.birads.d6'), color: '#7C3AED' },
     ],
   },
   {
     id: 'irm',
-    title: 'IRM Mammaire — Interprétation',
+    title: t('imagingGuide.irm.title'),
     icon: 'magnet-outline',
     items: [
-      { label: 'Type I (progressif)', desc: 'Kystique/bénign · rehaussement progressif', color: '#22C55E' },
-      { label: 'Type II (plateau)', desc: 'Bénign probable · plateau après pic', color: '#3B82F6' },
-      { label: 'Type III (washout)', desc: 'Suspicion maligne · washout rapide', color: '#EF4444' },
-      { label: 'Morphologie — Ovale', desc: 'Bénign · contours lisses', color: '#22C55E' },
-      { label: 'Morphologie — Irrégulière', desc: 'Suspicion · contours irréguliers', color: '#EF4444' },
-      { label: 'Enhancement — Rim', desc: 'Masse circulaire · nécrose centrale', color: '#F59E0B' },
-      { label: 'Enhancement — Segmentaire', desc: 'DCIS · distribution segmentaire', color: '#7C3AED' },
-      { label: 'Enhancement — Dendritique', desc: 'Inflammatoire · distribution dendritique', color: '#3B82F6' },
+      { label: t('imagingGuide.irm.l1'), desc: t('imagingGuide.irm.d1'), color: '#22C55E' },
+      { label: t('imagingGuide.irm.l2'), desc: t('imagingGuide.irm.d2'), color: '#3B82F6' },
+      { label: t('imagingGuide.irm.l3'), desc: t('imagingGuide.irm.d3'), color: '#EF4444' },
+      { label: t('imagingGuide.irm.l4'), desc: t('imagingGuide.irm.d4'), color: '#22C55E' },
+      { label: t('imagingGuide.irm.l5'), desc: t('imagingGuide.irm.d5'), color: '#EF4444' },
+      { label: t('imagingGuide.irm.l6'), desc: t('imagingGuide.irm.d6'), color: '#F59E0B' },
+      { label: t('imagingGuide.irm.l7'), desc: t('imagingGuide.irm.d7'), color: '#7C3AED' },
+      { label: t('imagingGuide.irm.l8'), desc: t('imagingGuide.irm.d8'), color: '#3B82F6' },
     ],
   },
   {
     id: 'sentinel',
-    title: 'Ganglion Sentinelle — Mapping',
+    title: t('imagingGuide.sentinel.title'),
     icon: 'locate-outline',
     items: [
-      { label: 'Injection isotope', desc: 'Technetium-99m · 1-2 mCi · J-1 ou J0', color: '#1A7B6E' },
-      { label: 'Injection bleu', desc: 'Bleu isosulfan · 1-4 mL · péri-tumoral', color: '#0EA5E9' },
-      { label: 'Identification', desc: 'Détecteur gamma + visualisation bleu', color: '#1A7B6E' },
-      { label: 'Nombre ≥ 1', desc: 'Biposie du 1er ganglion sentinel', color: '#F59E0B' },
-      { label: 'Ratio ≥ 10:1', desc: 'Ganglion sentinelle vs fond', color: '#22C55E' },
-      { label: 'CLND si > 2 SLN+', desc: 'Curage axillaire si ≥ 2 SLN+', color: '#EF4444' },
-      { label: 'AMAROS si 1-2 SLN+', desc: 'Radiothérapie axillaire vs curage', color: '#7C3AED' },
-      { label: 'Micrométastase', desc: 'ITC < 0,2 mm · pas de CLND', color: '#3B82F6' },
+      { label: t('imagingGuide.sentinel.l1'), desc: t('imagingGuide.sentinel.d1'), color: '#1A7B6E' },
+      { label: t('imagingGuide.sentinel.l2'), desc: t('imagingGuide.sentinel.d2'), color: '#0EA5E9' },
+      { label: t('imagingGuide.sentinel.l3'), desc: t('imagingGuide.sentinel.d3'), color: '#1A7B6E' },
+      { label: t('imagingGuide.sentinel.l4'), desc: t('imagingGuide.sentinel.d4'), color: '#F59E0B' },
+      { label: t('imagingGuide.sentinel.l5'), desc: t('imagingGuide.sentinel.d5'), color: '#22C55E' },
+      { label: t('imagingGuide.sentinel.l6'), desc: t('imagingGuide.sentinel.d6'), color: '#EF4444' },
+      { label: t('imagingGuide.sentinel.l7'), desc: t('imagingGuide.sentinel.d7'), color: '#7C3AED' },
+      { label: t('imagingGuide.sentinel.l8'), desc: t('imagingGuide.sentinel.d8'), color: '#3B82F6' },
     ],
   },
   {
     id: 'tumor',
-    title: 'Tumeur — Quadrants & Cartographie',
+    title: t('imagingGuide.tumor.title'),
     icon: 'apps-outline',
     items: [
-      { label: 'Q1 — Externe Supérieur', desc: 'Quadrant le plus fréquent (40-50%)', color: '#1A7B6E' },
-      { label: 'Q2 — Interne Supérieur', desc: '15-20% · drainage parasternal', color: '#0EA5E9' },
-      { label: 'Q3 — Externe Inférieur', desc: '10-15% · éloigné du mamelon', color: '#3B82F6' },
-      { label: 'Q4 — Interne Inférieur', desc: '5-10% · proche de la ligne médiane', color: '#7C3AED' },
-      { label: 'Région sous-mamelonnaire', desc: 'Sous-mamelonnaire · drainage central', color: '#F59E0B' },
-      { label: 'Région axillaire', desc: 'Extension axillaire · N+ probable', color: '#EF4444' },
+      { label: t('imagingGuide.tumor.l1'), desc: t('imagingGuide.tumor.d1'), color: '#1A7B6E' },
+      { label: t('imagingGuide.tumor.l2'), desc: t('imagingGuide.tumor.d2'), color: '#0EA5E9' },
+      { label: t('imagingGuide.tumor.l3'), desc: t('imagingGuide.tumor.d3'), color: '#3B82F6' },
+      { label: t('imagingGuide.tumor.l4'), desc: t('imagingGuide.tumor.d4'), color: '#7C3AED' },
+      { label: t('imagingGuide.tumor.l5'), desc: t('imagingGuide.tumor.d5'), color: '#F59E0B' },
+      { label: t('imagingGuide.tumor.l6'), desc: t('imagingGuide.tumor.d6'), color: '#EF4444' },
     ],
   },
 ] as const;
@@ -85,6 +85,7 @@ export default function ImagingGuideScreen() {
   const insets = useSafeAreaInsets();
   const [expanded, setExpanded] = useState<string | null>(null);
   const topPad = Platform.OS === 'web' ? 67 : insets.top;
+  const SECTIONS = buildSections(t);
 
   const toggle = (id: string) => {
     Haptics.selectionAsync();
@@ -101,10 +102,10 @@ export default function ImagingGuideScreen() {
           <Ionicons name="scan-circle-outline" size={28} color={TEAL} />
           <View style={{ marginLeft: 12, flex: 1 }}>
             <Text style={[styles.headerTitle, { color: TEAL, fontFamily: 'Inter-Bold' }]}>
-              Guide d'Imagerie
+              {t('imagingGuide.headerTitle')}
             </Text>
             <Text style={[styles.headerSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              BI-RADS · IRM · Ganglion sentinelle · Quadrants
+              {t('imagingGuide.headerSub')}
             </Text>
           </View>
         </View>
@@ -157,7 +158,7 @@ export default function ImagingGuideScreen() {
         <View style={[styles.disclaimer, { backgroundColor: colors.warning + '12', borderColor: colors.warning + '40' }]}>
           <Ionicons name="information-circle-outline" size={14} color={colors.warning} style={{ marginTop: 1, marginRight: 8 }} />
           <Text style={[styles.disclaimerText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-            BI-RADS est une classification subjective. L'interprétation dépend du radiologue et de l'équipement. Tout BI-RADS ≥ 4 doit être confirmé par biopsie.
+            {t('imagingGuide.disclaimer')}
           </Text>
         </View>
       </ScrollView>

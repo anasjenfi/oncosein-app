@@ -4,73 +4,73 @@ import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-nati
 import { useColors } from '@/hooks/useColors';
 import { useLanguage } from '@/context/LanguageContext';
 
-const SBR_CRITERIA = [
+const buildSbrCriteria = (t: (k: string) => string) => [
   {
-    critere: '1. Formation tubulaire / glandulaire',
+    critere: t('anatomopath.sbr.c1'),
     scores: [
-      { score: '1 pt', desc: '> 75 % de tubes bien formés' },
-      { score: '2 pts', desc: '10–75 % de tubes formés' },
-      { score: '3 pts', desc: '< 10 % de tubes formés' },
+      { score: '1 pt', desc: t('anatomopath.sbr.c1s1') },
+      { score: '2 pts', desc: t('anatomopath.sbr.c1s2') },
+      { score: '3 pts', desc: t('anatomopath.sbr.c1s3') },
     ],
   },
   {
-    critere: '2. Pléomorphisme nucléaire [variation de taille et forme des noyaux]',
+    critere: t('anatomopath.sbr.c2'),
     scores: [
-      { score: '1 pt', desc: 'Noyaux réguliers, petits, uniformes' },
-      { score: '2 pts', desc: 'Variabilité modérée de taille et de forme' },
-      { score: '3 pts', desc: 'Forte variabilité — noyaux vésiculeux, nucléoles proéminents' },
+      { score: '1 pt', desc: t('anatomopath.sbr.c2s1') },
+      { score: '2 pts', desc: t('anatomopath.sbr.c2s2') },
+      { score: '3 pts', desc: t('anatomopath.sbr.c2s3') },
     ],
   },
   {
-    critere: '3. Activité mitotique (comptée sur 10 HPF [High Power Field — champs à grossissement ×40])',
+    critere: t('anatomopath.sbr.c3'),
     scores: [
-      { score: '1 pt', desc: '≤ 5 mitoses / 10 HPF [champs microscopiques ×40]' },
-      { score: '2 pts', desc: '6–10 mitoses / 10 HPF' },
-      { score: '3 pts', desc: '> 10 mitoses / 10 HPF' },
+      { score: '1 pt', desc: t('anatomopath.sbr.c3s1') },
+      { score: '2 pts', desc: t('anatomopath.sbr.c3s2') },
+      { score: '3 pts', desc: t('anatomopath.sbr.c3s3') },
     ],
   },
 ];
 
-const SBR_GRADES = [
-  { grade: 'Grade I', score: '3–5 pts', diff: 'Bien différencié', risk: 'Bas', color: '#16A34A' },
-  { grade: 'Grade II', score: '6–7 pts', diff: 'Modérément différencié', risk: 'Intermédiaire', color: '#F59E0B' },
-  { grade: 'Grade III', score: '8–9 pts', diff: 'Peu différencié', risk: 'Élevé', color: '#EF4444' },
+const buildSbrGrades = (t: (k: string) => string) => [
+  { grade: 'Grade I', score: '3–5 pts', diff: t('anatomopath.grade.diff1'), risk: t('anatomopath.grade.risk1'), color: '#16A34A' },
+  { grade: 'Grade II', score: '6–7 pts', diff: t('anatomopath.grade.diff2'), risk: t('anatomopath.grade.risk2'), color: '#F59E0B' },
+  { grade: 'Grade III', score: '8–9 pts', diff: t('anatomopath.grade.diff3'), risk: t('anatomopath.grade.risk3'), color: '#EF4444' },
 ];
 
-const IHC_RE_RP = [
-  { seuil: 'Positif', val: '≥ 1 % de cellules tumorales marquées au niveau du noyau', note: 'Score H-score ou score d\'Allred utilisé selon le laboratoire' },
-  { seuil: 'Négatif', val: '< 1 % de cellules marquées', note: 'Pas de bénéfice attendu de l\'hormonothérapie [traitement hormonal]' },
-  { seuil: 'RE [Estrogènes] 1–9 %', val: 'Zone grise — comportement souvent proche du TNBC [Triple Négatif]', note: 'St-Gallen [Consensus 2023] : certains laboratoires classent RE 1–9 % comme RE négatif' },
+const buildReRp = (t: (k: string) => string) => [
+  { seuil: t('anatomopath.rerp.k1'), val: t('anatomopath.rerp.v1'), note: t('anatomopath.rerp.n1') },
+  { seuil: t('anatomopath.rerp.k2'), val: t('anatomopath.rerp.v2'), note: t('anatomopath.rerp.n2') },
+  { seuil: t('anatomopath.rerp.k3'), val: t('anatomopath.rerp.v3'), note: t('anatomopath.rerp.n3') },
 ];
 
-const HER2_IHC = [
-  { score: 'IHC [Immunohistochimie] 0', interp: 'HER2 négatif', detail: 'Absence de marquage membranaire', action: 'Pas de traitement anti-HER2 standard · peut être HER2-ultra-low' },
-  { score: 'IHC 1+', interp: 'HER2 négatif (HER2-low)', detail: 'Marquage membranaire faible et incomplet (< 10 % des cellules)', action: 'HER2-low [faiblement exprimé] → éligible T-DXd [Trastuzumab déruxtécan] si métastatique' },
-  { score: 'IHC 2+', interp: 'Équivoque [résultat intermédiaire]', detail: 'Marquage modéré complet ou fort incomplet', action: 'FISH [Hybridation Fluorescente In Situ] / CISH [Hybridation Chromogénique In Situ] obligatoire' },
-  { score: 'IHC 3+', interp: 'HER2 positif', detail: 'Marquage fort et complet > 10 % des cellules tumorales', action: 'Traitement anti-HER2 indiqué : trastuzumab ± pertuzumab' },
+const buildHer2Ihc = (t: (k: string) => string) => [
+  { score: 'IHC [Immunohistochimie] 0', interp: t('anatomopath.her2.i0'), detail: t('anatomopath.her2.d0'), action: t('anatomopath.her2.a0') },
+  { score: 'IHC 1+', interp: t('anatomopath.her2.i1'), detail: t('anatomopath.her2.d1'), action: t('anatomopath.her2.a1') },
+  { score: 'IHC 2+', interp: t('anatomopath.her2.i2'), detail: t('anatomopath.her2.d2'), action: t('anatomopath.her2.a2') },
+  { score: 'IHC 3+', interp: t('anatomopath.her2.i3'), detail: t('anatomopath.her2.d3'), action: t('anatomopath.her2.a3') },
 ];
 
-const FISH_RESULTS = [
-  { resultat: 'Ratio HER2/CEP17 [Centromère Chr.17] ≥ 2,0 ET copies HER2 ≥ 4 signaux/cellule', interp: 'HER2 amplifié → POSITIF' },
-  { resultat: 'Ratio HER2/CEP17 ≥ 2,0 ET copies HER2 < 4 signaux/cellule', interp: 'HER2 amplifié → POSITIF (cas 1 selon ASCO/CAP [Collège des Pathologistes])' },
-  { resultat: 'Ratio HER2/CEP17 < 2,0 ET copies HER2 ≥ 6 signaux/cellule', interp: 'ISH [Hybridation In Situ] dual — répéter IHC [Immunohistochimie] sur autre bloc' },
-  { resultat: 'Ratio HER2/CEP17 < 2,0 ET copies HER2 < 4 signaux/cellule', interp: 'HER2 non amplifié → NÉGATIF' },
+const buildFish = (t: (k: string) => string) => [
+  { resultat: t('anatomopath.fish.r1'), interp: t('anatomopath.fish.i1') },
+  { resultat: t('anatomopath.fish.r2'), interp: t('anatomopath.fish.i2') },
+  { resultat: t('anatomopath.fish.r3'), interp: t('anatomopath.fish.i3') },
+  { resultat: t('anatomopath.fish.r4'), interp: t('anatomopath.fish.i4') },
 ];
 
-const KI67 = [
-  { seuil: '< 14 %', interp: 'Bas — en faveur du sous-type Luminal A', impact: 'Chimiothérapie non recommandée si N0 [ganglions négatifs]' },
-  { seuil: '14–19 %', interp: 'Intermédiaire — zone grise diagnostique', impact: 'Décision selon grade SBR [Scarff-Bloom-Richardson], N [ganglions], taille tumorale' },
-  { seuil: '20–29 %', interp: 'Élevé — en faveur du sous-type Luminal B', impact: 'Chimiothérapie adjuvante recommandée' },
-  { seuil: '≥ 30 %', interp: 'Très élevé — prolifération rapide', impact: 'NAC [Chimio Néoadjuvante] ou chimio adjuvante obligatoire' },
+const buildKi67 = (t: (k: string) => string) => [
+  { seuil: '< 14 %', interp: t('anatomopath.ki67.i1'), impact: t('anatomopath.ki67.p1') },
+  { seuil: '14–19 %', interp: t('anatomopath.ki67.i2'), impact: t('anatomopath.ki67.p2') },
+  { seuil: '20–29 %', interp: t('anatomopath.ki67.i3'), impact: t('anatomopath.ki67.p3') },
+  { seuil: '≥ 30 %', interp: t('anatomopath.ki67.i4'), impact: t('anatomopath.ki67.p4') },
 ];
 
-const TYPES_HISTO = [
-  { type: 'Carcinome canalaire infiltrant de type NST [No Special Type — type non spécifique]', freq: '70–80 %', note: 'Type le plus fréquent — anciennement appelé carcinome canalaire infiltrant non autrement spécifié' },
-  { type: 'Carcinome lobulaire infiltrant', freq: '5–15 %', note: 'Bilatéral dans 10–20 % des cas · IRM [Imagerie par Résonance Magnétique] indispensable' },
-  { type: 'Carcinome mucineux [colloïde]', freq: '2–3 %', note: 'Pronostic favorable · souvent RE+ [Estrogènes+] · faible grade' },
-  { type: 'Carcinome tubulaire', freq: '1–2 %', note: 'Excellent pronostic · N0 [ganglions négatifs] fréquent · grade I' },
-  { type: 'Carcinome médullaire', freq: '1 %', note: 'Souvent TNBC [Triple Négatif] · associé à BRCA1 [gène de susceptibilité]' },
-  { type: 'Carcinome métaplasique', freq: '< 1 %', note: 'TNBC [Triple Négatif] · mauvais pronostic · chimiorésistance relative' },
+const buildTypes = (t: (k: string) => string) => [
+  { type: t('anatomopath.types.t1'), freq: '70–80 %', note: t('anatomopath.types.n1') },
+  { type: t('anatomopath.types.t2'), freq: '5–15 %', note: t('anatomopath.types.n2') },
+  { type: t('anatomopath.types.t3'), freq: '2–3 %', note: t('anatomopath.types.n3') },
+  { type: t('anatomopath.types.t4'), freq: '1–2 %', note: t('anatomopath.types.n4') },
+  { type: t('anatomopath.types.t5'), freq: '1 %', note: t('anatomopath.types.n5') },
+  { type: t('anatomopath.types.t6'), freq: '< 1 %', note: t('anatomopath.types.n6') },
 ];
 
 export default function AnatomopathologieScreen() {
@@ -78,6 +78,13 @@ export default function AnatomopathologieScreen() {
   const { t } = useLanguage();
   const [open, setOpen] = useState<string | null>('sbr');
   const toggle = (id: string) => setOpen(p => p === id ? null : id);
+  const SBR_CRITERIA = buildSbrCriteria(t);
+  const SBR_GRADES = buildSbrGrades(t);
+  const IHC_RE_RP = buildReRp(t);
+  const HER2_IHC = buildHer2Ihc(t);
+  const FISH_RESULTS = buildFish(t);
+  const KI67 = buildKi67(t);
+  const TYPES_HISTO = buildTypes(t);
 
   const Section = ({ id, title, color, children }: { id: string; title: string; color: string; children: React.ReactNode }) => (
     <View style={[styles.section, { borderColor: colors.border }]}>
@@ -93,17 +100,17 @@ export default function AnatomopathologieScreen() {
     <ScrollView style={[styles.root, { backgroundColor: colors.background }]} contentContainerStyle={styles.scroll}>
       <View style={[styles.heroBadge, { backgroundColor: '#8B5CF618', borderColor: '#8B5CF630', borderWidth: 1 }]}>
         <Text style={[styles.heroText, { color: '#8B5CF6', fontFamily: 'Inter-SemiBold' }]}>
-          Anatomopathologie — Critères diagnostiques et pronostiques
+          {t('anatomopath.heroTitle')}
         </Text>
         <Text style={[styles.heroSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-          Classification OMS [Organisation Mondiale de la Santé] 2022 · Consensus St-Gallen 2023 · Recommandations SENOREF [Référentiel Marocain de Sénologie]
+          {t('anatomopath.heroSub')}
         </Text>
       </View>
 
-      <Section id="sbr" title="Grade SBR [Scarff-Bloom-Richardson modifié] — Score histopronostique" color="#8B5CF6">
+      <Section id="sbr" title={t('anatomopath.sectionSbr')} color="#8B5CF6">
         <View style={[styles.infoBox, { backgroundColor: '#8B5CF610' }]}>
           <Text style={[styles.infoText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-            Chaque critère est coté de 1 à 3 points. Le total (3 à 9 points) détermine le grade.
+            {t('anatomopath.sbrInfo')}
           </Text>
         </View>
         {SBR_CRITERIA.map(c => (
@@ -132,7 +139,7 @@ export default function AnatomopathologieScreen() {
         </View>
       </Section>
 
-      <Section id="re_rp" title="RE [Récepteurs aux Estrogènes] / RP [Récepteurs à la Progestérone]" color="#16A34A">
+      <Section id="re_rp" title={t('anatomopath.sectionReRp')} color="#16A34A">
         {IHC_RE_RP.map(r => (
           <View key={r.seuil} style={[styles.row, { borderBottomColor: colors.border }]}>
             <Text style={[styles.rowKey, { color: '#16A34A', fontFamily: 'Inter-Bold' }]}>{r.seuil}</Text>
@@ -144,8 +151,8 @@ export default function AnatomopathologieScreen() {
         ))}
       </Section>
 
-      <Section id="her2" title="Évaluation HER2 [Human Epidermal Growth Factor Receptor 2] — IHC et FISH/CISH" color="#7C3AED">
-        <Text style={[styles.subHead, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>IHC [Immunohistochimie] — 1re intention</Text>
+      <Section id="her2" title={t('anatomopath.sectionHer2')} color="#7C3AED">
+        <Text style={[styles.subHead, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>{t('anatomopath.her2SubIhc')}</Text>
         {HER2_IHC.map(h => (
           <View key={h.score} style={[styles.row, { borderBottomColor: colors.border }]}>
             <Text style={[styles.rowKey, { color: '#7C3AED', fontFamily: 'Inter-Bold' }]}>{h.score}</Text>
@@ -156,7 +163,7 @@ export default function AnatomopathologieScreen() {
             </View>
           </View>
         ))}
-        <Text style={[styles.subHead, { color: colors.mutedForeground, fontFamily: 'Inter-Medium', marginTop: 10 }]}>FISH [Hybridation Fluorescente In Situ] / CISH [Hybridation Chromogénique] — si IHC 2+ équivoque</Text>
+        <Text style={[styles.subHead, { color: colors.mutedForeground, fontFamily: 'Inter-Medium', marginTop: 10 }]}>{t('anatomopath.her2SubFish')}</Text>
         {FISH_RESULTS.map(f => (
           <View key={f.resultat} style={[styles.fishRow, { borderBottomColor: colors.border }]}>
             <Text style={[styles.fishR, { color: colors.text, fontFamily: 'Inter-Regular' }]}>{f.resultat}</Text>
@@ -165,7 +172,7 @@ export default function AnatomopathologieScreen() {
         ))}
       </Section>
 
-      <Section id="ki67" title="Ki67 [Indice de Prolifération Cellulaire] — Marqueur de prolifération" color="#F59E0B">
+      <Section id="ki67" title={t('anatomopath.sectionKi67')} color="#F59E0B">
         {KI67.map(k => (
           <View key={k.seuil} style={[styles.row, { borderBottomColor: colors.border }]}>
             <Text style={[styles.rowKey, { color: '#F59E0B', fontFamily: 'Inter-Bold' }]}>{k.seuil}</Text>
@@ -177,7 +184,7 @@ export default function AnatomopathologieScreen() {
         ))}
       </Section>
 
-      <Section id="types" title="Types histologiques (OMS [Organisation Mondiale de la Santé] 2022)" color="#0369A1">
+      <Section id="types" title={t('anatomopath.sectionTypes')} color="#0369A1">
         {TYPES_HISTO.map(t => (
           <View key={t.type} style={[styles.row, { borderBottomColor: colors.border }]}>
             <View style={{ flex: 1 }}>
@@ -191,7 +198,7 @@ export default function AnatomopathologieScreen() {
       <View style={[styles.disclaimer, { backgroundColor: colors.warning + '12', borderColor: colors.warning + '40' }]}>
         <Ionicons name="warning-outline" size={13} color={colors.warning} style={{ marginRight: 8, marginTop: 1 }} />
         <Text style={[styles.disclaimerText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-          Le compte-rendu anatomopathologique doit inclure : type histologique, grade SBR [Scarff-Bloom-Richardson], RE/RP [Récepteurs Hormonaux] (% et intensité), HER2 (IHC [Immunohistochimie] ± FISH [Hybridation In Situ]), Ki67 [Prolifération], emboles vasculo-lymphatiques, marges chirurgicales.
+          {t('anatomopath.disclaimer')}
         </Text>
       </View>
     </ScrollView>

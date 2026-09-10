@@ -4,99 +4,80 @@ import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-nati
 import { useColors } from '@/hooks/useColors';
 import { useLanguage } from '@/context/LanguageContext';
 
-const CHEMO_PROTOCOLS = [
+const buildChemo = (t: (k: string) => string) => [
   {
     id: 'act',
-    name: 'AC-T [Adriamycine-Cyclophosphamide → Taxane]',
-    indication: 'Référence adjuvant / néoadjuvant — tous sous-types hormonosensibles et TNBC [Triple Négatif]',
+    name: t('protocoles.chemo.act.name'),
+    indication: t('protocoles.chemo.act.ind'),
     color: '#EF4444',
     cycles: [
-      { phase: 'Phase AC × 4 cycles (Jour 1 / toutes les 3 semaines)', detail: 'Doxorubicine [Adriamycine] 60 mg/m² Jour 1 + Cyclophosphamide 600 mg/m² Jour 1' },
-      { phase: 'Phase T — Paclitaxel [Taxane] hebdomadaire × 12 (préféré si N+ [ganglions positifs])', detail: 'Paclitaxel 80 mg/m² par semaine × 12 semaines' },
-      { phase: 'Phase T — Paclitaxel toutes les 3 semaines × 4 (alternative)', detail: 'Paclitaxel 175 mg/m² / 3 semaines × 4 cycles' },
+      { phase: t('protocoles.chemo.act.c1p'), detail: t('protocoles.chemo.act.c1d') },
+      { phase: t('protocoles.chemo.act.c2p'), detail: t('protocoles.chemo.act.c2d') },
+      { phase: t('protocoles.chemo.act.c3p'), detail: t('protocoles.chemo.act.c3d') },
     ],
-    notes: [
-      'G-CSF [Facteur de Stimulation des Colonies Granulocytaires] systématique si dose-dense AC-T toutes les 2 semaines (filgrastim ou pegfilgrastim)',
-      'LVEF [Fraction d\'Éjection Ventriculaire Gauche] : surveillance par écho avant AC [anthracyclines] (cardiotoxique)',
-      'Antiémétiques : sétron [antagoniste 5-HT3] + dexaméthasone + NK1 [antagoniste Neurokinine 1]',
-    ],
+    notes: [t('protocoles.chemo.act.n1'), t('protocoles.chemo.act.n2'), t('protocoles.chemo.act.n3')],
   },
   {
     id: 'tc',
-    name: 'TC × 4–6 [Docétaxel-Cyclophosphamide]',
-    indication: 'Alternative sans anthracyclines — Luminal B HER2− [HER2 négatif], antécédent cardiaque, faible risque',
+    name: t('protocoles.chemo.tc.name'),
+    indication: t('protocoles.chemo.tc.ind'),
     color: '#F59E0B',
     cycles: [
-      { phase: '4 à 6 cycles / 3 semaines', detail: 'Docétaxel [Taxane] 75 mg/m² Jour 1 + Cyclophosphamide 600 mg/m² Jour 1' },
+      { phase: t('protocoles.chemo.tc.c1p'), detail: t('protocoles.chemo.tc.c1d') },
     ],
-    notes: [
-      'Non inférieur à AC-T pour N0–N1 [ganglions négatifs ou 1–3 positifs] à faible risque (US Oncology Trial 9735)',
-      'G-CSF [Facteur de Stimulation des Colonies Granulocytaires] recommandé dès le 1er cycle',
-      'Pas de surveillance LVEF [Fraction d\'Éjection] obligatoire — moins cardiotoxique que les anthracyclines',
-    ],
+    notes: [t('protocoles.chemo.tc.n1'), t('protocoles.chemo.tc.n2'), t('protocoles.chemo.tc.n3')],
   },
   {
     id: 'tch',
-    name: 'TCH [Taxane-Carboplatine-Herceptin] (TCbHP) × 6',
-    indication: 'HER2+ [Human Epidermal Growth Factor Receptor 2 positif] — Premier choix néoadjuvant sans anthracyclines',
+    name: t('protocoles.chemo.tch.name'),
+    indication: t('protocoles.chemo.tch.ind'),
     color: '#8B5CF6',
     cycles: [
-      { phase: '6 cycles / 3 semaines — protocole de référence HER2+', detail: 'Docétaxel 75 mg/m² + Carboplatine AUC [Aire Sous la Courbe] 6 + Trastuzumab [Herceptin] 8→6 mg/kg + Pertuzumab [Perjeta] 840→420 mg (dose fixe)' },
+      { phase: t('protocoles.chemo.tch.c1p'), detail: t('protocoles.chemo.tch.c1d') },
     ],
-    notes: [
-      'BCIRG-006 : non inférieur à AC-TH, moins cardiotoxique — recommandé si LVEF [Fraction d\'Éjection] limite',
-      'Pertuzumab [double blocage HER2] : indiqué si stade II–III néoadjuvant',
-      'Trastuzumab adjuvant : complète jusqu\'à 12 mois au total (durée standard — essai HERA)',
-    ],
+    notes: [t('protocoles.chemo.tch.n1'), t('protocoles.chemo.tch.n2'), t('protocoles.chemo.tch.n3')],
   },
   {
     id: 'fec',
-    name: 'FEC-D [5-FU + Épirubicine + Cyclo → Docétaxel] (FEC × 3 → Docétaxel × 3)',
-    indication: 'Alternative anthracyclines — Luminal B HER2−, TNBC [Triple Négatif], N+ [ganglions positifs]',
+    name: t('protocoles.chemo.fec.name'),
+    indication: t('protocoles.chemo.fec.ind'),
     color: '#DC2626',
     cycles: [
-      { phase: 'FEC [5-FU + Épirubicine + Cyclophosphamide] × 3 — Jour 1 / 3 semaines', detail: '5-Fluoro-Uracile [5-FU] 500 mg/m² + Épirubicine 100 mg/m² + Cyclophosphamide 500 mg/m²' },
-      { phase: 'Docétaxel [Taxane] × 3 — Jour 1 / 3 semaines (phase 2)', detail: 'Docétaxel 100 mg/m² + G-CSF [Facteur de Stimulation Granulocytaire] systématique' },
+      { phase: t('protocoles.chemo.fec.c1p'), detail: t('protocoles.chemo.fec.c1d') },
+      { phase: t('protocoles.chemo.fec.c2p'), detail: t('protocoles.chemo.fec.c2d') },
     ],
-    notes: [
-      'Épirubicine : moins cardiotoxique que la doxorubicine — dose cumulative max 900 mg/m²',
-      'Essais PACS01 et collaborateurs européens confirment l\'efficacité de ce schéma séquentiel',
-    ],
+    notes: [t('protocoles.chemo.fec.n1'), t('protocoles.chemo.fec.n2')],
   },
   {
     id: 'kn522',
-    name: 'KEYNOTE-522 — Pembrolizumab [anti-PD-1] + AC-T',
-    indication: 'TNBC [Triple Négatif Breast Cancer] stade II–III — Standard ESMO [Société Européenne d\'Oncologie Médicale] 2023 Grade A',
+    name: t('protocoles.chemo.kn.name'),
+    indication: t('protocoles.chemo.kn.ind'),
     color: '#EF4444',
     cycles: [
-      { phase: 'Néoadjuvant — Phase 1 × 4 cycles : Paclitaxel + Carboplatine + Pembrolizumab', detail: 'Pembrolizumab [Keytruda] 200 mg (dose fixe) + Carboplatine AUC [Aire Sous la Courbe] 5 + Paclitaxel 80 mg/m² hebdomadaire × 4 cycles (3 semaines)' },
-      { phase: 'Néoadjuvant — Phase 2 × 4 cycles : AC + Pembrolizumab', detail: 'Pembrolizumab 200 mg + Doxorubicine [Adriamycine] 60 mg/m² + Cyclophosphamide 600 mg/m²' },
-      { phase: 'Adjuvant — Pembrolizumab × 9 cycles (~ 1 an)', detail: 'Pembrolizumab [anti-PD-1] 200 mg toutes les 3 semaines × 9 cycles' },
+      { phase: t('protocoles.chemo.kn.c1p'), detail: t('protocoles.chemo.kn.c1d') },
+      { phase: t('protocoles.chemo.kn.c2p'), detail: t('protocoles.chemo.kn.c2d') },
+      { phase: t('protocoles.chemo.kn.c3p'), detail: t('protocoles.chemo.kn.c3d') },
     ],
-    notes: [
-      'pCR [Réponse Pathologique Complète] augmentée : 64,8 % vs 51,2 % placebo',
-      'EFS [Survie Sans Événement] à 3 ans : 84,5 % vs 76,8 % — bénéfice maintenu quel que soit le statut PD-L1 [Ligand PD-1]',
-      'Surveillance irAE [Effets Indésirables liés à l\'Immunothérapie] obligatoire : thyroïde, surrénales, pneumopathie interstitielle',
-    ],
+    notes: [t('protocoles.chemo.kn.n1'), t('protocoles.chemo.kn.n2'), t('protocoles.chemo.kn.n3')],
   },
 ];
 
-const HT_PROTOCOLS = [
-  { drug: 'Tamoxifène', dose: '20 mg/j par voie orale', indication: 'RH+ [Récepteurs Hormonaux+] préménopausée — 5 ans (extension à 10 ans si N+ [ganglions positifs])', note: 'Contre-indiqué en grossesse · Surveillance endomètre annuelle · Risque TVP [Thrombose Veineuse Profonde]' },
-  { drug: 'Létrozole [Fémara]', dose: '2,5 mg/j par voie orale', indication: 'RH+ postménopausée — 5 ans (extension à 10 ans selon risque)', note: 'IA [Inhibiteur d\'Aromatase] non stéroïdien · DEXA [Densitométrie Osseuse] baseline · Bisphosphonate si T-score < −2,5' },
-  { drug: 'Anastrozole [Arimidex]', dose: '1 mg/j par voie orale', indication: 'RH+ postménopausée — 5 ans (essai ATAC)', note: 'IA [Inhibiteur d\'Aromatase] non stéroïdien · Équivalent au létrozole · Arthralgies fréquentes' },
-  { drug: 'Exémestane [Aromasine]', dose: '25 mg/j par voie orale', indication: 'RH+ postménopausée 2e ligne ou après tamoxifène', note: 'IA [Inhibiteur d\'Aromatase] stéroïdien — mécanisme différent, pas de résistance croisée complète' },
-  { drug: 'Goséréline [Zoladex] — Analogue LHRH [Hormone de Libération des Gonadotrophines]', dose: '3,6 mg SC [Sous-Cutané] toutes les 4 semaines', indication: 'Suppression ovarienne chez la femme préménopausée + IA [Inhibiteur d\'Aromatase]', note: 'Essais TEXT/SOFT : supériorité de l\'ovarectomie chimique + IA vs tamoxifène seul si N+ [ganglions+]' },
+const buildHt = (t: (k: string) => string) => [
+  { drug: t('protocoles.ht.tam.drug'), dose: t('protocoles.ht.tam.dose'), indication: t('protocoles.ht.tam.ind'), note: t('protocoles.ht.tam.note') },
+  { drug: t('protocoles.ht.let.drug'), dose: t('protocoles.ht.let.dose'), indication: t('protocoles.ht.let.ind'), note: t('protocoles.ht.let.note') },
+  { drug: t('protocoles.ht.ana.drug'), dose: t('protocoles.ht.ana.dose'), indication: t('protocoles.ht.ana.ind'), note: t('protocoles.ht.ana.note') },
+  { drug: t('protocoles.ht.exe.drug'), dose: t('protocoles.ht.exe.dose'), indication: t('protocoles.ht.exe.ind'), note: t('protocoles.ht.exe.note') },
+  { drug: t('protocoles.ht.gos.drug'), dose: t('protocoles.ht.gos.dose'), indication: t('protocoles.ht.gos.ind'), note: t('protocoles.ht.gos.note') },
 ];
 
-const TARGETED = [
-  { drug: 'Trastuzumab [Herceptin — anti-HER2]', dose: '8 mg/kg dose de charge → 6 mg/kg IV toutes les 3 semaines', indication: 'HER2+ [Human Epidermal Growth Factor Receptor 2 positif] adjuvant / néoadjuvant — 1 an', note: 'LVEF [Fraction d\'Éjection Ventriculaire Gauche] tous les 3 mois · Suspendre si LVEF < 50 % ou chute > 10 points symptomatique' },
-  { drug: 'Pertuzumab [Perjeta — anti-HER2, double blocage]', dose: '840 mg dose de charge → 420 mg IV toutes les 3 semaines', indication: 'HER2+ stade II–III néoadjuvant · N+ [ganglions positifs] adjuvant (essai APHINITY)', note: 'APHINITY : bénéfice en DFS [Survie Sans Maladie] si N+ · Durée 1 an au total · Dose fixe indépendante du poids' },
-  { drug: 'T-DM1 [Trastuzumab emtansine — Kadcyla — conjugué anticorps-médicament]', dose: '3,6 mg/kg IV toutes les 3 semaines', indication: 'Résidu tumoral HER2+ après NAC [Chimio Néoadjuvante] (essai KATHERINE — non-pCR [pas de réponse complète])', note: 'KATHERINE : réduction 50 % du risque de rechute vs trastuzumab · 14 cycles adjuvants · Thrombopénie fréquente' },
-  { drug: 'T-DXd [Trastuzumab déruxtécan — Enhertu — conjugué anticorps-médicament]', dose: '5,4 mg/kg IV toutes les 3 semaines', indication: 'HER2+ rechute après ≥ 1 ligne anti-HER2 · HER2-low [HER2 faiblement exprimé] métastatique', note: 'DESTINY-Breast03/04 · Pneumopathie interstitielle [ILD] dans 10–15 % — surveillance respiratoire stricte' },
-  { drug: 'Abemaciclib [Verzenio — CDK4/6i, Inhibiteur des Kinases CDK4/6]', dose: '150 mg × 2/j par voie orale', indication: 'RH+ [Récepteurs Hormonaux+] HER2− adjuvant si N+ [ganglions positifs] haut risque — 2 ans (essai monarchE)', note: 'EFS [Survie Sans Événement] bénéfice maintenu à 5 ans · Diarrhée dans 80 % → lopéramide préventif · NFS [Numération Formule Sanguine] mensuelle' },
-  { drug: 'Olaparib [Lynparza — PARP-i, Inhibiteur de la PARP (Poly-ADP Ribose Polymérase)]', dose: '300 mg × 2/j par voie orale', indication: 'gBRCA1/2 [mutation BRCA Germinale] muté · RH+ ou TNBC haut risque — 1 an (essai OlympiA)', note: 'OlympiA : réduction de 42 % du risque de rechute · Test gBRCA systématique si éligible · NFS [Numération] mensuelle × 6 mois' },
-  { drug: 'Pembrolizumab [Keytruda — anti-PD-1, immunothérapie]', dose: '200 mg IV toutes les 3 semaines (dose fixe)', indication: 'TNBC [Triple Négatif] néoadjuvant + adjuvant (KEYNOTE-522) · PD-L1 [Ligand PD-1] CPS [Combined Positive Score] ≥ 10 si métastatique', note: 'KEYNOTE-522 · irAE [Effets Indésirables liés à l\'Immunothérapie] : thyroïde, corticosurrénale, pneumopathie — surveillance obligatoire' },
+const buildTargeted = (t: (k: string) => string) => [
+  { drug: t('protocoles.tgt.tra.drug'), dose: t('protocoles.tgt.tra.dose'), indication: t('protocoles.tgt.tra.ind'), note: t('protocoles.tgt.tra.note') },
+  { drug: t('protocoles.tgt.per.drug'), dose: t('protocoles.tgt.per.dose'), indication: t('protocoles.tgt.per.ind'), note: t('protocoles.tgt.per.note') },
+  { drug: t('protocoles.tgt.tdm1.drug'), dose: t('protocoles.tgt.tdm1.dose'), indication: t('protocoles.tgt.tdm1.ind'), note: t('protocoles.tgt.tdm1.note') },
+  { drug: t('protocoles.tgt.tdxd.drug'), dose: t('protocoles.tgt.tdxd.dose'), indication: t('protocoles.tgt.tdxd.ind'), note: t('protocoles.tgt.tdxd.note') },
+  { drug: t('protocoles.tgt.abe.drug'), dose: t('protocoles.tgt.abe.dose'), indication: t('protocoles.tgt.abe.ind'), note: t('protocoles.tgt.abe.note') },
+  { drug: t('protocoles.tgt.ola.drug'), dose: t('protocoles.tgt.ola.dose'), indication: t('protocoles.tgt.ola.ind'), note: t('protocoles.tgt.ola.note') },
+  { drug: t('protocoles.tgt.pem.drug'), dose: t('protocoles.tgt.pem.dose'), indication: t('protocoles.tgt.pem.ind'), note: t('protocoles.tgt.pem.note') },
 ];
 
 export default function ProtocolesScreen() {
@@ -104,6 +85,9 @@ export default function ProtocolesScreen() {
   const { t } = useLanguage();
   const [open, setOpen] = useState<string | null>('chemo');
   const toggle = (id: string) => setOpen(p => p === id ? null : id);
+  const CHEMO_PROTOCOLS = buildChemo(t);
+  const HT_PROTOCOLS = buildHt(t);
+  const TARGETED = buildTargeted(t);
 
   const Section = ({ id, title, color, children }: { id: string; title: string; color: string; children: React.ReactNode }) => (
     <View style={[styles.section, { borderColor: colors.border }]}>
@@ -119,14 +103,14 @@ export default function ProtocolesScreen() {
     <ScrollView style={[styles.root, { backgroundColor: colors.background }]} contentContainerStyle={styles.scroll}>
       <View style={[styles.heroBadge, { backgroundColor: '#F59E0B12', borderColor: '#F59E0B30', borderWidth: 1 }]}>
         <Text style={[styles.heroText, { color: '#F59E0B', fontFamily: 'Inter-SemiBold' }]}>
-          Protocoles thérapeutiques — Cancer du Sein
+          {t('protocoles.heroTitle')}
         </Text>
         <Text style={[styles.heroSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-          SENOREF [Référentiel Marocain] 2022 · NCCN [National Comprehensive Cancer Network] 2024 · ESMO [Société Européenne d\'Oncologie Médicale] 2023
+          {t('protocoles.heroSub')}
         </Text>
       </View>
 
-      <Section id="chemo" title="Chimiothérapie — Protocoles standards" color="#EF4444">
+      <Section id="chemo" title={t('protocoles.sectionChemo')} color="#EF4444">
         {CHEMO_PROTOCOLS.map(p => (
           <View key={p.id} style={[styles.protoCard, { borderColor: p.color + '30', borderLeftColor: p.color, backgroundColor: colors.card }]}>
             <View style={styles.protoHeader}>
@@ -149,7 +133,7 @@ export default function ProtocolesScreen() {
         ))}
       </Section>
 
-      <Section id="ht" title="Hormonothérapie — Cancers RH+ [Récepteurs Hormonaux positifs]" color="#16A34A">
+      <Section id="ht" title={t('protocoles.sectionHt')} color="#16A34A">
         {HT_PROTOCOLS.map(h => (
           <View key={h.drug} style={[styles.drugCard, { borderBottomColor: colors.border }]}>
             <View style={styles.drugHeader}>
@@ -162,7 +146,7 @@ export default function ProtocolesScreen() {
         ))}
       </Section>
 
-      <Section id="targeted" title="Thérapies ciblées et Immunothérapie" color="#7C3AED">
+      <Section id="targeted" title={t('protocoles.sectionTargeted')} color="#7C3AED">
         {TARGETED.map(t => (
           <View key={t.drug} style={[styles.drugCard, { borderBottomColor: colors.border }]}>
             <View style={styles.drugHeader}>
@@ -178,7 +162,7 @@ export default function ProtocolesScreen() {
       <View style={[styles.disclaimer, { backgroundColor: colors.warning + '12', borderColor: colors.warning + '40' }]}>
         <Ionicons name="warning-outline" size={13} color={colors.warning} style={{ marginRight: 8, marginTop: 1 }} />
         <Text style={[styles.disclaimerText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-          Les doses doivent être adaptées à la SC [Surface Corporelle — BSA], la fonction rénale [créatinine, clairance], hépatique [transaminases, bilirubine] et la tolérance individuelle. Toute prescription doit être validée en RCP [Réunion de Concertation Pluridisciplinaire] et conforme au référentiel local.
+          {t('protocoles.disclaimer')}
         </Text>
       </View>
     </ScrollView>

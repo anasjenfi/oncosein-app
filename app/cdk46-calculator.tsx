@@ -30,10 +30,16 @@ interface Eligibility {
 }
 
 // ─── monarchE / NATALEE logic (SENORIF 2026) ─────────────────────────────────
+type TFn = (k: string) => string;
+
+const nDesc = (nStage: NStage, t: TFn) =>
+  nStage === 'N0' ? t('cdk46Calc.crit.n0') : nStage === 'N1' ? t('cdk46Calc.crit.n1') : t('cdk46Calc.crit.n2');
+
 function computeAbemaciclib(
   nStage: NStage,
   grade: Grade | null,
   tStage: TStage | null,
+  t: TFn,
 ): Eligibility {
   const isN2plus = nStage === 'N2plus';
   const isN1 = nStage === 'N1';
@@ -49,37 +55,37 @@ function computeAbemaciclib(
   const unmet: string[] = [];
 
   if (byN2) {
-    reason = '≥ 4 ganglions envahis (pN2+) — critère monarchE rempli';
-    met.push('pN2+ (≥ 4 ganglions)');
+    reason = t('cdk46Calc.abema.reasonN2');
+    met.push(t('cdk46Calc.crit.pN2'));
   } else if (byN1High) {
-    const factors = [isGrade3 ? 'Grade III' : '', isT3plus ? 'pT3+' : ''].filter(Boolean);
-    reason = `pN1 + [${factors.join(' ou ')}] — critère monarchE rempli`;
-    met.push('pN1 (1-3 ganglions)');
-    if (isGrade3) met.push('Grade SBR III');
-    if (isT3plus) met.push('pT3 ou pT4');
+    const factors = [isGrade3 ? t('cdk46Calc.crit.gradeIII') : '', isT3plus ? t('cdk46Calc.crit.pT3plus') : ''].filter(Boolean);
+    reason = `pN1 + [${factors.join(t('cdk46Calc.crit.orSep'))}] — ${t('cdk46Calc.abema.critMet')}`;
+    met.push(t('cdk46Calc.crit.pN1'));
+    if (isGrade3) met.push(t('cdk46Calc.crit.sbrIII'));
+    if (isT3plus) met.push(t('cdk46Calc.crit.pT3orpT4'));
   } else if (isN1) {
-    reason = 'pN1 présent mais facteur de risque supplémentaire absent';
-    met.push('pN1 (1-3 ganglions)');
-    if (!isGrade3) unmet.push('Grade III (absent)');
-    if (!isT3plus) unmet.push('pT3+ (absent)');
+    reason = t('cdk46Calc.abema.reasonN1Low');
+    met.push(t('cdk46Calc.crit.pN1'));
+    if (!isGrade3) unmet.push(t('cdk46Calc.crit.gradeIIIabsent'));
+    if (!isT3plus) unmet.push(t('cdk46Calc.crit.pT3plusAbsent'));
   } else {
-    reason = 'Critères monarchE non remplis (N0 sans envahissement ganglionnaire)';
-    unmet.push('N0 : pas d\'envahissement ganglionnaire — abemaciclib non indiqué');
+    reason = t('cdk46Calc.abema.reasonN0');
+    unmet.push(t('cdk46Calc.abema.n0NotIndicated'));
   }
 
   return {
     eligible,
     reason,
     criteriaDetail: [
-      `• N+ : ${nStage === 'N0' ? 'N0' : nStage === 'N1' ? '1-3 ganglions (pN1)' : '≥ 4 ganglions (pN2+)'} ${isN2plus ? '✓ critère rempli' : ''}`,
-      `• Grade SBR : ${grade ?? 'non renseigné'} ${isGrade3 ? '✓' : grade ? '✗' : ''}`,
-      `• pT : ${tStage ?? 'non renseigné'} ${isT3plus ? '✓' : tStage ? '✗' : ''}`,
-      ...(met.length ? [`Facteurs présents : ${met.join(', ')}`] : []),
-      ...(unmet.length ? [`Facteurs manquants : ${unmet.join(', ')}`] : []),
+      `• N+ : ${nDesc(nStage, t)} ${isN2plus ? '✓ ' + t('cdk46Calc.crit.met') : ''}`,
+      `• ${t('cdk46Calc.crit.sbrGrade')} : ${grade ?? t('cdk46Calc.crit.notSet')} ${isGrade3 ? '✓' : grade ? '✗' : ''}`,
+      `• pT : ${tStage ?? t('cdk46Calc.crit.notSet')} ${isT3plus ? '✓' : tStage ? '✗' : ''}`,
+      ...(met.length ? [`${t('cdk46Calc.crit.factorsPresent')} : ${met.join(', ')}`] : []),
+      ...(unmet.length ? [`${t('cdk46Calc.crit.factorsMissing')} : ${unmet.join(', ')}`] : []),
     ],
-    dose: '150 mg × 2/j en continu',
-    duration: '2 ans — démarrer après la fin de la radiothérapie',
-    trial: 'monarchE (Johnston, NEJM 2023) — iDFS HR 0,664 à 5 ans',
+    dose: t('cdk46Calc.abema.dose'),
+    duration: t('cdk46Calc.abema.duration'),
+    trial: t('cdk46Calc.abema.trial'),
     warning: undefined,
   };
 }
@@ -90,6 +96,7 @@ function computeRibociclib(
   tStage: TStage | null,
   ki67: number | null,
   oncotype: number | null,
+  t: TFn,
 ): Eligibility {
   const isN1plus = nStage === 'N1' || nStage === 'N2plus';
   const isT3plus = tStage === 'T3' || tStage === 'T4';
@@ -108,32 +115,32 @@ function computeRibociclib(
   const unmet: string[] = [];
 
   if (byN1) {
-    reason = `${nStage === 'N2plus' ? '≥ 4' : '1-3'} ganglions envahis — critère NATALEE rempli`;
-    met.push(nStage === 'N2plus' ? 'pN2+' : 'pN1 (1-3 ganglions)');
+    reason = `${nStage === 'N2plus' ? '≥ 4' : '1-3'} ${t('cdk46Calc.ribo.reasonNodes')}`;
+    met.push(nStage === 'N2plus' ? t('cdk46Calc.crit.pN2short') : t('cdk46Calc.crit.pN1'));
   } else if (byT3) {
-    reason = `${tStage} — ≥ pT3 : critère NATALEE rempli`;
-    met.push(`pT3 ou pT4`);
+    reason = `${tStage} — ${t('cdk46Calc.ribo.reasonT3')}`;
+    met.push(t('cdk46Calc.crit.pT3orpT4'));
   } else if (byT2N0risk) {
     const factors = [
-      isGrade3 ? 'Grade III' : '',
+      isGrade3 ? t('cdk46Calc.crit.gradeIII') : '',
       highKi67 ? `Ki67 ${ki67}% (> 20%)` : '',
       highOncotype ? `Oncotype RS ${oncotype} (≥ 26)` : '',
     ].filter(Boolean);
-    reason = `pT2N0 + [${factors.join(' / ')}] — critère NATALEE rempli`;
+    reason = `pT2N0 + [${factors.join(' / ')}] — ${t('cdk46Calc.ribo.critMet')}`;
     met.push('pT2N0');
     met.push(...factors);
   } else {
     if (nStage === 'N0' && tStage === 'T2') {
-      reason = 'pT2N0 mais aucun facteur de risque additionnel (grade, Ki67, Oncotype)';
-      if (!isGrade3) unmet.push('Grade III absent');
+      reason = t('cdk46Calc.ribo.reasonT2N0NoRisk');
+      if (!isGrade3) unmet.push(t('cdk46Calc.crit.gradeIIIabsentShort'));
       if (ki67 !== null && ki67 <= 20) unmet.push(`Ki67 ${ki67}% ≤ 20%`);
-      if (ki67 === null) unmet.push('Ki67 non renseigné');
+      if (ki67 === null) unmet.push(t('cdk46Calc.crit.ki67NotSet'));
       if (oncotype !== null && oncotype < 26) unmet.push(`Oncotype RS ${oncotype} < 26`);
     } else if (nStage === 'N0' && (tStage === 'T1' || !tStage)) {
-      reason = 'pT1N0 : critères NATALEE non remplis';
-      unmet.push('N0 + T1 : risque trop faible pour NATALEE');
+      reason = t('cdk46Calc.ribo.reasonT1N0');
+      unmet.push(t('cdk46Calc.ribo.n0t1LowRisk'));
     } else {
-      reason = 'Critères NATALEE non remplis';
+      reason = t('cdk46Calc.ribo.reasonNotMet');
     }
   }
 
@@ -141,18 +148,18 @@ function computeRibociclib(
     eligible,
     reason,
     criteriaDetail: [
-      `• N+ : ${nStage === 'N0' ? 'N0' : nStage === 'N1' ? '1-3 ganglions (pN1)' : '≥ 4 ganglions (pN2+)'} ${isN1plus ? '✓' : ''}`,
-      `• pT : ${tStage ?? 'non renseigné'} ${isT3plus ? '✓' : ''}`,
-      `• Grade SBR : ${grade ?? 'non renseigné'} ${isGrade3 ? '✓' : ''}`,
-      `• Ki67 : ${ki67 !== null ? `${ki67}%` : 'non renseigné'} ${highKi67 ? '✓ > 20%' : ki67 !== null ? '✗ ≤ 20%' : ''}`,
-      `• Oncotype RS : ${oncotype !== null ? oncotype : 'non renseigné'} ${highOncotype ? '✓ ≥ 26' : oncotype !== null ? `✗ < 26` : ''}`,
-      ...(met.length ? [`Critères remplis : ${met.join(', ')}`] : []),
-      ...(unmet.length ? [`Manquants : ${unmet.join(', ')}`] : []),
+      `• N+ : ${nDesc(nStage, t)} ${isN1plus ? '✓' : ''}`,
+      `• pT : ${tStage ?? t('cdk46Calc.crit.notSet')} ${isT3plus ? '✓' : ''}`,
+      `• ${t('cdk46Calc.crit.sbrGrade')} : ${grade ?? t('cdk46Calc.crit.notSet')} ${isGrade3 ? '✓' : ''}`,
+      `• Ki67 : ${ki67 !== null ? `${ki67}%` : t('cdk46Calc.crit.notSet')} ${highKi67 ? '✓ > 20%' : ki67 !== null ? '✗ ≤ 20%' : ''}`,
+      `• Oncotype RS : ${oncotype !== null ? oncotype : t('cdk46Calc.crit.notSet')} ${highOncotype ? '✓ ≥ 26' : oncotype !== null ? `✗ < 26` : ''}`,
+      ...(met.length ? [`${t('cdk46Calc.crit.critMetLabel')} : ${met.join(', ')}`] : []),
+      ...(unmet.length ? [`${t('cdk46Calc.crit.missingLabel')} : ${unmet.join(', ')}`] : []),
     ],
-    dose: '400 mg/j (3 semaines sur 4)',
-    duration: '3 ans — démarrer après la fin de la radiothérapie',
-    trial: 'NATALEE (Slamon, NEJM 2024) — iDFS HR 0,749 à 3 ans',
-    warning: 'Sous réserve du remboursement — non accordé en France fin 2025',
+    dose: t('cdk46Calc.ribo.dose'),
+    duration: t('cdk46Calc.ribo.duration'),
+    trial: t('cdk46Calc.ribo.trial'),
+    warning: t('cdk46Calc.ribo.warning'),
   };
 }
 
@@ -235,7 +242,7 @@ function ResultCard({
         </View>
         <View style={{ padding: 14 }}>
           <Text style={[s.pendingText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-            Renseignez les paramètres ci-dessus pour évaluer l'éligibilité
+            {t('cdk46Calc.pendingEval')}
           </Text>
         </View>
       </View>
@@ -267,7 +274,7 @@ function ResultCard({
             s.verdictText,
             { color: eligible ? color : colors.mutedForeground, fontFamily: 'Inter-SemiBold' },
           ]}>
-            {eligible ? 'ÉLIGIBLE — Indication retenue' : 'NON ÉLIGIBLE — Critères insuffisants'}
+            {eligible ? t('cdk46Calc.verdictEligible') : t('cdk46Calc.verdictNotEligible')}
           </Text>
         </View>
 
@@ -284,7 +291,7 @@ function ResultCard({
             </View>
             <View style={s.doseRow}>
               <Ionicons name="time-outline" size={13} color={color} style={{ marginRight: 6, marginTop: 1 }} />
-              <Text style={[s.doseLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>Durée : </Text>
+              <Text style={[s.doseLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>{t('cdk46Calc.durationLabel')} </Text>
               <Text style={[s.doseValue, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>{duration}</Text>
             </View>
           </View>
@@ -341,8 +348,8 @@ export default function CDK46Calculator() {
 
   const canCompute = nStage !== null && grade !== null && tStage !== null;
 
-  const abema = canCompute ? computeAbemaciclib(nStage!, grade!, tStage!) : null;
-  const ribo = canCompute ? computeRibociclib(nStage!, grade!, tStage!, ki67, oncotype) : null;
+  const abema = canCompute ? computeAbemaciclib(nStage!, grade!, tStage!, t) : null;
+  const ribo = canCompute ? computeRibociclib(nStage!, grade!, tStage!, ki67, oncotype, t) : null;
 
   const ABEMA_COLOR = '#8B5CF6';
   const RIBO_COLOR = '#3B82F6';
@@ -355,7 +362,7 @@ export default function CDK46Calculator() {
       <Stack.Screen
         options={{
           title: t('nav.cdk46'),
-          headerBackTitle: 'Outils',
+          headerBackTitle: t('cdk46Calc.backTitle'),
           headerStyle: { backgroundColor: colors.card },
           headerTitleStyle: { fontFamily: 'Inter-SemiBold', color: colors.text, fontSize: 15 },
           headerTintColor: colors.primary,
@@ -377,10 +384,10 @@ export default function CDK46Calculator() {
               {t('toolScreens.cdk46EligTitle')}
             </Text>
             <Text style={[s.headerSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              Abemaciclib (monarchE) · Ribociclib (NATALEE)
+              {t('cdk46Calc.headerSub')}
             </Text>
             <Text style={[s.headerPre, { color: '#8B5CF6', fontFamily: 'Inter-Medium' }]}>
-              RH+/HER2- uniquement · SENORIF 2026
+              {t('cdk46Calc.headerPre')}
             </Text>
           </View>
         </View>
@@ -389,9 +396,9 @@ export default function CDK46Calculator() {
         <View style={[s.prereqBox, { backgroundColor: colors.warning + '10', borderColor: colors.warning + '35' }]}>
           <Ionicons name="information-circle-outline" size={13} color={colors.warning} style={{ marginRight: 8, marginTop: 1 }} />
           <Text style={[s.prereqText, { color: colors.text, fontFamily: 'Inter-Regular' }]}>
-            Prérequis obligatoires : tumeur{' '}
-            <Text style={{ fontFamily: 'Inter-SemiBold' }}>RH+/HER2-</Text>, chirurgie avec anatomopathologie définitive,{' '}
-            <Text style={{ fontFamily: 'Inter-SemiBold' }}>chimiothérapie (néo)adjuvante réalisée</Text>. Ces agents sont contre-indiqués si HER2+.
+            {t('cdk46Calc.prereqA')}{' '}
+            <Text style={{ fontFamily: 'Inter-SemiBold' }}>RH+/HER2-</Text>{t('cdk46Calc.prereqB')}{' '}
+            <Text style={{ fontFamily: 'Inter-SemiBold' }}>{t('cdk46Calc.prereqC')}</Text>{t('cdk46Calc.prereqD')}
           </Text>
         </View>
 
@@ -404,9 +411,9 @@ export default function CDK46Calculator() {
         <SelectorRow
           label={t('toolScreens.cdk46NLabel')}
           options={[
-            { label: 'N0 (0 ganglion)', value: 'N0' as NStage },
-            { label: 'N1 (1–3 N+)', value: 'N1' as NStage },
-            { label: 'N2+ (≥ 4 N+)', value: 'N2plus' as NStage },
+            { label: t('cdk46Calc.optN0'), value: 'N0' as NStage },
+            { label: t('cdk46Calc.optN1'), value: 'N1' as NStage },
+            { label: t('cdk46Calc.optN2'), value: 'N2plus' as NStage },
           ]}
           value={nStage}
           onChange={setNStage}
@@ -446,7 +453,7 @@ export default function CDK46Calculator() {
         {/* Ki67 input */}
         <View style={[s.inputCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <Text style={[s.inputLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>
-            Ki67 (index de prolifération) — utilisé pour NATALEE
+            {t('cdk46Calc.ki67Label')}
           </Text>
           <View style={s.inputRow}>
             <TextInput
@@ -454,20 +461,20 @@ export default function CDK46Calculator() {
               value={ki67Str}
               onChangeText={setKi67Str}
               keyboardType="decimal-pad"
-              placeholder="ex : 25"
+              placeholder={t('cdk46Calc.egPlaceholder25')}
               placeholderTextColor={colors.mutedForeground}
             />
             <Text style={[s.inputUnit, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>%</Text>
           </View>
           <Text style={[s.inputHint, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-            Seuil NATALEE : Ki67 {'>'} 20% (pour pT2N0 uniquement)
+            {t('cdk46Calc.ki67Hint')}
           </Text>
         </View>
 
         {/* Oncotype DX input */}
         <View style={[s.inputCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <Text style={[s.inputLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>
-            Score Oncotype DX (RS) — optionnel · NATALEE pT2N0
+            {t('cdk46Calc.oncotypeLabel')}
           </Text>
           <View style={s.inputRow}>
             <TextInput
@@ -475,13 +482,13 @@ export default function CDK46Calculator() {
               value={oncotypeStr}
               onChangeText={setOncotypeStr}
               keyboardType="decimal-pad"
-              placeholder="ex : 28"
+              placeholder={t('cdk46Calc.egPlaceholder28')}
               placeholderTextColor={colors.mutedForeground}
             />
             <Text style={[s.inputUnit, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>RS</Text>
           </View>
           <Text style={[s.inputHint, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-            Seuil NATALEE : Oncotype DX RS ≥ 26 (pour pT2N0 uniquement)
+            {t('cdk46Calc.oncotypeHint')}
           </Text>
         </View>
 
@@ -525,11 +532,11 @@ export default function CDK46Calculator() {
           <View style={s.palbRow}>
             <Ionicons name="remove-circle-outline" size={15} color={colors.destructive} style={{ marginRight: 8 }} />
             <Text style={[s.palbTitle, { color: colors.destructive, fontFamily: 'Inter-Bold' }]}>
-              Palbociclib (Ibrance®) — Aucune indication adjuvante
+              {t('cdk46Calc.palbTitle')}
             </Text>
           </View>
           <Text style={[s.palbText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-            Le palbociclib n'a démontré aucun bénéfice en situation adjuvante (PALLAS, PENELOPE-B). Son utilisation en adjuvant est contre-recommandée — Grade A (SENORIF 2026 / ESMO 2024).
+            {t('cdk46Calc.palbText')}
           </Text>
         </View>
 
@@ -539,10 +546,10 @@ export default function CDK46Calculator() {
             {t('toolScreens.cdk46Sequence')}
           </Text>
           {[
-            ['Chimio (néo)adjuvante', 'EC → Taxanes ou schéma dose-dense'],
-            ['Chirurgie + Anatomopathologie', 'pTNM définitif, grade, Ki67, statut RE/RP/HER2'],
-            ['Radiothérapie', '40,05 Gy/15 fr — standard SENORIF 2026'],
-            ['CDK4/6i + HT', 'Démarrer après la fin de la RT, en association avec l\'IA ou tamoxifène'],
+            [t('cdk46Calc.seq1step'), t('cdk46Calc.seq1detail')],
+            [t('cdk46Calc.seq2step'), t('cdk46Calc.seq2detail')],
+            [t('cdk46Calc.seq3step'), t('cdk46Calc.seq3detail')],
+            [t('cdk46Calc.seq4step'), t('cdk46Calc.seq4detail')],
           ].map(([step, detail], i) => (
             <View key={i} style={s.seqRow}>
               <View style={[s.seqBullet, { backgroundColor: '#1A7B6E' }]}>
