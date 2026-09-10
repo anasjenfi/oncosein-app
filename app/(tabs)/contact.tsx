@@ -15,7 +15,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
-import { useLanguage } from '@/context/LanguageContext';
+import { useLanguage, LANGUAGE_SWITCHER_ENABLED } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
 import type { Lang } from '@/constants/translations';
 
@@ -211,43 +211,48 @@ export default function ContactScreen() {
           </View>
         </View>
 
-        {/* Language toggle */}
-        <Text style={[styles.sectionLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>
-          {t('contact.language')}
-        </Text>
-        <View style={[styles.langRow, { marginBottom: 16 }]}>
-          {LANGS.map((l) => (
-            <TouchableOpacity
-              key={l.code}
-              style={[
-                styles.langBtn,
-                {
-                  borderColor: language === l.code ? colors.primary : colors.border,
-                  backgroundColor: language === l.code ? colors.primary + '15' : colors.card,
-                  flex: 1,
-                },
-                l.code === 'fr' && { marginRight: 10 },
-              ]}
-              onPress={() => setLanguage(l.code)}
-              activeOpacity={0.78}
-            >
-              <Text style={[
-                styles.langBtnText,
-                {
-                  color: language === l.code ? colors.primary : colors.mutedForeground,
-                  fontFamily: language === l.code ? 'Inter-Bold' : 'Inter-Medium',
-                },
-              ]}>
-                {l.label}
-              </Text>
-              {language === l.code && (
-                <View style={[styles.langCheck, { backgroundColor: colors.primary }]}>
-                  <Ionicons name="checkmark" size={10} color="#FFF" />
-                </View>
-              )}
-            </TouchableOpacity>
-          ))}
-        </View>
+        {/* Language toggle — hidden while LANGUAGE_SWITCHER_ENABLED is false
+            (English translation incomplete for this release). */}
+        {LANGUAGE_SWITCHER_ENABLED && (
+          <>
+            <Text style={[styles.sectionLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>
+              {t('contact.language')}
+            </Text>
+            <View style={[styles.langRow, { marginBottom: 16 }]}>
+              {LANGS.map((l) => (
+                <TouchableOpacity
+                  key={l.code}
+                  style={[
+                    styles.langBtn,
+                    {
+                      borderColor: language === l.code ? colors.primary : colors.border,
+                      backgroundColor: language === l.code ? colors.primary + '15' : colors.card,
+                      flex: 1,
+                    },
+                    l.code === 'fr' && { marginRight: 10 },
+                  ]}
+                  onPress={() => setLanguage(l.code)}
+                  activeOpacity={0.78}
+                >
+                  <Text style={[
+                    styles.langBtnText,
+                    {
+                      color: language === l.code ? colors.primary : colors.mutedForeground,
+                      fontFamily: language === l.code ? 'Inter-Bold' : 'Inter-Medium',
+                    },
+                  ]}>
+                    {l.label}
+                  </Text>
+                  {language === l.code && (
+                    <View style={[styles.langCheck, { backgroundColor: colors.primary }]}>
+                      <Ionicons name="checkmark" size={10} color="#FFF" />
+                    </View>
+                  )}
+                </TouchableOpacity>
+              ))}
+            </View>
+          </>
+        )}
 
         <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <View style={styles.cardRow}>
