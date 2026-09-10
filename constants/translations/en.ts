@@ -3261,7 +3261,7 @@ export const en = {
     rcpTitle: 'OncoSein MDT',
     printButton: 'Print / Save PDF',
     brandTagline: 'Management guide — Breast cancer',
-    brandRef: 'Moroccan National Guideline (ANAM/SMSM, 2022 Version)',
+    brandRef: 'Decision-support tool — does not replace clinical judgment',
     generatedOn: 'Generated on',
     nationalRefText: 'Moroccan National Guideline 2022',
     management: 'Recommended management',

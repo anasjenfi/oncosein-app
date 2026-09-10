@@ -3261,7 +3261,7 @@ export const fr = {
     rcpTitle: 'RCP OncoSein',
     printButton: 'Imprimer / Enregistrer PDF',
     brandTagline: 'Guide de prise en charge — Cancer du sein',
-    brandRef: 'Référentiel National Marocain (ANAM/SMSM, Version 2022)',
+    brandRef: 'Outil d\'aide à la décision — ne remplace pas le jugement clinique',
     generatedOn: 'Généré le',
     nationalRefText: 'Référentiel National Marocain 2022',
     management: 'Conduite à tenir',
