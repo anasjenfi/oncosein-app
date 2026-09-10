@@ -142,7 +142,16 @@ export default function GlobalSearchModal({ visible, onClose }: Props) {
                 {t('search.quickSearches')}
               </Text>
               <View style={styles.popularGrid}>
-                {POPULAR.map((p) => (
+                {[
+                  t('search.popular.neutropenia'),
+                  t('search.popular.tdxd'),
+                  t('search.popular.cdk46'),
+                  t('search.popular.olaparib'),
+                  t('search.popular.cardiotoxicity'),
+                  t('search.popular.boneMetastases'),
+                  t('search.popular.emergencies'),
+                  t('search.popular.doseCalculator'),
+                ].map((p) => (
                   <TouchableOpacity
                     key={p}
                     style={[styles.popularChip, { backgroundColor: colors.card, borderColor: colors.border }]}
@@ -236,17 +245,6 @@ export default function GlobalSearchModal({ visible, onClose }: Props) {
     </TouchableWithoutFeedback>
   );
 }
-
-const POPULAR = [
-  'Neutropénie',
-  'T-DXd',
-  'CDK4/6',
-  'Olaparib',
-  'Cardiotoxicité',
-  'Métastases osseuses',
-  'Urgences',
-  'Calculateur doses',
-];
 
 const styles = StyleSheet.create({
   overlay: {

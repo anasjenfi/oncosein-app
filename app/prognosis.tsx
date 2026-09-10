@@ -139,7 +139,7 @@ export default function PrognosisScreen() {
                 <Text
                   style={[p.stageBtnLabel, { color: active ? '#FFFFFF' : colors.mutedForeground, fontFamily: 'Inter-Medium' }]}
                 >
-                  Stade
+                  {t('prognosisScreen.stageWord')}
                 </Text>
                 <Text
                   style={[p.stageBtnValue, { color: active ? '#FFFFFF' : colors.text, fontFamily: 'Inter-Bold' }]}
@@ -192,7 +192,7 @@ export default function PrognosisScreen() {
                   {PROG_SUBTYPE_LABELS[subtype!]}  —  {PROG_STAGE_LABELS[stage!]}
                 </Text>
                 <Text style={[p.resultSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-                  Données populationnelles — patientes traitées selon standards actuels
+                  {t('prognosisScreen.resultSub')}
                 </Text>
               </View>
             </View>
@@ -202,10 +202,10 @@ export default function PrognosisScreen() {
             </Text>
             <View style={p.metricRow}>
               <View style={{ flex: 1, marginRight: 10 }}>
-                <MetricCard label="SG à 5 ans" sublabel="Survie globale" value={prognosis.os5} color="#1A7B6E" colors={colors} />
+                <MetricCard label={t('prognosisScreen.os5Label')} sublabel={t('prognosisScreen.osSub')} value={prognosis.os5} color="#1A7B6E" colors={colors} />
               </View>
               <View style={{ flex: 1 }}>
-                <MetricCard label="SG à 10 ans" sublabel="Survie globale" value={prognosis.os10} color="#1A7B6E" colors={colors} />
+                <MetricCard label={t('prognosisScreen.os10Label')} sublabel={t('prognosisScreen.osSub')} value={prognosis.os10} color="#1A7B6E" colors={colors} />
               </View>
             </View>
 
@@ -214,10 +214,10 @@ export default function PrognosisScreen() {
             </Text>
             <View style={p.metricRow}>
               <View style={{ flex: 1, marginRight: 10 }}>
-                <MetricCard label="SSP à 5 ans" sublabel="Sans récidive" value={prognosis.dfs5} color="#3B82F6" colors={colors} dim={isIV} />
+                <MetricCard label={t('prognosisScreen.dfs5Label')} sublabel={t('prognosisScreen.dfsSub')} value={prognosis.dfs5} color="#3B82F6" colors={colors} dim={isIV} />
               </View>
               <View style={{ flex: 1 }}>
-                <MetricCard label="SSP à 10 ans" sublabel="Sans récidive" value={prognosis.dfs10} color="#3B82F6" colors={colors} dim={isIV} />
+                <MetricCard label={t('prognosisScreen.dfs10Label')} sublabel={t('prognosisScreen.dfsSub')} value={prognosis.dfs10} color="#3B82F6" colors={colors} dim={isIV} />
               </View>
             </View>
             {isIV && (
@@ -225,10 +225,10 @@ export default function PrognosisScreen() {
                 <Ionicons name="information-circle" size={16} color="#3B82F6" style={{ marginRight: 10, marginTop: 2 }} />
                 <View style={{ flex: 1 }}>
                   <Text style={[p.ivBannerTitle, { color: '#1E40AF', fontFamily: 'Inter-SemiBold' }]}>
-                    SSP non applicable au stade IV
+                    {t('prognosisScreen.ivBannerTitle')}
                   </Text>
                   <Text style={[p.ivBannerText, { color: '#1E40AF', fontFamily: 'Inter-Regular' }]}>
-                    La SSP (survie sans progression) mesure l'absence de récidive. Au stade IV, la maladie est présente d'emblée. L'objectif est le contrôle de la maladie et l'allongement de la survie.{'\n'}Les traitements systémiques (chimiothérapie, hormonothérapie, thérapies ciblées) peuvent prolonger la survie de plusieurs années.
+                    {t('prognosisScreen.ivBannerText')}
                   </Text>
                 </View>
               </View>
@@ -239,11 +239,11 @@ export default function PrognosisScreen() {
                 {t('toolScreens.prognosisModulators')}
               </Text>
               {[
-                { icon: 'alert-circle-outline', color: '#EF4444', text: 'Grade SBR III : réduction de survie de 10–20 % vs grade I' },
-                { icon: 'alert-circle-outline', color: '#8B5CF6', text: 'BRCA1/2 muté : risque accru de cancer controlatéral ; Olaparib améliore la SSP (HR 0,58)' },
-                { icon: 'alert-circle-outline', color: '#F59E0B', text: 'Âge < 40 ans : profil plus agressif, bénéfice OFS (suppression ovarienne) adjuvante' },
-                { icon: 'checkmark-circle-outline', color: '#22C55E', text: 'Réponse pathologique complète (pCR) après néoadjuvant : amélioration significative du pronostic' },
-                { icon: 'checkmark-circle-outline', color: '#22C55E', text: 'Données basées sur des patientes traitées selon standards actuels (chimio, anti-HER2, hormonothérapie)' },
+                { icon: 'alert-circle-outline', color: '#EF4444', text: t('prognosisScreen.factor1') },
+                { icon: 'alert-circle-outline', color: '#8B5CF6', text: t('prognosisScreen.factor2') },
+                { icon: 'alert-circle-outline', color: '#F59E0B', text: t('prognosisScreen.factor3') },
+                { icon: 'checkmark-circle-outline', color: '#22C55E', text: t('prognosisScreen.factor4') },
+                { icon: 'checkmark-circle-outline', color: '#22C55E', text: t('prognosisScreen.factor5') },
               ].map((fac, i) => (
                 <View key={i} style={[p.factorRow, i > 0 && { marginTop: 8 }]}>
                   <Ionicons name={fac.icon as any} size={13} color={fac.color} style={{ marginRight: 8, marginTop: 2 }} />
@@ -258,10 +258,10 @@ export default function PrognosisScreen() {
 
         <View style={[p.footer, { borderTopColor: colors.border }]}>
           <Text style={[p.footerText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-            Sources : SEER Cancer Statistics (NCI, 2022) · EBCTCG Meta-analysis (Lancet, 2019) · AJCC 8th Edition · St. Gallen Consensus 2023.
+            {t('prognosisScreen.sources')}
           </Text>
           <Text style={[p.footerText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular', marginTop: 4 }]}>
-            ⚠ Ces estimations sont populationnelles. Le pronostic individuel dépend de facteurs supplémentaires non capturés ici.
+            {t('prognosisScreen.disclaimer')}
           </Text>
         </View>
       </ScrollView>

@@ -86,10 +86,10 @@ export default function NPICalculatorScreen() {
     let group = '';
     let color = '';
     let sg = '';
-    if (npi <= 2.4) { group = 'Excellent pronostic'; color = GREEN; sg = 'SG à 5 ans ~ 95%'; }
-    else if (npi <= 3.4) { group = 'Bon pronostic'; color = TEAL; sg = 'SG à 5 ans ~ 85%'; }
-    else if (npi <= 5.4) { group = 'Pronostic modéré'; color = AMBER; sg = 'SG à 5 ans ~ 70%'; }
-    else { group = 'Mauvais pronostic'; color = RED; sg = 'SG à 5 ans ~ 50%'; }
+    if (npi <= 2.4) { group = t('npi.groupExcellent'); color = GREEN; sg = t('npi.sgExcellent'); }
+    else if (npi <= 3.4) { group = t('npi.groupGood'); color = TEAL; sg = t('npi.sgGood'); }
+    else if (npi <= 5.4) { group = t('npi.groupModerate'); color = AMBER; sg = t('npi.sgModerate'); }
+    else { group = t('npi.groupPoor'); color = RED; sg = t('npi.sgPoor'); }
     setResult({ npi, group, color, sg });
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
   };
@@ -104,10 +104,10 @@ export default function NPICalculatorScreen() {
           <Ionicons name="calculator-outline" size={28} color={TEAL} />
           <View style={{ marginLeft: 12, flex: 1 }}>
             <Text style={[styles.headerTitle, { color: TEAL, fontFamily: 'Inter-Bold' }]}>
-              NPI — Nottingham Prognostic Index
+              {t('npi.headerTitle')}
             </Text>
             <Text style={[styles.headerSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              NPI = 0,2 × Taille (mm) + Grade SBR + Score ganglionnaire
+              {t('npi.headerSub')}
             </Text>
           </View>
         </View>
@@ -122,7 +122,7 @@ export default function NPICalculatorScreen() {
             value={size}
             onChangeText={setSize}
             keyboardType="numeric"
-            placeholder="Ex: 25"
+            placeholder={t('npi.sizePlaceholder')}
             placeholderTextColor={colors.mutedForeground}
           />
 
@@ -132,9 +132,9 @@ export default function NPICalculatorScreen() {
             onChange={setGrade}
             colors={colors}
             options={[
-              { value: 1, label: 'Grade 1 (bien différencié)', color: GREEN },
-              { value: 2, label: 'Grade 2 (modérément)', color: AMBER },
-              { value: 3, label: 'Grade 3 (peu différencié)', color: RED },
+              { value: 1, label: t('npi.grade1'), color: GREEN },
+              { value: 2, label: t('npi.grade2'), color: AMBER },
+              { value: 3, label: t('npi.grade3'), color: RED },
             ]}
           />
 
@@ -144,9 +144,9 @@ export default function NPICalculatorScreen() {
             onChange={setNodes}
             colors={colors}
             options={[
-              { value: 1, label: 'N0 (pas de ganglion)', color: GREEN },
-              { value: 2, label: 'N1-N3 (1-9 ganglions)', color: AMBER },
-              { value: 3, label: 'N>3 (≥ 10 ganglions)', color: RED },
+              { value: 1, label: t('npi.nodes1'), color: GREEN },
+              { value: 2, label: t('npi.nodes2'), color: AMBER },
+              { value: 3, label: t('npi.nodes3'), color: RED },
             ]}
           />
 
@@ -183,20 +183,20 @@ export default function NPICalculatorScreen() {
                 {t('toolScreens.npiScale')}
               </Text>
               <View style={styles.scaleRow}>
-                <Text style={[styles.scaleRange, { color: GREEN, fontFamily: 'Inter-SemiBold' }]}>≤ 2,4</Text>
-                <Text style={[styles.scaleLabel, { color: colors.text, fontFamily: 'Inter-Regular' }]}>Excellent — SG 5 ans ~ 95%</Text>
+                <Text style={[styles.scaleRange, { color: GREEN, fontFamily: 'Inter-SemiBold' }]}>{t('npi.range1')}</Text>
+                <Text style={[styles.scaleLabel, { color: colors.text, fontFamily: 'Inter-Regular' }]}>{t('npi.scale1')}</Text>
               </View>
               <View style={styles.scaleRow}>
-                <Text style={[styles.scaleRange, { color: TEAL, fontFamily: 'Inter-SemiBold' }]}>2,4 – 3,4</Text>
-                <Text style={[styles.scaleLabel, { color: colors.text, fontFamily: 'Inter-Regular' }]}>Bon — SG 5 ans ~ 85%</Text>
+                <Text style={[styles.scaleRange, { color: TEAL, fontFamily: 'Inter-SemiBold' }]}>{t('npi.range2')}</Text>
+                <Text style={[styles.scaleLabel, { color: colors.text, fontFamily: 'Inter-Regular' }]}>{t('npi.scale2')}</Text>
               </View>
               <View style={styles.scaleRow}>
-                <Text style={[styles.scaleRange, { color: AMBER, fontFamily: 'Inter-SemiBold' }]}>3,4 – 5,4</Text>
-                <Text style={[styles.scaleLabel, { color: colors.text, fontFamily: 'Inter-Regular' }]}>Modéré — SG 5 ans ~ 70%</Text>
+                <Text style={[styles.scaleRange, { color: AMBER, fontFamily: 'Inter-SemiBold' }]}>{t('npi.range3')}</Text>
+                <Text style={[styles.scaleLabel, { color: colors.text, fontFamily: 'Inter-Regular' }]}>{t('npi.scale3')}</Text>
               </View>
               <View style={styles.scaleRow}>
-                <Text style={[styles.scaleRange, { color: RED, fontFamily: 'Inter-SemiBold' }]}>{'>'} 5,4</Text>
-                <Text style={[styles.scaleLabel, { color: colors.text, fontFamily: 'Inter-Regular' }]}>Mauvais — SG 5 ans ~ 50%</Text>
+                <Text style={[styles.scaleRange, { color: RED, fontFamily: 'Inter-SemiBold' }]}>{t('npi.range4')}</Text>
+                <Text style={[styles.scaleLabel, { color: colors.text, fontFamily: 'Inter-Regular' }]}>{t('npi.scale4')}</Text>
               </View>
             </View>
           </View>
@@ -204,7 +204,7 @@ export default function NPICalculatorScreen() {
 
         <View style={[styles.ref, { backgroundColor: colors.muted }]}>
           <Text style={[styles.refText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-            Ref: Galea MH et al. Lancet 1992;339(8786):395-8. — NPI validé sur 3 751 patientes
+            {t('npi.ref')}
           </Text>
         </View>
       </ScrollView>

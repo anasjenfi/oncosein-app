@@ -21,12 +21,12 @@ const AL = "#1A7B6E12";
 const AB = "#1A7B6E30";
 const PREDICT_URL = "https://breast.v3.predict.cam/";
 
-const FEATURES = [
-  { icon: "stats-chart-outline" as const, text: "Survie globale à 5 et 10 ans selon le profil tumoral" },
-  { icon: "flask-outline" as const, text: "Bénéfice estimé de chaque traitement (hormonothérapie, chimiothérapie, trastuzumab, bisphosphonates)" },
-  { icon: "people-outline" as const, text: "Calibré sur données Cambridge BCSP + validation internationale" },
-  { icon: "shield-checkmark-outline" as const, text: "Algorithme PREDICT v3 · Cambridge Breast Cancer Study Group" },
-];
+const FEATURE_ICONS = [
+  "stats-chart-outline",
+  "flask-outline",
+  "people-outline",
+  "shield-checkmark-outline",
+] as const;
 
 export default function PredictBreastScreen() {
   const colors = useColors();
@@ -46,9 +46,9 @@ export default function PredictBreastScreen() {
     }
     Linking.openURL(PREDICT_URL).catch(() => {
       Alert.alert(
-        "Impossible d'ouvrir le lien",
-        "Vérifiez votre connexion internet, puis réessayez.\n\n" + PREDICT_URL,
-        [{ text: "OK" }]
+        t('predictBreast.linkErrorTitle'),
+        t('predictBreast.linkErrorBody') + PREDICT_URL,
+        [{ text: t('common.ok') }]
       );
     });
   }
@@ -78,7 +78,7 @@ export default function PredictBreastScreen() {
             PREDICT Breast
           </Text>
           <Text style={[s.heroSub, { color: colors.mutedForeground, fontFamily: "Inter-Regular" }]}>
-            Outil pronostique officiel — Cambridge University
+            {t('predictBreast.heroSub')}
           </Text>
           <View style={[s.heroBadge, { backgroundColor: AC + "20", borderColor: AC + "40" }]}>
             <Text style={[s.heroBadgeTxt, { color: AC, fontFamily: "Inter-SemiBold" }]}>
@@ -92,20 +92,20 @@ export default function PredictBreastScreen() {
           <View style={[s.cardHead, { borderBottomColor: colors.border }]}>
             <Ionicons name="information-circle-outline" size={14} color={AC} style={{ marginRight: 7 }} />
             <Text style={[s.cardTitle, { color: AC, fontFamily: "Inter-SemiBold" }]}>
-              À propos de PREDICT Breast
+              {t('predictBreast.aboutTitle')}
             </Text>
           </View>
           <View style={s.cardBody}>
             <Text style={[s.desc, { color: colors.text, fontFamily: "Inter-Regular" }]}>
-              PREDICT Breast est l'outil de référence pour estimer le pronostic et le bénéfice thérapeutique après chirurgie d'un cancer du sein invasif. Développé et maintenu par l'Université de Cambridge, il est mis à jour en continu avec les dernières données cliniques.
+              {t('predictBreast.desc')}
             </Text>
-            {FEATURES.map((f, i) => (
+            {FEATURE_ICONS.map((icon, i) => (
               <View key={i} style={[s.featureRow, { borderTopColor: colors.border }]}>
                 <View style={[s.featureIconWrap, { backgroundColor: AL }]}>
-                  <Ionicons name={f.icon} size={14} color={AC} />
+                  <Ionicons name={icon} size={14} color={AC} />
                 </View>
                 <Text style={[s.featureTxt, { color: colors.text, fontFamily: "Inter-Regular" }]}>
-                  {f.text}
+                  {t(`predictBreast.feature${i + 1}`)}
                 </Text>
               </View>
             ))}
@@ -116,7 +116,7 @@ export default function PredictBreastScreen() {
         <View style={[s.noteBox, { backgroundColor: colors.warning + "12", borderColor: colors.warning + "40" }]}>
           <Ionicons name="wifi-outline" size={14} color={colors.warning} style={{ marginTop: 1, marginRight: 8, flexShrink: 0 }} />
           <Text style={[s.noteTxt, { color: colors.mutedForeground, fontFamily: "Inter-Regular" }]}>
-            Connexion internet requise. L'outil officiel est hébergé par l'Université de Cambridge et sera ouvert dans votre navigateur.
+            {t('predictBreast.noteText')}
           </Text>
         </View>
 
@@ -139,10 +139,10 @@ export default function PredictBreastScreen() {
         {/* Reference */}
         <View style={[s.refBox, { backgroundColor: colors.muted, borderColor: colors.border }]}>
           <Text style={[s.refTitle, { color: colors.mutedForeground, fontFamily: "Inter-SemiBold" }]}>
-            RÉFÉRENCE
+            {t('predictBreast.refLabel')}
           </Text>
           <Text style={[s.refTxt, { color: colors.mutedForeground, fontFamily: "Inter-Regular" }]}>
-            Candido dos Reis FJ et al. Individualized prediction of breast cancer survival. Breast Cancer Res. 2017;19(1):58. · Wishart GC et al. PREDICT: a new UK prognostic model. Breast Cancer Res. 2010;12(1):R1.
+            {t('predictBreast.refText')}
           </Text>
         </View>
       </ScrollView>

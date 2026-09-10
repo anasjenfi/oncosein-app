@@ -26,9 +26,9 @@ export default function AccessibilityScreen() {
   const topPad = Platform.OS === 'web' ? 24 : insets.top;
 
   const fontOptions: { label: string; value: 'normal' | 'large' | 'extraLarge'; icon: string }[] = [
-    { label: 'Normal', value: 'normal', icon: 'text-outline' },
-    { label: 'Grand', value: 'large', icon: 'text-outline' },
-    { label: 'Très grand', value: 'extraLarge', icon: 'text-outline' },
+    { label: t('accessibility.fontNormal'), value: 'normal', icon: 'text-outline' },
+    { label: t('accessibility.fontLarge'), value: 'large', icon: 'text-outline' },
+    { label: t('accessibility.fontExtraLarge'), value: 'extraLarge', icon: 'text-outline' },
   ];
 
   return (
@@ -38,16 +38,16 @@ export default function AccessibilityScreen() {
         showsVerticalScrollIndicator={false}
       >
         <Text style={[styles.title, { color: colors.text, fontFamily: 'Inter-Bold', fontSize: fontSize(22) }]}>
-          Accessibilité
+          {t('accessibility.title')}
         </Text>
         <Text style={[styles.subtitle, { color: colors.mutedForeground, fontFamily: 'Inter-Regular', fontSize: fontSize(13) }]}>
-          Personnalisez l'affichage pour une meilleure lisibilité.
+          {t('accessibility.subtitle')}
         </Text>
 
         {/* Font size section */}
         <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <Text style={[styles.sectionTitle, { color: colors.text, fontFamily: 'Inter-SemiBold', fontSize: fontSize(14) }]}>
-            Taille du texte
+            {t('accessibility.fontSizeTitle')}
           </Text>
           {fontOptions.map((opt) => {
             const active = accessibility.fontScale === opt.value;
@@ -73,7 +73,7 @@ export default function AccessibilityScreen() {
           <View style={styles.optionRow}>
             <Ionicons name="contrast-outline" size={fontSize(18)} color={colors.mutedForeground} />
             <Text style={[styles.optionLabel, { color: colors.text, fontFamily: 'Inter-Regular', fontSize: fontSize(14) }]}>
-              Contraste élevé
+              {t('accessibility.highContrast')}
             </Text>
             <Switch
               value={accessibility.highContrast}
@@ -87,16 +87,16 @@ export default function AccessibilityScreen() {
         {/* Preview */}
         <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <Text style={[styles.sectionTitle, { color: colors.text, fontFamily: 'Inter-SemiBold', fontSize: fontSize(14) }]}>
-            Aperçu
+            {t('accessibility.previewTitle')}
           </Text>
           <Text style={[styles.previewText, { color: colors.text, fontFamily: 'Inter-Regular', fontSize: fontSize(14) }]}>
-            Ceci est un exemple de texte à la taille sélectionnée. L'application s'adapte automatiquement.
+            {t('accessibility.previewBody')}
           </Text>
           <Text style={[styles.previewText, { color: colors.primary, fontFamily: 'Inter-SemiBold', fontSize: fontSize(12) }]}>
-            Titre de section — 12 px de base
+            {t('accessibility.previewSection')}
           </Text>
           <Text style={[styles.previewText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular', fontSize: fontSize(11) }]}>
-            Note de bas de page — 11 px de base
+            {t('accessibility.previewFootnote')}
           </Text>
         </View>
       </ScrollView>

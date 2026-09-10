@@ -101,7 +101,7 @@ export default function NeoadjuvantResponseScreen() {
     return (
       <View style={[styles.root, { backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center' }]}>
         <Text style={[{ color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-          Dossier introuvable
+          {t('neoResponse.caseNotFound')}
         </Text>
       </View>
     );
@@ -274,8 +274,8 @@ export default function NeoadjuvantResponseScreen() {
             columns={2}
             style={{ marginBottom: 20 }}
             options={[
-              { value: 'conservative', label: 'Conservatrice', sublabel: 'Tumorectomie' },
-              { value: 'mastectomy', label: 'Mastectomie', sublabel: 'Totale' },
+              { value: 'conservative', label: t('neoResponse.surgeryConservative'), sublabel: t('neoResponse.surgeryConservativeSub') },
+              { value: 'mastectomy', label: t('neoResponse.surgeryMastectomy'), sublabel: t('neoResponse.surgeryMastectomySub') },
             ]}
           />
 
@@ -290,8 +290,8 @@ export default function NeoadjuvantResponseScreen() {
             columns={2}
             style={{ marginBottom: 20 }}
             options={[
-              { value: 'pcr', label: 'pCR — Réponse Complète', sublabel: 'ypT0/Tis ypN0', color: '#22C55E' },
-              { value: 'residual', label: 'Maladie Résiduelle', sublabel: 'ypT+ et/ou ypN+', color: '#EF4444' },
+              { value: 'pcr', label: t('neoResponse.pathPcr'), sublabel: 'ypT0/Tis ypN0', color: '#22C55E' },
+              { value: 'residual', label: t('neoResponse.pathResidual'), sublabel: t('neoResponse.pathResidualSub'), color: '#EF4444' },
             ]}
           />
 
@@ -305,11 +305,11 @@ export default function NeoadjuvantResponseScreen() {
                 columns={3}
                 style={{ marginBottom: 20 }}
                 options={[
-                  { value: 'ypT0', label: 'ypT0', sublabel: 'Pas de résidu' },
+                  { value: 'ypT0', label: 'ypT0', sublabel: t('neoResponse.ypT0Sub') },
                   { value: 'ypT1', label: 'ypT1', sublabel: '≤ 2 cm' },
-                  { value: 'ypT2', label: 'ypT2', sublabel: '2-5 cm', color: '#F59E0B' },
+                  { value: 'ypT2', label: 'ypT2', sublabel: '2–5 cm', color: '#F59E0B' },
                   { value: 'ypT3', label: 'ypT3', sublabel: '> 5 cm', color: '#F97316' },
-                  { value: 'ypT4', label: 'ypT4', sublabel: 'Paroi/peau', color: '#EF4444' },
+                  { value: 'ypT4', label: 'ypT4', sublabel: t('neoResponse.ypT4Sub'), color: '#EF4444' },
                 ]}
               />
               <OptionSelector
@@ -320,10 +320,10 @@ export default function NeoadjuvantResponseScreen() {
                 columns={2}
                 style={{ marginBottom: 20 }}
                 options={[
-                  { value: 'ypN0', label: 'ypN0', sublabel: 'Pas de ganglion' },
-                  { value: 'ypN1', label: 'ypN1', sublabel: '1-3 ganglions', color: '#F59E0B' },
-                  { value: 'ypN2', label: 'ypN2', sublabel: '4-9 ganglions', color: '#F97316' },
-                  { value: 'ypN3', label: 'ypN3', sublabel: '≥10 ganglions', color: '#EF4444' },
+                  { value: 'ypN0', label: 'ypN0', sublabel: t('neoResponse.ypN0Sub') },
+                  { value: 'ypN1', label: 'ypN1', sublabel: t('neoResponse.ypN1Sub'), color: '#F59E0B' },
+                  { value: 'ypN2', label: 'ypN2', sublabel: t('neoResponse.ypN2Sub'), color: '#F97316' },
+                  { value: 'ypN3', label: 'ypN3', sublabel: t('neoResponse.ypN3Sub'), color: '#EF4444' },
                 ]}
               />
               {isTN && (
@@ -334,9 +334,9 @@ export default function NeoadjuvantResponseScreen() {
                   columns={3}
                   style={{ marginBottom: 20 }}
                   options={[
-                    { value: 'rcb1', label: 'RCB I', sublabel: 'Minimal', color: '#F59E0B' },
-                    { value: 'rcb2', label: 'RCB II', sublabel: 'Modéré', color: '#F97316' },
-                    { value: 'rcb3', label: 'RCB III', sublabel: 'Extensif', color: '#EF4444' },
+                    { value: 'rcb1', label: 'RCB I', sublabel: t('neoResponse.rcb1Sub'), color: '#F59E0B' },
+                    { value: 'rcb2', label: 'RCB II', sublabel: t('neoResponse.rcb2Sub'), color: '#F97316' },
+                    { value: 'rcb3', label: 'RCB III', sublabel: t('neoResponse.rcb3Sub'), color: '#EF4444' },
                   ]}
                 />
               )}
@@ -352,8 +352,8 @@ export default function NeoadjuvantResponseScreen() {
               columns={2}
               style={{ marginBottom: 20 }}
               options={[
-                { value: 'no', label: 'Non', sublabel: 'Sans pembrolizumab' },
-                { value: 'yes', label: 'Oui', sublabel: 'KEYNOTE-522', color: '#06B6D4' },
+                { value: 'no', label: t('common.no'), sublabel: t('neoResponse.pembroNoSub') },
+                { value: 'yes', label: t('common.yes'), sublabel: 'KEYNOTE-522', color: '#06B6D4' },
               ]}
             />
           )}
@@ -367,8 +367,8 @@ export default function NeoadjuvantResponseScreen() {
               columns={2}
               style={{ marginBottom: 20 }}
               options={[
-                { value: 'no', label: 'Non', sublabel: 'Trastuzumab seul' },
-                { value: 'yes', label: 'Oui', sublabel: 'Double blocage HER2', color: '#3B82F6' },
+                { value: 'no', label: t('common.no'), sublabel: t('neoResponse.pertuNoSub') },
+                { value: 'yes', label: t('common.yes'), sublabel: t('neoResponse.pertuYesSub'), color: '#3B82F6' },
               ]}
             />
           )}
@@ -379,9 +379,9 @@ export default function NeoadjuvantResponseScreen() {
             onChange={(v) => setBrcaStatus(v as BRCAStatus)}
             columns={3}
             options={[
-              { value: 'negative', label: 'Non muté', sublabel: 'BRCA−', color: '#22C55E' },
-              { value: 'positive', label: 'Muté', sublabel: 'BRCA+', color: '#EF4444' },
-              { value: 'unknown', label: 'Non connu', sublabel: 'En attente' },
+              { value: 'negative', label: t('neoResponse.brcaNegative'), sublabel: 'BRCA−', color: '#22C55E' },
+              { value: 'positive', label: t('neoResponse.brcaPositive'), sublabel: 'BRCA+', color: '#EF4444' },
+              { value: 'unknown', label: t('neoResponse.brcaUnknown'), sublabel: t('neoResponse.brcaUnknownSub') },
             ]}
           />
         </View>

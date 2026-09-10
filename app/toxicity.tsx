@@ -17,11 +17,6 @@ const URGENCY_COLOR: Record<string, string> = {
   important: '#F59E0B',
   critical: '#EF4444',
 };
-const URGENCY_LABEL: Record<string, string> = {
-  routine: 'Routine',
-  important: 'Important',
-  critical: 'Critique',
-};
 
 export default function ToxicityScreen() {
   const colors = useColors();
@@ -91,7 +86,7 @@ export default function ToxicityScreen() {
           <View style={[s.emptyBox, { backgroundColor: colors.muted, borderColor: colors.border }]}>
             <Ionicons name="shield-outline" size={28} color={colors.mutedForeground} style={{ marginBottom: 8 }} />
             <Text style={[s.emptyText, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>
-              Sélectionnez un traitement ci-dessus
+              {t('toxicityScreen.emptyState')}
             </Text>
           </View>
         )}
@@ -138,7 +133,7 @@ export default function ToxicityScreen() {
                             </Text>
                             <View style={[s.urgencyBadge, { backgroundColor: uc + '18' }]}>
                               <Text style={[s.urgencyText, { color: uc, fontFamily: 'Inter-SemiBold' }]}>
-                                {URGENCY_LABEL[item.urgency]}
+                                {t(`toxicityScreen.urgency_${item.urgency}`)}
                               </Text>
                             </View>
                           </View>
@@ -159,7 +154,7 @@ export default function ToxicityScreen() {
 
         <View style={[s.footer, { borderTopColor: colors.border }]}>
           <Text style={[s.footerText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-            Gradation des toxicités selon NCI-CTCAE v6.0 (MedDRA 28.0, juillet 2025).  Référentiel National Marocain — ALD39 (2022).
+            {t('toxicityScreen.footer')}
           </Text>
         </View>
       </ScrollView>
