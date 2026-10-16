@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Stack, useRouter } from 'expo-router';
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View,
 } from 'react-native';
@@ -22,155 +22,160 @@ type StageResult = {
   nccnCategory: string;
 };
 
-function computeStage(t: T, n: N, m: M): StageResult | null {
-  if (!t || !n || !m) return null;
+// prognosis5yr values stay literal (DATA), as in stagingTnm.
+function computeStage(tumor: T, n: N, m: M, t: (key: string) => string): StageResult | null {
+  if (!tumor || !n || !m) return null;
   if (m === 'M1') return {
     stage: 'IV',
     color: '#EF4444',
-    label: 'Stade IV — Métastatique',
-    description: 'Maladie métastatique à distance (poumon, foie, os, cerveau…)',
+    label: t('stageCalculator.labelIV'),
+    description: t('stageCalculator.iv.description'),
     prognosis5yr: '~ 28 %',
     keyPoints: [
-      'Traitement systémique à visée palliative/curative',
-      'Décision en RCP multi-disciplinaire obligatoire',
-      'Biopsie métastase recommandée si accessible (discordance biologique possible)',
-      'Test BRCA si non fait — PARP inhibiteur si muté',
-      'Dépistage métastases cérébrales (IRM cérébrale si HER2+ ou TNBC)',
+      t('stageCalculator.iv.kp1'),
+      t('stageCalculator.iv.kp2'),
+      t('stageCalculator.iv.kp3'),
+      t('stageCalculator.iv.kp4'),
+      t('stageCalculator.iv.kp5'),
     ],
-    nccnCategory: 'Maladie à distance (M1)',
+    nccnCategory: t('stageCalculator.iv.nccn'),
   };
-  if (t === 'T4' && n === 'N3') return {
+  if (tumor === 'T4' && n === 'N3') return {
     stage: 'IIIC',
     color: '#F97316',
-    label: 'Stade IIIC — Localement avancé',
-    description: 'T4 (paroi/peau/inflammatoire) + N3 (≥10 gg / sus-claviculaire)',
+    label: t('stageCalculator.labelIIIC'),
+    description: t('stageCalculator.iiicT4N3.description'),
     prognosis5yr: '~ 40 %',
     keyPoints: [
-      'Chimiothérapie néoadjuvante systématiquement recommandée',
-      'Cancer inflammatoire (T4d) : mastectomie obligatoire si chirurgie',
-      'PMRT (RT post-mastectomie) obligatoire — Grade A',
-      'Réponse complète à la NAC : meilleur pronostic',
+      t('stageCalculator.iiicT4N3.kp1'),
+      t('stageCalculator.iiicT4N3.kp2'),
+      t('stageCalculator.iiicT4N3.kp3'),
+      t('stageCalculator.iiicT4N3.kp4'),
     ],
-    nccnCategory: 'Localement avancé — T4 N3 M0',
+    nccnCategory: t('stageCalculator.iiicT4N3.nccn'),
   };
-  if (t === 'T4') return {
+  if (tumor === 'T4') return {
     stage: 'IIIB',
     color: '#F97316',
-    label: 'Stade IIIB — Localement avancé',
-    description: `T4 (paroi thoracique / peau / inflammatoire) · ${n}`,
+    label: t('stageCalculator.labelIIIB'),
+    description: `${t('stageCalculator.iiib.description')} · ${n}`,
     prognosis5yr: '~ 46 %',
     keyPoints: [
-      'Chimiothérapie néoadjuvante indiquée — préférable avant chirurgie',
-      'T4d (inflammatoire) : mastectomie après NAC — jamais chirurgie conservatrice',
-      'PMRT obligatoire quelle que soit la réponse tumorale',
-      'Bilan extension complet : TDM TAP + scintigraphie osseuse ou TEP-scan',
+      t('stageCalculator.iiib.kp1'),
+      t('stageCalculator.iiib.kp2'),
+      t('stageCalculator.iiib.kp3'),
+      t('stageCalculator.iiib.kp4'),
     ],
-    nccnCategory: 'Localement avancé — T4 N0-2 M0',
+    nccnCategory: t('stageCalculator.iiib.nccn'),
   };
   if (n === 'N3') return {
     stage: 'IIIC',
     color: '#F97316',
-    label: 'Stade IIIC — Localement avancé',
-    description: `${t} · N3 (≥ 10 ganglions axillaires ou sus-claviculaires)`,
+    label: t('stageCalculator.labelIIIC'),
+    description: `${tumor} · ${t('stageCalculator.iiicN3.description')}`,
     prognosis5yr: '~ 40 %',
     keyPoints: [
-      'NAC fortement recommandée — évalue chimiosensibilité',
-      'PMRT obligatoire si mastectomie — Grade A ESMO',
-      'Bilan extension obligatoire avant traitement',
-      'RCP pré-thérapeutique indispensable',
+      t('stageCalculator.iiicN3.kp1'),
+      t('stageCalculator.iiicN3.kp2'),
+      t('stageCalculator.iiicN3.kp3'),
+      t('stageCalculator.iiicN3.kp4'),
     ],
-    nccnCategory: 'Localement avancé — Tx N3 M0',
+    nccnCategory: t('stageCalculator.iiicN3.nccn'),
   };
   if (n === 'N2') return {
     stage: 'IIIA',
     color: '#F97316',
-    label: 'Stade IIIA — Localement avancé',
-    description: `${t} · N2 (4–9 ganglions axillaires)`,
+    label: t('stageCalculator.labelIIIA'),
+    description: `${tumor} · ${t('stageCalculator.iiiaN2.description')}`,
     prognosis5yr: '~ 57 %',
     keyPoints: [
-      'NAC à discuter selon biologie (TNBC, HER2+ : indiquée)',
-      'PMRT recommandée (N2 = ≥ 4 gg) — Grade A',
-      'Si chirurgie première : curage axillaire niveaux I–II obligatoire',
-      'Bilan extension : TDM TAP + scintigraphie si symptômes',
+      t('stageCalculator.iiiaN2.kp1'),
+      t('stageCalculator.iiiaN2.kp2'),
+      t('stageCalculator.iiiaN2.kp3'),
+      t('stageCalculator.iiiaN2.kp4'),
     ],
-    nccnCategory: 'Localement avancé — T1-3 N2 M0',
+    nccnCategory: t('stageCalculator.iiiaN2.nccn'),
   };
-  if (t === 'T3' && n === 'N1') return {
+  if (tumor === 'T3' && n === 'N1') return {
     stage: 'IIIA',
     color: '#F97316',
-    label: 'Stade IIIA — Localement avancé',
-    description: 'T3 (> 5 cm) · N1 (1–3 ganglions)',
+    label: t('stageCalculator.labelIIIA'),
+    description: t('stageCalculator.iiiaT3N1.description'),
     prognosis5yr: '~ 57 %',
     keyPoints: [
-      'NAC recommandée si TNBC ou HER2+ — évalue chimiosensibilité',
-      'PMRT recommandée (T3 + N1) selon RCP',
-      'Conservation possible si réponse NAC excellente',
-      'Bilan extension si doute clinique',
+      t('stageCalculator.iiiaT3N1.kp1'),
+      t('stageCalculator.iiiaT3N1.kp2'),
+      t('stageCalculator.iiiaT3N1.kp3'),
+      t('stageCalculator.iiiaT3N1.kp4'),
     ],
-    nccnCategory: 'Localement avancé — T3 N1 M0',
+    nccnCategory: t('stageCalculator.iiiaT3N1.nccn'),
   };
-  if ((t === 'T2' && n === 'N1') || (t === 'T3' && n === 'N0')) return {
+  if ((tumor === 'T2' && n === 'N1') || (tumor === 'T3' && n === 'N0')) return {
     stage: 'IIB',
     color: '#F59E0B',
-    label: 'Stade IIB — Localement non avancé',
-    description: t === 'T3' ? 'T3 (> 5 cm) · N0' : 'T2 (2–5 cm) · N1 (1–3 ganglions)',
+    label: t('stageCalculator.labelIIB'),
+    description: tumor === 'T3' ? 'T3 (> 5 cm) · N0' : t('stageCalculator.iib.descriptionT2N1'),
     prognosis5yr: '~ 72 %',
     keyPoints: [
-      'NAC à discuter (TNBC, HER2+ — bénéfice démontré)',
-      'Conservation possible selon réponse et localisation',
-      'Si N1 : ganglion sentinelle puis curage si positif',
-      'PMRT selon N définitif et biologie (N+ sur pièce)',
+      t('stageCalculator.iib.kp1'),
+      t('stageCalculator.iib.kp2'),
+      t('stageCalculator.iib.kp3'),
+      t('stageCalculator.iib.kp4'),
     ],
-    nccnCategory: 'Non avancé — T2N1 ou T3N0 M0',
+    nccnCategory: t('stageCalculator.iib.nccn'),
   };
-  if ((t === 'T1' && n === 'N1') || (t === 'T2' && n === 'N0')) return {
+  if ((tumor === 'T1' && n === 'N1') || (tumor === 'T2' && n === 'N0')) return {
     stage: 'IIA',
     color: '#F59E0B',
-    label: 'Stade IIA — Précoce',
-    description: t === 'T1' ? 'T1 (≤ 2 cm) · N1 (1–3 ganglions)' : 'T2 (2–5 cm) · N0',
+    label: t('stageCalculator.labelIIA'),
+    description: tumor === 'T1' ? t('stageCalculator.iia.descriptionT1N1') : 'T2 (2–5 cm) · N0',
     prognosis5yr: '~ 81 %',
     keyPoints: [
-      'Chirurgie conservative possible dans la plupart des cas',
-      'NAC si TNBC ou HER2+ — permet chirurgie conservatrice T2 volumineuse',
-      'Ganglion sentinelle recommandé si N0 clinique',
-      'RT après conservation obligatoire',
-      'Chimiothérapie adjuvante selon biologie et Ki67',
+      t('stageCalculator.iia.kp1'),
+      t('stageCalculator.iia.kp2'),
+      t('stageCalculator.iia.kp3'),
+      t('stageCalculator.iia.kp4'),
+      t('stageCalculator.iia.kp5'),
     ],
-    nccnCategory: 'Précoce — T1N1 ou T2N0 M0',
+    nccnCategory: t('stageCalculator.iia.nccn'),
   };
   return {
     stage: 'IA',
     color: '#16A34A',
-    label: 'Stade IA — Très précoce',
+    label: t('stageCalculator.labelIA'),
     description: 'T1 (≤ 2 cm) · N0 · M0',
     prognosis5yr: '~ 99 %',
     keyPoints: [
-      'Conservation mammaire préférentielle (tumorectomie + RT)',
-      'Ganglion sentinelle en première intention',
-      'Chimiothérapie selon biologie : souvent évitée si Luminal A',
-      'Oncotype DX / Mammaprint si RH+ HER2- N0 pour décision chimio',
-      'Pronostic excellent — survie à 10 ans > 90 %',
+      t('stageCalculator.ia.kp1'),
+      t('stageCalculator.ia.kp2'),
+      t('stageCalculator.ia.kp3'),
+      t('stageCalculator.ia.kp4'),
+      t('stageCalculator.ia.kp5'),
     ],
-    nccnCategory: 'Très précoce — T1 N0 M0',
+    nccnCategory: t('stageCalculator.ia.nccn'),
   };
 }
 
-const T_OPTIONS: { value: T; label: string; sub: string; color: string }[] = [
-  { value: 'T1', label: 'T1', sub: '≤ 2 cm', color: '#16A34A' },
-  { value: 'T2', label: 'T2', sub: '2 – 5 cm', color: '#F59E0B' },
-  { value: 'T3', label: 'T3', sub: '> 5 cm', color: '#F97316' },
-  { value: 'T4', label: 'T4', sub: 'Paroi / peau / inflamm.', color: '#EF4444' },
-];
-const N_OPTIONS: { value: N; label: string; sub: string; color: string }[] = [
-  { value: 'N0', label: 'N0', sub: 'Aucun ganglion', color: '#16A34A' },
-  { value: 'N1', label: 'N1', sub: '1–3 ganglions', color: '#F59E0B' },
-  { value: 'N2', label: 'N2', sub: '4–9 ganglions', color: '#F97316' },
-  { value: 'N3', label: 'N3', sub: '≥10 / sus-clav.', color: '#EF4444' },
-];
-const M_OPTIONS: { value: M; label: string; sub: string; color: string }[] = [
-  { value: 'M0', label: 'M0', sub: 'Sans métastase', color: '#16A34A' },
-  { value: 'M1', label: 'M1', sub: 'Métastase à distance', color: '#EF4444' },
-];
+type Option<V> = { value: V; label: string; sub: string; color: string };
+
+const buildOptions = (t: (key: string) => string) => ({
+  T: [
+    { value: 'T1', label: 'T1', sub: '≤ 2 cm', color: '#16A34A' },
+    { value: 'T2', label: 'T2', sub: '2 – 5 cm', color: '#F59E0B' },
+    { value: 'T3', label: 'T3', sub: '> 5 cm', color: '#F97316' },
+    { value: 'T4', label: 'T4', sub: t('stageCalculator.opt.t4'), color: '#EF4444' },
+  ] as Option<T>[],
+  N: [
+    { value: 'N0', label: 'N0', sub: t('stageCalculator.opt.n0'), color: '#16A34A' },
+    { value: 'N1', label: 'N1', sub: t('stageCalculator.opt.n1'), color: '#F59E0B' },
+    { value: 'N2', label: 'N2', sub: t('stageCalculator.opt.n2'), color: '#F97316' },
+    { value: 'N3', label: 'N3', sub: t('stageCalculator.opt.n3'), color: '#EF4444' },
+  ] as Option<N>[],
+  M: [
+    { value: 'M0', label: 'M0', sub: t('stageCalculator.opt.m0'), color: '#16A34A' },
+    { value: 'M1', label: 'M1', sub: t('stageCalculator.opt.m1'), color: '#EF4444' },
+  ] as Option<M>[],
+});
 
 function Picker<Opt extends string>({ label, options, value, onSelect }: {
   label: string;
@@ -222,7 +227,8 @@ export default function StageCalculatorScreen() {
   const [m, setM] = useState<M>(null);
   const bp = Platform.OS === 'web' ? 100 : insets.bottom + 20;
 
-  const result = computeStage(tTnm, n, m);
+  const OPTIONS = useMemo(() => buildOptions(t), [t]);
+  const result = computeStage(tTnm, n, m, t);
   const progress = [tTnm, n, m].filter(Boolean).length;
 
   const stageNum = result ? (result.stage.startsWith('IV') ? 4 : result.stage.startsWith('III') ? 3 : result.stage.startsWith('II') ? 2 : 1) : 0;
@@ -247,7 +253,7 @@ export default function StageCalculatorScreen() {
             <Ionicons name="layers-outline" size={20} color="#FFF" />
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={[s.heroTitle, { color: '#1A7B6E', fontFamily: 'Inter-Bold' }]}>Classificateur de Stade TNM</Text>
+            <Text style={[s.heroTitle, { color: '#1A7B6E', fontFamily: 'Inter-Bold' }]}>{t('stageCalculator.heroTitle')}</Text>
             <Text style={[s.heroSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
               {t('toolScreens.stageSub')}
             </Text>
@@ -264,9 +270,9 @@ export default function StageCalculatorScreen() {
 
         {/* Pickers */}
         <View style={[s.pickerCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
-          <Picker label={t('toolScreens.stageT')} options={T_OPTIONS} value={tTnm} onSelect={setTTnm} />
-          <Picker label={t('toolScreens.stageN')} options={N_OPTIONS} value={n} onSelect={setN} />
-          <Picker label={t('toolScreens.stageM')} options={M_OPTIONS} value={m} onSelect={setM} />
+          <Picker label={t('toolScreens.stageT')} options={OPTIONS.T} value={tTnm} onSelect={setTTnm} />
+          <Picker label={t('toolScreens.stageN')} options={OPTIONS.N} value={n} onSelect={setN} />
+          <Picker label={t('toolScreens.stageM')} options={OPTIONS.M} value={m} onSelect={setM} />
         </View>
 
         {/* Result */}
@@ -275,13 +281,13 @@ export default function StageCalculatorScreen() {
             {/* Stage badge */}
             <View style={s.stageBadgeRow}>
               <View style={[s.stageBadge, { backgroundColor: result.color }]}>
-                <Text style={[s.stageBadgeTxt, { fontFamily: 'Inter-Bold' }]}>STADE</Text>
+                <Text style={[s.stageBadgeTxt, { fontFamily: 'Inter-Bold' }]}>{t('stageCalculator.stageBadge')}</Text>
                 <Text style={[s.stageNum, { fontFamily: 'Inter-Bold' }]}>{result.stage}</Text>
               </View>
               <View style={{ flex: 1, marginLeft: 14 }}>
                 <Text style={[s.stageLabel, { color: result.color, fontFamily: 'Inter-Bold' }]}>{result.label}</Text>
                 <Text style={[s.stageDesc, { color: colors.text, fontFamily: 'Inter-Regular' }]}>{result.description}</Text>
-                <Text style={[s.stageCategory, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>NCCN : {result.nccnCategory}</Text>
+                <Text style={[s.stageCategory, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>{t('stageCalculator.nccnPrefix')}{result.nccnCategory}</Text>
               </View>
             </View>
 
@@ -307,7 +313,7 @@ export default function StageCalculatorScreen() {
             <View style={[s.survivalRow, { backgroundColor: result.color + '15', borderRadius: 10, padding: 11, marginTop: 10 }]}>
               <Ionicons name="trending-up-outline" size={13} color={result.color} style={{ marginRight: 8 }} />
               <Text style={[s.survivalTxt, { color: colors.text, fontFamily: 'Inter-Medium' }]}>
-                Survie globale à 5 ans (SEER) : <Text style={{ color: result.color, fontFamily: 'Inter-Bold' }}>{result.prognosis5yr}</Text>
+                {t('stageCalculator.os5')}<Text style={{ color: result.color, fontFamily: 'Inter-Bold' }}>{result.prognosis5yr.replace(' %', t('stageCalculator.pctSuffix'))}</Text>
               </Text>
             </View>
 
@@ -326,7 +332,7 @@ export default function StageCalculatorScreen() {
           <View style={[s.emptyCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
             <Ionicons name="layers-outline" size={32} color={colors.mutedForeground} style={{ marginBottom: 10 }} />
             <Text style={[s.emptyTxt, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>
-              Sélectionnez T, N et M pour calculer le stade automatiquement
+              {t('stageCalculator.empty')}
             </Text>
           </View>
         )}
@@ -335,22 +341,22 @@ export default function StageCalculatorScreen() {
         <View style={[s.refCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <View style={[s.refCardHead, { borderBottomColor: colors.border }]}>
             <Ionicons name="grid-outline" size={13} color="#1A7B6E" style={{ marginRight: 7 }} />
-            <Text style={[s.refCardTitle, { color: '#1A7B6E', fontFamily: 'Inter-SemiBold' }]}>Tableau AJCC 8e Éd. — Correspondances TNM → Stade</Text>
+            <Text style={[s.refCardTitle, { color: '#1A7B6E', fontFamily: 'Inter-SemiBold' }]}>{t('stageCalculator.refTitle')}</Text>
           </View>
           <View style={{ padding: 12 }}>
             {[
               { tnm: 'T1 · N0 · M0', stage: 'IA', color: '#16A34A' },
-              { tnm: 'T1 · N1 · M0 ou T2 · N0 · M0', stage: 'IIA', color: '#F59E0B' },
-              { tnm: 'T2 · N1 · M0 ou T3 · N0 · M0', stage: 'IIB', color: '#F59E0B' },
-              { tnm: 'T3 · N1 · M0 ou T1–T3 · N2 · M0', stage: 'IIIA', color: '#F97316' },
+              { tnm: t('stageCalculator.ref.iia'), stage: 'IIA', color: '#F59E0B' },
+              { tnm: t('stageCalculator.ref.iib'), stage: 'IIB', color: '#F59E0B' },
+              { tnm: t('stageCalculator.ref.iiia'), stage: 'IIIA', color: '#F97316' },
               { tnm: 'T4 · N0–N2 · M0', stage: 'IIIB', color: '#F97316' },
-              { tnm: 'Tout T · N3 · M0', stage: 'IIIC', color: '#F97316' },
-              { tnm: 'Tout T · Tout N · M1', stage: 'IV', color: '#EF4444' },
+              { tnm: t('stageCalculator.ref.iiic'), stage: 'IIIC', color: '#F97316' },
+              { tnm: t('stageCalculator.ref.iv'), stage: 'IV', color: '#EF4444' },
             ].map((r, i) => (
               <View key={i} style={[s.refRow, { borderBottomColor: colors.border, borderBottomWidth: i < 6 ? 1 : 0 }]}>
                 <Text style={[s.refTnm, { color: colors.text, fontFamily: 'Inter-Regular' }]}>{r.tnm}</Text>
                 <View style={[s.refStagePill, { backgroundColor: r.color + '20' }]}>
-                  <Text style={[s.refStageTxt, { color: r.color, fontFamily: 'Inter-Bold' }]}>Stade {r.stage}</Text>
+                  <Text style={[s.refStageTxt, { color: r.color, fontFamily: 'Inter-Bold' }]}>{t('stageCalculator.stageWord')} {r.stage}</Text>
                 </View>
               </View>
             ))}
@@ -366,13 +372,13 @@ export default function StageCalculatorScreen() {
 
         <View style={[s.disclaimer, { backgroundColor: colors.muted }]}>
           <Text style={[s.disclaimerTxt, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-            Classification anatomique AJCC 8e édition (2018). Le stade pronostique intègre également RE/RP/HER2/grade/Oncotype DX et peut différer du stade anatomique. Valider en RCP.
+            {t('stageCalculator.disclaimer')}
           </Text>
         </View>
 
         <TouchableOpacity style={[s.backBtn, { borderColor: '#1A7B6E30', backgroundColor: '#1A7B6E12' }]} onPress={() => router.back()} activeOpacity={0.8}>
           <Ionicons name="arrow-back-outline" size={15} color="#1A7B6E" style={{ marginRight: 8 }} />
-          <Text style={[s.backTxt, { color: '#1A7B6E', fontFamily: 'Inter-SemiBold' }]}>Retour</Text>
+          <Text style={[s.backTxt, { color: '#1A7B6E', fontFamily: 'Inter-SemiBold' }]}>{t('toolScreens.back')}</Text>
         </TouchableOpacity>
       </ScrollView>
     </View>

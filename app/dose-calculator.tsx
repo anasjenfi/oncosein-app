@@ -148,7 +148,7 @@ export default function DoseCalculatorScreen() {
 
             <View style={f.inputRow2}>
               <View style={{ flex: 1, marginRight: 10 }}>
-                <InputField label={t('quickDose.age')} value={age} onChange={setAge} unit="ans" placeholder="ex: 52" colors={colors} />
+                <InputField label={t('quickDose.age')} value={age} onChange={setAge} unit={t('quickDose.agePlaceholder')} placeholder="ex: 52" colors={colors} />
               </View>
               <View style={{ flex: 1 }}>
                 <InputField label={t('toolScreens.creatineLabel')} value={creat} onChange={setCreat} unit="mg/dL" placeholder="ex: 0.82" colors={colors} />

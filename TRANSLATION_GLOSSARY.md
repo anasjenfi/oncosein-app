@@ -3,7 +3,7 @@
 **Target register:** US clinical oncology, NCCN/ASCO-aligned.
 **Audience:** practising oncologists, radiation oncologists, oncology residents.
 **Status:** authoritative. The agent may not improvise terms outside this file.
-**Version:** 1.1 — 2026-09-10
+**Version:** 1.2 — 2026-10-16 (batch 5: TID/QID)
 
 ---
 
@@ -105,6 +105,8 @@ acronym and is not one. It must never survive into English output.
 | J1 q3sem | D1 q3w |
 | 2×/j | BID |
 | 1×/j | daily |
+| 3×/j | TID |
+| 4×/j | QID |
 | cp 150 mg × 2 | 150 mg tablets × 2 |
 | cp | tablet |
 | 7j pause | 7-day break |

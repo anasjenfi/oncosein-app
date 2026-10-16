@@ -48,7 +48,7 @@ const ACCENTED = /[éèêëàâçôûîïùœÉÈÊËÀÂÇÔÛÎÏÙŒ]/;
 // Function words that essentially never occur in English UI text. Deliberately
 // excludes "en", "a", "non", "on" (locale codes, English words, "non-inferior").
 const FR_WORDS =
-  /\b(le|la|les|des|du|au|aux|et|ou|une|est|sont|pour|avec|sans|dans|sur|par|chez|selon|après|avant|si|mois|ans|jours|semaines|patientes?|traitement|recommandée?s?|maladie)\b/i;
+  /\b(le|la|les|des|du|au|aux|et|ou|une|est|sont|pour|avec|sans|dans|sur|par|chez|selon|tout|toute|tous|aucun|aucune|après|avant|si|mois|ans|jours|semaines|patientes?|traitement|recommandée?s?|maladie)\b/i;
 
 const args = process.argv.slice(2);
 const verbose = args.includes('--verbose');
@@ -136,7 +136,8 @@ const results = files
 const total = results.reduce((n, r) => n + r.hits.length, 0);
 
 if (!results.length) {
-  console.log(`\n✓ No hardcoded French literals in ${DIRS.join('/, ')}/ (${files.length} files scanned).`);
+  const scope = filter ? `files matching "${filter}"` : `${DIRS.join('/, ')}/`;
+  console.log(`\n✓ No hardcoded French literals in ${scope} (${files.length} files scanned).`);
   process.exit(0);
 }
 

@@ -90,3 +90,40 @@ untouched. Only presentational chrome was routed through `t()`.
 - `exportPdf.treat.hormone` · FR "Hormonothérapie" → EN "Endocrine therapy" (per glossary v1.1 hormonothérapie → endocrine therapy). Rendered uppercase in headings ("ENDOCRINE THERAPY").
 - `exportPdf.rcp.participants` · FR "Oncologue, Chirurgien, Radiothérapeute, Anatomopathologiste, Radiologue, Biologiste" → EN "Oncologist, Surgeon, Radiation oncologist, Pathologist, Radiologist, Biologist" · reason: RCP attendee list; confirm role names match local usage.
 - `exportPdf.badge.highRisk` / `badge.under40` / `text.youngLine` carry the "&lt; 40 ans" / "&lt; 40 years" age cut-off — this is a fixed UI label, not a computed threshold; `result.youngPatientRisk` (the boolean that gates it) is computed upstream and unchanged.
+
+---
+
+## Batch 5 — oncology-emergency / stage-calculator / stragglers (2026-10-16)
+
+### Resolved by clinician rulings (applied FR + EN) — listed for final review
+
+- `oncologyEmergency.smc.eval.e4` · typo fixed in FR: "Calcium émie" → "Calcémie" (ruling 1).
+- `oncologyEmergency.pleural.warning` · typo fixed in FR: "expectoration de vie" → "espérance de vie" (ruling 1).
+- `oncologyEmergency.hypercalcemia.treatment.t5` · "sarcélose" → "sarcoïdose" in FR (ruling 1; context = causes of hypercalcemia → corticosteroid-responsive).
+- `oncologyEmergency.smc.treatment.t1` · now FR "Dexaméthasone 10 mg IV en bolus, puis 4 mg toutes les 6 h (16 mg/j)" / EN "Dexamethasone 10 mg IV bolus, then 4 mg every 6 hours (16 mg/day)" (ruling 2).
+- `oncologyEmergency.thrombosis.warning` · "intervalle QT si apixaban" removed — the item was attributed to apixaban itself, not a co-prescribed drug (ruling 4).
+- `oncologyEmergency.sepsis.eval.e4` · FR "PCR" = CRP — approved (ruling 5).
+- `oncologyEmergency.pericardial.treatment.t3` · now FR "Fenêtre péricardique sous-xiphoïdienne si épanchement récidivant" / EN "Subxiphoid pericardial window if recurrent effusion" (ruling 6).
+- `stageCalculator.iib.kp3` · **FOR FINAL REVIEW** — replaced (ruling 7): EN "cN0: SLNB; if 1–2 positive SLNs with breast-conserving surgery + whole-breast RT, ALND can be omitted (Z0011) or replaced by axillary RT (AMAROS); otherwise ALND" / FR "cN0 : ganglion sentinelle ; si 1–2 GS positifs avec chirurgie conservatrice + RT du sein entier, le curage peut être omis (Z0011) ou remplacé par une RT axillaire (AMAROS) ; sinon curage axillaire". NB: this key sits in the IIB card, which also covers cT2N1 patients — the new text speaks only to cN0; confirm that is intended.
+- `stageCalculator.prognosis5yr` display · EN strips the space before `%` at display time via `stageCalculator.pctSuffix` (ruling 9; one-line change in the screen).
+
+### DECISION NEEDED
+
+- `oncologyEmergency.hypercalcemia.eval.e1` · now FR "Calcium corrigé (mmol/L) = Ca mesuré + 0,02 × (40 – albumine g/L) — hypercalcémie si > 2,6 mmol/L" / EN "Corrected calcium (mmol/L) = measured Ca + 0.02 × (40 − albumin g/L) — hypercalcemia if > 2.6 mmol/L" (ruling 3). Display unit chosen: **mmol/L** (alternative: mg/L, common in Moroccan labs). The next line (`eval.e2`, "> 3.5 mmol/L = absolute emergency") and `treatment.t3` were already mmol/L and were left unchanged. Confirm the unit.
+
+### SUSPECTED SOURCE ERROR — left as-is (no ruling)
+
+- `stageCalculator.iv.kp5` · FR: "Dépistage métastases cérébrales (IRM cérébrale si HER2+ ou TNBC)" · reason: routine brain-MRI screening in asymptomatic MBC is not uniformly recommended by guidelines.
+- `oncologyEmergency.pleural.treatment.t2` vs `pleural.prognosis` · "80–90% efficacy" vs "90% success at 1 month" — internally inconsistent figures.
+- `oncologyEmergency.pleural.treatment.t3` · "drain pleural à domicile (PleurX) ou cathéter à domicile" names the same device twice.
+
+### Doses / thresholds / trial-style claims copied verbatim
+
+- `oncologyEmergency.smc.eval.e2` (MRI within 24 h), `smc.treatment.t2` (20 Gy/5 fr or 30 Gy/10 fr, start < 24 h), `smc.warning` (delay > 48 h → irreversible paraplegia), `smc.prognosis` (motor recovery 80% if ambulatory) · reason: timing windows, RT fractionation, and outcome figure.
+- `oncologyEmergency.hypercalcemia.treatment.t1`–`t4` (NaCl 0.9% 3–4 L/day; zoledronic acid 4 mg over 15 min; ibandronate 6 mg; calcitonin 4–8 IU/kg; denosumab 120 mg SC), `hypercalcemia.warning` (urine output > 2 L/day, electrolytes q12h), `hypercalcemia.prognosis` (normalizes in 2–4 days) · reason: doses and monitoring thresholds.
+- `oncologyEmergency.pleural.treatment.t2` (talc 4–5 g, 80–90% efficacy) vs `pleural.prognosis` (90% success at 1 month) · reason: efficacy figures; the two differ slightly.
+- `oncologyEmergency.thrombosis.treatment.t1`–`t4` (enoxaparin 1 mg/kg BID; fondaparinux 7.5 mg daily; apixaban 10 mg BID × 7 d → 5 mg BID; rivaroxaban 15 mg BID × 21 d → 20 mg daily), `thrombosis.prognosis` (DVT recurrence 30% at 10 years) · reason: anticoagulant doses and recurrence claim. NB: fondaparinux 7.5 mg is the 50–100 kg band only.
+- `oncologyEmergency.sepsis.eval.e1`/`e2` (fever > 38.3°C once / > 38.0°C twice 1 h apart; ANC < 500 or < 1,000 falling), `sepsis.treatment.t1`–`t3` (cefepime 2 g TID; pip-tazo 4.5 g QID; vancomycin 1 g BID; filgrastim 300 μg daily if > 7 days), `sepsis.prognosis` (mortality 5–10% early vs 50% if > 24 h delay) · reason: FN definitions, antibiotic doses, mortality claim. `3×/j → TID`, `4×/j → QID` approved and added to glossary v1.2.
+- `oncologyEmergency.pericardial.eval.e1` (pulsus paradoxus > 10 mmHg), `pericardial.treatment.t1`/`t2` (within 1 h; catheter 1–2 days), `pericardial.prognosis` (90% immediate recovery) · reason: thresholds and outcome figure.
+- `stageCalculator.*.kp*` (PMRT "required" / "Grade A", NAC indications, ALND levels I–II, Oncotype DX / MammaPrint for HR+ HER2− N0, "10-year survival > 90%") and the `prognosis5yr` literals (`~ 99 %` … `~ 28 %`, SEER, kept as DATA) · reason: stage-by-stage recommendations and survival estimates; not verified. Note the per-stage 5-year OS figures duplicate `stagingTnm` `sg5` and `reference.sec.ajcc_stages.r*r`.
+- `stageCalculator.iv.kp5` · FR: "Dépistage métastases cérébrales (IRM cérébrale si HER2+ ou TNBC)" · reason: routine brain-MRI screening in asymptomatic MBC is not uniformly recommended.
