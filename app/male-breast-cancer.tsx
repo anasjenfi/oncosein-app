@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { Stack, useRouter } from 'expo-router';
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Platform,
   ScrollView,
@@ -31,117 +31,117 @@ interface SectionItem {
   isKeyPoint?: boolean;
 }
 
-const SECTIONS: Section[] = [
+const buildSECTIONS = (t: (key: string) => string): Section[] => [
   {
     id: 'epidemio',
     icon: 'stats-chart-outline',
-    title: 'Épidémiologie & Particularités',
+    title: t('maleBc.sections.epidemiologieParticularites'),
     items: [
-      { label: '~1 % de l\'ensemble des cancers du sein', detail: 'Incidence : 1/100 000 hommes/an en France · Moins bien documenté en Afrique du Nord', isKeyPoint: true },
-      { label: 'Âge moyen au diagnostic : 65–68 ans', detail: 'Environ 5–10 ans plus tardif que chez la femme · Dépistage systématique absent', color: ACCENT },
-      { label: 'Présentation plus avancée', detail: 'Stades localement avancés ou métastatiques plus fréquents au diagnostic · Absence de dépistage mammographique systématique', isWarning: true },
-      { label: 'Proximité nipple-tumeur', detail: 'Volume mammaire réduit → atteinte fréquente du complexe aréolo-mamelonnaire · Invasion cutanée plus précoce', isWarning: true },
-      { label: 'Pas de carcinome lobulaire (CLI) typique', detail: 'Les hommes n\'ont pas de lobules différenciés → CLI très rare (< 2 %) · Carcinome canalaire invasif (CCI) = 90 %+ des cas' },
+      { label: t('maleBc.sections.k1DeLEnsemble'), detail: t('maleBc.sections.incidence1100000'), isKeyPoint: true },
+      { label: t('maleBc.sections.ageMoyenAuDiagnostic'), detail: t('maleBc.sections.environ510Ans'), color: ACCENT },
+      { label: t('maleBc.sections.presentationPlusAvancee'), detail: t('maleBc.sections.stadesLocalementAvancesOu'), isWarning: true },
+      { label: t('maleBc.sections.proximiteNippleTumeur'), detail: t('maleBc.sections.volumeMammaireReduitAtteinte'), isWarning: true },
+      { label: t('maleBc.sections.pasDeCarcinomeLobulaire'), detail: t('maleBc.sections.lesHommesNOnt') },
     ],
   },
   {
     id: 'risks',
     icon: 'warning-outline',
-    title: 'Facteurs de Risque Spécifiques',
+    title: t('maleBc.sections.facteursDeRisqueSpecifiques'),
     items: [
-      { label: 'Mutation gBRCA2 — facteur génétique principal', detail: 'Retrouvée dans 10–15 % des cancers du sein masculins · Risque cumulatif BRCA2 chez l\'homme : 5–10 % · Risque cancer prostate augmenté (PSA annuel dès 40 ans)', isWarning: true },
-      { label: 'Syndrome de Klinefelter (47,XXY)', detail: 'Risque cancer du sein × 20–50 · Gynécomastie bilatérale persistante · Hypogonadisme → déséquilibre œstrogènes/testostérone', color: '#EF4444' },
-      { label: 'Gynécomastie persistante', detail: 'Facteur de risque modéré · Toute gynécomastie unilatérale douloureuse ou asymétrique → bilan oncologique' },
-      { label: 'Hyperœstrogénisme', detail: 'Obésité (aromatisation périphérique des androgènes) · Cirrhose hépatique (métabolisme altéré des œstrogènes) · Alcoolisme chronique' },
-      { label: 'Antécédent familial de cancer du sein (BRCA2)', detail: 'Enquête oncogénétique systématique si cancer du sein chez l\'homme · Tester gBRCA1/2 — gBRCA2 prédominant chez l\'homme' },
-      { label: 'Rayonnements ionisants thoraciques', detail: 'Radiothérapie thoracique antérieure (lymphome de Hodgkin) · Délai d\'apparition : 10–20 ans' },
-      { label: 'Traitement par œstrogènes (transgenre)', detail: 'Femme transgenre : risque de cancer du sein augmenté sous œstrogénothérapie longue durée' },
+      { label: t('maleBc.sections.mutationGbrca2FacteurGenetique'), detail: t('maleBc.sections.retrouveeDans1015'), isWarning: true },
+      { label: t('maleBc.sections.syndromeDeKlinefelter47'), detail: t('maleBc.sections.risqueCancerDuSein'), color: '#EF4444' },
+      { label: t('maleBc.sections.gynecomastiePersistante'), detail: t('maleBc.sections.facteurDeRisqueModere') },
+      { label: t('maleBc.sections.hyperoestrogenisme'), detail: t('maleBc.sections.obesiteAromatisationPeripheriqueDes') },
+      { label: t('maleBc.sections.antecedentFamilialDeCancer'), detail: t('maleBc.sections.enqueteOncogenetiqueSystematiqueSi') },
+      { label: t('maleBc.sections.rayonnementsIonisantsThoraciques'), detail: t('maleBc.sections.radiotherapieThoraciqueAnterieureLymphome') },
+      { label: t('maleBc.sections.traitementParOestrogenesTransgenre'), detail: t('maleBc.sections.femmeTransgenreRisqueDe') },
     ],
   },
   {
     id: 'presentation',
     icon: 'eye',
-    title: 'Présentation Clinique',
+    title: t('maleBc.sections.presentationClinique'),
     items: [
-      { label: 'Masse rétro-aréolaire indolore — signe le plus fréquent', detail: 'Dure, irrégulière, souvent fixée · Diagnostic différentiel : gynécomastie (bilatérale, indolore, symétrique)', isKeyPoint: true },
-      { label: 'Écoulement mamelonnaire sanglant ou séreux', detail: 'Unilatéral, spontané · Indication biopsie immédiate' },
-      { label: 'Rétraction ou ulcération mamelonnaire', detail: 'Signe d\'envahissement du complexe aréolo-mamelonnaire → stade avancé local' },
-      { label: 'Adénopathies axillaires palpables', detail: 'Fréquentes au diagnostic · Guident la décision de curage axillaire vs SLNB' },
-      { label: 'Diagnostic différentiel principal : gynécomastie', detail: 'Gynécomastie : bilatérale, centrée sur le mamelon, tige glandulaire mobile · Cancer du sein chez l\'homme : masse excentrée, dure, fixée, irrégulière · En cas de doute : échographie + mammographie' },
+      { label: t('maleBc.sections.masseRetroAreolaireIndolore'), detail: t('maleBc.sections.dureIrreguliereSouventFixee'), isKeyPoint: true },
+      { label: t('maleBc.sections.ecoulementMamelonnaireSanglantOu'), detail: t('maleBc.sections.unilateralSpontaneIndicationBiopsie') },
+      { label: t('maleBc.sections.retractionOuUlcerationMamelonnaire'), detail: t('maleBc.sections.signeDEnvahissementDu') },
+      { label: t('maleBc.sections.adenopathiesAxillairesPalpables'), detail: t('maleBc.sections.frequentesAuDiagnosticGuident') },
+      { label: t('maleBc.sections.diagnosticDifferentielPrincipalGynecomastie'), detail: t('maleBc.sections.gynecomastieBilateraleCentreeSur') },
     ],
   },
   {
     id: 'anapath',
     icon: 'document-text-outline',
-    title: 'Anatomopathologie & Bilan',
+    title: t('maleBc.sections.anatomopathologieBilan'),
     items: [
-      { label: '90 % Carcinome Canalaire Invasif (CCI)', detail: 'Type histologique dominant · Mêmes grades SBR I–III que chez la femme', isKeyPoint: true },
-      { label: '80–90 % RH+ (RE+ et/ou RP+)', detail: 'Taux de positivité plus élevé que chez la femme · Détermine l\'indication à l\'hormonothérapie · RP+ souvent plus élevé que chez la femme', color: '#D64E7B' },
-      { label: '5–15 % HER2+', detail: 'Taux similaire à la femme · Indication trastuzumab ± pertuzumab (mêmes critères)' },
-      { label: 'Triple Négatif (TN) rare : 5–10 %', detail: 'Pronostic moins favorable · Traitement similaire à la femme (chimiothérapie ± pembrolizumab si PD-L1 CPS ≥ 10)' },
-      { label: 'Bilan d\'extension : identique à la femme', detail: 'TDM TAP + scintigraphie osseuse (ou TEP-TDM) si stade II–IV · IRM mammaire rarement indiquée (volume réduit) · Bilan hépatique, NFS, LDH, CA15-3' },
-      { label: 'Oncogénétique systématique recommandée', detail: 'Tout cancer du sein chez l\'homme → consultation oncogénétique · Test gBRCA1/2 · Si BRCA2 muté : dépistage famille + PSA annuel dès 40 ans', isWarning: true },
+      { label: t('maleBc.sections.k90CarcinomeCanalaireInvasif'), detail: t('maleBc.sections.typeHistologiqueDominantMemes'), isKeyPoint: true },
+      { label: t('maleBc.sections.k8090RhRe'), detail: t('maleBc.sections.tauxDePositivitePlus'), color: '#D64E7B' },
+      { label: t('maleBc.sections.k515Her2'), detail: t('maleBc.sections.tauxSimilaireALa') },
+      { label: t('maleBc.sections.tripleNegatifTnRare'), detail: t('maleBc.sections.pronosticMoinsFavorableTraitement') },
+      { label: t('maleBc.sections.bilanDExtensionIdentique'), detail: t('maleBc.sections.tdmTapScintigraphieOsseuse') },
+      { label: t('maleBc.sections.oncogenetiqueSystematiqueRecommandee'), detail: t('maleBc.sections.toutCancerDuSein'), isWarning: true },
     ],
   },
   {
     id: 'surgery',
     icon: 'cut-outline',
-    title: 'Chirurgie',
+    title: t('maleBc.sections.chirurgie'),
     items: [
-      { label: 'Mastectomie radicale modifiée (MRM) — standard', detail: 'Volume mammaire insuffisant pour chirurgie conservatrice dans la majorité des cas · Curage axillaire si N+ clinique ou SLNB positif', isKeyPoint: true },
-      { label: 'Technique du ganglion sentinelle (SLNB) valide', detail: 'Mêmes indications que chez la femme (N0 clinique) · Colorimétrie + isotope ou fluorescence (ICG) · Évite curage systématique et ses complications' },
-      { label: 'Chirurgie conservatrice exceptionnelle', detail: 'Uniquement si volume mammaire suffisant (rare) · Marges saines minimales 1 mm · Radiothérapie adjuvante obligatoire si traitement conservateur' },
-      { label: 'Reconstruction mammaire : rarement demandée', detail: 'Selon souhait du patient · Prothèse ou lambeau si mastectomie totale de paroi · Impact psychologique à évaluer' },
+      { label: t('maleBc.sections.mastectomieRadicaleModifieeMrm'), detail: t('maleBc.sections.volumeMammaireInsuffisantPour'), isKeyPoint: true },
+      { label: t('maleBc.sections.techniqueDuGanglionSentinelle'), detail: t('maleBc.sections.memesIndicationsQueChez') },
+      { label: t('maleBc.sections.chirurgieConservatriceExceptionnelle'), detail: t('maleBc.sections.uniquementSiVolumeMammaire') },
+      { label: t('maleBc.sections.reconstructionMammaireRarementDemandee'), detail: t('maleBc.sections.selonSouhaitDuPatient') },
     ],
   },
   {
     id: 'systemic',
     icon: 'pulse-outline',
-    title: 'Traitements Systémiques — Par Sous-type',
+    title: t('maleBc.sections.traitementsSystemiquesParSous'),
     items: [
-      { label: 'RH+ — Tamoxifène 20 mg/j × 5–10 ans : CHOIX PRIORITAIRE', detail: 'Preuve d\'efficacité la plus solide chez l\'homme · Réduction risque rechute ~30 % · Durée : 5 ans minimum → 10 ans si N+ ou haut risque · Effets indésirables : thrombose, bouffées vasomotrices, dysfonction érectile, troubles visuels, prise de poids', isKeyPoint: true, color: '#D64E7B' },
-      { label: 'RH+ — Inhibiteurs d\'aromatase (IA) : INSUFFISANTS SEULS', detail: 'IA seul INADÉQUAT chez l\'homme : les testicules produisent ~20 % des œstrogènes → l\'IA ne bloque pas cette source · Si IA utilisé : OBLIGATOIREMENT associer agoniste GnRH (goséréline 3,6 mg SC/28j ou leuproréline) pour castration chimique', isWarning: true, color: '#EF4444' },
-      { label: 'RH+ Métastatique — CDK4/6i + IA + GnRH agoniste', detail: 'Palbociclib / Ribociclib / Abemaciclib + IA + Goséréline · Données extrapolées de la femme (hommes exclus ou sous-représentés dans MONALEESA/MONARCH) · Séries de cas confirment l\'efficacité · Surveillance QTc obligatoire avec Ribociclib même en homme', color: '#8B5CF6' },
-      { label: 'HER2+ — Double blocage Trastuzumab + Pertuzumab', detail: 'Mêmes indications que chez la femme · CLEOPATRA (extrapolation) · T-DM1 adjuvant si non-pCR après néoadjuvant (KATHERINE) · T-DXd en 2ème ligne métastatique (DESTINY-Breast03, extrapolation)' },
-      { label: 'Triple Négatif — Chimiothérapie ± Pembrolizumab', detail: 'AC-T ou FEC-D néoadjuvant · Pembrolizumab si PD-L1 CPS ≥ 10 (KEYNOTE-522 extrapolé) · Capécitabine adjuvante si non-pCR (CREATE-X extrapolé) · Sacituzumab govitecan en métastatique (ASCENT)' },
-      { label: 'gBRCA2 — Olaparib 300 mg × 2/j (OlympiA / OlympiAD)', detail: 'Critères identiques à la femme · Durée adjuvante : 1 an · Monitoring NFS mensuel × 6 mois puis trimestriel · Association PSA annuel dès 40 ans (BRCA2 + risque prostate)' },
-      { label: 'Chimiothérapie — indications et protocoles', detail: 'Mêmes indications que la femme : N+, grade III, TN, HER2+, Ki67 élevé · AC × 4 → T × 4 (AC-T) · EC × 4 → D × 4 (FEC-D) · TC × 6 (alternative sans anthracyclines) · Dose BSA calculée identiquement · Préserver fertilité : cryopréservation spermatique AVANT initiation', color: '#1A7B6E' },
+      { label: t('maleBc.sections.rhTamoxifene20Mg'), detail: t('maleBc.sections.preuveDEfficaciteLa'), isKeyPoint: true, color: '#D64E7B' },
+      { label: t('maleBc.sections.rhInhibiteursDAromatase'), detail: t('maleBc.sections.iaSeulInadequatChez'), isWarning: true, color: '#EF4444' },
+      { label: t('maleBc.sections.rhMetastatiqueCdk46i'), detail: t('maleBc.sections.palbociclibRibociclibAbemaciclibIa'), color: '#8B5CF6' },
+      { label: t('maleBc.sections.her2DoubleBlocageTrastuzumab'), detail: t('maleBc.sections.memesIndicationsQueChez2') },
+      { label: t('maleBc.sections.tripleNegatifChimiotherapiePembrolizumab'), detail: t('maleBc.sections.acTOuFec') },
+      { label: t('maleBc.sections.gbrca2Olaparib300Mg'), detail: t('maleBc.sections.criteresIdentiquesALa') },
+      { label: t('maleBc.sections.chimiotherapieIndicationsEtProtocoles'), detail: t('maleBc.sections.memesIndicationsQueLa'), color: '#1A7B6E' },
     ],
   },
   {
     id: 'radiotherapy',
     icon: 'flash-outline',
-    title: 'Radiothérapie',
+    title: t('maleBc.sections.radiotherapie'),
     items: [
-      { label: 'Indications identiques à la femme', detail: 'Post-mastectomie si N+ (≥ 4 ou 1–3 + facteurs de risque) · Paroi thoracique après MRM · Stade III et localement avancé', isKeyPoint: true },
-      { label: 'Irradiation pariétale post-MRM', detail: '50 Gy / 25 fr · Incluant la paroi et l\'axe ganglionnaire (sus-claviculaire ± mammaire interne) · Boost cicatriciel si marges proches' },
-      { label: 'Attention cardiotoxicité', detail: 'Cancer du sein chez l\'homme souvent gauche dominant · Voir calculateur de toxicité radiothérapie pour surveillance cardiaque et cutanée' },
+      { label: t('maleBc.sections.indicationsIdentiquesALa'), detail: t('maleBc.sections.postMastectomieSiN'), isKeyPoint: true },
+      { label: t('maleBc.sections.irradiationParietalePostMrm'), detail: t('maleBc.sections.k50Gy25Fr') },
+      { label: t('maleBc.sections.attentionCardiotoxicite'), detail: t('maleBc.sections.cancerDuSeinChez') },
     ],
   },
   {
     id: 'followup',
     icon: 'calendar',
-    title: 'Suivi Spécifique Homme',
+    title: t('maleBc.sections.suiviSpecifiqueHomme'),
     items: [
-      { label: 'Examen clinique : M3, M6, M12 — puis annuel', detail: 'Palpation sein controlatéral et paroi · Adénopathies · Symptômes de rechute', isKeyPoint: true },
-      { label: 'PSA annuel dès 40 ans (si gBRCA2)', detail: 'Risque cancer prostate augmenté en BRCA2 · PSA + Toucher rectal · Orientation urologie si PSA > 3 ng/mL', isWarning: true },
-      { label: 'Fonction testiculaire sous tamoxifène', detail: 'Testostéronémie totale baseline et annuel · Dysfonction érectile (15–30 %) : sildenafil si demandé · Libido diminuée : psychologue si retentissement important · Réversible à l\'arrêt du tamoxifène' },
-      { label: 'Gynécomastie controlatérale', detail: 'Examen annuel · Toute modification asymétrique → mammographie + biopsie' },
-      { label: 'Ostéodensitométrie si IA + GnRH agoniste', detail: 'DEXA baseline · Puis à 2 ans et 5 ans · Si T-score < –2,5 : biphosphonate (acide zolédronique 4 mg IV/6 mois) ou denosumab' },
-      { label: 'Mammographie annuelle controlatérale', detail: 'Dépistage sein controlatéral · Échographie si contexte difficile' },
-      { label: 'Fertilité — cryopréservation spermatique', detail: 'AVANT toute chimiothérapie si désir de paternité · Référer CECOS (centre d\'étude et de conservation des œufs et du sperme) · Ne pas retarder la chimio de plus de 2–3 semaines' },
-      { label: 'Oncogénétique familiale', detail: 'Test cascade proposé à tous les apparentés 1er degré (fils, filles, frères, sœurs) · Si gBRCA2 : filles — risque cancer du sein 45–65 % → surveillance IRM dès 30 ans' },
+      { label: t('maleBc.sections.examenCliniqueM3M6'), detail: t('maleBc.sections.palpationSeinControlateralEt'), isKeyPoint: true },
+      { label: t('maleBc.sections.psaAnnuelDes40'), detail: t('maleBc.sections.risqueCancerProstateAugmente'), isWarning: true },
+      { label: t('maleBc.sections.fonctionTesticulaireSousTamoxifene'), detail: t('maleBc.sections.testosteronemieTotaleBaselineEt') },
+      { label: t('maleBc.sections.gynecomastieControlaterale'), detail: t('maleBc.sections.examenAnnuelTouteModification') },
+      { label: t('maleBc.sections.osteodensitometrieSiIaGnrh'), detail: t('maleBc.sections.dexaBaselinePuisA') },
+      { label: t('maleBc.sections.mammographieAnnuelleControlaterale'), detail: t('maleBc.sections.depistageSeinControlateralEchographie') },
+      { label: t('maleBc.sections.fertiliteCryopreservationSpermatique'), detail: t('maleBc.sections.avantTouteChimiotherapieSi') },
+      { label: t('maleBc.sections.oncogenetiqueFamiliale'), detail: t('maleBc.sections.testCascadeProposeA') },
     ],
   },
   {
     id: 'psychosocial',
     icon: 'heart',
-    title: 'Aspects Psychosociaux',
+    title: t('maleBc.sections.aspectsPsychosociaux'),
     items: [
-      { label: 'Délai diagnostique souvent prolongé', detail: "Méconnaissance du Cancer du sein chez l'homme par les patients et parfois les soignants · Symptômes attribués à tort à une gynécomastie · Sensibilisation nécessaire", isWarning: true },
-      { label: 'Stigmate et isolement', detail: 'Maladie perçue comme "féminine" → impact sur l\'image de soi, la virilité · Groupes de soutien spécifiques rares · Orientation psycho-oncologie systématique' },
-      { label: 'Impact professionnel et social', detail: 'Alopécie, fatigue, port d\'un manchon (lymphœdème) → impact visible · Arrêt de travail souvent prolongé · Soutien social à évaluer' },
-      { label: 'Soutien psychologique proposé à chaque consultation', detail: 'Psycho-oncologue ou psychiatre si troubles anxio-dépressifs · SSRI compatibles avec tamoxifène (éviter paroxétine et fluoxétine : inhibent CYP2D6 → réduisent efficacité tamoxifène)' },
+      { label: t('maleBc.sections.delaiDiagnostiqueSouventProlonge'), detail: t('maleBc.sections.meconnaissanceDuCancerDu'), isWarning: true },
+      { label: t('maleBc.sections.stigmateEtIsolement'), detail: t('maleBc.sections.maladiePercueCommeFeminine') },
+      { label: t('maleBc.sections.impactProfessionnelEtSocial'), detail: t('maleBc.sections.alopecieFatiguePortD') },
+      { label: t('maleBc.sections.soutienPsychologiqueProposeA'), detail: t('maleBc.sections.psychoOncologueOuPsychiatre') },
     ],
   },
 ];
@@ -149,6 +149,7 @@ const SECTIONS: Section[] = [
 export default function MaleBreastCancer() {
   const colors = useColors();
   const { t } = useLanguage();
+  const SECTIONS = useMemo(() => buildSECTIONS(t), [t]);
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const [expandedSections, setExpandedSections] = useState<Set<string>>(
@@ -189,19 +190,19 @@ export default function MaleBreastCancer() {
           </View>
           <View style={{ flex: 1 }}>
             <Text style={[s.heroTitle, { color: ACCENT, fontFamily: 'Inter-Bold' }]}>
-              Cancer du Sein Masculin
+              {t('maleBc.ui.cancerDuSeinMasculin')}
             </Text>
             <Text style={[s.heroSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              Guide clinique complet · Particularités diagnostiques et thérapeutiques
+              {t('maleBc.ui.guideCliniqueCompletParticularites')}
             </Text>
           </View>
         </View>
 
         <View style={s.statsRow}>
           {[
-            { label: 'des cas', value: '1 %', sub: 'Incidence chez l\'homme', color: ACCENT },
-            { label: 'sont RH+', value: '85 %', sub: 'Taux plus élevé / femme', color: '#D64E7B' },
-            { label: 'portent gBRCA2', value: '15 %', sub: 'Vs BRCA1 rare', color: '#8B5CF6' },
+            { label: t('maleBc.ui.desCas'), value: t('maleBc.ui.k1'), sub: t('maleBc.ui.incidenceChezLHomme'), color: ACCENT },
+            { label: t('maleBc.ui.sontRh'), value: t('maleBc.ui.k85'), sub: t('maleBc.ui.tauxPlusEleveFemme'), color: '#D64E7B' },
+            { label: t('maleBc.ui.portentGbrca2'), value: t('maleBc.ui.k15'), sub: t('maleBc.ui.vsBrca1Rare'), color: '#8B5CF6' },
           ].map((stat, i) => (
             <View key={i} style={[s.statCard, { backgroundColor: colors.card, borderColor: colors.border, marginRight: i < 2 ? 8 : 0 }]}>
               <Text style={[s.statValue, { color: stat.color, fontFamily: 'Inter-Bold' }]}>{stat.value}</Text>
@@ -214,7 +215,7 @@ export default function MaleBreastCancer() {
         <View style={[s.alertBox, { backgroundColor: '#EF444410', borderColor: '#EF444435' }]}>
           <Ionicons name="warning-outline" size={14} color="#EF4444" style={{ marginRight: 8, marginTop: 1 }} />
           <Text style={[s.alertText, { color: '#EF4444', fontFamily: 'Inter-Medium' }]}>
-            Inhibiteur d'aromatase SEUL = INSUFFISANT chez l'homme. Toujours associer un agoniste GnRH (goséréline) si IA utilisé. Le tamoxifène reste le traitement hormonal de 1ère intention.
+            {t('maleBc.ui.inhibiteurDAromataseSeul')}
           </Text>
         </View>
 
@@ -279,14 +280,14 @@ export default function MaleBreastCancer() {
         <View style={[s.evidBox, { backgroundColor: colors.muted, borderRadius: 12 }]}>
           <Ionicons name="book-outline" size={12} color={colors.mutedForeground} style={{ marginRight: 8 }} />
           <Text style={[s.evidText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-            Références : Giordano SH, NEJM 2018 · INCA Référentiel Cancer du sein chez l\'homme 2021 · ESMO Breast Cancer Guidelines 2023 · Gradishar et al., JCO 2022 · Référentiel Marocain ALD39 (2022)
+            {t('maleBc.ui.referencesGiordanoShNejm')}
           </Text>
         </View>
 
         <View style={[s.disclaimerBox, { backgroundColor: colors.muted }]}>
           <Ionicons name="information-circle-outline" size={12} color={colors.mutedForeground} style={{ marginRight: 7, marginTop: 1 }} />
           <Text style={[s.disclaimerText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-            Données extrapolées en grande partie de la femme — la plupart des essais thérapeutiques en oncologie mammaire excluent ou sous-représentent les hommes. Toute décision doit être validée en RCP.
+            {t('maleBc.ui.donneesExtrapoleesEnGrande')}
           </Text>
         </View>
 
@@ -297,7 +298,7 @@ export default function MaleBreastCancer() {
         >
           <Ionicons name="arrow-back-outline" size={16} color={ACCENT} style={{ marginRight: 8 }} />
           <Text style={[s.backBtnText, { color: ACCENT, fontFamily: 'Inter-SemiBold' }]}>
-            Retour à l'accueil
+            {t('maleBc.ui.retourALAccueil')}
           </Text>
         </TouchableOpacity>
       </ScrollView>

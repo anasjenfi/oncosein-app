@@ -60,11 +60,12 @@ function computeCapecitabine(
   brca: BRCAStatus | null,
   crcl: number | null,
   bsa: number | null,
+  t: (key: string) => string,
 ): CapecitabineResult {
   if (!her2) {
     return {
       eligible: false,
-      mainReason: 'Renseignez tous les paramètres pour évaluer l\'éligibilité',
+      mainReason: t('capeCalc.capecitabine.renseignezTousLesParametres'),
       pathway: '',
       criteriaDetail: [],
     };
@@ -74,12 +75,12 @@ function computeCapecitabine(
   if (her2 === 'positive') {
     return {
       eligible: false,
-      mainReason: 'HER2+ : Capécitabine post-néoadjuvant non indiquée selon CREATE-X (HER2- exclusivement)',
+      mainReason: t('capeCalc.capecitabine.her2CapecitabinePostNeoadjuvant'),
       pathway: '',
       criteriaDetail: [
-        '• Statut HER2 : POSITIF — critère d\'exclusion CREATE-X / CBCSG010',
-        'Pour HER2+ avec résidu tumoral après néoadjuvant : T-DM1 × 14 cycles (KATHERINE, HR 0,50)',
-        'La capécitabine peut être envisagée en contexte métastatique HER2+ (XELODA + lapatinib / trastuzumab)',
+        t('capeCalc.capecitabine.statutHer2PositifCritere'),
+        t('capeCalc.capecitabine.pourHer2AvecResidu'),
+        t('capeCalc.capecitabine.laCapecitabinePeutEtre'),
       ],
     };
   }
@@ -87,7 +88,7 @@ function computeCapecitabine(
   if (!subtype || !priorChemo || !pCR) {
     return {
       eligible: false,
-      mainReason: 'Renseignez tous les paramètres pour évaluer l\'éligibilité',
+      mainReason: t('capeCalc.capecitabine.renseignezTousLesParametres'),
       pathway: '',
       criteriaDetail: [],
     };
@@ -97,12 +98,12 @@ function computeCapecitabine(
   if (priorChemo === 'none') {
     return {
       eligible: false,
-      mainReason: 'Capécitabine adjuvante post-néoadjuvant requiert qu\'une chimiothérapie néoadjuvante ait été réalisée',
+      mainReason: t('capeCalc.capecitabine.capecitabineAdjuvantePostNeoadjuvant'),
       pathway: '',
       criteriaDetail: [
-        '• Chimiothérapie néoadjuvante : non réalisée — critère CREATE-X non rempli',
-        'CREATE-X et CBCSG010 n\'évaluent que le contexte post-néoadjuvant avec résidu tumoral',
-        'En adjuvant d\'emblée sans néoadjuvant, la capécitabine n\'a pas d\'indication validée de niveau I',
+        t('capeCalc.capecitabine.chimiotherapieNeoadjuvanteNonRealisee'),
+        t('capeCalc.capecitabine.createXEtCbcsg010'),
+        t('capeCalc.capecitabine.enAdjuvantDEmblee'),
       ],
     };
   }
@@ -111,14 +112,14 @@ function computeCapecitabine(
   if (pCR === 'yes') {
     return {
       eligible: false,
-      mainReason: 'pCR obtenu — Capécitabine adjuvante non indiquée en cas de réponse histologique complète',
-      pathway: subtype === 'triple_negative' ? 'Triple Négatif · pCR' : 'RH+/HER2- · pCR',
+      mainReason: t('capeCalc.capecitabine.pcrObtenuCapecitabineAdjuvante'),
+      pathway: subtype === 'triple_negative' ? t('capeCalc.capecitabine.tripleNegatifPcr') : t('capeCalc.capecitabine.rhHer2Pcr'),
       criteriaDetail: [
-        '• pCR obtenu (ypT0/is ypN0) : critère CREATE-X non rempli',
-        'CREATE-X : bénéfice démontré uniquement dans le groupe résidu tumoral (non-pCR)',
+        t('capeCalc.capecitabine.pcrObtenuYpt0Is'),
+        t('capeCalc.capecitabine.createXBeneficeDemontre'),
         subtype === 'triple_negative'
-          ? 'TN pCR : pronostic favorable — pas d\'intensification adjuvante. Si KEYNOTE-522 : continuer pembrolizumab × 9 cycles adjuvants'
-          : 'RH+/HER2- pCR : continuer l\'hormonothérapie ± CDK4/6i selon critères (monarchE/NATALEE)',
+          ? t('capeCalc.capecitabine.tnPcrPronosticFavorable')
+          : t('capeCalc.capecitabine.rhHer2PcrContinuer'),
       ],
     };
   }
@@ -127,12 +128,12 @@ function computeCapecitabine(
   if (priorChemo === 'other') {
     return {
       eligible: false,
-      mainReason: 'Protocole néoadjuvant sans anthracycline ni taxane — CREATE-X n\'est pas applicable dans ce contexte',
+      mainReason: t('capeCalc.capecitabine.protocoleNeoadjuvantSansAnthracycline'),
       pathway: '',
       criteriaDetail: [
-        '• Protocole néoadjuvant : sans anthracycline ni taxane — population CREATE-X différente',
-        'CREATE-X : anthracycline ± taxane chez 74% des patientes, tous les patients avaient des taxanes',
-        'Discuter en RCP — données limitées pour extrapoler le bénéfice dans ce contexte',
+        t('capeCalc.capecitabine.protocoleNeoadjuvantSansAnthracycline2'),
+        t('capeCalc.capecitabine.createXAnthracyclineTaxane'),
+        t('capeCalc.capecitabine.discuterEnRcpDonnees'),
       ],
     };
   }
@@ -142,13 +143,13 @@ function computeCapecitabine(
   if (crclCat === 'severe') {
     return {
       eligible: false,
-      mainReason: `Clairance à la créatinine ${crcl} mL/min < 30 mL/min — Capécitabine contre-indiquée (élimination rénale : métabolite actif 5-FU accumulé)`,
+      mainReason: t('capeCalc.capecitabine.clairanceALaCreatinine').replace('{0}', String(crcl)),
       pathway: '',
       criteriaDetail: [
-        `• CrCl : ${crcl} mL/min — CONTRE-INDICATION absolue si CrCl < 30 mL/min`,
-        'La capécitabine est à ~70% éliminée par voie rénale (métabolite FBAL)',
-        'Alternative : pas de traitement adjuvant standard validé avec ce niveau d\'insuffisance rénale',
-        'Si CrCl ≥ 30 : réduction de dose à 75% obligatoire selon RCP',
+        t('capeCalc.capecitabine.crclMlMinContre').replace('{0}', String(crcl)),
+        t('capeCalc.capecitabine.laCapecitabineEstA'),
+        t('capeCalc.capecitabine.alternativePasDeTraitement'),
+        t('capeCalc.capecitabine.siCrcl30Reduction'),
       ],
     };
   }
@@ -160,7 +161,7 @@ function computeCapecitabine(
   const reducedDose = bsa ? `${Math.round(1000 * bsa * 0.75)} mg` : '750 mg/m²';
 
   const doseNote75 = crclCat === 'moderate'
-    ? 'CrCl 30–50 mL/min : réduction de dose à 75% obligatoire par RCP'
+    ? t('capeCalc.capecitabine.crcl3050Ml')
     : undefined;
 
   if (isTN) {
@@ -169,65 +170,65 @@ function computeCapecitabine(
 
     let priority: string | undefined;
     if (hasBRCA) {
-      priority = 'gBRCA+ détecté : Olaparib adjuvant (OlympiA) est préférable à la capécitabine — bénéfice en survie globale démontré (HR 0,68). Capécitabine possible si Olaparib non accessible.';
+      priority = t('capeCalc.capecitabine.gbrcaDetecteOlaparibAdjuvant');
     } else if (brcaUnknown) {
-      priority = 'Statut BRCA non renseigné : tester gBRCA1/2 avant de finaliser le plan adjuvant — si muté, Olaparib est préférable selon SENORIF 2026.';
+      priority = t('capeCalc.capecitabine.statutBrcaNonRenseigne');
     }
 
     return {
       eligible: true,
-      mainReason: `Triple Négatif HER2- · non-pCR après néoadjuvant · ${priorChemo === 'anthracycline_taxane' ? 'Anthracycline + Taxane' : 'Taxane seul'} — ÉLIGIBLE Capécitabine adjuvante (CREATE-X / CBCSG010)`,
-      pathway: 'Triple Négatif · Post-néoadjuvant · Non-pCR',
+      mainReason: t('capeCalc.capecitabine.tripleNegatifHer2Non').replace('{0}', String(priorChemo === 'anthracycline_taxane' ? t('capeCalc.capecitabine.anthracyclineTaxane') : t('capeCalc.capecitabine.taxaneSeul'))),
+      pathway: t('capeCalc.capecitabine.tripleNegatifPostNeoadjuvant'),
       criteriaDetail: [
-        '• HER2- ✓',
-        '• Triple Négatif ✓',
-        `• Chimiothérapie néoadjuvante (${priorChemo === 'anthracycline_taxane' ? 'anthracycline + taxane' : 'taxane seul'}) ✓`,
-        '• Résidu tumoral après néoadjuvant (non-pCR) ✓',
-        'CREATE-X (Masuda, NEJM 2017) : DFS HR 0,58 ; OS HR 0,41 (bénéfice en survie globale significatif)',
-        'CBCSG010 (Li, Lancet Oncol 2021) : DFS HR 0,64 (population asiatique, résultats comparables)',
-        crclCat === 'moderate' ? `CrCl ${crcl} mL/min : réduction de dose à 75% obligatoire` : '',
+        t('capeCalc.capecitabine.her2'),
+        t('capeCalc.capecitabine.tripleNegatif'),
+        t('capeCalc.capecitabine.chimiotherapieNeoadjuvante').replace('{0}', String(priorChemo === 'anthracycline_taxane' ? 'anthracycline + taxane' : t('capeCalc.capecitabine.taxaneSeul2'))),
+        t('capeCalc.capecitabine.residuTumoralApresNeoadjuvant'),
+        t('capeCalc.capecitabine.createXMasudaNejm'),
+        t('capeCalc.capecitabine.cbcsg010LiLancetOncol'),
+        crclCat === 'moderate' ? t('capeCalc.capecitabine.crclMlMinReduction').replace('{0}', String(crcl)) : '',
       ].filter(Boolean),
       doseInfo: {
         standard: crclCat === 'moderate'
-          ? `${reducedDose} × 2/j (dose réduite 75% — CrCl ${crcl} mL/min)`
+          ? t('capeCalc.capecitabine.k2JDoseReduite').replace('{0}', String(reducedDose)).replace('{1}', String(crcl))
           : `${stdDose1250} × 2/j (dose pleine 1250 mg/m²)`,
-        reduced: crclCat !== 'moderate' ? `${stdDose1000} × 2/j en alternative (1000 mg/m² — meilleure tolérance)` : undefined,
-        cycles: '8 cycles × 21 jours (j1–j14, repos j15–j21)',
-        duration: '6 mois — démarrer après cicatrisation chirurgicale et radiothérapie',
-        note: 'Si radiochimiothérapie prévue : capécitabine peut être utilisée en radiosensibilisation (825 mg/m² × 2/j en continu)',
+        reduced: crclCat !== 'moderate' ? t('capeCalc.capecitabine.k2JEnAlternative').replace('{0}', String(stdDose1000)) : undefined,
+        cycles: t('capeCalc.capecitabine.k8Cycles21Jours'),
+        duration: t('capeCalc.capecitabine.k6MoisDemarrerApres'),
+        note: t('capeCalc.capecitabine.siRadiochimiotherapiePrevueCapecitabine'),
       },
       priority,
-      warning: crclCat === 'moderate' ? `Insuffisance rénale modérée (CrCl ${crcl} mL/min) : dose 75% obligatoire — NFS + créatinine mensuelle + surveillance HFS` : undefined,
+      warning: crclCat === 'moderate' ? t('capeCalc.capecitabine.insuffisanceRenaleModereeCrcl').replace('{0}', String(crcl)) : undefined,
     };
   }
 
   // RH+/HER2-
   return {
     eligible: true,
-    mainReason: `RH+/HER2- · non-pCR après néoadjuvant — ÉLIGIBLE Capécitabine adjuvante (CREATE-X sous-groupe RH+)`,
-    pathway: 'RH+/HER2- · Post-néoadjuvant · Non-pCR',
+    mainReason: t('capeCalc.capecitabine.rhHer2NonPcr'),
+    pathway: t('capeCalc.capecitabine.rhHer2PostNeoadjuvant'),
     criteriaDetail: [
-      '• HER2- ✓',
+      t('capeCalc.capecitabine.her2'),
       '• RH+ ✓',
-      `• Chimiothérapie néoadjuvante (${priorChemo === 'anthracycline_taxane' ? 'anthracycline + taxane' : 'taxane seul'}) ✓`,
-      '• Résidu tumoral après néoadjuvant (non-pCR) ✓',
-      'CREATE-X sous-groupe RH+ : DFS HR 0,79 (IC 95% 0,58–1,08) — bénéfice de moindre amplitude vs TN',
-      'Seuil de décision : haut risque résiduel recommandé (ypN+, grade 3, Ki67 élevé, CPS-EG ≥ 3)',
-      'Alternative à évaluer : si gBRCA+ et CPS-EG ≥ 3 → Olaparib (OlympiA) préférable',
-      crclCat === 'moderate' ? `CrCl ${crcl} mL/min : réduction de dose à 75% obligatoire` : '',
+      t('capeCalc.capecitabine.chimiotherapieNeoadjuvante').replace('{0}', String(priorChemo === 'anthracycline_taxane' ? 'anthracycline + taxane' : t('capeCalc.capecitabine.taxaneSeul2'))),
+      t('capeCalc.capecitabine.residuTumoralApresNeoadjuvant'),
+      t('capeCalc.capecitabine.createXSousGroupe'),
+      t('capeCalc.capecitabine.seuilDeDecisionHaut'),
+      t('capeCalc.capecitabine.alternativeAEvaluerSi'),
+      crclCat === 'moderate' ? t('capeCalc.capecitabine.crclMlMinReduction').replace('{0}', String(crcl)) : '',
     ].filter(Boolean),
     doseInfo: {
       standard: crclCat === 'moderate'
-        ? `${reducedDose} × 2/j (dose réduite 75% — CrCl ${crcl} mL/min)`
+        ? t('capeCalc.capecitabine.k2JDoseReduite').replace('{0}', String(reducedDose)).replace('{1}', String(crcl))
         : `${stdDose1250} × 2/j (dose pleine 1250 mg/m²)`,
-      reduced: crclCat !== 'moderate' ? `${stdDose1000} × 2/j en alternative (meilleure tolérance, données SENORIF)` : undefined,
-      cycles: '8 cycles × 21 jours (j1–j14, repos j15–j21)',
-      duration: '6 mois — en association avec l\'hormonothérapie adjuvante',
-      note: 'Évaluer le bénéfice en RCP : le HR de 0,79 reste dans les IC 95% incluant 1,0 pour le sous-groupe RH+',
+      reduced: crclCat !== 'moderate' ? t('capeCalc.capecitabine.k2JEnAlternative2').replace('{0}', String(stdDose1000)) : undefined,
+      cycles: t('capeCalc.capecitabine.k8Cycles21Jours'),
+      duration: t('capeCalc.capecitabine.k6MoisEnAssociation'),
+      note: t('capeCalc.capecitabine.evaluerLeBeneficeEn'),
     },
     warning: crclCat === 'moderate'
-      ? `Insuffisance rénale modérée (CrCl ${crcl} mL/min) : dose 75% obligatoire`
-      : 'Bénéfice de moindre niveau de preuve pour RH+/HER2- vs TN — décision à valider en RCP selon profil de risque',
+      ? t('capeCalc.capecitabine.insuffisanceRenaleModereeCrcl2').replace('{0}', String(crcl))
+      : t('capeCalc.capecitabine.beneficeDeMoindreNiveau'),
   };
 }
 
@@ -324,7 +325,7 @@ export default function CapecitabineCalculator() {
   );
 
   const result = canCompute
-    ? computeCapecitabine(her2, subtype, priorChemo, pCR, brca, crcl, bsa)
+    ? computeCapecitabine(her2, subtype, priorChemo, pCR, brca, crcl, bsa, t)
     : null;
 
   return (
@@ -332,7 +333,7 @@ export default function CapecitabineCalculator() {
       <Stack.Screen
         options={{
           title: t('nav.capecitabine'),
-          headerBackTitle: 'Outils',
+          headerBackTitle: t('tabs.tools'),
           headerStyle: { backgroundColor: colors.card },
           headerTitleStyle: { fontFamily: 'Inter-SemiBold', color: colors.text, fontSize: 15 },
           headerTintColor: colors.primary,
@@ -347,20 +348,20 @@ export default function CapecitabineCalculator() {
             <Ionicons name="layers-outline" size={22} color={ACCENT} />
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={[s.headerTitle, { color: colors.text, fontFamily: 'Inter-Bold' }]}>Capécitabine Adjuvante</Text>
-            <Text style={[s.headerSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>CREATE-X · CBCSG010 — HER2- · Résidu tumoral post-néoadjuvant</Text>
-            <Text style={[s.headerPre, { color: ACCENT, fontFamily: 'Inter-Medium' }]}>Triple Négatif · Luminal RH+/HER2-</Text>
+            <Text style={[s.headerTitle, { color: colors.text, fontFamily: 'Inter-Bold' }]}>{t('capeCalc.ui.capecitabineAdjuvante')}</Text>
+            <Text style={[s.headerSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>{t('capeCalc.ui.createXCbcsg010Her2')}</Text>
+            <Text style={[s.headerPre, { color: ACCENT, fontFamily: 'Inter-Medium' }]}>{t('capeCalc.ui.tripleNegatifLuminalRh')}</Text>
           </View>
         </View>
 
         {/* Evidence */}
         <View style={[s.evidenceBox, { backgroundColor: colors.card, borderColor: colors.border }]}>
-          <Text style={[s.evidenceTitle, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>Essais pivots — CREATE-X & CBCSG010</Text>
+          <Text style={[s.evidenceTitle, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>{t('capeCalc.ui.essaisPivotsCreateX')}</Text>
           {[
-            ['CREATE-X TN', 'DFS HR 0,58 ; OS HR 0,41 — bénéfice en survie globale (NEJM 2017)'],
-            ['CREATE-X RH+', 'DFS HR 0,79 — bénéfice modéré, seuil d\'IC non franchi'],
-            ['CBCSG010', 'DFS HR 0,64 — confirmé en population asiatique (Lancet Oncol 2021)'],
-            ['Dose standard', '1250 mg/m² × 2/j — j1–j14 / 21j × 8 cycles (6 mois)'],
+            ['CREATE-X TN', t('capeCalc.ui.dfsHr058')],
+            [t('capeCalc.ui.createXRh'), t('capeCalc.ui.dfsHr079')],
+            ['CBCSG010', t('capeCalc.ui.dfsHr064')],
+            [t('capeCalc.ui.doseStandard'), t('capeCalc.ui.k1250MgM2')],
           ].map(([label, value]) => (
             <View key={label as string} style={s.evidenceRow}>
               <View style={[s.evidencePill, { backgroundColor: ACCENT + '15' }]}>
@@ -376,16 +377,16 @@ export default function CapecitabineCalculator() {
 
         <SelectorRow label={t('toolScreens.capeHER2')}
           options={[
-            { label: 'HER2 négatif', value: 'negative' as HER2Status, sublabel: 'IHC 0-1 ou FISH-' },
-            { label: 'HER2 positif', value: 'positive' as HER2Status, sublabel: 'IHC 3+ ou FISH+' },
+            { label: t('capeCalc.ui.her2Negatif'), value: 'negative' as HER2Status, sublabel: t('capeCalc.ui.ihc01Ou') },
+            { label: t('capeCalc.ui.her2Positif'), value: 'positive' as HER2Status, sublabel: t('capeCalc.ui.ihc3OuFish') },
           ]}
           value={her2} onChange={handleHer2Change} colors={colors} accentColor={ACCENT} />
 
         {showSubtype && (
           <SelectorRow label={t('toolScreens.capeSubtype')}
             options={[
-              { label: 'Triple Négatif', value: 'triple_negative' as TumorSubtype, sublabel: 'RE-/RP-/HER2-' },
-              { label: 'Luminal RH+', value: 'luminal_rh_pos' as TumorSubtype, sublabel: 'RE+ ou RP+, HER2-' },
+              { label: t('capeCalc.ui.tripleNegatif'), value: 'triple_negative' as TumorSubtype, sublabel: 'RE-/RP-/HER2-' },
+              { label: t('capeCalc.ui.luminalRh'), value: 'luminal_rh_pos' as TumorSubtype, sublabel: t('capeCalc.ui.reOuRpHer2') },
             ]}
             value={subtype} onChange={setSubtype} colors={colors} accentColor={ACCENT} />
         )}
@@ -393,31 +394,31 @@ export default function CapecitabineCalculator() {
         {showChemo && (
           <SelectorRow label={t('toolScreens.capeNeoProto')}
             options={[
-              { label: 'Anthracycline + Taxane', value: 'anthracycline_taxane' as PriorChemo, sublabel: 'AC-T, FEC-T, ddAC-T, TCH' },
-              { label: 'Taxane seul', value: 'taxane_only' as PriorChemo, sublabel: 'TC × 4-6, Taxol ×12' },
-              { label: 'Autre protocole', value: 'other' as PriorChemo, sublabel: 'Hors anthracycline/taxane' },
-              { label: 'Pas de néoadjuvant', value: 'none' as PriorChemo },
+              { label: t('capeCalc.ui.anthracyclineTaxane'), value: 'anthracycline_taxane' as PriorChemo, sublabel: 'AC-T, FEC-T, ddAC-T, TCH' },
+              { label: t('capeCalc.ui.taxaneSeul'), value: 'taxane_only' as PriorChemo, sublabel: 'TC × 4-6, Taxol ×12' },
+              { label: t('capeCalc.ui.autreProtocole'), value: 'other' as PriorChemo, sublabel: t('capeCalc.ui.horsAnthracyclineTaxane') },
+              { label: t('capeCalc.ui.pasDeNeoadjuvant'), value: 'none' as PriorChemo },
             ]}
             value={priorChemo} onChange={handlePriorChemoChange} colors={colors} accentColor="#1A7B6E" />
         )}
 
         {showPCR && (
           <SelectorRow label={t('toolScreens.capePCR')}
-            hint="ypT0/is ypN0 — évaluée sur la pièce opératoire"
+            hint={t('capeCalc.ui.ypt0IsYpn0Evaluee')}
             options={[
-              { label: 'pCR obtenu', value: 'yes' as PCRStatus, sublabel: 'ypT0/is ypN0' },
-              { label: 'Non-pCR', value: 'no' as PCRStatus, sublabel: 'Résidu tumoral' },
+              { label: t('capeCalc.ui.pcrObtenu'), value: 'yes' as PCRStatus, sublabel: 'ypT0/is ypN0' },
+              { label: 'Non-pCR', value: 'no' as PCRStatus, sublabel: t('capeCalc.ui.residuTumoral') },
             ]}
             value={pCR} onChange={setPCR} colors={colors} accentColor="#1A7B6E" />
         )}
 
         {showBRCA && (
           <SelectorRow label={t('toolScreens.olapGBRCA')}
-            hint="Permet de hiérarchiser Olaparib vs Capécitabine si TN non-pCR"
+            hint={t('capeCalc.ui.permetDeHierarchiserOlaparib')}
             options={[
-              { label: 'MUTÉ', value: 'positive' as BRCAStatus, sublabel: 'gBRCA1/2+' },
-              { label: 'Non muté', value: 'negative' as BRCAStatus },
-              { label: 'Non testé', value: 'unknown' as BRCAStatus },
+              { label: t('capeCalc.ui.mute'), value: 'positive' as BRCAStatus, sublabel: 'gBRCA1/2+' },
+              { label: t('capeCalc.ui.nonMute'), value: 'negative' as BRCAStatus },
+              { label: t('capeCalc.ui.nonTeste'), value: 'unknown' as BRCAStatus },
             ]}
             value={brca} onChange={setBrca} colors={colors} accentColor="#E05A8C" />
         )}
@@ -431,24 +432,24 @@ export default function CapecitabineCalculator() {
 
         {showBSA && (
           <View>
-            <NumericInput label="Poids" value={weightStr} onChangeText={setWeightStr} unit="kg" placeholder="ex : 62" colors={colors} accent={ACCENT} />
-            <NumericInput label="Taille" value={heightStr} onChangeText={setHeightStr} unit="cm" placeholder="ex : 165" colors={colors} accent={ACCENT} />
+            <NumericInput label={t('quickDose.weight')} value={weightStr} onChangeText={setWeightStr} unit="kg" placeholder={t('capeCalc.ui.ex62')} colors={colors} accent={ACCENT} />
+            <NumericInput label={t('quickDose.height')} value={heightStr} onChangeText={setHeightStr} unit="cm" placeholder={t('capeCalc.ui.ex165')} colors={colors} accent={ACCENT} />
             {bsa !== null && (
               <View style={[s.bsaResult, { backgroundColor: ACCENT + '10', borderColor: ACCENT + '30' }]}>
                 <Text style={[s.bsaResultText, { color: ACCENT, fontFamily: 'Inter-Bold' }]}>
                   BSA = {bsa.toFixed(2)} m²
                 </Text>
                 <Text style={[s.bsaResultSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-                  Dose 1250 mg/m² : {Math.round(1250 * bsa)} mg × 2/j{'\n'}
-                  Dose 1000 mg/m² : {Math.round(1000 * bsa)} mg × 2/j{'\n'}
-                  Dose 75% (IR modérée) : {Math.round(1250 * bsa * 0.75)} mg × 2/j
+                  {t('capeCalc.ui.dose1250MgM')}{Math.round(1250 * bsa)} mg × 2/j{'\n'}
+                  {t('capeCalc.ui.dose1000MgM')}{Math.round(1000 * bsa)} mg × 2/j{'\n'}
+                  {t('capeCalc.ui.dose75IrModeree')}{Math.round(1250 * bsa * 0.75)} mg × 2/j
                 </Text>
               </View>
             )}
             <NumericInput
-              label="Clairance créatinine (Cockcroft)"
-              hint="Adapte automatiquement la dose recommandée"
-              value={crclStr} onChangeText={setCrclStr} unit="mL/min" placeholder="ex : 75"
+              label={t('capeCalc.ui.clairanceCreatinineCockcroft')}
+              hint={t('capeCalc.ui.adapteAutomatiquementLaDose')}
+              value={crclStr} onChangeText={setCrclStr} unit="mL/min" placeholder={t('capeCalc.ui.ex75')}
               colors={colors} accent={ACCENT} />
             {crcl !== null && (
               <View style={[s.bsaResult, {
@@ -459,7 +460,7 @@ export default function CapecitabineCalculator() {
                   color: crcl < 30 ? '#EF4444' : crcl < 51 ? '#F59E0B' : colors.text,
                   fontFamily: 'Inter-Bold',
                 }]}>
-                  CrCl = {crcl} mL/min — {crcl >= 51 ? 'Normale (dose pleine)' : crcl >= 30 ? 'Modérée (dose 75%)' : 'Sévère (CONTRE-INDIQUÉ)'}
+                  CrCl = {crcl} mL/min — {crcl >= 51 ? t('capeCalc.ui.normaleDosePleine') : crcl >= 30 ? t('capeCalc.ui.modereeDose75') : t('capeCalc.ui.severeContreIndique')}
                 </Text>
               </View>
             )}
@@ -473,7 +474,7 @@ export default function CapecitabineCalculator() {
               <Ionicons name={result.eligible ? 'checkmark-circle-outline' : 'close-circle-outline'} size={18} color={result.eligible ? ACCENT : colors.mutedForeground} style={{ marginRight: 10 }} />
               <View style={{ flex: 1 }}>
                 <Text style={[s.verdictText, { color: result.eligible ? ACCENT : colors.mutedForeground, fontFamily: 'Inter-Bold' }]}>
-                  {result.eligible ? 'ÉLIGIBLE — Capécitabine indiquée' : 'NON ÉLIGIBLE'}
+                  {result.eligible ? t('capeCalc.ui.eligibleCapecitabineIndiquee') : t('capeCalc.ui.nonEligible')}
                 </Text>
                 {result.pathway ? <Text style={[s.pathwayText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>{result.pathway}</Text> : null}
               </View>
@@ -497,7 +498,7 @@ export default function CapecitabineCalculator() {
                     { icon: 'water-outline' as const, label: 'Dose', value: result.doseInfo.standard },
                     ...(result.doseInfo.reduced ? [{ icon: 'arrow-down-circle-outline' as const, label: 'Alternative', value: result.doseInfo.reduced }] : []),
                     { icon: 'repeat' as const, label: 'Cycles', value: result.doseInfo.cycles },
-                    { icon: 'time-outline' as const, label: 'Durée', value: result.doseInfo.duration },
+                    { icon: 'time-outline' as const, label: t('capeCalc.ui.duree'), value: result.doseInfo.duration },
                   ].map(({ icon, label, value }) => (
                     <View key={label} style={s.doseRow}>
                       <Ionicons name={icon} size={13} color={ACCENT} style={{ marginRight: 6 }} />
@@ -522,7 +523,7 @@ export default function CapecitabineCalculator() {
 
               <TouchableOpacity onPress={() => setExpanded(!expanded)} style={s.detailToggle} activeOpacity={0.7}>
                 <Text style={[s.detailToggleText, { color: ACCENT, fontFamily: 'Inter-Medium' }]}>
-                  {expanded ? 'Masquer le détail' : 'Voir le détail des critères'}
+                  {expanded ? t('common.hideCriteria') : t('common.showCriteria')}
                 </Text>
                 <Ionicons name={expanded ? 'chevron-up' : 'chevron-down'} size={14} color={ACCENT} style={{ marginLeft: 4 }} />
               </TouchableOpacity>
@@ -539,14 +540,14 @@ export default function CapecitabineCalculator() {
 
         {/* Practical notes */}
         <View style={[s.notesBox, { backgroundColor: colors.card, borderColor: colors.border }]}>
-          <Text style={[s.notesTitle, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>Points pratiques — Capécitabine</Text>
+          <Text style={[s.notesTitle, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>{t('capeCalc.ui.pointsPratiquesCapecitabine')}</Text>
           {[
-            ['Surveillance HFS', 'Syndrome main-pied (Hand-Foot Syndrome) : échelle NCI-CTCAE grades 1-3 — crème émolliente préventive dès j1'],
-            ['Séquence', 'Débuter après cicatrisation de la plaie et fin de la radiothérapie — compatible avec l\'hormonothérapie'],
-            ['Toxicité digestive', 'Diarrhée grade 2 : lopéramide + réduction de dose 25% — grade 3 : arrêt temporaire'],
-            ['Interactions', 'Anticoagulants oraux (AVK) : potentialisation, INR à surveiller hebdomadairement au départ'],
-            ['Grossesse', 'Tératogène — contraception efficace obligatoire pendant traitement et ≥ 6 mois après arrêt'],
-            ['Hiérarchie TN', 'TN gBRCA+ non-pCR : Olaparib > Capécitabine (OS OlympiA). Si KEYNOTE-522 : pembrolizumab adjuvant concurrent possible'],
+            [t('capeCalc.ui.surveillanceHfs'), t('capeCalc.ui.syndromeMainPiedHand')],
+            [t('capeCalc.ui.sequence'), t('capeCalc.ui.debuterApresCicatrisationDe')],
+            [t('capeCalc.ui.toxiciteDigestive'), t('capeCalc.ui.diarrheeGrade2Loperamide')],
+            ['Interactions', t('capeCalc.ui.anticoagulantsOrauxAvkPotentialisation')],
+            [t('capeCalc.ui.grossesse'), t('capeCalc.ui.teratogeneContraceptionEfficaceObligatoire')],
+            [t('capeCalc.ui.hierarchieTn'), t('capeCalc.ui.tnGbrcaNonPcr')],
           ].map(([label, detail]) => (
             <View key={label as string} style={s.noteRow}>
               <View style={[s.noteBullet, { backgroundColor: ACCENT }]}>
@@ -563,7 +564,7 @@ export default function CapecitabineCalculator() {
         <View style={[s.disclaimer, { backgroundColor: colors.warning + '10', borderColor: colors.warning + '30' }]}>
           <Ionicons name="warning-outline" size={13} color={colors.warning} style={{ marginRight: 8, marginTop: 1 }} />
           <Text style={[s.disclaimerText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-            Outil d'aide à la décision — toute prescription de capécitabine doit être validée en RCP, avec vérification du bilan rénal, hépatique et hématologique avant démarrage.
+            {t('capeCalc.ui.outilDAideA')}
           </Text>
         </View>
       </ScrollView>

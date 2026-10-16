@@ -177,3 +177,62 @@ untouched. Only presentational chrome was routed through `t()`.
 - Timing copied verbatim: RT ≤ 8 weeks after breast-conserving surgery; hold CDK4/6i during RT; avoid concurrent capecitabine.
 - Wording: "CBS gauche" → "left-sided breast cancer"; "Nœuds SCL niveaux I–III axillaires" kept as "SCL nodes: axillary levels I–III" (verbatim structure).
 - Not translated (DATA): tab names `TABS = ['Indications', 'Doses', 'Post-NAC', 'Volumes']` are both discriminants and labels; identical in English.
+
+---
+
+## Batch 7 — pembrolizumab-calculator / capecitabine-calculator / male-breast-cancer / olaparib-calculator / tnbc-hub (2026-10-16)
+
+### `app/pembrolizumab-calculator.tsx` (`pembroCalc.*`)
+
+- SUSPECTED SOURCE ERROR · "Tout irAE grade ≥ 3 : arrêt définitif + corticothérapie 1–2 mg/kg/j méthylprednisolone" · reason: same issue as BATCH4_CORRECTIONS #12 (grade 3 = withhold; permanent discontinuation for grade 4, or grade 3 myocarditis/neurologic/ocular). Translated literally.
+- SUSPECTED SOURCE ERROR · "Pneumopathie interstitielle : … → arrêt si grade ≥ 2" · reason: per label, grade 2 pneumonitis = withhold; permanent discontinuation for grade 3–4 or recurrent grade 2. "arrêt" rendered "stop" (ambiguous between hold and discontinue).
+- SUSPECTED SOURCE ERROR · "+ Paclitaxel 80 mg/m² IV hebdomadaire (3 sem/4)" · reason: KEYNOTE-522 gave paclitaxel weekly × 12 without a week off; "3 wk/4" is not the trial schedule.
+- DECISION NEEDED · "Triple négatif = RE− ET RP− (seuil ≤ 1 % recommandé)" · reason: ER/PR negativity is usually defined as < 1% (1–10% = ER-low); "≤ 1%" includes the 1% value.
+- Trial claims copied verbatim: pCR 64.8% vs 51.2% (Δ +13.6 → "percentage points"); EFS HR 0.63 (95% CI 0.48–0.82, p < 0.001); 5-year OS HR 0.66 (p = 0.003; published p = 0.002); "EFS benefit maintained in both response groups"; "consistent regardless of PD-L1"; KEYNOTE-355 CPS ≥ 10.
+- Doses copied verbatim: pembrolizumab 200 mg Q3W (8 neoadjuvant + 9 adjuvant ≈ 17 cycles = 1 year); paclitaxel 80 mg/m² weekly; carboplatin AUC 5 Q3W or AUC 1.5 weekly; doxorubicin 60 mg/m² or epirubicin 90 mg/m² + cyclophosphamide 600 mg/m² Q3W; methylprednisolone 1–2 mg/kg/day; prednisone ≤ / > 10 mg/day threshold; contraception 4 months after.
+- Eligibility copied verbatim: cT1c N+ or cT2–4 any N; ECOG PS 0–1; autoimmune disease exclusion.
+- Wording: "hors-AMM" → "off-label"; "PR" (polyarthrite rhumatoïde) → RA; "MICI" → IBD.
+
+### `app/capecitabine-calculator.tsx` (`capeCalc.*`)
+
+- SUSPECTED SOURCE ERROR · CrCl band boundaries disagree: dose-reduction text says "CrCl 30–50 mL/min : réduction de dose à 75%", while the live CrCl label uses `crcl >= 51 ? 'Normale (dose pleine)'` — a CrCl of exactly 50.x–51 falls in neither band as worded. Logic not touched.
+- SUSPECTED SOURCE ERROR · "CREATE-X : anthracycline ± taxane chez 74% des patientes, tous les patients avaient des taxanes" · reason: internally contradictory ("± taxane" vs "all had taxanes").
+- DECISION NEEDED · "Si radiochimiothérapie prévue : capécitabine … en radiosensibilisation (825 mg/m² × 2/j en continu)" vs the radiotherapy screen ("Capécitabine + RT sein : Éviter") · reason: the two screens give opposite advice on concurrent capecitabine + RT.
+- Trial claims copied verbatim: CREATE-X DFS HR 0.58, OS HR 0.41 (TNBC subgroup); HR+ subgroup DFS HR 0.79 (95% CI 0.58–1.08); CBCSG010 DFS HR 0.64; OlympiA OS HR 0.68; KATHERINE HR 0.50.
+- Doses / thresholds copied verbatim: 1250 mg/m² BID D1–14 q21d × 8 cycles (6 months), 1000 mg/m² BID alternative, 75% dose for CrCl 30–50, contraindicated < 30 mL/min, ~70% renal elimination, 825 mg/m² BID with RT, diarrhea grade 2 → −25%, contraception ≥ 6 months after; CPS-EG ≥ 3 threshold.
+- Wording: "selon RCP" / "par RCP" in the renal-dose lines read as Résumé des Caractéristiques du Produit → "per the prescribing information" (not MDT); "AVK" → VKAs.
+
+### `app/male-breast-cancer.tsx` (`maleBc.*`)
+
+- Typo fixed in FR (ruling 1): the references line was JSX text containing a literal backslash (`l\'homme` rendered as "l\'homme" on screen) → now "l'homme".
+- Figures copied verbatim: ~1% of breast cancers; incidence 1/100,000 men/year; median age 65–68; gBRCA2 in 10–15%; BRCA2 male breast cancer risk 5–10%; Klinefelter risk × 20–50; ILC < 2%; IDC 90%+; 80–90% HR+; TNBC 5–10%; HER2+ 5–15%; testes produce ~20% of estrogens; tamoxifen ~30% recurrence reduction; erectile dysfunction 15–30%; daughters of gBRCA2 carriers 45–65% breast cancer risk; PSA > 3 ng/mL referral.
+- Doses copied verbatim: tamoxifen 20 mg/day × 5–10 years; goserelin 3.6 mg SC q28d; olaparib 300 mg BID; zoledronic acid 4 mg IV every 6 months; RT 50 Gy/25 fr; screening PSA from age 40, MRI for daughters from 30; DEXA at 2 and 5 years; chemo delay ≤ 2–3 weeks for sperm banking.
+- Wording: "CECOS" kept with an explanatory gloss ("French national sperm and egg banking network"); "INCA" → "INCa" (Institut national du cancer); "Référentiel Marocain ALD39" → "Moroccan National Guideline ALD39" (same rendering as `toxicityScreen.footer`, still DECISION NEEDED from bulk batch).
+
+### `app/olaparib-calculator.tsx` (`olaparibCalc.*`)
+
+- SUSPECTED SOURCE ERROR · "Critère OlympiA rempli — réduction du risque de récidive invasive de 42% (HR 0,57)" (TNBC non-pCR card) · reason: elsewhere on the same screen invasive-recurrence HR is 0.58 (42%) and distant-metastasis HR is 0.57 (43%); this line pairs 42% with 0.57.
+- DECISION NEEDED · "privilégier Olaparib (OS démontrée vs absence données OS monarchE)" and "absence de données OS pour abemaciclib adjuvant à ce jour" · reason: time-sensitive claim — monarchE OS results have since been reported; confirm current wording.
+- DECISION NEEDED · "Test BRCA … systématique : TN < 60 ans, tous RH+ N+ avec indication chimio" · reason: testing criteria differ by guideline (NCCN tests all TNBC regardless of age; OlympiA-eligibility testing for HR+ is usually ≥ 4 N+ or CPS-EG ≥ 3).
+- Trial claims copied verbatim: OlympiA iDFS HR 0.58 (−42%), DDFS HR 0.57 (−43%), OS HR 0.68 at 4 years (p = 0.009); TNBC adjuvant threshold pT2+ or ≥ pN1; HR+ adjuvant threshold ≥ 4 N+; HR+ neoadjuvant non-pCR CPS-EG ≥ 3.
+- Doses copied verbatim: olaparib 300 mg BID × 12 months, after chemo and RT; genetics referral within < 4 weeks if chemo planned.
+
+### `app/tnbc-hub.tsx` (`tnbcHub.*`)
+
+- Typos fixed in FR (ruling 1): "Stade II–III confiré" → "confirmé"; "quelque soit CPS" → "quel que soit le CPS".
+- SUSPECTED SOURCE ERROR · T-DXd dose line "T-DXd 5,4 mg/kg IV **q3j**" → EN rendered faithfully as "q3d" (every 3 days) · reason: T-DXd is given every 3 weeks (q3w / q3sem). **Dangerous as written — fix before release.**
+- SUSPECTED SOURCE ERROR · DESTINY-Breast06 cards ("2ème Ligne — T-DXd (DESTINY-Breast06) : HER2-Ultralow/Low TN", "DB06 — TN HER2-low/ultralow vs chimio", "Inclut TN contrairement à DB04 (exclusion TN)") · reason: DB06 enrolled HR+ (chemo-naive) patients only — TNBC was excluded; DB04 included a small HR− cohort. The screen inverts this.
+- SUSPECTED SOURCE ERROR · GeparNuevo figures inconsistent on the same screen: Row "pCR 58 % vs 41 %" vs StatRow "53,4 % / 44,2 % (+9,2 pts)"; regimen "Durvalumab 750 mg q2w … (×8)" (trial: 1.5 g q4w, nab-paclitaxel × 12); "DFS : tendance positive mais pas encore significative" (trial reported a significant iDFS/OS benefit).
+- SUSPECTED SOURCE ERROR · "Bénéfice platine NéoALLTO / GeparSixto" · reason: NeoALTTO was a HER2+ lapatinib trial; TNBC platinum trials are GeparSixto, CALGB 40603, BrighTNess.
+- SUSPECTED SOURCE ERROR · KEYNOTE-522 eligibility "T2N0 (≥ 2 cm), T1c N+ ou T2-4 N0-3" · reason: the trial enrolled T1c N1–2 or T2–4 N0–2 (N3 not stated as included); T2 is > 2 cm.
+- SUSPECTED SOURCE ERROR · "FDA a étendu à CPS ≥ 1 (HR 0,73 PFS)" · reason: FDA approval for KEYNOTE-355 is CPS ≥ 10.
+- SUSPECTED SOURCE ERROR · Olaparib StatRow "Durée : 1–2 ans" vs OlympiA 1 year (and "1 an minimum" on the next row).
+- SUSPECTED SOURCE ERROR · "Vinorelbine … 60–80 mg PO hebdomadaire" · reason: oral vinorelbine is dosed in mg/m² (60–80 mg/m²).
+- SUSPECTED SOURCE ERROR · "Sacituzumab — EVER-132 (NCT04230109) … vs capécitabine" post-neoadjuvant · reason: the post-neoadjuvant sacituzumab trials are SASCIA / ASCENT-05; EVER-132-001 was a metastatic Asian study. Also "SWOG/EVER-132" pairing unclear.
+- SUSPECTED SOURCE ERROR · "Homozygotes *28/*28 … débuter à 7,5 mg/kg" · reason: the label does not mandate a reduced starting dose for UGT1A1*28 homozygotes (monitor closely instead).
+- SUSPECTED SOURCE ERROR · CREATE-X TNBC OS HR 0.52 here vs `capeCalc` "OS HR 0,41" · reason: the two screens disagree; capecitabine renal rule here "1000 mg/m² si CrCl 30–49" vs capeCalc "75% for CrCl 30–50".
+- DECISION NEEDED · "Cap par prise : 1500 mg (BSA > 1,43 m²)" — meaning unclear (per-dose cap?), translated literally.
+- DECISION NEEDED · time-sensitive statements: "En attente approbation EMA/FDA spécifique TN HER2-ultralow", "Résultats attendus 2025–2026".
+- Trial figures copied verbatim: KEYNOTE-522 pCR 64.8 vs 51.2% (+13.6 points), EFS HR 0.63, 5-yr EFS 81.3%, OS HR 0.66; CREATE-X DFS HR 0.70 / TNBC 0.52; OlympiA iDFS 0.58, OS 0.68; KEYNOTE-355 OS HR 0.73, mOS 23.0 vs 16.1; OlympiAD PFS HR 0.58 (7.0 vs 4.2), OS HR 0.90; EMBRACA PFS HR 0.54 (8.6 vs 5.6); ASCENT OS HR 0.48 (12.1 vs 6.7), PFS HR 0.41 (5.6 vs 1.7); DB06 PFS HR 0.63; DB04 ILD G1–2 12%, G3–4 1%; EMBRACE OS HR 0.81 (0.67–0.96); sacituzumab neutropenia G3–4 51%, diarrhea G3 10%; MDS/AML < 1%.
+- Doses copied verbatim: pembro 200 mg q3w (35 cycles max metastatic); paclitaxel 80 mg/m² weekly or q3w; carboplatin AUC 5 q3w / AUC 2 weekly; doxorubicin 60 + cyclophosphamide 600 mg/m²; nab-paclitaxel 100 mg/m² D1/8/15 q28d; paclitaxel 90 mg/m²; gemcitabine 1000 mg/m² + carboplatin AUC 2 D1/8 q21d; sacituzumab 10 mg/kg D1/8 q21d; talazoparib 1 mg/day; olaparib 300 mg BID; eribulin 1.25 mg/m² D1/8; capecitabine 1000–1250 mg/m² BID D1–14; vinorelbine 25 mg/m² IV weekly; prednisone 1–2 mg/kg for pneumonitis; corticosteroid exclusion > 10 mg/day.
+- Not translated (DATA): none. Tab ids `neo/adj/met` unchanged; their labels/short labels are now keys.

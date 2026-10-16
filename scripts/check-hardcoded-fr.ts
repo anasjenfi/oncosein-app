@@ -84,7 +84,8 @@ function isExcludedContext(node: ts.Node, frProps: Set<string>): boolean {
   // Identifiers, not text: route paths, and JSX id/name/key attributes (screen names, icons).
   if ((ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) && node.text.startsWith('/')) return true;
   const par = node.parent;
-  if (par && ts.isJsxAttribute(par) && /^(id|name|key|testID|nativeID)$/.test(par.name.getText())) return true;
+  const ident = (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) && !/\s/.test(node.text);
+  if (ident && par && ts.isJsxAttribute(par) && /^(id|name|key|testID|nativeID)$/.test(par.name.getText())) return true;
   if (par && ts.isPropertyAssignment(par) && par.initializer === node && /^(id|route|href|pathname|screen)$/.test(par.name.getText())) return true;
   for (let p = node.parent; p; p = p.parent) {
     if (ts.isPropertyAssignment(p) && ts.isIdentifier(p.name) && frProps.has(p.name.text)) return true;

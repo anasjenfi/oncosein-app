@@ -41,19 +41,20 @@ function computeOlaparib(
   cpseEG: number | null,
   tStage: TStage | null,
   nStage: NStage | null,
+  t: (key: string) => string,
 ): OlaparibResult {
   // ── Absolute exclusion criteria ──────────────────────────────────────────
   if (brca !== 'positive') {
     return {
       eligible: false,
       mainReason: brca === 'unknown'
-        ? 'Statut BRCA germinale inconnu — test BRCA obligatoire avant toute décision'
-        : 'Mutation germinale BRCA1/2 absente — Olaparib non indiqué en adjuvant (OlympiA : gBRCA1/2 uniquement)',
+        ? t('olaparibCalc.olaparib.statutBrcaGerminaleInconnu')
+        : t('olaparibCalc.olaparib.mutationGerminaleBrca12'),
       pathway: '',
       criteriaDetail: [
-        '• gBRCA1/2 : NÉGATIF ou non testé — critère obligatoire non rempli',
-        'L\'olaparib adjuvant n\'a de bénéfice démontré que chez les patientes gBRCA1/2 mutées (OlympiA)',
-        brca === 'unknown' ? 'Orienter vers consultation d\'oncogénétique en urgence (délai < 4 semaines si chimiothérapie planifiée)' : '',
+        t('olaparibCalc.olaparib.gbrca12NegatifOu'),
+        t('olaparibCalc.olaparib.lOlaparibAdjuvantN'),
+        brca === 'unknown' ? t('olaparibCalc.olaparib.orienterVersConsultationD') : '',
       ].filter(Boolean),
     };
   }
@@ -61,12 +62,12 @@ function computeOlaparib(
   if (her2 === 'positive') {
     return {
       eligible: false,
-      mainReason: 'HER2+ : Olaparib adjuvant non indiqué — OlympiA a exclu les tumeurs HER2+',
+      mainReason: t('olaparibCalc.olaparib.her2OlaparibAdjuvantNon'),
       pathway: '',
       criteriaDetail: [
-        '• Statut HER2 : POSITIF — critère d\'exclusion OlympiA',
-        'Pour les tumeurs HER2+, le traitement post-néoadjuvant est T-DM1 si résidu tumoral (KATHERINE)',
-        'Olaparib peut être envisagé en situation métastatique si gBRCA+ et progression sous anti-HER2 (selon guideline)',
+        t('olaparibCalc.olaparib.statutHer2PositifCritere'),
+        t('olaparibCalc.olaparib.pourLesTumeursHer2'),
+        t('olaparibCalc.olaparib.olaparibPeutEtreEnvisage'),
       ],
     };
   }
@@ -74,7 +75,7 @@ function computeOlaparib(
   if (!subtype || !setting) {
     return {
       eligible: false,
-      mainReason: 'Renseignez tous les paramètres pour évaluer l\'éligibilité',
+      mainReason: t('olaparibCalc.olaparib.renseignezTousLesParametres'),
       pathway: '',
       criteriaDetail: [],
     };
@@ -83,12 +84,12 @@ function computeOlaparib(
   if (setting === 'none') {
     return {
       eligible: false,
-      mainReason: 'Olaparib adjuvant nécessite qu\'une chimiothérapie (néo)adjuvante ait été réalisée',
+      mainReason: t('olaparibCalc.olaparib.olaparibAdjuvantNecessiteQu'),
       pathway: '',
       criteriaDetail: [
-        '• Chimiothérapie : non réalisée — critère OlympiA non rempli',
-        'OlympiA : Olaparib démarré après la fin de la chimiothérapie et de la radiothérapie',
-        'En l\'absence de chimiothérapie, l\'Olaparib n\'a pas été évalué en adjuvant',
+        t('olaparibCalc.olaparib.chimiotherapieNonRealiseeCritere'),
+        t('olaparibCalc.olaparib.olympiaOlaparibDemarreApres'),
+        t('olaparibCalc.olaparib.enLAbsenceDe'),
       ],
     };
   }
@@ -99,39 +100,39 @@ function computeOlaparib(
       if (pCR === 'yes') {
         return {
           eligible: false,
-          mainReason: 'pCR obtenu après néoadjuvant — Olaparib non recommandé en cas de réponse complète chez le TN gBRCA+',
-          pathway: 'Triple Négatif · Néoadjuvant',
+          mainReason: t('olaparibCalc.olaparib.pcrObtenuApresNeoadjuvant'),
+          pathway: t('olaparibCalc.olaparib.tripleNegatifNeoadjuvant'),
           criteriaDetail: [
-            '• gBRCA1/2 : MUTÉ ✓',
-            '• HER2- ✓',
-            '• Triple Négatif ✓',
-            '• Néoadjuvant avec pCR : ✗ — OlympiA indique une réduction relative du risque dans le groupe non-pCR',
-            'En cas de pCR TN : le pronostic est bon, l\'ajout d\'olaparib n\'a pas de bénéfice démontré dans ce groupe',
-            'Si KEYNOTE-522 réalisé avec pembrolizumab : continuer pembrolizumab × 9 cycles adjuvants',
+            t('olaparibCalc.olaparib.gbrca12Mute'),
+            t('olaparibCalc.olaparib.her2'),
+            t('olaparibCalc.olaparib.tripleNegatif'),
+            t('olaparibCalc.olaparib.neoadjuvantAvecPcrOlympia'),
+            t('olaparibCalc.olaparib.enCasDePcr'),
+            t('olaparibCalc.olaparib.siKeynote522Realise'),
           ],
-          warning: 'Confirmer en RCP — les données long terme pour pCR + gBRCA sont en cours d\'analyse',
+          warning: t('olaparibCalc.olaparib.confirmerEnRcpLes'),
         };
       }
       if (pCR === 'no') {
         return {
           eligible: true,
-          mainReason: 'Triple Négatif gBRCA1/2 muté avec résidu tumoral après néoadjuvant — ÉLIGIBLE OlympiA',
-          pathway: 'Triple Négatif · Néoadjuvant · Non-pCR',
+          mainReason: t('olaparibCalc.olaparib.tripleNegatifGbrca12'),
+          pathway: t('olaparibCalc.olaparib.tripleNegatifNeoadjuvantNon'),
           criteriaDetail: [
-            '• gBRCA1/2 : MUTÉ ✓',
-            '• HER2- ✓',
-            '• Triple Négatif ✓',
-            '• Néoadjuvant avec résidu tumoral (non-pCR) ✓',
-            'Critère OlympiA rempli — réduction du risque de récidive invasive de 42% (HR 0,57)',
-            'Note : si pembrolizumab administré en néoadjuvant (KEYNOTE-522), ajouter pembrolizumab × 9 cycles en concomitant (schémas compatibles)',
+            t('olaparibCalc.olaparib.gbrca12Mute'),
+            t('olaparibCalc.olaparib.her2'),
+            t('olaparibCalc.olaparib.tripleNegatif'),
+            t('olaparibCalc.olaparib.neoadjuvantAvecResiduTumoral'),
+            t('olaparibCalc.olaparib.critereOlympiaRempliReduction'),
+            t('olaparibCalc.olaparib.noteSiPembrolizumabAdministre'),
           ],
         };
       }
       return {
         eligible: false,
-        mainReason: 'Préciser le statut de réponse histologique (pCR / non-pCR) après néoadjuvant',
-        pathway: 'Triple Négatif · Néoadjuvant',
-        criteriaDetail: ['• Statut pCR : non renseigné'],
+        mainReason: t('olaparibCalc.olaparib.preciserLeStatutDe'),
+        pathway: t('olaparibCalc.olaparib.tripleNegatifNeoadjuvant'),
+        criteriaDetail: [t('olaparibCalc.olaparib.statutPcrNonRenseigne')],
       };
     }
 
@@ -143,22 +144,22 @@ function computeOlaparib(
       return {
         eligible,
         mainReason: eligible
-          ? `Triple Négatif gBRCA1/2 muté · ${isN1plus ? `${nStage === 'N2plus' ? '≥ 4 N+' : '1-3 N+'}` : ''} ${isT2plus ? `pT${tStage?.replace('T', '')}` : ''} — ÉLIGIBLE OlympiA en adjuvant`
-          : 'pT1N0 TN gBRCA+ — risque trop faible pour l\'indication OlympiA en adjuvant',
-        pathway: 'Triple Négatif · Adjuvant d\'emblée',
+          ? t('olaparibCalc.olaparib.tripleNegatifGbrca122').replace('{0}', String(isN1plus ? `${nStage === 'N2plus' ? '≥ 4 N+' : '1-3 N+'}` : '')).replace('{1}', String(isT2plus ? `pT${tStage?.replace('T', '')}` : ''))
+          : t('olaparibCalc.olaparib.pt1n0TnGbrcaRisque'),
+        pathway: t('olaparibCalc.olaparib.tripleNegatifAdjuvantD'),
         criteriaDetail: [
-          '• gBRCA1/2 : MUTÉ ✓',
-          '• HER2- ✓',
-          '• Triple Négatif ✓',
-          '• Adjuvant (sans néoadjuvant)',
-          `• pT : ${tStage ?? 'non renseigné'} ${isT2plus ? '✓ ≥ pT2' : tStage ? '✗ pT1' : ''}`,
+          t('olaparibCalc.olaparib.gbrca12Mute'),
+          t('olaparibCalc.olaparib.her2'),
+          t('olaparibCalc.olaparib.tripleNegatif'),
+          t('olaparibCalc.olaparib.adjuvantSansNeoadjuvant'),
+          `• pT : ${tStage ?? t('olaparibCalc.olaparib.nonRenseigne')} ${isT2plus ? '✓ ≥ pT2' : tStage ? '✗ pT1' : ''}`,
           `• pN : ${nStage === 'N0' ? 'N0' : nStage === 'N1' ? '1-3 N+' : '≥ 4 N+'} ${isN1plus ? '✓ ≥ pN1' : '✗ N0'}`,
           eligible
-            ? 'Critère OlympiA adjuvant rempli : pT2+ OU ≥ pN1'
-            : 'pT1N0 : le risque résiduel est faible — OlympiA ne démontre pas de bénéfice dans ce groupe',
+            ? t('olaparibCalc.olaparib.critereOlympiaAdjuvantRempli')
+            : t('olaparibCalc.olaparib.pt1n0LeRisqueResiduel'),
         ],
         warning: eligible
-          ? 'Démarrer après la fin de la radiothérapie — ne pas administrer concomitant avec chimiothérapie'
+          ? t('olaparibCalc.olaparib.demarrerApresLaFin')
           : undefined,
       };
     }
@@ -170,14 +171,14 @@ function computeOlaparib(
       if (pCR === 'yes') {
         return {
           eligible: false,
-          mainReason: 'pCR obtenu — Olaparib non indiqué en adjuvant pour RH+/HER2- gBRCA+ en cas de réponse complète',
-          pathway: 'RH+/HER2- · Néoadjuvant · pCR',
+          mainReason: t('olaparibCalc.olaparib.pcrObtenuOlaparibNon'),
+          pathway: t('olaparibCalc.olaparib.rhHer2NeoadjuvantPcr'),
           criteriaDetail: [
-            '• gBRCA1/2 : MUTÉ ✓',
-            '• HER2- ✓',
+            t('olaparibCalc.olaparib.gbrca12Mute'),
+            t('olaparibCalc.olaparib.her2'),
             '• RH+ ✓',
-            '• Néoadjuvant avec pCR : ✗ — CPS-EG non calculable (pas de résidu)',
-            'En cas de pCR RH+HER2- : l\'hormonothérapie ± CDK4/6i adjuvant est la stratégie standard',
+            t('olaparibCalc.olaparib.neoadjuvantAvecPcrCps'),
+            t('olaparibCalc.olaparib.enCasDePcr2'),
           ],
         };
       }
@@ -188,34 +189,34 @@ function computeOlaparib(
         return {
           eligible: cpseEligible,
           mainReason: cpseEligible
-            ? `RH+/HER2- gBRCA1/2 muté · non-pCR · CPS-EG ${cpseEG} (≥ 3) — ÉLIGIBLE OlympiA`
+            ? t('olaparibCalc.olaparib.rhHer2Gbrca12').replace('{0}', String(cpseEG))
             : hasCpseEG
-              ? `RH+/HER2- gBRCA1/2 muté · non-pCR · CPS-EG ${cpseEG} (< 3) — Non éligible OlympiA (risque insuffisant)`
-              : 'RH+/HER2- gBRCA1/2 muté · non-pCR — Calculer le score CPS-EG pour finaliser l\'éligibilité',
-          pathway: 'RH+/HER2- · Néoadjuvant · Non-pCR',
+              ? t('olaparibCalc.olaparib.rhHer2Gbrca122').replace('{0}', String(cpseEG))
+              : t('olaparibCalc.olaparib.rhHer2Gbrca123'),
+          pathway: t('olaparibCalc.olaparib.rhHer2NeoadjuvantNon'),
           criteriaDetail: [
-            '• gBRCA1/2 : MUTÉ ✓',
-            '• HER2- ✓',
+            t('olaparibCalc.olaparib.gbrca12Mute'),
+            t('olaparibCalc.olaparib.her2'),
             '• RH+ ✓',
-            '• Néoadjuvant avec résidu tumoral (non-pCR) ✓',
-            `• Score CPS-EG : ${hasCpseEG ? cpseEG : 'non renseigné'} ${cpseEligible ? '✓ ≥ 3' : hasCpseEG ? '✗ < 3' : '— requis'}`,
+            t('olaparibCalc.olaparib.neoadjuvantAvecResiduTumoral'),
+            t('olaparibCalc.olaparib.scoreCpsEg').replace('{0}', String(hasCpseEG ? cpseEG : t('olaparibCalc.olaparib.nonRenseigne'))).replace('{1}', String(cpseEligible ? '✓ ≥ 3' : hasCpseEG ? '✗ < 3' : t('olaparibCalc.olaparib.requis'))),
             'CPS-EG = Clinical Pathological Stage + Estrogen Receptor + Grade (MD Anderson calculator)',
             hasCpseEG && !cpseEligible
-              ? `CPS-EG ${cpseEG} < 3 : risque résiduel insuffisant pour justifier l\'olaparib selon OlympiA`
+              ? t('olaparibCalc.olaparib.cpsEg3Risque').replace('{0}', String(cpseEG))
               : !hasCpseEG
-                ? 'Calculer le score CPS-EG sur https://www3.mdanderson.org/app/medcalc/cps-eg/'
+                ? t('olaparibCalc.olaparib.calculerLeScoreCps')
                 : '',
           ].filter(Boolean),
           warning: cpseEligible
-            ? 'Démarrer après la fin de la radiothérapie — en association avec l\'hormonothérapie'
+            ? t('olaparibCalc.olaparib.demarrerApresLaFin2')
             : undefined,
         };
       }
       return {
         eligible: false,
-        mainReason: 'Préciser le statut de réponse histologique (pCR / non-pCR)',
-        pathway: 'RH+/HER2- · Néoadjuvant',
-        criteriaDetail: ['• Statut pCR : non renseigné — requis pour RH+/HER2-'],
+        mainReason: t('olaparibCalc.olaparib.preciserLeStatutDe2'),
+        pathway: t('olaparibCalc.olaparib.rhHer2Neoadjuvant'),
+        criteriaDetail: [t('olaparibCalc.olaparib.statutPcrNonRenseigne2')],
       };
     }
 
@@ -225,24 +226,24 @@ function computeOlaparib(
       return {
         eligible: isN2plus,
         mainReason: isN2plus
-          ? 'RH+/HER2- gBRCA1/2 muté · ≥ 4 N+ — ÉLIGIBLE OlympiA adjuvant'
-          : `RH+/HER2- gBRCA1/2 muté · ${nStage === 'N0' ? 'N0' : '1-3 N+'} — Critère OlympiA adjuvant non atteint (seuil : ≥ 4 N+)`,
-        pathway: 'RH+/HER2- · Adjuvant d\'emblée',
+          ? t('olaparibCalc.olaparib.rhHer2Gbrca124')
+          : t('olaparibCalc.olaparib.rhHer2Gbrca125').replace('{0}', String(nStage === 'N0' ? 'N0' : '1-3 N+')),
+        pathway: t('olaparibCalc.olaparib.rhHer2AdjuvantD'),
         criteriaDetail: [
-          '• gBRCA1/2 : MUTÉ ✓',
-          '• HER2- ✓',
+          t('olaparibCalc.olaparib.gbrca12Mute'),
+          t('olaparibCalc.olaparib.her2'),
           '• RH+ ✓',
-          '• Adjuvant (sans néoadjuvant)',
-          `• pN : ${nStage === 'N0' ? 'N0' : nStage === 'N1' ? '1-3 N+' : '≥ 4 N+ (pN2+)'} ${isN2plus ? '✓ critère OlympiA rempli' : '✗ seuil non atteint'}`,
+          t('olaparibCalc.olaparib.adjuvantSansNeoadjuvant'),
+          `• pN : ${nStage === 'N0' ? 'N0' : nStage === 'N1' ? '1-3 N+' : '≥ 4 N+ (pN2+)'} ${isN2plus ? t('olaparibCalc.olaparib.critereOlympiaRempli') : t('olaparibCalc.olaparib.seuilNonAtteint')}`,
           isN2plus
-            ? 'OlympiA adjuvant RH+HER2- : ≥ 4 N+ confirmé — réduction du risque de récidive invasive 42% (HR 0,58)'
-            : 'OlympiA RH+HER2- en adjuvant : critère ≥ 4 N+ requis. Pour 1-3 N+, envisager abemaciclib (monarchE) ± olaparib si néoadjuvant non-pCR + CPS-EG ≥ 3',
+            ? t('olaparibCalc.olaparib.olympiaAdjuvantRhHer2')
+            : t('olaparibCalc.olaparib.olympiaRhHer2En'),
           !isN2plus && nStage === 'N1'
-            ? 'Alternative pour N1 haut risque : discuter traitement néoadjuvant pour permettre l\'évaluation pCR + CPS-EG'
+            ? t('olaparibCalc.olaparib.alternativePourN1Haut')
             : '',
         ].filter(Boolean),
         warning: isN2plus
-          ? 'Si indication CDK4/6i (abemaciclib) concomitante : l\'olaparib est à privilégier — bénéfice en OS démontré dans OlympiA (HR 0,68) vs absence de données OS pour abemaciclib adjuvant à ce jour'
+          ? t('olaparibCalc.olaparib.siIndicationCdk46i')
           : undefined,
       };
     }
@@ -250,7 +251,7 @@ function computeOlaparib(
 
   return {
     eligible: false,
-    mainReason: 'Paramètres insuffisants pour évaluer l\'éligibilité',
+    mainReason: t('olaparibCalc.olaparib.parametresInsuffisantsPourEvaluer'),
     pathway: '',
     criteriaDetail: [],
   };
@@ -371,7 +372,7 @@ export default function OlaparibCalculator() {
   );
 
   const result = canCompute
-    ? computeOlaparib(brca!, her2 ?? 'negative', subtype, setting, pCR, cpseEG, tStage, nStage)
+    ? computeOlaparib(brca!, her2 ?? 'negative', subtype, setting, pCR, cpseEG, tStage, nStage, t)
     : null;
 
   const [expanded, setExpanded] = useState(false);
@@ -384,7 +385,7 @@ export default function OlaparibCalculator() {
       <Stack.Screen
         options={{
           title: t('nav.olaparib'),
-          headerBackTitle: 'Outils',
+          headerBackTitle: t('tabs.tools'),
           headerStyle: { backgroundColor: colors.card },
           headerTitleStyle: { fontFamily: 'Inter-SemiBold', color: colors.text, fontSize: 15 },
           headerTintColor: colors.primary,
@@ -406,10 +407,10 @@ export default function OlaparibCalculator() {
               {t('toolScreens.olapHeroTitle')}
             </Text>
             <Text style={[s.headerSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              OlympiA trial — gBRCA1/2 · HER2- · SENORIF 2026
+              {t('olaparibCalc.ui.olympiaTrialGbrca12')}
             </Text>
             <Text style={[s.headerPre, { color: ACCENT, fontFamily: 'Inter-Medium' }]}>
-              Triple Négatif · Luminal RH+/HER2-
+              {t('olaparibCalc.ui.tripleNegatifLuminalRh')}
             </Text>
           </View>
         </View>
@@ -417,13 +418,13 @@ export default function OlaparibCalculator() {
         {/* Evidence box */}
         <View style={[s.evidenceBox, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <Text style={[s.evidenceTitle, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>
-            OlympiA (Tutt, NEJM 2021 — 4 ans de suivi)
+            {t('olaparibCalc.ui.olympiaTuttNejm2021')}
           </Text>
           {[
-            ['iDFS', 'HR 0,58 — réduction récidive invasive 42%'],
-            ['DDFS', 'HR 0,57 — réduction métastases distantes 43%'],
-            ['OS', 'HR 0,68 — bénéfice en survie globale à 4 ans (p = 0,009)'],
-            ['Dose', '300 mg × 2/j × 12 mois — après chimio et radiothérapie'],
+            ['iDFS', t('olaparibCalc.ui.hr058Reduction')],
+            ['DDFS', t('olaparibCalc.ui.hr057Reduction')],
+            ['OS', t('olaparibCalc.ui.hr068Benefice')],
+            ['Dose', t('olaparibCalc.ui.k300Mg2J')],
           ].map(([label, value]) => (
             <View key={label} style={s.evidenceRow}>
               <View style={[s.evidencePill, { backgroundColor: ACCENT + '15' }]}>
@@ -441,11 +442,11 @@ export default function OlaparibCalculator() {
 
         <SelectorRow
           label={t('toolScreens.olapGBRCA')}
-          hint="Test en sang périphérique — mutation germinale pathogène confirmée"
+          hint={t('olaparibCalc.ui.testEnSangPeripherique')}
           options={[
-            { label: 'MUTÉ', value: 'positive' as BRCAStatus, sublabel: 'gBRCA1 ou gBRCA2' },
-            { label: 'Non muté', value: 'negative' as BRCAStatus },
-            { label: 'Non testé', value: 'unknown' as BRCAStatus },
+            { label: t('olaparibCalc.ui.mute'), value: 'positive' as BRCAStatus, sublabel: t('olaparibCalc.ui.gbrca1OuGbrca2') },
+            { label: t('olaparibCalc.ui.nonMute'), value: 'negative' as BRCAStatus },
+            { label: t('olaparibCalc.ui.nonTeste'), value: 'unknown' as BRCAStatus },
           ]}
           value={brca}
           onChange={handleBrcaChange}
@@ -457,8 +458,8 @@ export default function OlaparibCalculator() {
           <SelectorRow
             label={t('toolScreens.olapHER2')}
             options={[
-              { label: 'HER2 négatif', value: 'negative' as HER2Status, sublabel: 'IHC 0-1 ou FISH-' },
-              { label: 'HER2 positif', value: 'positive' as HER2Status, sublabel: 'IHC 3+ ou FISH+' },
+              { label: t('olaparibCalc.ui.her2Negatif'), value: 'negative' as HER2Status, sublabel: t('olaparibCalc.ui.ihc01Ou') },
+              { label: t('olaparibCalc.ui.her2Positif'), value: 'positive' as HER2Status, sublabel: t('olaparibCalc.ui.ihc3OuFish') },
             ]}
             value={her2}
             onChange={handleHer2Change}
@@ -471,8 +472,8 @@ export default function OlaparibCalculator() {
           <SelectorRow
             label={t('toolScreens.olapSubtype')}
             options={[
-              { label: 'Triple Négatif', value: 'triple_negative' as TumorSubtype, sublabel: 'RE-/RP-/HER2-' },
-              { label: 'Luminal RH+', value: 'luminal_rh_pos' as TumorSubtype, sublabel: 'RE+ ou RP+, HER2-' },
+              { label: t('olaparibCalc.ui.tripleNegatif'), value: 'triple_negative' as TumorSubtype, sublabel: 'RE-/RP-/HER2-' },
+              { label: t('olaparibCalc.ui.luminalRh'), value: 'luminal_rh_pos' as TumorSubtype, sublabel: t('olaparibCalc.ui.reOuRpHer2') },
             ]}
             value={subtype}
             onChange={setSubtype}
@@ -485,9 +486,9 @@ export default function OlaparibCalculator() {
           <SelectorRow
             label={t('toolScreens.olapChemoCtx')}
             options={[
-              { label: 'Néoadjuvante', value: 'neoadjuvant' as ChemoSetting, sublabel: 'Avant chirurgie' },
-              { label: 'Adjuvante', value: 'adjuvant' as ChemoSetting, sublabel: 'Après chirurgie' },
-              { label: 'Pas de chimio', value: 'none' as ChemoSetting },
+              { label: t('olaparibCalc.ui.neoadjuvante'), value: 'neoadjuvant' as ChemoSetting, sublabel: t('olaparibCalc.ui.avantChirurgie') },
+              { label: t('olaparibCalc.ui.adjuvante'), value: 'adjuvant' as ChemoSetting, sublabel: t('olaparibCalc.ui.apresChirurgie') },
+              { label: t('olaparibCalc.ui.pasDeChimio'), value: 'none' as ChemoSetting },
             ]}
             value={setting}
             onChange={handleSettingChange}
@@ -499,10 +500,10 @@ export default function OlaparibCalculator() {
         {showPCR && (
           <SelectorRow
             label={t('toolScreens.olapPCR')}
-            hint="ypT0ypN0 ou ypT0/is ypN0 selon définition de l'essai"
+            hint={t('olaparibCalc.ui.ypt0ypn0OuYpt0Is')}
             options={[
-              { label: 'pCR obtenu', value: 'yes' as PCRStatus, sublabel: 'ypT0/is ypN0' },
-              { label: 'Non-pCR', value: 'no' as PCRStatus, sublabel: 'Résidu tumoral' },
+              { label: t('olaparibCalc.ui.pcrObtenu'), value: 'yes' as PCRStatus, sublabel: 'ypT0/is ypN0' },
+              { label: 'Non-pCR', value: 'no' as PCRStatus, sublabel: t('olaparibCalc.ui.residuTumoral') },
             ]}
             value={pCR}
             onChange={setPCR}
@@ -530,11 +531,11 @@ export default function OlaparibCalculator() {
             <View style={[s.cpseLinkBox, { backgroundColor: ACCENT + '0A', borderColor: ACCENT + '25' }]}>
               <Ionicons name="open-outline" size={12} color={ACCENT} style={{ marginRight: 6 }} />
               <Text style={[s.cpseLink, { color: ACCENT, fontFamily: 'Inter-Regular' }]}>
-                Calcul CPS-EG : mdanderson.org/app/medcalc/cps-eg/
+                {t('olaparibCalc.ui.calculCpsEgMdanderson')}
               </Text>
             </View>
             <Text style={[s.inputHint, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              Seuil OlympiA RH+/HER2- néoadjuvant : CPS-EG ≥ 3
+              {t('olaparibCalc.ui.seuilOlympiaRhHer2')}
             </Text>
           </View>
         )}
@@ -542,7 +543,7 @@ export default function OlaparibCalculator() {
         {showStaging && (
           <>
             <SelectorRow
-              label="Stade tumoral définitif (pT)"
+              label={t('olaparibCalc.ui.stadeTumoralDefinitifPt')}
               options={[
                 { label: 'pT1', value: 'T1' as TStage },
                 { label: 'pT2', value: 'T2' as TStage },
@@ -555,7 +556,7 @@ export default function OlaparibCalculator() {
               accentColor="#1A7B6E"
             />
             <SelectorRow
-              label="Envahissement ganglionnaire définitif (pN)"
+              label={t('olaparibCalc.ui.envahissementGanglionnaireDefinitifPn')}
               options={[
                 { label: 'N0', value: 'N0' as NStage },
                 { label: 'N1 (1-3 N+)', value: 'N1' as NStage },
@@ -591,7 +592,7 @@ export default function OlaparibCalculator() {
                   s.verdictText,
                   { color: result.eligible ? ACCENT : colors.mutedForeground, fontFamily: 'Inter-Bold' },
                 ]}>
-                  {result.eligible ? 'ÉLIGIBLE — Olaparib indiqué' : 'NON ÉLIGIBLE'}
+                  {result.eligible ? t('olaparibCalc.ui.eligibleOlaparibIndique') : t('olaparibCalc.ui.nonEligible')}
                 </Text>
                 {result.pathway ? (
                   <Text style={[s.pathwayText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
@@ -610,17 +611,17 @@ export default function OlaparibCalculator() {
                 <View style={[s.doseBox, { backgroundColor: ACCENT + '08', borderColor: ACCENT + '25' }]}>
                   <View style={s.doseRow}>
                     <Ionicons name="water-outline" size={13} color={ACCENT} style={{ marginRight: 6 }} />
-                    <Text style={[s.doseLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>Dose : </Text>
-                    <Text style={[s.doseValue, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>Olaparib 300 mg × 2/j en continu</Text>
+                    <Text style={[s.doseLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>{t('olaparibCalc.ui.dose')}</Text>
+                    <Text style={[s.doseValue, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>{t('olaparibCalc.ui.olaparib300Mg2')}</Text>
                   </View>
                   <View style={s.doseRow}>
                     <Ionicons name="time-outline" size={13} color={ACCENT} style={{ marginRight: 6 }} />
-                    <Text style={[s.doseLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>Durée : </Text>
-                    <Text style={[s.doseValue, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>12 mois — après chimio et radiothérapie</Text>
+                    <Text style={[s.doseLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>{t('olaparibCalc.ui.duree')}</Text>
+                    <Text style={[s.doseValue, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>{t('olaparibCalc.ui.k12MoisApresChimio')}</Text>
                   </View>
                   <View style={s.doseRow}>
                     <Ionicons name="information-circle-outline" size={13} color={ACCENT} style={{ marginRight: 6 }} />
-                    <Text style={[s.doseLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>Essai : </Text>
+                    <Text style={[s.doseLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>{t('olaparibCalc.ui.essai')}</Text>
                     <Text style={[s.doseValue, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>OlympiA — Tutt, NEJM 2021</Text>
                   </View>
                 </View>
@@ -635,7 +636,7 @@ export default function OlaparibCalculator() {
 
               <TouchableOpacity onPress={() => setExpanded(!expanded)} style={s.detailToggle} activeOpacity={0.7}>
                 <Text style={[s.detailToggleText, { color: ACCENT, fontFamily: 'Inter-Medium' }]}>
-                  {expanded ? 'Masquer le détail' : 'Voir le détail des critères'}
+                  {expanded ? t('common.hideCriteria') : t('common.showCriteria')}
                 </Text>
                 <Ionicons name={expanded ? 'chevron-up' : 'chevron-down'} size={14} color={ACCENT} style={{ marginLeft: 4 }} />
               </TouchableOpacity>
@@ -656,14 +657,14 @@ export default function OlaparibCalculator() {
         {/* Key notes box */}
         <View style={[s.notesBox, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <Text style={[s.notesTitle, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>
-            Points clés — Olaparib adjuvant
+            {t('olaparibCalc.ui.pointsClesOlaparibAdjuvant')}
           </Text>
           {[
-            ['Séquence', 'Après chimio (néo)adjuvante complète + radiothérapie — ne jamais débuter pendant la chimio'],
-            ['Association', 'RH+ : débuter hormonothérapie en concomitant (tamoxifène ou IA selon statut ménopausique)'],
-            ['vs CDK4/6i', 'Si éligible Olaparib ET Abemaciclib (monarchE) : privilégier Olaparib (OS démontrée vs absence données OS monarchE)'],
-            ['Surveillance', 'NFS mensuelle · Tolérance digestive et fatigue · Éviter grossesse (tératogène)'],
-            ['Oncogénétique', 'Test BRCA sur sang périphérique systématique : TN < 60 ans, tous RH+ N+ avec indication chimio'],
+            [t('olaparibCalc.ui.sequence'), t('olaparibCalc.ui.apresChimioNeoAdjuvante')],
+            [t('olaparibCalc.ui.association'), t('olaparibCalc.ui.rhDebuterHormonotherapieEn')],
+            [t('olaparibCalc.ui.vsCdk46i'), t('olaparibCalc.ui.siEligibleOlaparibEt')],
+            [t('olaparibCalc.ui.surveillance'), t('olaparibCalc.ui.nfsMensuelleToleranceDigestive')],
+            [t('olaparibCalc.ui.oncogenetique'), t('olaparibCalc.ui.testBrcaSurSang')],
           ].map(([label, detail]) => (
             <View key={label as string} style={s.noteRow}>
               <View style={[s.noteBullet, { backgroundColor: ACCENT }]}>
@@ -681,7 +682,7 @@ export default function OlaparibCalculator() {
         <View style={[s.disclaimer, { backgroundColor: colors.warning + '10', borderColor: colors.warning + '30' }]}>
           <Ionicons name="warning-outline" size={13} color={colors.warning} style={{ marginRight: 8, marginTop: 1 }} />
           <Text style={[s.disclaimerText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-            Outil d'aide à la décision — toute indication d'Olaparib doit être validée en RCP et confirmée par un test BRCA germinale certifié (laboratoire accrédité).
+            {t('olaparibCalc.ui.outilDAideA')}
           </Text>
         </View>
       </ScrollView>

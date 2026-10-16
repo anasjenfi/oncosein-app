@@ -105,27 +105,28 @@ function compute(
   ecog: Ecog | null,
   autoimmune: AutoImmune | null,
   pcr: PcrStatus | null,
+  t: (key: string) => string,
 ): Result | null {
   if (!her2 || !tn) return null;
 
   if (her2 === 'positive' || tn === 'no') {
     return {
       eligible: false,
-      title: 'Non éligible — sous-type non triple négatif',
-      subtitle: 'KEYNOTE-522 est spécifique au cancer du sein triple négatif (RE− RP− HER2−)',
+      title: t('pembroCalc.compute.nonEligibleSousType'),
+      subtitle: t('pembroCalc.compute.keynote522EstSpecifique'),
       color: '#6B7280',
       sections: [
         {
-          heading: 'Alternatives selon le sous-type',
+          heading: t('pembroCalc.compute.alternativesSelonLeSous'),
           items: [
-            'HER2+ → Trastuzumab ± pertuzumab (néoadjuvant + adjuvant)',
-            'HER2+ non-pCR → T-DM1 adjuvant (KATHERINE)',
-            'Luminal → Hormonothérapie ± CDK4/6 inhibiteur',
-            'RH+/HER2− gBRCA+ non-pCR → Olaparib (OlympiA)',
+            t('pembroCalc.compute.her2TrastuzumabPertuzumabNeoadjuvant'),
+            t('pembroCalc.compute.her2NonPcrT'),
+            t('pembroCalc.compute.luminalHormonotherapieCdk46'),
+            t('pembroCalc.compute.rhHer2GbrcaNon'),
           ],
         },
       ],
-      evidence: 'KEYNOTE-522 (Schmid, NEJM 2022) — triple négatif uniquement',
+      evidence: t('pembroCalc.compute.keynote522SchmidNejm'),
     };
   }
 
@@ -134,29 +135,29 @@ function compute(
   if (setting === 'adjuvant_only') {
     return {
       eligible: false,
-      title: 'Non indiqué en adjuvant seul',
-      subtitle: 'KEYNOTE-522 a étudié le pembrolizumab en néoadjuvant ET adjuvant — le bénéfice de l\'adjuvant seul n\'est pas établi',
+      title: t('pembroCalc.compute.nonIndiqueEnAdjuvant'),
+      subtitle: t('pembroCalc.compute.keynote522AEtudie'),
       color: '#F59E0B',
       sections: [
         {
-          heading: 'Contexte KEYNOTE-522',
+          heading: t('pembroCalc.compute.contexteKeynote522'),
           items: [
-            'Le pembrolizumab est initié avec la chimiothérapie néoadjuvante',
-            '8 cycles néoadjuvants (4 pembro+taxane/carboplatine puis 4 pembro+AC/EC)',
-            'Adjuvant : 9 cycles de pembrolizumab (total 1 an environ)',
-            'Pas de données pour initier le pembrolizumab uniquement en adjuvant',
+            t('pembroCalc.compute.lePembrolizumabEstInitie'),
+            t('pembroCalc.compute.k8CyclesNeoadjuvants4'),
+            t('pembroCalc.compute.adjuvant9CyclesDe'),
+            t('pembroCalc.compute.pasDeDonneesPour'),
           ],
         },
         {
-          heading: 'Alternative pour TN adjuvant pur (sans néoadjuvant)',
+          heading: t('pembroCalc.compute.alternativePourTnAdjuvant'),
           items: [
-            'Capécitabine si haut risque résiduel (CREATE-X)',
-            'gBRCA+ → Olaparib adjuvant (OlympiA)',
-            'Essai clinique pour pembrolizumab adjuvant seul à privilégier',
+            t('pembroCalc.compute.capecitabineSiHautRisque'),
+            t('pembroCalc.compute.gbrcaOlaparibAdjuvantOlympia'),
+            t('pembroCalc.compute.essaiCliniquePourPembrolizumab'),
           ],
         },
       ],
-      evidence: 'KEYNOTE-522 (Schmid, NEJM 2022) — schéma néoadjuvant + adjuvant',
+      evidence: t('pembroCalc.compute.keynote522SchmidNejm2'),
     };
   }
 
@@ -165,40 +166,40 @@ function compute(
   if (stage === 'small_node_neg') {
     return {
       eligible: false,
-      title: 'Hors critères KEYNOTE-522',
-      subtitle: 'KEYNOTE-522 n\'a inclus que cT1c N+ ou cT2+ N0 ou cT2+ N+ — tumeur < cT1c N0 exclue',
+      title: t('pembroCalc.compute.horsCriteresKeynote522'),
+      subtitle: t('pembroCalc.compute.keynote522NA'),
       color: '#6B7280',
       sections: [
         {
-          heading: 'Stades non couverts par KEYNOTE-522',
+          heading: t('pembroCalc.compute.stadesNonCouvertsPar'),
           items: [
-            'cT1a N0, cT1b N0 : risque faible — chimiothérapie souvent non indiquée',
-            'TNBC cT1c N0 : données limitées — discuter pembrolizumab en RCP selon le profil',
-            'Certains centres utilisent le pembrolizumab hors-AMM pour cT1c N0 haut risque',
+            t('pembroCalc.compute.ct1aN0Ct1bN0'),
+            t('pembroCalc.compute.tnbcCt1cN0Donnees'),
+            t('pembroCalc.compute.certainsCentresUtilisentLe'),
           ],
         },
       ],
-      evidence: 'KEYNOTE-522 — critères d\'inclusion : cT1c N1+ ou cT2+ N0/N1+',
+      evidence: t('pembroCalc.compute.keynote522CriteresD'),
     };
   }
 
   if (stage === 'ineligible') {
     return {
       eligible: false,
-      title: 'Non éligible — stade non adapté',
-      subtitle: 'Stade métastatique d\'emblée ou micro-invasif — KEYNOTE-522 ne s\'applique pas',
+      title: t('pembroCalc.compute.nonEligibleStadeNon'),
+      subtitle: t('pembroCalc.compute.stadeMetastatiqueDEmblee'),
       color: '#EF4444',
       sections: [
         {
-          heading: 'TNBC métastatique',
+          heading: t('pembroCalc.compute.tnbcMetastatique'),
           items: [
-            'Pembrolizumab 200 mg Q3W + chimiothérapie (KEYNOTE-355) si PD-L1 CPS ≥ 10',
-            'Sacituzumab govitecan (ASCENT) — 2ème ligne et au-delà',
-            'gBRCA+ → Olaparib ou talazoparib (EMBRACA/OlympiAD)',
+            t('pembroCalc.compute.pembrolizumab200MgQ3w'),
+            t('pembroCalc.compute.sacituzumabGovitecanAscent2eme'),
+            t('pembroCalc.compute.gbrcaOlaparibOuTalazoparib'),
           ],
         },
       ],
-      evidence: 'KEYNOTE-355 (Cortes, Lancet 2022) — métastatique TN PD-L1+',
+      evidence: t('pembroCalc.compute.keynote355CortesLancet'),
     };
   }
 
@@ -207,110 +208,110 @@ function compute(
   if (ecog === 'two_plus') {
     return {
       eligible: false,
-      title: 'Non éligible — PS ECOG ≥ 2',
-      subtitle: 'KEYNOTE-522 a requis ECOG PS 0–1. PS ≥ 2 contre-indique la chimiothérapie intensive associée.',
+      title: t('pembroCalc.compute.nonEligiblePsEcog'),
+      subtitle: t('pembroCalc.compute.keynote522ARequis'),
       color: '#EF4444',
       sections: [
         {
-          heading: 'Prise en charge',
+          heading: t('pembroCalc.compute.priseEnCharge'),
           items: [
-            'Optimiser le statut général (nutrition, anémie, douleur)',
-            'Réévaluer l\'éligibilité après amélioration du PS',
-            'Si PS ne s\'améliore pas : chimiothérapie adaptée (moins intensive) sans pembrolizumab',
+            t('pembroCalc.compute.optimiserLeStatutGeneral'),
+            t('pembroCalc.compute.reevaluerLEligibiliteApres'),
+            t('pembroCalc.compute.siPsNeS'),
           ],
         },
       ],
-      evidence: 'KEYNOTE-522 — critères d\'inclusion : ECOG PS 0–1',
+      evidence: t('pembroCalc.compute.keynote522CriteresD2'),
     };
   }
 
   if (autoimmune === 'active') {
     return {
       eligible: false,
-      title: 'Contre-indication relative — Maladie auto-immune active',
-      subtitle: 'Maladie auto-immune active sous immunosuppresseurs ≥ 10 mg prednisone/j — risque d\'exacerbation sévère sous anti-PD-1',
+      title: t('pembroCalc.compute.contreIndicationRelativeMaladie'),
+      subtitle: t('pembroCalc.compute.maladieAutoImmuneActive'),
       color: '#EF4444',
       sections: [
         {
-          heading: 'Évaluation et alternatives',
+          heading: t('pembroCalc.compute.evaluationEtAlternatives'),
           items: [
-            'Avis immunologue / rhumatologique avant décision',
-            'Si maladie contrôlée ≤ 10 mg prednisone/j : pembrolizumab peut être envisagé avec surveillance renforcée',
-            'Contre-indications absolues : transplantation d\'organe, pneumopathie interstitielle active',
-            'En cas de contre-indication : chimiothérapie néoadjuvante seule + capécitabine adjuvante si non-pCR',
+            t('pembroCalc.compute.avisImmunologueRhumatologiqueAvant'),
+            t('pembroCalc.compute.siMaladieControlee10'),
+            t('pembroCalc.compute.contreIndicationsAbsoluesTransplantation'),
+            t('pembroCalc.compute.enCasDeContre'),
           ],
         },
       ],
-      evidence: 'KEYNOTE-522 — exclusion des maladies auto-immunes actives',
-      warning: 'Contre-indication — avis multidisciplinaire obligatoire',
+      evidence: t('pembroCalc.compute.keynote522ExclusionDes'),
+      warning: t('pembroCalc.compute.contreIndicationAvisMultidisciplinaire'),
     };
   }
 
   if (!pcr) return null;
 
   const pcrNote = pcr === 'pcr'
-    ? 'pCR atteinte (64,8 % avec pembrolizumab vs 51,2 % sans) — poursuivre 9 cycles adjuvants'
+    ? t('pembroCalc.compute.pcrAtteinte648')
     : pcr === 'non_pcr'
-    ? 'Non-pCR — continuer pembrolizumab adjuvant × 9 cycles (bénéfice EFS maintenu dans les 2 bras de réponse)'
-    : 'Réponse pathologique non encore évaluée (en cours de traitement néoadjuvant)';
+    ? t('pembroCalc.compute.nonPcrContinuerPembrolizumab')
+    : t('pembroCalc.compute.reponsePathologiqueNonEncore');
 
   return {
     eligible: true,
-    title: 'Éligible — Pembrolizumab (KEYNOTE-522)',
-    subtitle: 'Triple Négatif stade II–III · Néoadjuvant + Adjuvant pembrolizumab',
+    title: t('pembroCalc.compute.eligiblePembrolizumabKeynote522'),
+    subtitle: t('pembroCalc.compute.tripleNegatifStadeIi'),
     color: ACCENT,
     sections: [
       {
-        heading: 'Schéma Néoadjuvant — 8 cycles',
+        heading: t('pembroCalc.compute.schemaNeoadjuvant8Cycles'),
         items: [
-          'Cycles 1–4 : Pembrolizumab 200 mg J1 Q3W',
-          '  + Paclitaxel 80 mg/m² IV hebdomadaire (3 sem/4) + Carboplatine AUC 5 Q3W',
-          '  (Alternative carboplatine : AUC 1,5 hebdomadaire)',
-          'Cycles 5–8 : Pembrolizumab 200 mg J1 Q3W',
-          '  + Doxorubicine 60 mg/m² IV (ou Épirubicine 90 mg/m²) + Cyclophosphamide 600 mg/m² Q3W',
-          'Puis : Chirurgie — mastectomie ou tumorectomie selon réponse',
+          t('pembroCalc.compute.cycles14Pembrolizumab'),
+          t('pembroCalc.compute.paclitaxel80MgM'),
+          t('pembroCalc.compute.alternativeCarboplatineAuc1'),
+          t('pembroCalc.compute.cycles58Pembrolizumab'),
+          t('pembroCalc.compute.doxorubicine60MgM'),
+          t('pembroCalc.compute.puisChirurgieMastectomieOu'),
         ],
       },
       {
-        heading: 'Schéma Adjuvant — 9 cycles',
+        heading: t('pembroCalc.compute.schemaAdjuvant9Cycles'),
         items: [
-          'Pembrolizumab 200 mg IV Q3W × 9 cycles (après chirurgie)',
+          t('pembroCalc.compute.pembrolizumab200MgIv'),
           `Note : ${pcrNote}`,
-          'Total pembrolizumab : ≈ 17 cycles (néoadjuvant + adjuvant) = 1 an',
-          'gBRCA+ non-pCR : Olaparib adjuvant peut être envisagé séquentiellement après pembrolizumab',
+          t('pembroCalc.compute.totalPembrolizumab17Cycles'),
+          t('pembroCalc.compute.gbrcaNonPcrOlaparib'),
         ],
       },
       {
-        heading: 'Efficacité KEYNOTE-522',
+        heading: t('pembroCalc.compute.efficaciteKeynote522'),
         items: [
-          'Taux de pCR : 64,8 % pembrolizumab vs 51,2 % placebo (Δ +13,6 %)',
-          'EFS HR 0,63 (95 % IC 0,48–0,82, p < 0,001) — bénéfice significatif',
-          'Survie globale à 5 ans : HR 0,66 (p = 0,003) — bénéfice OS confirmé',
-          'Bénéfice EFS homogène quel que soit le statut PD-L1',
+          t('pembroCalc.compute.tauxDePcr64'),
+          t('pembroCalc.compute.efsHr063'),
+          t('pembroCalc.compute.survieGlobaleA5'),
+          t('pembroCalc.compute.beneficeEfsHomogeneQuel'),
         ],
       },
       {
-        heading: 'Surveillance des toxicités immuno-médiées',
+        heading: t('pembroCalc.compute.surveillanceDesToxicitesImmuno'),
         items: [
-          'Pneumopathie interstitielle : TDM thorax si dyspnée / toux → arrêt si grade ≥ 2',
-          'Endocrinopathies : TSH, glycémie à jeun avant chaque cycle',
-          'Hépatite : ASAT/ALAT avant chaque cycle → arrêt si grade ≥ 3',
-          'Colite : diarrhée > grade 1 → bilan + coloscopie si persistante',
-          'Rash : dermatologie si ≥ grade 2',
-          'Tout irAE grade ≥ 3 : arrêt définitif + corticothérapie 1–2 mg/kg/j méthylprednisolone',
+          t('pembroCalc.compute.pneumopathieInterstitielleTdmThorax'),
+          t('pembroCalc.compute.endocrinopathiesTshGlycemieA'),
+          t('pembroCalc.compute.hepatiteAsatAlatAvant'),
+          t('pembroCalc.compute.coliteDiarrheeGrade1'),
+          t('pembroCalc.compute.rashDermatologieSiGrade'),
+          t('pembroCalc.compute.toutIraeGrade3'),
         ],
       },
       {
-        heading: 'Points pratiques',
+        heading: t('pembroCalc.compute.pointsPratiques'),
         items: [
-          'PD-L1 (CPS) : non requis pour l\'éligibilité adjuvante (contrairement au cadre métastatique)',
-          'Corticoïdes systémiques > 10 mg/j prednisone : à éviter — risque d\'atténuer l\'efficacité',
-          'Vaccins vivants atténués : contre-indiqués sous pembrolizumab',
-          'Grossesse : contraception efficace obligatoire pendant et 4 mois après traitement',
+          t('pembroCalc.compute.pdL1CpsNon'),
+          t('pembroCalc.compute.corticoidesSystemiques10Mg'),
+          t('pembroCalc.compute.vaccinsVivantsAttenuesContre'),
+          t('pembroCalc.compute.grossesseContraceptionEfficaceObligatoire'),
         ],
       },
     ],
-    evidence: 'KEYNOTE-522 — Schmid et al., NEJM 2020 · mise à jour OS 2024 · AMM EMA 2021',
+    evidence: t('pembroCalc.compute.keynote522SchmidEt'),
   };
 }
 
@@ -328,7 +329,7 @@ export default function PembrolizumabCalculator() {
   const [autoimmune, setAutoimmune] = useState<AutoImmune | null>(null);
   const [pcr, setPcr] = useState<PcrStatus | null>(null);
 
-  const result = compute(her2, tn, setting, stage, ecog, autoimmune, pcr);
+  const result = compute(her2, tn, setting, stage, ecog, autoimmune, pcr, t);
 
   const topPad = Platform.OS === 'web' ? 67 : insets.top;
   const bottomPad = Platform.OS === 'web' ? 100 : insets.bottom + 20;
@@ -362,19 +363,19 @@ export default function PembrolizumabCalculator() {
           </View>
           <View style={{ flex: 1 }}>
             <Text style={[s.heroTitle, { color: ACCENT, fontFamily: 'Inter-Bold' }]}>
-              Pembrolizumab Adjuvant — KEYNOTE-522
+              {t('pembroCalc.ui.pembrolizumabAdjuvantKeynote522')}
             </Text>
             <Text style={[s.heroSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              Triple Négatif stade II–III · Schmid et al., NEJM 2022 · pCR 64,8 % · EFS HR 0,63
+              {t('pembroCalc.ui.tripleNegatifStadeIi')}
             </Text>
           </View>
         </View>
 
         <View style={[s.statsRow]}>
           {[
-            { label: 'pCR', value: '64,8 %', sub: 'vs 51,2 %', color: ACCENT },
-            { label: 'EFS HR', value: '0,63', sub: 'p < 0,001', color: '#22C55E' },
-            { label: 'OS HR', value: '0,66', sub: '5 ans', color: '#8B5CF6' },
+            { label: 'pCR', value: t('pembroCalc.ui.k648'), sub: t('pembroCalc.ui.vs512'), color: ACCENT },
+            { label: 'EFS HR', value: t('pembroCalc.ui.k063'), sub: t('pembroCalc.ui.p0001'), color: '#22C55E' },
+            { label: 'OS HR', value: t('pembroCalc.ui.k066'), sub: t('pembroCalc.ui.k5Ans'), color: '#8B5CF6' },
           ].map((stat, i) => (
             <View key={i} style={[s.statCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
               <Text style={[s.statValue, { color: stat.color, fontFamily: 'Inter-Bold' }]}>{stat.value}</Text>
@@ -392,7 +393,7 @@ export default function PembrolizumabCalculator() {
           <RadioGroup
             label={t('toolScreens.olapHER2')}
             options={[
-              { value: 'negative' as Her2, label: 'HER2− (IHC 1+/2+ FISH−, ou IHC 0)' },
+              { value: 'negative' as Her2, label: t('pembroCalc.ui.her2Ihc12') },
               { value: 'positive' as Her2, label: 'HER2+' },
             ]}
             value={her2}
@@ -404,10 +405,10 @@ export default function PembrolizumabCalculator() {
           {showTn && (
             <RadioGroup
               label={t('toolScreens.pembroRH')}
-              sublabel="Triple négatif = RE− ET RP− (seuil ≤ 1 % recommandé)"
+              sublabel={t('pembroCalc.ui.tripleNegatifReEt')}
               options={[
-                { value: 'yes' as TripleNeg, label: 'RE− / RP− (Triple Négatif)' },
-                { value: 'no' as TripleNeg, label: 'RE+ ou RP+ (non TN)' },
+                { value: 'yes' as TripleNeg, label: t('pembroCalc.ui.reRpTripleNegatif') },
+                { value: 'no' as TripleNeg, label: t('pembroCalc.ui.reOuRpNon') },
               ]}
               value={tn}
               onChange={setTn}
@@ -420,8 +421,8 @@ export default function PembrolizumabCalculator() {
             <RadioGroup
               label={t('toolScreens.pembroClinCtx')}
               options={[
-                { value: 'neoadjuvant' as Setting, label: 'Traitement néoadjuvant prévu ou en cours' },
-                { value: 'adjuvant_only' as Setting, label: 'Adjuvant pur (chirurgie première)' },
+                { value: 'neoadjuvant' as Setting, label: t('pembroCalc.ui.traitementNeoadjuvantPrevuOu') },
+                { value: 'adjuvant_only' as Setting, label: t('pembroCalc.ui.adjuvantPurChirurgiePremiere') },
               ]}
               value={setting}
               onChange={setSetting}
@@ -432,12 +433,12 @@ export default function PembrolizumabCalculator() {
 
           {showStage && (
             <RadioGroup
-              label="Stade clinique (TNM)"
-              sublabel="KEYNOTE-522 : cT1c N1+ ou cT2+ N0 ou cT2+ N+"
+              label={t('pembroCalc.ui.stadeCliniqueTnm')}
+              sublabel={t('pembroCalc.ui.keynote522Ct1cN1')}
               options={[
-                { value: 'eligible' as Stage, label: 'cT1c N+ ou cT2–4 (tout N)' },
-                { value: 'small_node_neg' as Stage, label: 'cT1a/b N0 ou cT1c N0' },
-                { value: 'ineligible' as Stage, label: 'Métastatique (stade IV)' },
+                { value: 'eligible' as Stage, label: t('pembroCalc.ui.ct1cNOuCt2') },
+                { value: 'small_node_neg' as Stage, label: t('pembroCalc.ui.ct1aBN0Ou') },
+                { value: 'ineligible' as Stage, label: t('pembroCalc.ui.metastatiqueStadeIv') },
               ]}
               value={stage}
               onChange={setStage}
@@ -462,12 +463,12 @@ export default function PembrolizumabCalculator() {
 
           {showAutoimmune && (
             <RadioGroup
-              label="Maladie auto-immune connue"
-              sublabel="Lupus, PR, MICI, thyroïdite, myasthénie, etc."
+              label={t('pembroCalc.ui.maladieAutoImmuneConnue')}
+              sublabel={t('pembroCalc.ui.lupusPrMiciThyroidite')}
               options={[
-                { value: 'none' as AutoImmune, label: 'Aucune' },
-                { value: 'controlled' as AutoImmune, label: 'Contrôlée ≤ 10 mg prednisone/j' },
-                { value: 'active' as AutoImmune, label: 'Active ou immunosuppr. > 10 mg/j' },
+                { value: 'none' as AutoImmune, label: t('pembroCalc.ui.aucune') },
+                { value: 'controlled' as AutoImmune, label: t('pembroCalc.ui.controlee10MgPrednisone') },
+                { value: 'active' as AutoImmune, label: t('pembroCalc.ui.activeOuImmunosuppr10') },
               ]}
               value={autoimmune}
               onChange={setAutoimmune}
@@ -479,11 +480,11 @@ export default function PembrolizumabCalculator() {
           {showPcr && (
             <RadioGroup
               label={t('toolScreens.pembroPathResponse')}
-              sublabel="Si chirurgie déjà réalisée"
+              sublabel={t('pembroCalc.ui.siChirurgieDejaRealisee')}
               options={[
-                { value: 'unknown' as PcrStatus, label: 'Pré-opératoire / inconnue' },
-                { value: 'pcr' as PcrStatus, label: 'pCR obtenue' },
-                { value: 'non_pcr' as PcrStatus, label: 'Non-pCR (maladie résiduelle)' },
+                { value: 'unknown' as PcrStatus, label: t('pembroCalc.ui.preOperatoireInconnue') },
+                { value: 'pcr' as PcrStatus, label: t('pembroCalc.ui.pcrObtenue') },
+                { value: 'non_pcr' as PcrStatus, label: t('pembroCalc.ui.nonPcrMaladieResiduelle') },
               ]}
               value={pcr}
               onChange={setPcr}
@@ -556,7 +557,7 @@ export default function PembrolizumabCalculator() {
         <View style={[s.disclaimerBox, { backgroundColor: colors.muted }]}>
           <Ionicons name="information-circle-outline" size={12} color={colors.mutedForeground} style={{ marginRight: 7, marginTop: 1 }} />
           <Text style={[s.disclaimerText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-            Outil d'aide à la décision — toute décision doit être validée en RCP. Le pembrolizumab peut être soumis à des restrictions d'accès selon le système de santé.
+            {t('pembroCalc.ui.outilDAideA')}
           </Text>
         </View>
 
