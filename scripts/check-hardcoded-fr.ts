@@ -37,6 +37,8 @@ const KNOWN_DATA: Record<string, string[]> = {
   'app/result.tsx': ['néoadjuvant'],
   // m.startsWith('2ème') styles the FR sub-bullet; the EN value starts with two spaces instead
   'app/brca-pathway.tsx': ['2ème'],
+  // Tab id ('diag' | 'traitement' | 'fertilite'); the label is localized
+  'app/pregnancy-breast-cancer.tsx': ['traitement'],
 };
 
 // Properties holding the FR half of a paired bilingual record (an `xxxEn`

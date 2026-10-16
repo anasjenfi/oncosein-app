@@ -295,3 +295,33 @@ untouched. Only presentational chrome was routed through `t()`.
 - Doses copied verbatim: letrozole 2.5 mg/day, anastrozole 1 mg/day, exemestane 25 mg/day, tamoxifen 20 mg/day; abemaciclib 150 → 100 mg BID; fulvestrant 500 mg IM D1/D15/D1; calcium 1000 mg/day + vitamin D 800–1000 IU/day; zoledronic acid 5 mg/year or 4 mg every 6 months; denosumab 60 mg every 6 months; filgrastim 5 µg/kg/day D4–D13, pegfilgrastim 6 mg D2; weekly paclitaxel 80 mg/m² × 12; capecitabine 1000–1250 mg/m² BID; TC 75/600 mg/m² × 4–6; Fortimel 200 mL BID; ET 5 → 10 years.
 - Trial figures copied verbatim: palbociclib G3–4 neutropenia 66%; alpelisib G3 hyperglycemia 36%, rash 9%; elacestrant nausea 35%; MONALEESA-3 OS HR 0.73; OlympiA iDFS HR 0.58; weekly paclitaxel G3–4 neutropenia 2% vs 16% (ECOG 1199); AI arthralgia 40%; pertuzumab diarrhea 60%; FN death risk × 3–5 at ≥ 70; PET response 30–50%.
 - Wording: "HT1" (hormonothérapie première) → "PET" (primary endocrine therapy); "EGS" → CGA; "CNO" → ONS; "HAD" kept with expansion "hospital-at-home".
+
+---
+
+## Batch 9 — bone-metastasis / pregnancy-breast-cancer (2026-10-16)
+
+### `app/bone-metastasis.tsx` (`boneMets.*`)
+
+- Standing ruling 2 applied (FR + EN): spinal cord compression dexamethasone "16 mg/j IV ou PO en dose de charge · Puis 4 mg × 4/j (16 mg/j)" → FR "10 mg IV en bolus, puis 4 mg toutes les 6 h (16 mg/j)" / EN "10 mg IV bolus, then 4 mg every 6 hours (16 mg/day)"; rest of the line unchanged.
+- SUSPECTED SOURCE ERROR · denosumab pivotal trial cited as "Étude 20050103 (Stopeck 2010 — Lancet)" and in references "Stopeck AT, et al. — JAMA 2010;303:1571" · reason: the breast study is 20050136 (Stopeck, J Clin Oncol 2010); 20050103 was the prostate study.
+- SUSPECTED SOURCE ERROR · "Cinacalcet (Mimpara) : si PTHrP très élevé" · reason: cinacalcet acts on the calcium-sensing receptor (PTH, e.g. parathyroid carcinoma), not on PTHrP-mediated hypercalcemia.
+- SUSPECTED SOURCE ERROR · "Samarium/Radium-223 (Xofigo)" · reason: Xofigo is radium-223 only; samarium-153 is Quadramet.
+- DECISION NEEDED · hypercalcemia threshold here "> 2,75 mmol/L = hypercalcémie" (and severity table "Légère 2,75–3,0") vs standing ruling 3 (oncologyEmergency) "hypercalcemia > 2.6 mmol/L" · reason: two thresholds across screens; not changed here (ruling 3 was applied to the corrected-calcium formula line, which here already uses mmol/L).
+- DECISION NEEDED · zoledronic acid "Nécessite CrCl > 35 mL/min" (hypercalcemia step 2) vs renal table (dose-reduced down to CrCl 30, contraindicated < 30).
+- Thresholds / doses copied verbatim: ZA 4 mg IV over ≥ 15 min q4w × 12 months then q12w; renal doses 4.0 / 3.5 / 3.3 / 3.0 mg for CrCl > 60 / 50–60 / 40–49 / 30–39; creatinine rise > 0.5 mg/dL → delay; calcium 500 mg/day + vitamin D 400 IU/day; denosumab 120 mg SC q4w (D1, D8 …; D1/D8/D15 for hypercalcemia); 6-month interval to bisphosphonate after denosumab; Mirels ≥ 9 / ≥ 10; SINS ≤ 6 / 7–12 / ≥ 13; RT 8 Gy × 1, 20 Gy/5, 30 Gy/10, SBRT 24 Gy/3 or 16 Gy/1, post-op 30 Gy/10 from D14; NaCl 200–300 mL/h, urine ≥ 150 mL/h; calcitonin 4–8 IU/kg q6–12 h; amoxicillin 2–3 g/day × 3 weeks for ONJ grade 2; dexamethasone 4–8 mg/day for pain; dialysis if Ca > 4 mmol/L; dental extraction ≥ 4 weeks off agent; 4–6 weeks healing before starting.
+- Figures copied verbatim: 65–75% of MBC with bone mets; first site 50%; pain 60–70%; fractures 20–25%; cord compression 5–10%; hypercalcemia 10–20%; bone scan sensitivity 90% / specificity 50–60%; CT specificity > 85%; MRI 90–95%; RT pain relief 60–80%, CR 30%; SBRT control > 90% at 2 years; ambulation 80–90% / 40–60% / < 5–10%; denosumab HR 0.82 (p = 0.01); calcitonin −0.3–0.5 mmol/L; NTX risk × 2–3.
+- Wording: "IRM + déxa" → "MRI + dex" (dexamethasone); "NO rénal adjustment" (FR/EN mix) → "NO renal adjustment".
+
+### `app/pregnancy-breast-cancer.tsx` (`pregnancyBc.*`)
+
+- SUSPECTED SOURCE ERROR · POSITIVE "74 % des participantes ont eu un enfant vivant" (alert, card, and hero tile) · reason: in POSITIVE, 74% had at least one **pregnancy**; ~64% had at least one live birth.
+- SUSPECTED SOURCE ERROR · POSITIVE "DFS HR 0,81 (95 % CI 0,57–1,15)" · reason: POSITIVE reported 3-year BCFI 8.9% vs 9.2% against an external SOFT/TEXT cohort; no randomized DFS HR — confirm the source of this HR.
+- SUSPECTED SOURCE ERROR · tamoxifen card "POSITIVE trial : interruption sécurisée APRÈS accouchement et sevrage allaitement" · reason: inverted — POSITIVE interrupts ET **before** conception and resumes it after delivery/weaning.
+- SUSPECTED SOURCE ERROR · POEMS "OS à 4 ans : 89 % vs 78 % (HR 0,55)" · reason: 89% vs 78% was 4-year DFS; 4-year OS was 92% vs 82%. Also "possible bénéfice oncologique en TN" — POEMS enrolled HR− (ER/PR-negative) patients.
+- SUSPECTED SOURCE ERROR · PROMISE-GIM6 cited as "Lancet Oncol 2016" (card) and "Lancet Oncol 2018" (references) · reason: original JAMA 2011, long-term JAMA/JCO 2015–2018; dates disagree.
+- DECISION NEEDED · "Létrozole 2,5–5 mg/j D1–7 + FSH" · reason: the Oktay protocol uses letrozole 5 mg/day throughout stimulation (not D1–7 only).
+- DECISION NEEDED · fetal dose figures: bone scan "< 0,5 mGy", SLNB 99mTc "5 mGy" — the SLNB figure is higher than usually quoted (< 0.1–0.5 mGy).
+- DECISION NEEDED · "Résultats définitifs à 5 ans attendus 2027" — time-sensitive.
+- Thresholds copied verbatim: no chemo < 14 weeks; organogenesis D15–D56; last chemo ≥ 3 weeks before delivery; delivery ≥ 36–37 weeks (lungs mature 37); induced ≥ 34 weeks if RT needed; IUGR on chemo 15–25%; preterm birth ~5% after surgery; fetal dose limit 50 mGy, mammography < 0.03 mGy; breastfeeding ≥ 2 weeks after chemo; RT 4–6 weeks postpartum; tamoxifen washout 3 months; trastuzumab washout ≥ 7 months; olaparib ≥ 6 months; TNBC ≥ 2 years; POSITIVE ≥ 18 months ET, 518 women ≤ 42; relapse 8.9% vs 9.2%; 55% spontaneous / 45% ART; embryo 40–50% / oocyte 35–45% live birth per transfer; POI 8% vs 22% (POEMS), 8.9% vs 25.9% (PROMISE); pregnancy 10% vs 2%; goserelin 3.6 mg monthly started 1–2 weeks before chemo.
+- Wording: "SA" (semaines d'aménorrhée) → "weeks"; "CAG" → PABC; "AMP" → ART; "RCIU" → IUGR; "IMG" → medical termination of pregnancy.
+- DATA: tab id `'traitement'` kept (checker KNOWN_DATA); its label is now a key.

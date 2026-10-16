@@ -112,40 +112,41 @@ function Banner({ text, level, colors }: { text: string; level: 'info' | 'warnin
 // ─── TAB 1 : Diagnostic & Évaluation ────────────────────────────────────────
 
 function DiagContent({ colors }: { colors: ReturnType<typeof useColors> }) {
+  const { t } = useLanguage();
   return (
     <>
       <Banner level="info" colors={colors}
-        text="Cancer associé à la grossesse (CAG) : tout cancer diagnostiqué pendant la grossesse ou dans les 12 mois post-partum. ~1/3 000 grossesses. 1ère cause de cancer pendant la grossesse." />
+        text={t('pregnancyBc.ui.cancerAssocieALa')} />
 
-      <SCard title="Épidémiologie & Particularités" icon="bar-chart-outline" colors={colors}>
-        <Row label="Incidence : ~1/3 000 grossesses · Médiane d'âge : 32–34 ans" detail="Incidence en hausse avec le recul de l'âge à la maternité · Représente 1 % de tous les cancers du sein" level="highlight" colors={colors} />
-        <Row label="Diagnostic souvent retardé de 5–7 mois" detail="Mastodynie, engorgement mammaire physiologique masquent la tumeur · Tout nodule mammaire persistant > 2 semaines pendant grossesse → biopsie immédiate" level="critical" colors={colors} />
-        <Row label="Profil histologique" detail="~60–70 % RH+ · ~15 % HER2+ · ~25 % Triple Négatif (surreprésenté vs grossesse hors CAG) · Grade SBR II–III fréquent · Envahissement ganglionnaire fréquent au diagnostic" colors={colors} />
-        <Row label="Pronostic : identique stade pour stade à la femme non enceinte" detail="À stade égal, pas de sur-risque de mortalité lié à la grossesse · Le retard diagnostique explique le pronostic défavorable observé dans certaines séries" level="highlight" colors={colors} />
-        <Row label="Décision de poursuite de grossesse : autonomie absolue de la patiente" detail="L'interruption de grossesse ne modifie pas le pronostic maternel · Information claire et non directive · Décision informée, libre, sans pression · RCP multidisciplinaire (onco, obstétricien, psychologue)" level="critical" colors={colors} />
+      <SCard title={t('pregnancyBc.ui.epidemiologieParticularites')} icon="bar-chart-outline" colors={colors}>
+        <Row label={t('pregnancyBc.ui.incidence13000')} detail={t('pregnancyBc.ui.incidenceEnHausseAvec')} level="highlight" colors={colors} />
+        <Row label={t('pregnancyBc.ui.diagnosticSouventRetardeDe')} detail={t('pregnancyBc.ui.mastodynieEngorgementMammairePhysiologique')} level="critical" colors={colors} />
+        <Row label={t('pregnancyBc.ui.profilHistologique')} detail={t('pregnancyBc.ui.k6070Rh15')} colors={colors} />
+        <Row label={t('pregnancyBc.ui.pronosticIdentiqueStadePour')} detail={t('pregnancyBc.ui.aStadeEgalPas')} level="highlight" colors={colors} />
+        <Row label={t('pregnancyBc.ui.decisionDePoursuiteDe')} detail={t('pregnancyBc.ui.lInterruptionDeGrossesse')} level="critical" colors={colors} />
       </SCard>
 
-      <SCard title="Imagerie — Ce qui est Autorisé et Interdit" icon="desktop-outline" colors={colors}>
-        <Row label="✓ Échographie mammaire — 1ère intention" detail="Pas de radiation · Distingue lésion solide/kystique · Guidage biopsie · Peut évaluer les ganglions axillaires · À faire en première intention à tout stade de grossesse" level="safe" colors={colors} />
-        <Row label="✓ Mammographie (protection pelvienne)" detail="Dose fœtale < 0,03 mGy (limite sécurité : 50 mGy) · Acceptable si protection abdominale plombée · Sensibilité réduite (seins denses pendant grossesse) · 2ème intention après écho" level="safe" colors={colors} />
-        <Row label="✓ IRM sans injection de gadolinium" detail="Sécurisée à partir du 2ème trimestre · ÉVITER gadolinium : passage placentaire, dépôt fœtal (pas de données de sécurité long terme) · Indications : bilan extension locale, BRCA connue, multifocalité suspectée" level="safe" colors={colors} />
-        <Row label="✓ Biopsie core-biopsie sous échographie" detail="Sécurisée à tout terme · Pas de CI obstétricale · Informer de l'examen histologique habituel + récepteurs hormonaux + HER2" level="safe" colors={colors} />
-        <Row label="⚠ TDM TAP : éviter — irradiation fœtale significative" detail="Si indispensable (bilan extension T4/N3/M suspected) : blindage abdominal, limiter coupes, discuter bénéfice/risque en RCP · Préférer IRM abdominale si bilan hépatique requis" level="warning" colors={colors} />
-        <Row label="✗ TEP-TDM (FDG-PET) : CONTRE-INDIQUÉE" detail="Radiation fœtale + tératogénicité potentielle du FDG · À réserver au post-partum sauf urgence vitale extrême" level="ci" colors={colors} />
-        <Row label="⚠ Scintigraphie osseuse (99mTc) : acceptable si nécessaire" detail="Dose fœtale estimée < 0,5 mGy (largement inférieure au seuil de 50 mGy) · Acceptable si suspicion de métastases osseuses · Bonne hydratation pour accélérer élimination du traceur · IRM rachis/bassin en alternative si disponible" level="warning" colors={colors} />
+      <SCard title={t('pregnancyBc.ui.imagerieCeQuiEst')} icon="desktop-outline" colors={colors}>
+        <Row label={t('pregnancyBc.ui.echographieMammaire1ereIntention')} detail={t('pregnancyBc.ui.pasDeRadiationDistingue')} level="safe" colors={colors} />
+        <Row label={t('pregnancyBc.ui.mammographieProtectionPelvienne')} detail={t('pregnancyBc.ui.doseFoetale003')} level="safe" colors={colors} />
+        <Row label={t('pregnancyBc.ui.irmSansInjectionDe')} detail={t('pregnancyBc.ui.securiseeAPartirDu')} level="safe" colors={colors} />
+        <Row label={t('pregnancyBc.ui.biopsieCoreBiopsieSous')} detail={t('pregnancyBc.ui.securiseeAToutTerme')} level="safe" colors={colors} />
+        <Row label={t('pregnancyBc.ui.tdmTapEviterIrradiation')} detail={t('pregnancyBc.ui.siIndispensableBilanExtension')} level="warning" colors={colors} />
+        <Row label={t('pregnancyBc.ui.tepTdmFdgPet')} detail={t('pregnancyBc.ui.radiationFoetaleTeratogenicitePotentielle')} level="ci" colors={colors} />
+        <Row label={t('pregnancyBc.ui.scintigraphieOsseuse99mtcAcceptable')} detail={t('pregnancyBc.ui.doseFoetaleEstimee0')} level="warning" colors={colors} />
       </SCard>
 
-      <SCard title="Bilan d'Extension Adapté à la Grossesse" icon="layers" colors={colors}>
-        <Row label="N0 clinique : pas de bilan à distance systématique" detail="Risque métastatique identique à hors grossesse · Bilan si symptômes (douleurs osseuses, dyspnée, neurologique)" colors={colors} />
-        <Row label="N+ clinique ou T3-T4 : bilan d'extension obligatoire" detail="IRM hépatique sans gadolinium (alternative TDM abdominal si IRM impossible) · Radiographie thorax (protection pelvienne) · IRM rachis si douleurs osseuses · Scintigraphie si os symptomatique" level="warning" colors={colors} />
-        <Row label="Marqueurs tumoraux : CA15-3 et ACE" detail="Interprétation difficile pendant grossesse (variations physiologiques) · Utiles pour le suivi évolutif, pas pour le diagnostic" colors={colors} />
-        <Row label="Test génétique gBRCA : recommandé" detail="Peut être réalisé pendant la grossesse · Résultat guide le traitement et les perspectives chirurgicales · Délai de résultat : 3–4 semaines" colors={colors} />
+      <SCard title={t('pregnancyBc.ui.bilanDExtensionAdapte')} icon="layers" colors={colors}>
+        <Row label={t('pregnancyBc.ui.n0CliniquePasDe')} detail={t('pregnancyBc.ui.risqueMetastatiqueIdentiqueA')} colors={colors} />
+        <Row label={t('pregnancyBc.ui.nCliniqueOuT3')} detail={t('pregnancyBc.ui.irmHepatiqueSansGadolinium')} level="warning" colors={colors} />
+        <Row label={t('pregnancyBc.ui.marqueursTumorauxCa153')} detail={t('pregnancyBc.ui.interpretationDifficilePendantGrossesse')} colors={colors} />
+        <Row label={t('pregnancyBc.ui.testGenetiqueGbrcaRecommande')} detail={t('pregnancyBc.ui.peutEtreRealisePendant')} colors={colors} />
       </SCard>
 
-      <SCard title="Organisation & Équipe Multidisciplinaire" icon="people-outline" colors={colors}>
-        <Row label="RCP spécialisée CAG obligatoire" detail="Idéalement dans centre de référence cancers rares/CAG · Membres : oncologue, obstétricien, néonatologiste, psychologue, infirmière coordinatrice, sage-femme" level="critical" colors={colors} />
-        <Row label="Information complète de la patiente et du partenaire" detail="Risques pour le fœtus de chaque traitement · Risques de ne pas traiter (progression maternelle) · Options de préservation de fertilité si souhait futur · Décision de poursuite ou interruption de grossesse" level="highlight" colors={colors} />
-        <Row label="Monitoring obstétrical renforcé sous chimiothérapie" detail="Échographies obstétricales toutes les 4 semaines (croissance fœtale, liquide amniotique, doppler) · RCIU (retard de croissance intra-utérin) sous chimio : 15–25 % · Oligohydramnios : arrêt chimio si sévère" level="critical" colors={colors} />
+      <SCard title={t('pregnancyBc.ui.organisationEquipeMultidisciplinaire')} icon="people-outline" colors={colors}>
+        <Row label={t('pregnancyBc.ui.rcpSpecialiseeCagObligatoire')} detail={t('pregnancyBc.ui.idealementDansCentreDe')} level="critical" colors={colors} />
+        <Row label={t('pregnancyBc.ui.informationCompleteDeLa')} detail={t('pregnancyBc.ui.risquesPourLeFoetus')} level="highlight" colors={colors} />
+        <Row label={t('pregnancyBc.ui.monitoringObstetricalRenforceSous')} detail={t('pregnancyBc.ui.echographiesObstetricalesToutesLes')} level="critical" colors={colors} />
       </SCard>
 
       <View style={[sc.refBox, { backgroundColor: colors.muted }]}>
@@ -160,61 +161,62 @@ function DiagContent({ colors }: { colors: ReturnType<typeof useColors> }) {
 // ─── TAB 2 : Traitements pendant la Grossesse ───────────────────────────────
 
 function TraitContent({ colors }: { colors: ReturnType<typeof useColors> }) {
+  const { t } = useLanguage();
   return (
     <>
       <Banner level="critical" colors={colors}
-        text="Aucune chimiothérapie au 1er trimestre (< 14 SA). Risque tératogène maximal pendant l'organogenèse (J15–J56). À partir du 2ème trimestre : certains agents sont utilisables." />
+        text={t('pregnancyBc.ui.aucuneChimiotherapieAu1er')} />
 
-      <SCard title="Chirurgie pendant la Grossesse" icon="cut-outline" colors={colors}>
-        <Row label="Chirurgie mammaire : sécurisée à tout terme" detail="Mastectomie ou chirurgie conservatrice (BCS) · BCS préférée si RT post-op peut être différée après l'accouchement · Mastectomie si RT indispensable précocement" level="safe" colors={colors} />
-        <Row label="Anesthésie générale : sécurisée à partir de T2 (≥ 14 SA)" detail="Position en décubitus latéral gauche pour éviter compression cave · Monitoring fœtal en peropératoire (selon terme) · Risque de naissance prématurée : ~5 % chirurgie majeure" level="highlight" colors={colors} />
-        <Row label="Ganglion sentinelle (SLNB) : modalités adaptées" detail="Bleu patenté / isosulfan blue : CONTRE-INDIQUÉ (risque anaphylaxie + données de sécurité insuffisantes) · 99mTc (isotope) : ACCEPTABLE (dose fœtale estimée 5 mGy, seuil 50 mGy) · ICG (vert d'indocyanine) : données insuffisantes pendant grossesse, à éviter" level="warning" colors={colors} />
-        <Row label="Curage axillaire : si cN+ ou SLNB non réalisable" detail="Morbidité identique hors grossesse · Lymphœdème si bras dominant — kinésithérapie précoce" colors={colors} />
-        <Row label="Reconstruction immédiate : à différer post-partum si possible" detail="Diminue la durée d'anesthésie · Réduit risque chirurgical fœtal · Reconstruction post-partum sans impact oncologique" level="warning" colors={colors} />
+      <SCard title={t('pregnancyBc.ui.chirurgiePendantLaGrossesse')} icon="cut-outline" colors={colors}>
+        <Row label={t('pregnancyBc.ui.chirurgieMammaireSecuriseeA')} detail={t('pregnancyBc.ui.mastectomieOuChirurgieConservatrice')} level="safe" colors={colors} />
+        <Row label={t('pregnancyBc.ui.anesthesieGeneraleSecuriseeA')} detail={t('pregnancyBc.ui.positionEnDecubitusLateral')} level="highlight" colors={colors} />
+        <Row label={t('pregnancyBc.ui.ganglionSentinelleSlnbModalites')} detail={t('pregnancyBc.ui.bleuPatenteIsosulfanBlue')} level="warning" colors={colors} />
+        <Row label={t('pregnancyBc.ui.curageAxillaireSiCn')} detail={t('pregnancyBc.ui.morbiditeIdentiqueHorsGrossesse')} colors={colors} />
+        <Row label={t('pregnancyBc.ui.reconstructionImmediateADifferer')} detail={t('pregnancyBc.ui.diminueLaDureeD')} level="warning" colors={colors} />
       </SCard>
 
-      <SCard title="Chimiothérapie — Agents SÛRS (≥ 14 SA)" icon="checkmark-circle-outline" colors={colors} accentColor={GREEN}>
-        <Banner level="safe" colors={colors} text="Démarrer au plus tôt à 14 SA (T2 commencé). Dernier cycle : ≥ 3 semaines avant accouchement prévu (récupération hématologique fœtale et maternelle)." />
+      <SCard title={t('pregnancyBc.ui.chimiotherapieAgentsSurs14')} icon="checkmark-circle-outline" colors={colors} accentColor={GREEN}>
+        <Banner level="safe" colors={colors} text={t('pregnancyBc.ui.demarrerAuPlusTot')} />
         <View style={{ height: 6 }} />
 
-        <Row label="✓ Anthracyclines (Doxorubicine, Épirubicine) — SÉCURISÉES en T2-T3" detail="AC × 4 ou EC × 4 : données rassurantes sur 1 000+ fœtus exposés · Pas d'augmentation des malformations · Suivi cardiaque fœtal recommandé (échocardiographie fœtale si possible) · Dose cumulée maternelle à surveiller" level="safe" colors={colors} />
-        <Row label="✓ Taxanes (Paclitaxel, Docétaxel) — ACCEPTABLES en T2-T3" detail="Données croissantes (> 200 cas publiés) · Paclitaxel hebdomadaire bien documenté · Docétaxel : série limitée mais rassurante · Préférer après 26 SA si possible (données < 26 SA plus limitées)" level="safe" colors={colors} />
-        <Row label="✓ Cyclophosphamide — SÉCURISÉ en T2-T3" detail="Composant des protocoles AC/EC/CMF · Données rassurantes en T2-T3 · Éviter T1 (risque malformation)" level="safe" colors={colors} />
-        <Row label="✓ Carboplatine — UTILISABLE si nécessaire (gBRCA+, TN)" detail="Données limitées mais rassurantes dans les séries publiées · BRCA1/2 mutée + grossesse : carboplatine justifié · Ajuster dose sur CrCl (modifier pendant grossesse : DFG augmenté)" level="highlight" colors={colors} />
-        <Row label="✓ 5-Fluorouracile (FEC) — ACCEPTABLE en T2-T3" detail="Composant du protocole FEC-D · Éviter au 1er trimestre (antifolate) · En T2-T3 : données rassurantes" level="safe" colors={colors} />
-        <Row label="✓ Schémas recommandés en pratique" detail="① AC × 4 → Paclitaxel qw × 12 post-partum · ② EC × 4 (si T2 au diagnostic) · ③ Paclitaxel qw (si anthracycline CI) · G-CSF si neutropénie : filgrastim acceptable, pégfilgrastim données plus limitées" level="highlight" colors={colors} />
+        <Row label={t('pregnancyBc.ui.anthracyclinesDoxorubicineEpirubicineSecurisees')} detail={t('pregnancyBc.ui.ac4OuEc')} level="safe" colors={colors} />
+        <Row label={t('pregnancyBc.ui.taxanesPaclitaxelDocetaxelAcceptables')} detail={t('pregnancyBc.ui.donneesCroissantes200Cas')} level="safe" colors={colors} />
+        <Row label={t('pregnancyBc.ui.cyclophosphamideSecuriseEnT2')} detail={t('pregnancyBc.ui.composantDesProtocolesAc')} level="safe" colors={colors} />
+        <Row label={t('pregnancyBc.ui.carboplatineUtilisableSiNecessaire')} detail={t('pregnancyBc.ui.donneesLimiteesMaisRassurantes')} level="highlight" colors={colors} />
+        <Row label={t('pregnancyBc.ui.k5FluorouracileFecAcceptable')} detail={t('pregnancyBc.ui.composantDuProtocoleFec')} level="safe" colors={colors} />
+        <Row label={t('pregnancyBc.ui.schemasRecommandesEnPratique')} detail={t('pregnancyBc.ui.ac4PaclitaxelQw')} level="highlight" colors={colors} />
       </SCard>
 
-      <SCard title="Agents CONTRE-INDIQUÉS pendant la Grossesse" icon="close-circle-outline" colors={colors} accentColor={RED}>
-        <Banner level="critical" colors={colors} text="CI absolues — ne jamais administrer pendant la grossesse, quel que soit le terme." />
+      <SCard title={t('pregnancyBc.ui.agentsContreIndiquesPendant')} icon="close-circle-outline" colors={colors} accentColor={RED}>
+        <Banner level="critical" colors={colors} text={t('pregnancyBc.ui.ciAbsoluesNeJamais')} />
         <View style={{ height: 6 }} />
 
-        <Row label="✗ Méthotrexate — CI ABSOLUE (tout trimestre)" detail="Antagoniste folate → tératogène majeur · Syndrome de méthotrexate fœtal : craniosynostose, retard mental, anomalies squelettiques, mort fœtale · Inclus dans certains protocoles CMF — ÉVITER pendant grossesse" level="ci" colors={colors} />
-        <Row label="✗ Tamoxifène — CI ABSOLUE" detail="Tératogène : anomalies génitales (ambiguïté), fausses couches, mort fœtale · À arrêter avant conception · Washout : 3 mois avant grossesse envisagée · POSITIVE trial : interruption sécurisée APRÈS accouchement et sevrage allaitement" level="ci" colors={colors} />
-        <Row label="✗ Inhibiteurs d'Aromatase — CI ABSOLUE" detail="Létrozole / Anastrozole / Exémestane : bloquent estradiol essentiel au développement fœtal · Pas d'indication pendant grossesse (patiente est fertile par définition)" level="ci" colors={colors} />
-        <Row label="✗ Trastuzumab — CI ABSOLUE" detail="Oligohydramnios sévère (anhydramnios) → insuffisance rénale fœtale irréversible, décès néonatal · Cas rapportés : mort fœtale in utero · Arrêter immédiatement si grossesse découverte sous trastuzumab" level="ci" colors={colors} />
-        <Row label="✗ Pertuzumab — CI ABSOLUE" detail="Données précliniques tératogènes · Mécanisme similaire à trastuzumab · Oligohydramnios probable · Pas de données humaines solides" level="ci" colors={colors} />
-        <Row label="✗ T-DM1 / T-DXd / Sacituzumab — CI ABSOLUE" detail="ADC : payload cytotoxique franchit le placenta · Pas de données humaines · Tératogénicité certaine dans modèles animaux" level="ci" colors={colors} />
-        <Row label="✗ Pembrolizumab / Immunothérapies — CI ABSOLUE" detail="Checkpoint inhibitors : activent immunité maternelle contre antigènes fœtaux paternels → fausses couches, mort fœtale, RCIU sévère · Modèles murins : létalité fœtale élevée · KEYNOTE-522 : exclusion grossesse" level="ci" colors={colors} />
-        <Row label="✗ CDK4/6 inhibiteurs — CI ABSOLUE" detail="Palbociclib / Ribociclib / Abemaciclib : embryotoxiques dans modèles animaux (malformations osseuses) · Pas de données humaines · Contraception obligatoire pendant traitement" level="ci" colors={colors} />
-        <Row label="✗ Olaparib / PARP inhibiteurs — CI ABSOLUE" detail="Inhibition réparation ADN embryonnaire → mort cellulaire massive · Tératogène confirmé in vitro et animaux · Contraception obligatoire pendant et 6 mois après traitement" level="ci" colors={colors} />
+        <Row label={t('pregnancyBc.ui.methotrexateCiAbsolueTout')} detail={t('pregnancyBc.ui.antagonisteFolateTeratogeneMajeur')} level="ci" colors={colors} />
+        <Row label={t('pregnancyBc.ui.tamoxifeneCiAbsolue')} detail={t('pregnancyBc.ui.teratogeneAnomaliesGenitalesAmbiguite')} level="ci" colors={colors} />
+        <Row label={t('pregnancyBc.ui.inhibiteursDAromataseCi')} detail={t('pregnancyBc.ui.letrozoleAnastrozoleExemestaneBloquent')} level="ci" colors={colors} />
+        <Row label={t('pregnancyBc.ui.trastuzumabCiAbsolue')} detail={t('pregnancyBc.ui.oligohydramniosSevereAnhydramniosInsuffisance')} level="ci" colors={colors} />
+        <Row label={t('pregnancyBc.ui.pertuzumabCiAbsolue')} detail={t('pregnancyBc.ui.donneesPrecliniquesTeratogenesMecanisme')} level="ci" colors={colors} />
+        <Row label={t('pregnancyBc.ui.tDm1TDxd')} detail={t('pregnancyBc.ui.adcPayloadCytotoxiqueFranchit')} level="ci" colors={colors} />
+        <Row label={t('pregnancyBc.ui.pembrolizumabImmunotherapiesCiAbsolue')} detail={t('pregnancyBc.ui.checkpointInhibitorsActiventImmunite')} level="ci" colors={colors} />
+        <Row label={t('pregnancyBc.ui.cdk46InhibiteursCi')} detail={t('pregnancyBc.ui.palbociclibRibociclibAbemaciclibEmbryotoxiques')} level="ci" colors={colors} />
+        <Row label={t('pregnancyBc.ui.olaparibParpInhibiteursCi')} detail={t('pregnancyBc.ui.inhibitionReparationAdnEmbryonnaire')} level="ci" colors={colors} />
       </SCard>
 
-      <SCard title="Radiothérapie pendant la Grossesse" icon="flash-outline" colors={colors}>
-        <Row label="RT mammaire : CONTRE-INDIQUÉE pendant grossesse (sauf urgence)" detail="Même avec protection : dose de diffusion fœtale inacceptable · Différer systématiquement après accouchement · Si mastectomie réalisée et RT indispensable précocement → accouchement induit ≥ 34 SA si possible" level="critical" colors={colors} />
-        <Row label="RT palliative en urgence (compression médullaire)" detail="Possible avec blindage si bénéfice vital maternel immédiat · Champs loin du fœtus (rachis cervical/thoracique) : dose fœtale plus acceptable · Décision RCP + physicien médical pour calcul dosimétrique fœtal" level="warning" colors={colors} />
+      <SCard title={t('pregnancyBc.ui.radiotherapiePendantLaGrossesse')} icon="flash-outline" colors={colors}>
+        <Row label={t('pregnancyBc.ui.rtMammaireContreIndiquee')} detail={t('pregnancyBc.ui.memeAvecProtectionDose')} level="critical" colors={colors} />
+        <Row label={t('pregnancyBc.ui.rtPalliativeEnUrgence')} detail={t('pregnancyBc.ui.possibleAvecBlindageSi')} level="warning" colors={colors} />
       </SCard>
 
-      <SCard title="Allaitement sous Traitement" icon="heart" colors={colors}>
-        <Row label="Chimiothérapie : CI à l'allaitement" detail="Délai de sécurité : attendre 2 semaines après le dernier cycle avant d'allaiter (élimination de la majorité des agents) · En pratique si chimio post-partum planifiée : recommander biberon d'emblée" level="critical" colors={colors} />
-        <Row label="Tamoxifène et AI : CI à l'allaitement" detail="Passage dans le lait maternel · Effets estrogéniques/anti-estrogéniques sur le nourrisson · Ne pas allaiter si hormonothérapie en cours" level="critical" colors={colors} />
-        <Row label="Trastuzumab : déconseillé" detail="Données insuffisantes de sécurité · Poids moléculaire élevé (passage faible mais non nul) · Recommander de ne pas allaiter par précaution" level="warning" colors={colors} />
-        <Row label="Tamoxifène peut être repris après sevrage allaitement complet" detail="POSITIVE trial : reprise tamoxifène possible après sevrage · Pas de délai minimum entre sevrage et reprise tamoxifène" level="highlight" colors={colors} />
+      <SCard title={t('pregnancyBc.ui.allaitementSousTraitement')} icon="heart" colors={colors}>
+        <Row label={t('pregnancyBc.ui.chimiotherapieCiAL')} detail={t('pregnancyBc.ui.delaiDeSecuriteAttendre')} level="critical" colors={colors} />
+        <Row label={t('pregnancyBc.ui.tamoxifeneEtAiCi')} detail={t('pregnancyBc.ui.passageDansLeLait')} level="critical" colors={colors} />
+        <Row label={t('pregnancyBc.ui.trastuzumabDeconseille')} detail={t('pregnancyBc.ui.donneesInsuffisantesDeSecurite')} level="warning" colors={colors} />
+        <Row label={t('pregnancyBc.ui.tamoxifenePeutEtreRepris')} detail={t('pregnancyBc.ui.positiveTrialRepriseTamoxifene')} level="highlight" colors={colors} />
       </SCard>
 
       <View style={[sc.refBox, { backgroundColor: colors.muted }]}>
         <Text style={[sc.refText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-          ESMO CAG Guidelines 2017 (update en cours) · Cardonick EH, et al. Lancet Oncol 2010 · Loibl S, et al. Ann Oncol 2015 · NCCN Breast Cancer v3.2024 · Azim HA, et al. Breast 2012 · Avilés A, et al. Cancer 1999 (anthracyclines) · Ring AE, et al. Br J Cancer 2005
+          {t('pregnancyBc.ui.esmoCagGuidelines2017')}
         </Text>
       </View>
     </>
@@ -224,64 +226,65 @@ function TraitContent({ colors }: { colors: ReturnType<typeof useColors> }) {
 // ─── TAB 3 : Accouchement, Fertilité & POSITIVE Trial ───────────────────────
 
 function FertiliteContent({ colors }: { colors: ReturnType<typeof useColors> }) {
+  const { t } = useLanguage();
   return (
     <>
       <Banner level="info" colors={colors}
-        text="Essai POSITIVE (NEJM 2023) : interruption temporaire de l'hormonothérapie pour grossesse est SÉCURISÉE. 74 % des participantes ont eu un enfant vivant. Pas d'excès de rechute à 3 ans." />
+        text={t('pregnancyBc.ui.essaiPositiveNejm2023')} />
 
-      <SCard title="Timing de l'Accouchement" icon="calendar" colors={colors}>
-        <Row label="Ne jamais induire prématurément le seul motif oncologique" detail="Le cancer du sein ne constitue pas une indication à l'accouchement prématuré sauf situation maternelle vitale urgente (progression rapide T4/M1 nécessitant RT ou agents CI pendant grossesse)" level="critical" colors={colors} />
-        <Row label="Terme optimal : ≥ 36–37 SA" detail="Prématurité iatrogène = principal risque néonatal des CAG · Poumons fœtaux matures à 37 SA · Planifier avec obstétricien le terme d'accouchement en fonction du calendrier chimio" level="highlight" colors={colors} />
-        <Row label="Intervalle chimio-accouchement : MINIMUM 3 semaines" detail="Permet récupération NFS maternelle et fœtale · Évite aplasie néonatale grave · Dernier cycle de chimio ≥ 3 semaines avant date d'accouchement prévue" level="critical" colors={colors} />
-        <Row label="Mode d'accouchement : voie basse ou C-section selon critères obstétricaux" detail="Pas de modification des critères de C-section par le cancer · Voie basse ne contre-indique pas le traitement oncologique ultérieur · Préférer maternité de niveau III si prématurité < 34 SA prévue" colors={colors} />
-        <Row label="Post-partum : reprendre le traitement oncologique rapidement" detail="Délai idéal entre accouchement et reprise chimio : 2–4 semaines (cicatrisation, récupération) · RT : démarrable 4–6 semaines post-partum si allaitement arrêté" level="warning" colors={colors} />
+      <SCard title={t('pregnancyBc.ui.timingDeLAccouchement')} icon="calendar" colors={colors}>
+        <Row label={t('pregnancyBc.ui.neJamaisInduirePrematurement')} detail={t('pregnancyBc.ui.leCancerDuSein')} level="critical" colors={colors} />
+        <Row label={t('pregnancyBc.ui.termeOptimal3637')} detail={t('pregnancyBc.ui.prematuriteIatrogenePrincipalRisque')} level="highlight" colors={colors} />
+        <Row label={t('pregnancyBc.ui.intervalleChimioAccouchementMinimum')} detail={t('pregnancyBc.ui.permetRecuperationNfsMaternelle')} level="critical" colors={colors} />
+        <Row label={t('pregnancyBc.ui.modeDAccouchementVoie')} detail={t('pregnancyBc.ui.pasDeModificationDes')} colors={colors} />
+        <Row label={t('pregnancyBc.ui.postPartumReprendreLe')} detail={t('pregnancyBc.ui.delaiIdealEntreAccouchement')} level="warning" colors={colors} />
       </SCard>
 
-      <SCard title="Essai POSITIVE — Grossesse Après Cancer du Sein RH+" icon="star" colors={colors}>
+      <SCard title={t('pregnancyBc.ui.essaiPositiveGrossesseApres')} icon="star" colors={colors}>
         <TrialBadge name="NEJM 2023 — Partridge AH et al. · N Engl J Med 2023;388:1815" colors={colors} />
-        <Row label="Question : l'interruption temporaire de l'HT pour grossesse augmente-t-elle le risque de rechute ?" level="highlight" colors={colors} />
-        <Row label="Population : 518 femmes RH+, HER2−, âge ≤ 42 ans · ≥ 18 mois d'HT avant inclusion" detail="Stades I–III · Tout sous-type RH+ · Tamoxifène ou AI (préménopause = tamoxifène)" colors={colors} />
-        <Row label="Résultats clés (suivi médian 41 mois)" detail="DFS HR 0,81 (95 % CI 0,57–1,15) — non-inférieur · Rechutes : 8,9 % (interruption) vs 9,2 % (données historiques SOFT/TEXT) · Pas de surrisque de rechute démontré" level="safe" colors={colors} />
-        <Row label="74 % des participantes ont eu au moins un enfant vivant" detail="Taux de grossesse à terme très satisfaisant · 55 % de grossesses spontanées · 45 % par AMP (FIV/ICSI)" level="safe" colors={colors} />
-        <Row label="Protocole POSITIVE — Comment procéder" detail="① Attendre ≥ 18 mois d'HT avant d'envisager interruption · ② Washout tamoxifène : 3 mois · Washout AI : 3 mois · ③ Tenter grossesse pendant interruption (naturellement ou AMP) · ④ Reprendre HT après accouchement + sevrage allaitement complet · ⑤ Durée totale HT = 5–10 ans (périodes d'interruption ne comptent pas)" level="highlight" colors={colors} />
-        <Row label="ATTENTION : données de suivi à 3 ans — suivi long terme en cours" detail="Rechutes tardives RH+ possibles à 5–10 ans · Informer la patiente : résultats définitifs à 5 ans attendus 2027 · Décision informée et documentée en RCP" level="warning" colors={colors} />
+        <Row label={t('pregnancyBc.ui.questionLInterruptionTemporaire')} level="highlight" colors={colors} />
+        <Row label={t('pregnancyBc.ui.population518FemmesRh')} detail={t('pregnancyBc.ui.stadesIIiiTout')} colors={colors} />
+        <Row label={t('pregnancyBc.ui.resultatsClesSuiviMedian')} detail={t('pregnancyBc.ui.dfsHr081')} level="safe" colors={colors} />
+        <Row label={t('pregnancyBc.ui.k74DesParticipantesOnt')} detail={t('pregnancyBc.ui.tauxDeGrossesseA')} level="safe" colors={colors} />
+        <Row label={t('pregnancyBc.ui.protocolePositiveCommentProceder')} detail={t('pregnancyBc.ui.attendre18MoisD')} level="highlight" colors={colors} />
+        <Row label={t('pregnancyBc.ui.attentionDonneesDeSuivi')} detail={t('pregnancyBc.ui.rechutesTardivesRhPossibles')} level="warning" colors={colors} />
       </SCard>
 
-      <SCard title="Préservation de la Fertilité — AVANT Chimiothérapie" icon="locate-outline" colors={colors}>
-        <Banner level="critical" colors={colors} text="Consultation oncofertilité URGENTE dès l'annonce diagnostique — avant le 1er cycle de chimiothérapie. Délai maximum acceptable : 2 semaines." />
+      <SCard title={t('pregnancyBc.ui.preservationDeLaFertilite')} icon="locate-outline" colors={colors}>
+        <Banner level="critical" colors={colors} text={t('pregnancyBc.ui.consultationOncofertiliteUrgenteDes')} />
         <View style={{ height: 6 }} />
-        <Row label="① Cryopréservation d'embryons (FIV) — méthode de référence" detail="Efficacité la plus élevée : 40–50 % de naissances vivantes par transfert · Nécessite partenaire ou donneur de sperme · Protocole de stimulation ovarienne d'urgence : 2–3 semaines · Référer CECOS / centre d'AMP immédiatement" level="highlight" colors={colors} />
-        <Row label="② Cryopréservation d'ovocytes matures — si sans partenaire" detail="Efficacité légèrement inférieure aux embryons : 35–45 % par transfert · Même protocole de stimulation · Recommandée si refus de donneur de sperme" level="highlight" colors={colors} />
-        <Row label="③ Protocole de stimulation ovarienne d'URGENCE (RH+)" detail="Létrozole 2,5–5 mg/j D1–7 + FSH (protocole Oktay/Proctor) → pas d'élévation prolongée estradiol · Durée : 10–14 jours de stimulation → ponction · SÉCURISÉ pour patiente RH+ (estradiol peak limité vs protocoles classiques)" level="highlight" colors={colors} />
-        <Row label="④ Cryopréservation de tissu ovarien (CTO) — option si urgence extrême" detail="Pas de délai de stimulation · Indiquée si : enfants prépubères, urgence chimio < 1 semaine, refus stimulation · Réimplantation discutée après traitement (risque théorique de réimplantation cellules tumorales — données rassurantes pour sein)" level="warning" colors={colors} />
+        <Row label={t('pregnancyBc.ui.cryopreservationDEmbryonsFiv')} detail={t('pregnancyBc.ui.efficaciteLaPlusElevee')} level="highlight" colors={colors} />
+        <Row label={t('pregnancyBc.ui.cryopreservationDOvocytesMatures')} detail={t('pregnancyBc.ui.efficaciteLegerementInferieureAux')} level="highlight" colors={colors} />
+        <Row label={t('pregnancyBc.ui.protocoleDeStimulationOvarienne')} detail={t('pregnancyBc.ui.letrozole255')} level="highlight" colors={colors} />
+        <Row label={t('pregnancyBc.ui.cryopreservationDeTissuOvarien')} detail={t('pregnancyBc.ui.pasDeDelaiDe')} level="warning" colors={colors} />
       </SCard>
 
-      <SCard title="GnRH Agoniste pendant Chimiothérapie — Protection Ovarienne" icon="shield" colors={colors}>
-        <Row label="Goséréline 3,6 mg SC mensuel pendant toute la durée de la chimio" detail="Mécanisme : mise au repos ovarien → réduction de l'atteinte des follicules par chimio · Commence 1–2 semaines avant le 1er cycle" colors={colors} />
-        <Row label="POEMS Trial (NEJM 2015) — TN" detail="Prémature Ovarian Failure : 8 % (goséréline) vs 22 % (chimio seule) · OS à 4 ans : 89 % vs 78 % (HR 0,55) — AMÉLIORATION SURVIE inattendue · Bénéfice de fertilité + possible bénéfice oncologique en TN" level="safe" colors={colors} />
-        <Row label="PROMISE-GIM6 (Lancet Oncol 2016)" detail="Insuffisance ovarienne précoce : 8,9 % (goséréline) vs 25,9 % (chimio seule) · RH+ et TN confondus · Grossesse : 10 % vs 2 % (goséréline vs contrôle)" level="safe" colors={colors} />
-        <Row label="IMPORTANT : le GnRH agoniste ne remplace PAS la cryopréservation" detail="Méthode complémentaire, non exclusive · Proposer les deux quand délai le permet · En RH+ : l'analogue GnRH peut être démarré conjointement à la FIV en urgence" level="critical" colors={colors} />
-        <Row label="Effets indésirables pendant chimio" detail="Bouffées vasomotrices, sécheresse vaginale, arthralgies · Ostéoporose si > 6 mois : supplémentation Ca2+ + Vit D · Réversible à l'arrêt" colors={colors} />
+      <SCard title={t('pregnancyBc.ui.gnrhAgonistePendantChimiotherapie')} icon="shield" colors={colors}>
+        <Row label={t('pregnancyBc.ui.gosereline36Mg')} detail={t('pregnancyBc.ui.mecanismeMiseAuRepos')} colors={colors} />
+        <Row label="POEMS Trial (NEJM 2015) — TN" detail={t('pregnancyBc.ui.prematureOvarianFailure8')} level="safe" colors={colors} />
+        <Row label="PROMISE-GIM6 (Lancet Oncol 2016)" detail={t('pregnancyBc.ui.insuffisanceOvariennePrecoce8')} level="safe" colors={colors} />
+        <Row label={t('pregnancyBc.ui.importantLeGnrhAgoniste')} detail={t('pregnancyBc.ui.methodeComplementaireNonExclusive')} level="critical" colors={colors} />
+        <Row label={t('pregnancyBc.ui.effetsIndesirablesPendantChimio')} detail={t('pregnancyBc.ui.bouffeesVasomotricesSecheresseVaginale')} colors={colors} />
       </SCard>
 
-      <SCard title="Fertilité après Traitement — Données de Sécurité" icon="trending-up" colors={colors}>
-        <Row label="Grossesse après cancer du sein RH+ : SÉCURISÉE (essai POSITIVE)" detail="Pas de surrisque de rechute démontré · Attendre ≥ 18 mois d'HT avant interruption · Voir section POSITIVE" level="safe" colors={colors} />
-        <Row label="Grossesse après cancer du sein TN : données rassurantes" detail="L'estrogène de grossesse ne stimule pas les tumeurs TN (pas de récepteurs) · Attendre 2 ans après fin traitement (période à plus haut risque de rechute précoce) · Méta-analyse (Valachis 2010) : pas de surrisque maternel" level="safe" colors={colors} />
-        <Row label="Grossesse après cancer du sein HER2+ : données limitées" detail="Trastuzumab doit être terminé · Attendre ≥ 7 mois de washout post-trastuzumab avant grossesse · Données rassurantes dans petites séries" level="highlight" colors={colors} />
-        <Row label="Allaitement après cancer du sein : possible si traitement terminé" detail="Sein irradié : production de lait diminuée mais pas nulle · Allaitement contre-indication si chimio ou HT en cours (voir onglet Traitement) · Psychologiquement bénéfique · Pas de surrisque de rechute lié à l'allaitement (ESMO)" level="highlight" colors={colors} />
-        <Row label="Délais recommandés avant grossesse (après fin traitement)" detail="RH+ : ≥ 18–24 mois HT + 3 mois washout (POSITIVE) · TN : ≥ 2 ans post-chimio · HER2+ : ≥ 7 mois post-trastuzumab · Olaparib : ≥ 6 mois post-arrêt" level="warning" colors={colors} />
+      <SCard title={t('pregnancyBc.ui.fertiliteApresTraitementDonnees')} icon="trending-up" colors={colors}>
+        <Row label={t('pregnancyBc.ui.grossesseApresCancerDu')} detail={t('pregnancyBc.ui.pasDeSurrisqueDe')} level="safe" colors={colors} />
+        <Row label={t('pregnancyBc.ui.grossesseApresCancerDu2')} detail={t('pregnancyBc.ui.lEstrogeneDeGrossesse')} level="safe" colors={colors} />
+        <Row label={t('pregnancyBc.ui.grossesseApresCancerDu3')} detail={t('pregnancyBc.ui.trastuzumabDoitEtreTermine')} level="highlight" colors={colors} />
+        <Row label={t('pregnancyBc.ui.allaitementApresCancerDu')} detail={t('pregnancyBc.ui.seinIrradieProductionDe')} level="highlight" colors={colors} />
+        <Row label={t('pregnancyBc.ui.delaisRecommandesAvantGrossesse')} detail={t('pregnancyBc.ui.rh1824Mois')} level="warning" colors={colors} />
       </SCard>
 
-      <SCard title="Accompagnement Psychosocial" icon="heart" colors={colors} accentColor={ACCENT}>
-        <Row label="Sentiment de culpabilité : 'la grossesse a caché le cancer'" detail="Fréquent et intense · Information factuelle : la grossesse n'aggrave pas le pronostic à stade égal · Support psychologique systématique pour la patiente ET le partenaire" level="highlight" colors={colors} />
-        <Row label="Anxiété pour le bébé sous traitement" detail="Exacerbée par les incertitudes sur la toxicité fœtale · Rassurer sur les données rassurantes des agents autorisés en T2-T3 · Échographies obstétricales fréquentes = outil de réassurance" colors={colors} />
-        <Row label="Deuil si interruption de grossesse ou perte fœtale" detail="IMG médicale si traitement urgent CI pendant grossesse · Accompagnement par psychologue spécialisé · Associations de patientes (SEIN&SENS, Mathilde Association)" level="critical" colors={colors} />
-        <Row label="Décision de grossesse future : processus non urgent" detail="Ne pas presser la décision de grossesse future · Réévaluer désir de maternité après stabilisation oncologique · Groupe de paroles si disponible" colors={colors} />
+      <SCard title={t('pregnancyBc.ui.accompagnementPsychosocial')} icon="heart" colors={colors} accentColor={ACCENT}>
+        <Row label={t('pregnancyBc.ui.sentimentDeCulpabiliteLa')} detail={t('pregnancyBc.ui.frequentEtIntenseInformation')} level="highlight" colors={colors} />
+        <Row label={t('pregnancyBc.ui.anxietePourLeBebe')} detail={t('pregnancyBc.ui.exacerbeeParLesIncertitudes')} colors={colors} />
+        <Row label={t('pregnancyBc.ui.deuilSiInterruptionDe')} detail={t('pregnancyBc.ui.imgMedicaleSiTraitement')} level="critical" colors={colors} />
+        <Row label={t('pregnancyBc.ui.decisionDeGrossesseFuture')} detail={t('pregnancyBc.ui.nePasPresserLa')} colors={colors} />
       </SCard>
 
       <View style={[sc.refBox, { backgroundColor: colors.muted }]}>
         <Text style={[sc.refText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-          Partridge AH, et al. POSITIVE Trial — N Engl J Med 2023;388:1815 · Moore HCF, et al. POEMS Trial — N Engl J Med 2015;372:923 · Lambertini M, et al. PROMISE-GIM6 — Lancet Oncol 2018 · ESMO CAG Guidelines 2017 · NCCN Breast Cancer v3.2024 · Oktay K, et al. JCO 2006 (stimulation létrozole)
+          {t('pregnancyBc.ui.partridgeAhEtAl')}
         </Text>
       </View>
     </>
@@ -299,9 +302,9 @@ export default function PregnancyBreastCancer() {
   const bottomPad = Platform.OS === 'web' ? 100 : insets.bottom + 20;
 
   const tabs: { id: Tab; label: string }[] = [
-    { id: 'diag', label: 'Diagnostic' },
-    { id: 'traitement', label: 'Traitements' },
-    { id: 'fertilite', label: 'Fertilité' },
+    { id: 'diag', label: t('pregnancyBc.ui.diagnostic') },
+    { id: 'traitement', label: t('pregnancyBc.ui.traitements') },
+    { id: 'fertilite', label: t('pregnancyBc.ui.fertilite') },
   ];
 
   return (
@@ -326,10 +329,10 @@ export default function PregnancyBreastCancer() {
           </View>
           <View style={{ flex: 1 }}>
             <Text style={[g.heroTitle, { color: ACCENT, fontFamily: 'Inter-Bold' }]}>
-              Cancer du Sein & Grossesse
+              {t('pregnancyBc.ui.cancerDuSeinGrossesse')}
             </Text>
             <Text style={[g.heroSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              Cancer associé à la grossesse · ESMO · NCCN · POSITIVE Trial 2023
+              {t('pregnancyBc.ui.cancerAssocieALa2')}
             </Text>
           </View>
         </View>
@@ -337,9 +340,9 @@ export default function PregnancyBreastCancer() {
         {/* Stats */}
         <View style={{ flexDirection: 'row', marginBottom: 14 }}>
           {[
-            { value: '1/3 000', label: 'grossesses', sub: 'CBS associé' },
-            { value: '≥ 14 SA', label: 'chimio autorisée', sub: '2ème trimestre' },
-            { value: '74 %', label: 'naissances vivantes', sub: 'Essai POSITIVE' },
+            { value: '1/3 000', label: 'grossesses', sub: t('pregnancyBc.ui.cbsAssocie') },
+            { value: '≥ 14 SA', label: t('pregnancyBc.ui.chimioAutorisee'), sub: t('pregnancyBc.ui.k2emeTrimestre') },
+            { value: t('pregnancyBc.ui.k74'), label: t('pregnancyBc.ui.naissancesVivantes'), sub: t('pregnancyBc.ui.essaiPositive') },
           ].map((st, i) => (
             <View key={i} style={[g.statCard, { backgroundColor: colors.card, borderColor: colors.border, marginRight: i < 2 ? 7 : 0 }]}>
               <Text style={[g.statVal, { color: ACCENT, fontFamily: 'Inter-Bold' }]}>{st.value}</Text>
@@ -351,9 +354,9 @@ export default function PregnancyBreastCancer() {
 
         {/* Trimester indicator */}
         <View style={{ flexDirection: 'row', marginBottom: 14 }}>
-          <TrimesterBadge label="T1 (< 14 SA) : Chimio CI" color={RED} />
+          <TrimesterBadge label={t('pregnancyBc.ui.t114SaChimio')} color={RED} />
           <View style={{ width: 8 }} />
-          <TrimesterBadge label="T2–T3 (≥ 14 SA) : Certains agents autorisés" color={GREEN} />
+          <TrimesterBadge label={t('pregnancyBc.ui.t2T314Sa')} color={GREEN} />
         </View>
 
         {/* Tabs */}
@@ -384,7 +387,7 @@ export default function PregnancyBreastCancer() {
         <View style={[g.disclaimer, { backgroundColor: colors.muted }]}>
           <Ionicons name="information-circle-outline" size={11} color={colors.mutedForeground} style={{ marginRight: 7, marginTop: 1 }} />
           <Text style={[g.disclaimerText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-            Basé sur ESMO CAG Guidelines 2017 · NCCN Breast Cancer v3.2024 · POSITIVE (NEJM 2023) · POEMS (NEJM 2015). Ne remplace pas le jugement clinique — toute décision validée en RCP multidisciplinaire (onco + obstétricien + psychologue).
+            {t('pregnancyBc.ui.baseSurEsmoCag')}
           </Text>
         </View>
 
