@@ -88,9 +88,9 @@ export default function CardiotoxicityScreen() {
             <Ionicons name="heart-outline" size={20} color="#FFF" />
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={[s.heroTitle, { color: AC, fontFamily: 'Inter-Bold' }]}>Cardiotoxicité Oncologique</Text>
+            <Text style={[s.heroTitle, { color: AC, fontFamily: 'Inter-Bold' }]}>{t('cardiotox.ui.cardiotoxiciteOncologique')}</Text>
             <Text style={[s.heroSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              HFA-ICOS 2020 · ESC 2022 · ESMO 2020 · Surveillance LVEF et QTc selon le traitement
+              {t('cardiotox.ui.hfaIcos2020Esc')}
             </Text>
           </View>
         </View>
@@ -113,28 +113,28 @@ export default function CardiotoxicityScreen() {
         {/* ─── TAB: LVEF ─────────────────────────────────────── */}
         {tab === 'LVEF' && (
           <>
-            <Alert text="Évaluer la FEVG basale avant tout traitement cardiotoxique. Échocardiographie de référence obligatoire avant anthracyclines, trastuzumab, T-DXd ou pertuzumab." level="warn" />
+            <Alert text={t('cardiotox.ui.evaluerLaFevgBasale')} level="warn" />
 
-            <SCard title="Seuils LVEF — Décisions Thérapeutiques" icon="pulse-outline" >
-              <Row label="LVEF normale" value="≥ 55 %" sub="Seuil de démarrage du traitement" />
-              <Row label="Baisse significative" value="≥ 10 pts" sub="Même si LVEF reste > 50 % → surveillance rapprochée" warn />
-              <Row label="Arrêt temporaire" value="< 50 %" sub="Arrêter le traitement · réévaluer à 4–6 semaines" warn />
-              <Row label="Arrêt définitif" value="< 40 %" sub="Arrêt définitif trastuzumab/pertuzumab" warn />
+            <SCard title={t('cardiotox.ui.seuilsLvefDecisionsTherapeutiques')} icon="pulse-outline" >
+              <Row label={t('cardiotox.ui.lvefNormale')} value={t('cardiotox.ui.k55')} sub={t('cardiotox.ui.seuilDeDemarrageDu')} />
+              <Row label={t('cardiotox.ui.baisseSignificative')} value={t('cardiotox.ui.k10Pts')} sub={t('cardiotox.ui.memeSiLvefReste')} warn />
+              <Row label={t('cardiotox.ui.arretTemporaire')} value={t('cardiotox.ui.k50')} sub={t('cardiotox.ui.arreterLeTraitementReevaluer')} warn />
+              <Row label={t('cardiotox.ui.arretDefinitif')} value={t('cardiotox.ui.k40')} sub={t('cardiotox.ui.arretDefinitifTrastuzumabPertuzumab')} warn />
             </SCard>
 
-            <SCard title="Intervalles d'Échocardiographie" icon="calendar" >
+            <SCard title={t('cardiotox.ui.intervallesDEchocardiographie')} icon="calendar" >
               <View style={[s.tableHead, { backgroundColor: colors.muted }]}>
                 <Text style={[s.thCell, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 2 }]}>Agent</Text>
-                <Text style={[s.thCell, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 3 }]}>Schéma de surveillance</Text>
+                <Text style={[s.thCell, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 3 }]}>{t('cardiotox.ui.schemaDeSurveillance')}</Text>
               </View>
               {[
-                ['Anthracyclines', 'Basale · Après fin de traitement · Puis annuelle × 5 ans'],
-                ['Trastuzumab (adj.)', 'Basale · q3 mois pendant traitement · 6 mois après fin'],
-                ['Pertuzumab + Tras.', 'Basale · q3 mois · Fin de traitement · +6 mois'],
-                ['T-DXd', 'Basale · Tous les 2 cycles si LVEF < 60 % baseline · q4 cycles sinon'],
-                ['Anthracy. + Tras.', 'Basale · Après anthracy. · q3 mois trastuzumab · 1 an post-fin'],
-                ['CDK4/6 inhibiteurs', 'Pas de surveillance LVEF systématique (cardiotox. < 1 %)'],
-                ['Capécitabine', 'Surveillance si cardiopathie préexistante (vasospasme)'],
+                ['Anthracyclines', t('cardiotox.ui.basaleApresFinDe')],
+                ['Trastuzumab (adj.)', t('cardiotox.ui.basaleQ3MoisPendant')],
+                ['Pertuzumab + Tras.', t('cardiotox.ui.basaleQ3MoisFin')],
+                ['T-DXd', t('cardiotox.ui.basaleTousLes2')],
+                [t('cardiotox.ui.anthracyTras'), t('cardiotox.ui.basaleApresAnthracyQ3')],
+                [t('cardiotox.ui.cdk46Inhibiteurs'), t('cardiotox.ui.pasDeSurveillanceLvef')],
+                [t('cardiotox.ui.capecitabine'), t('cardiotox.ui.surveillanceSiCardiopathiePreexistante')],
               ].map(([agent, schema], i) => (
                 <View key={i} style={[s.tableRow, { borderBottomColor: colors.border }, i % 2 === 0 ? { backgroundColor: colors.muted + '50' } : {}]}>
                   <Text style={[s.tdCell, { color: colors.text, fontFamily: 'Inter-SemiBold', flex: 2 }]}>{agent}</Text>
@@ -143,23 +143,23 @@ export default function CardiotoxicityScreen() {
               ))}
             </SCard>
 
-            <SCard title="Conduite à Tenir selon la Baisse de LVEF" icon="warning-outline" >
-              <Alert text="LVEF 40–49 % (chute ≥ 10 pts vs baseline) : arrêt temporaire + traitement cardiologique (BB, IEC) + rééval. à 4–6 semaines. Reprendre si retour ≥ 50 % et asymptomatique." level="warn" />
-              <Alert text="LVEF < 40 % : arrêt définitif trastuzumab/pertuzumab envisagé (ESC 2022). Maintenir T-DXd uniquement si bénéfice > risque — décision en RCP cardio-oncologique." level="red" />
+            <SCard title={t('cardiotox.ui.conduiteATenirSelon')} icon="warning-outline" >
+              <Alert text={t('cardiotox.ui.lvef4049Chute')} level="warn" />
+              <Alert text={t('cardiotox.ui.lvef40ArretDefinitif')} level="red" />
               <View style={{ marginTop: 6 }}>
-                <Bullet text="IEC (énalapril) ou ARA2 : initier dès LVEF < 50 %" />
-                <Bullet text="Bêtabloquants (carvédilol) : protecteurs, à associer si LVEF < 45 %" />
-                <Bullet text="Avis cardiologique systématique si LVEF < 50 %" />
-                <Bullet text="NB : la cardiotoxicité au trastuzumab est généralement RÉVERSIBLE (≠ anthracyclines)" />
+                <Bullet text={t('cardiotox.ui.iecEnalaprilOuAra2')} />
+                <Bullet text={t('cardiotox.ui.betabloquantsCarvedilolProtecteursA')} />
+                <Bullet text={t('cardiotox.ui.avisCardiologiqueSystematiqueSi')} />
+                <Bullet text={t('cardiotox.ui.nbLaCardiotoxiciteAu')} />
               </View>
             </SCard>
 
-            <SCard title="Cardiotoxicité Cumulée — Anthracyclines" icon="layers" >
-              <Row label="Doxorubicine" value="< 360 mg/m²" sub="Risque cardiaque cumulatif" />
-              <Row label="Épirubicine" value="< 900 mg/m²" sub="Dose cumulative maximale" />
-              <Row label="Risque à 360 mg/m²" value="~ 7 %" sub="Doxo · augmente avec dose, âge, RT médiastin" warn />
-              <Row label="Risque à 550 mg/m²" value="~ 26 %" sub="Risque cardiotox. sévère cumulatif" warn />
-              <Alert text="Facteurs de risque additionnels : HTA, DT2, obésité, tabagisme, irradiation médiastinale préalable, âge > 65 ans, ATCD cardiaques." level="info" />
+            <SCard title={t('cardiotox.ui.cardiotoxiciteCumuleeAnthracyclines')} icon="layers" >
+              <Row label={t('cardiotox.ui.doxorubicine')} value="< 360 mg/m²" sub={t('cardiotox.ui.risqueCardiaqueCumulatif')} />
+              <Row label={t('cardiotox.ui.epirubicine')} value="< 900 mg/m²" sub={t('cardiotox.ui.doseCumulativeMaximale')} />
+              <Row label={t('cardiotox.ui.risqueA360Mg')} value={t('cardiotox.ui.k7')} sub={t('cardiotox.ui.doxoAugmenteAvecDose')} warn />
+              <Row label={t('cardiotox.ui.risqueA550Mg')} value={t('cardiotox.ui.k26')} sub={t('cardiotox.ui.risqueCardiotoxSevereCumulatif')} warn />
+              <Alert text={t('cardiotox.ui.facteursDeRisqueAdditionnels')} level="info" />
             </SCard>
           </>
         )}
@@ -167,43 +167,43 @@ export default function CardiotoxicityScreen() {
         {/* ─── TAB: QTc ──────────────────────────────────────── */}
         {tab === 'QTc' && (
           <>
-            <Alert text="Mesurer l'ECG basal avant ribociclib et tucatinib. Utiliser la formule de Fridericia (QTcF = QT / ∛RR). Seuil d'arrêt : QTcF > 500 ms ou allongement > 60 ms vs baseline." level="warn" />
+            <Alert text={t('cardiotox.ui.mesurerLEcgBasal')} level="warn" />
 
-            <SCard title="Formule de Fridericia" icon="pulse-outline" >
+            <SCard title={t('cardiotox.ui.formuleDeFridericia')} icon="pulse-outline" >
               <View style={[s.formulaBox, { backgroundColor: colors.muted, borderColor: colors.border }]}>
                 <Text style={[s.formulaTxt, { color: AC, fontFamily: 'Inter-Bold' }]}>QTcF = QT / ∛RR</Text>
                 <Text style={[s.formulaSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-                  RR en secondes (RR = 60 / FC) · QT en ms · Résultat en ms{'\n'}
-                  Normale : QTcF ≤ 450 ms (homme) / ≤ 470 ms (femme)
+                  {t('cardiotox.ui.rrEnSecondesRr')}{'\n'}
+                  {t('cardiotox.ui.normaleQtcf450Ms')}
                 </Text>
               </View>
             </SCard>
 
-            <SCard title="Ribociclib (Kisqali) — Schéma de Surveillance QTc" icon="calendar" >
-              <Row label="ECG Basal" value="Obligatoire" sub="Avant première dose · doit être ≤ 450 ms" />
-              <Row label="Cycle 1 J15" value="ECG" sub="Après 14 jours de traitement" />
-              <Row label="Début cycle 2" value="ECG" sub="Avant dose du cycle 2" />
-              <Row label="Puis chaque 2 cycles" value="ECG" sub="Si QTcF stable" />
-              <Row label="Si QTcF 481–500 ms" value="Interruption" sub="Réduire dose d'1 palier si réintroduction · ECG répété" warn />
-              <Row label="Si QTcF > 500 ms" value="Arrêt définitif" sub="Ou allongement > 60 ms vs baseline" warn />
-              <Alert text="Éviter médicaments allongeant le QT (azithromycine, halopéridol, méthadone, antimycotiques azolés, antiémétiques : ondansétron > 32 mg IV)." level="warn" />
+            <SCard title={t('cardiotox.ui.ribociclibKisqaliSchemaDe')} icon="calendar" >
+              <Row label={t('cardiotox.ui.ecgBasal')} value={t('cardiotox.ui.obligatoire')} sub={t('cardiotox.ui.avantPremiereDoseDoit')} />
+              <Row label={t('cardiotox.ui.cycle1J15')} value="ECG" sub={t('cardiotox.ui.apres14JoursDe')} />
+              <Row label={t('cardiotox.ui.debutCycle2')} value="ECG" sub={t('cardiotox.ui.avantDoseDuCycle')} />
+              <Row label={t('cardiotox.ui.puisChaque2Cycles')} value="ECG" sub={t('cardiotox.ui.siQtcfStable')} />
+              <Row label={t('cardiotox.ui.siQtcf481500')} value="Interruption" sub={t('cardiotox.ui.reduireDoseD1')} warn />
+              <Row label={t('cardiotox.ui.siQtcf500Ms')} value={t('cardiotox.ui.arretDefinitif')} sub={t('cardiotox.ui.ouAllongement60Ms')} warn />
+              <Alert text={t('cardiotox.ui.eviterMedicamentsAllongeantLe')} level="warn" />
             </SCard>
 
-            <SCard title="Tucatinib (Tukysa) — Surveillance QTc" icon="flash-outline" >
-              <Row label="ECG Basal" value="Recommandé" sub="Surtout si facteurs de risque QTc" />
-              <Row label="Allongement QTc" value="Faible risque" sub="< 1 % en monothérapie · attention si association cape" />
-              <Row label="Si QTcF > 500 ms" value="Suspension" sub="Évaluation cardiologique avant réintroduction" warn />
-              <Alert text="Capécitabine seule peut allonger légèrement le QTc. Surveiller ECG si association tucatinib + capécitabine chez patiente à risque." level="info" />
+            <SCard title={t('cardiotox.ui.tucatinibTukysaSurveillanceQtc')} icon="flash-outline" >
+              <Row label={t('cardiotox.ui.ecgBasal')} value={t('cardiotox.ui.recommande')} sub={t('cardiotox.ui.surtoutSiFacteursDe')} />
+              <Row label={t('cardiotox.ui.allongementQtc')} value={t('cardiotox.ui.faibleRisque')} sub={t('cardiotox.ui.k1EnMonotherapieAttention')} />
+              <Row label={t('cardiotox.ui.siQtcf500Ms')} value={t('cardiotox.ui.suspension')} sub={t('cardiotox.ui.evaluationCardiologiqueAvantReintroduction')} warn />
+              <Alert text={t('cardiotox.ui.capecitabineSeulePeutAllonger')} level="info" />
             </SCard>
 
-            <SCard title="Médicaments à Éviter / Interactions QTc" icon="warning-outline" >
+            <SCard title={t('cardiotox.ui.medicamentsAEviterInteractions')} icon="warning-outline" >
               {[
-                ['Antibiotiques', 'Azithromycine, clarithromycine, fluoroquinolones (ciproflox, lévoflox)', '#EF4444'],
-                ['Antifongiques', 'Fluconazole, itraconazole, voriconazole (+ inh. CYP3A4)', '#EF4444'],
-                ['Antiémétiques', 'Ondansétron > 16 mg IV, dropéridol, halopéridol', '#F59E0B'],
-                ['Antidépresseurs', 'Citalopram > 20 mg, escitalopram > 10 mg', '#F59E0B'],
-                ['Antipsychotiques', 'Rispéridone, olanzapine — surveiller ECG', '#F59E0B'],
-                ['Antiarythmiques', 'Amiodarone, sotalol, quinidine — CI relative', '#EF4444'],
+                [t('cardiotox.ui.antibiotiques'), t('cardiotox.ui.azithromycineClarithromycineFluoroquinolonesCiproflox'), '#EF4444'],
+                [t('cardiotox.ui.antifongiques'), t('cardiotox.ui.fluconazoleItraconazoleVoriconazoleInh'), '#EF4444'],
+                [t('cardiotox.ui.antiemetiques'), t('cardiotox.ui.ondansetron16MgIv'), '#F59E0B'],
+                [t('cardiotox.ui.antidepresseurs'), 'Citalopram > 20 mg, escitalopram > 10 mg', '#F59E0B'],
+                [t('cardiotox.ui.antipsychotiques'), t('cardiotox.ui.risperidoneOlanzapineSurveillerEcg'), '#F59E0B'],
+                [t('cardiotox.ui.antiarythmiques'), t('cardiotox.ui.amiodaroneSotalolQuinidineCi'), '#EF4444'],
               ].map(([classe, exemples, color], i) => (
                 <View key={i} style={[s.interRow, { borderBottomColor: colors.border }]}>
                   <View style={[s.interBadge, { backgroundColor: (color as string) + '15' }]}>
@@ -219,20 +219,20 @@ export default function CardiotoxicityScreen() {
         {/* ─── TAB: HFA-ICOS ─────────────────────────────────── */}
         {tab === 'HFA-ICOS' && (
           <>
-            <Alert text="Stratification du risque cardiaque AVANT traitement (HFA-ICOS 2020). Évaluation systématique recommandée pour tout traitement potentiellement cardiotoxique." level="info" />
+            <Alert text={t('cardiotox.ui.stratificationDuRisqueCardiaque')} level="info" />
 
-            <SCard title="Facteurs de Risque Baseline — HFA-ICOS" icon="shield" >
+            <SCard title={t('cardiotox.ui.facteursDeRisqueBaseline')} icon="shield" >
               <View style={[s.tableHead, { backgroundColor: colors.muted }]}>
-                <Text style={[s.thCell, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 1 }]}>Catégorie</Text>
-                <Text style={[s.thCell, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 2 }]}>Facteurs</Text>
+                <Text style={[s.thCell, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 1 }]}>{t('cardiotox.ui.categorie')}</Text>
+                <Text style={[s.thCell, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 2 }]}>{t('cardiotox.ui.facteurs')}</Text>
               </View>
               {[
-                ['Cardiaques', 'Insuffisance cardiaque, LVEF < 50 %, cardiomyopathie, coronaropathie active, arythmie, valvulopathie sévère'],
-                ['Vasculaires', 'HTA non contrôlée, MTEV, AVC/AIT < 12 mois, AOMI'],
-                ['Métaboliques', 'Diabète type 2, dyslipidémie, obésité (IMC > 30), IRC (DFG < 60)'],
-                ['Comportementaux', 'Tabagisme actif, sédentarité, alcool > 14U/sem'],
-                ['Traitement', 'ATCD anthracyclines, RT médiastin/thoracique gauche, greffe CSH'],
-                ['Démographiques', 'Âge ≥ 65 ans, sexe masculin (cancer du sein chez l\'homme : plus rare mais plus grave)'],
+                [t('cardiotox.ui.cardiaques'), t('cardiotox.ui.insuffisanceCardiaqueLvef50')],
+                [t('cardiotox.ui.vasculaires'), t('cardiotox.ui.htaNonControleeMtev')],
+                [t('cardiotox.ui.metaboliques'), t('cardiotox.ui.diabeteType2Dyslipidemie')],
+                [t('cardiotox.ui.comportementaux'), t('cardiotox.ui.tabagismeActifSedentariteAlcool')],
+                [t('cardiotox.ui.traitement'), t('cardiotox.ui.atcdAnthracyclinesRtMediastin')],
+                [t('cardiotox.ui.demographiques'), t('cardiotox.ui.age65AnsSexe')],
               ].map(([cat, factors], i) => (
                 <View key={i} style={[s.tableRow, { borderBottomColor: colors.border }, i % 2 === 0 ? { backgroundColor: colors.muted + '50' } : {}]}>
                   <Text style={[s.tdCell, { color: colors.text, fontFamily: 'Inter-SemiBold', flex: 1 }]}>{cat}</Text>
@@ -241,12 +241,12 @@ export default function CardiotoxicityScreen() {
               ))}
             </SCard>
 
-            <SCard title="Score de Risque HFA-ICOS" icon="bar-chart-outline" >
+            <SCard title={t('cardiotox.ui.scoreDeRisqueHfa')} icon="bar-chart-outline" >
               {[
-                { level: 'Très bas', color: '#16A34A', criteria: '0 facteur de risque · Pas d\'ATCD cardiaque · Traitement de faible cardiotox.', action: 'Échocardiographie basale recommandée. Surveillance standard.' },
-                { level: 'Bas', color: '#65A30D', criteria: '1–2 facteurs de risque mineurs · Pas d\'ATCD cardiaque', action: 'Échocardiographie basale obligatoire. Surveillance renforcée.' },
-                { level: 'Modéré', color: '#F59E0B', criteria: '≥ 3 facteurs mineurs OU 1 facteur majeur · Ou ATCD cardiaque stable', action: 'Avis cardiologique avant traitement. Optimisation CV. Surveillance rapprochée.' },
-                { level: 'Élevé', color: '#EF4444', criteria: '≥ 2 facteurs majeurs · ATCD ICC · LVEF < 50 % · Cardiotox. préalable', action: 'Avis cardio-oncologique OBLIGATOIRE. RCP. Bénéfice/risque individuel. Traitement cardioprotecteur.' },
+                { level: t('cardiotox.ui.tresBas'), color: '#16A34A', criteria: t('cardiotox.ui.k0FacteurDeRisque'), action: t('cardiotox.ui.echocardiographieBasaleRecommandeeSurveillance') },
+                { level: t('cardiotox.ui.bas'), color: '#65A30D', criteria: t('cardiotox.ui.k12FacteursDe'), action: t('cardiotox.ui.echocardiographieBasaleObligatoireSurveillance') },
+                { level: t('cardiotox.ui.modere'), color: '#F59E0B', criteria: t('cardiotox.ui.k3FacteursMineursOu'), action: t('cardiotox.ui.avisCardiologiqueAvantTraitement') },
+                { level: t('cardiotox.ui.eleve'), color: '#EF4444', criteria: t('cardiotox.ui.k2FacteursMajeursAtcd'), action: t('cardiotox.ui.avisCardioOncologiqueObligatoire') },
               ].map((r, i) => (
                 <View key={i} style={[s.riskRow, { borderBottomColor: colors.border }]}>
                   <View style={[s.riskBadge, { backgroundColor: r.color }]}>
@@ -260,17 +260,17 @@ export default function CardiotoxicityScreen() {
               ))}
             </SCard>
 
-            <SCard title="Cardioprotection — Mesures Préventives" icon="heart" >
-              <Bullet text="IEC (énalapril 2,5 → 10 mg/j) : indiqué si dose anthracy. élevée ou risque modéré-élevé" />
-              <Bullet text="Bêtabloquant (carvédilol 3,125 → 12,5 mg × 2/j) : si LVEF borderline ou cardiopathie préexistante" color="#F59E0B" />
-              <Bullet text="Statines : effet cardioprotecteur documenté (études PREVENT, OVERCOME)" color="#16A34A" />
-              <Bullet text="Dexrazoxane : réducteur de cardiotoxicité anthracyclines en rechute (usage limité)" color="#0EA5E9" />
-              <Bullet text="Contrôle strict HTA, DT2, dyslipidémie avant démarrage" color="#F59E0B" />
+            <SCard title={t('cardiotox.ui.cardioprotectionMesuresPreventives')} icon="heart" >
+              <Bullet text={t('cardiotox.ui.iecEnalapril25')} />
+              <Bullet text={t('cardiotox.ui.betabloquantCarvedilol3125')} color="#F59E0B" />
+              <Bullet text={t('cardiotox.ui.statinesEffetCardioprotecteurDocumente')} color="#16A34A" />
+              <Bullet text={t('cardiotox.ui.dexrazoxaneReducteurDeCardiotoxicite')} color="#0EA5E9" />
+              <Bullet text={t('cardiotox.ui.controleStrictHtaDt2')} color="#F59E0B" />
             </SCard>
 
             <View style={[s.refBox, { backgroundColor: colors.muted }]}>
               <Text style={[s.refTxt, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-                Ref : Lyon AR, et al. ESC 2022 Cardio-Oncology Guidelines · Lancellotti P, et al. HFA-ICOS 2020 · Zamorano JL, et al. ESC Position Paper 2016
+                {t('cardiotox.ui.refLyonArEt')}
               </Text>
             </View>
           </>

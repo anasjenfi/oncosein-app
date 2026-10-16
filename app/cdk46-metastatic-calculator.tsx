@@ -108,44 +108,44 @@ interface CalcResult {
   warning?: string;
 }
 
-function buildFirstLineDrugs(meno: MenoStatus): DrugCard[] {
+function buildFirstLineDrugs(meno: MenoStatus, t: (key: string) => string): DrugCard[] {
   const partner = meno === 'post'
-    ? 'Létrozole ou Anastrozole 1 mg/j'
-    : 'Létrozole 2,5 mg/j + OFS (Goséréline 3,6 mg SC/28j)';
+    ? t('cdk46Met.firstlinedrugs.letrozoleOuAnastrozole1')
+    : t('cdk46Met.firstlinedrugs.letrozole25Mg');
 
   return [
     {
       drug: 'Ribociclib',
       partner,
       dose: '600 mg/j J1–21',
-      schedule: 'Cycle 28 jours (3 sem ON / 1 sem OFF)',
+      schedule: t('cdk46Met.firstlinedrugs.cycle28Jours3'),
       trial: meno === 'post' ? 'MONALEESA-2' : 'MONALEESA-7',
-      pfsBenefit: meno === 'post' ? 'PFS HR 0,56 (25,3 vs 16,0 mois)' : 'PFS HR 0,55 (23,8 vs 13,0 mois)',
-      osBenefit: meno === 'post' ? 'OS HR 0,76 (p = 0,008) — 63,9 vs 51,4 mois' : 'OS HR 0,71 (p = 0,003)',
-      keyToxicity: 'Neutropénie gr3-4 (59 %), prolongation QTc',
+      pfsBenefit: meno === 'post' ? t('cdk46Met.firstlinedrugs.pfsHr056') : t('cdk46Met.firstlinedrugs.pfsHr055'),
+      osBenefit: meno === 'post' ? t('cdk46Met.firstlinedrugs.osHr076') : t('cdk46Met.firstlinedrugs.osHr071'),
+      keyToxicity: t('cdk46Met.firstlinedrugs.neutropenieGr3459'),
       monitoring: [
-        'NFS J1, J14 cycle 1 · puis J1 cycles suivants',
-        'ECG (QTc) avant initiation et J14 C1 · puis J1 chaque cycle',
-        'QTc > 480 ms : suspendre · > 500 ms : arrêt définitif',
-        'Éviter inhibiteurs CYP3A4 forts (clarithromycine, kétoconazole)',
+        t('cdk46Met.firstlinedrugs.nfsJ1J14Cycle'),
+        t('cdk46Met.firstlinedrugs.ecgQtcAvantInitiation'),
+        t('cdk46Met.firstlinedrugs.qtc480MsSuspendre'),
+        t('cdk46Met.firstlinedrugs.eviterInhibiteursCyp3a4Forts'),
       ],
       color: '#8B5CF6',
       preferred: true,
     },
     {
       drug: 'Abemaciclib',
-      partner: meno === 'post' ? 'Létrozole ou Anastrozole 1 mg/j' : 'Létrozole 2,5 mg/j + OFS (Goséréline)',
+      partner: meno === 'post' ? t('cdk46Met.firstlinedrugs.letrozoleOuAnastrozole1') : t('cdk46Met.firstlinedrugs.letrozole25Mg2'),
       dose: '150 mg × 2/j',
-      schedule: 'Continu (sans semaine d\'arrêt)',
+      schedule: t('cdk46Met.firstlinedrugs.continuSansSemaineD'),
       trial: 'MONARCH-3',
-      pfsBenefit: 'PFS HR 0,54 (28,2 vs 14,8 mois)',
-      osBenefit: 'OS HR 0,75 (ESMO 2023, p = 0,0137)',
-      keyToxicity: 'Diarrhée gr3 (9–13 %), neutropénie modérée',
+      pfsBenefit: t('cdk46Met.firstlinedrugs.pfsHr054'),
+      osBenefit: t('cdk46Met.firstlinedrugs.osHr075'),
+      keyToxicity: t('cdk46Met.firstlinedrugs.diarrheeGr3913'),
       monitoring: [
-        'NFS J1, J14, J28 cycle 1 · puis J1 cycles suivants',
-        'Lopéramide préventif dès 1ère selle molle',
-        'Dose hold si diarrhée persistante gr ≥ 2 malgré lopéramide',
-        'ASAT/ALAT · hépatotoxicité grade 3 : arrêt temporaire',
+        t('cdk46Met.firstlinedrugs.nfsJ1J14J28'),
+        t('cdk46Met.firstlinedrugs.loperamidePreventifDes1ere'),
+        t('cdk46Met.firstlinedrugs.doseHoldSiDiarrhee'),
+        t('cdk46Met.firstlinedrugs.asatAlatHepatotoxiciteGrade'),
       ],
       color: '#F59E0B',
     },
@@ -153,56 +153,56 @@ function buildFirstLineDrugs(meno: MenoStatus): DrugCard[] {
       drug: 'Palbociclib',
       partner,
       dose: '125 mg/j J1–21',
-      schedule: 'Cycle 28 jours (3 sem ON / 1 sem OFF)',
+      schedule: t('cdk46Met.firstlinedrugs.cycle28Jours3'),
       trial: 'PALOMA-2',
-      pfsBenefit: 'PFS HR 0,58 (27,6 vs 14,5 mois)',
-      osBenefit: 'OS non significatif (données matures)',
-      keyToxicity: 'Neutropénie gr3-4 (66 %), fatigue',
+      pfsBenefit: t('cdk46Met.firstlinedrugs.pfsHr058'),
+      osBenefit: t('cdk46Met.firstlinedrugs.osNonSignificatifDonnees'),
+      keyToxicity: t('cdk46Met.firstlinedrugs.neutropenieGr3466'),
       monitoring: [
-        'NFS J1, J14, J21 cycle 1 · puis J1, J14 cycle 2 · puis J1 cycles suivants',
-        'Dose hold si Plaquettes < 50 000/μL ou PNN < 1 000/μL gr4',
-        'Pas de monitoring ECG requis',
-        'Pas de bénéfice OS démontré — à noter si choix entre ribociclib/abemaciclib disponibles',
+        t('cdk46Met.firstlinedrugs.nfsJ1J14J21'),
+        t('cdk46Met.firstlinedrugs.doseHoldSiPlaquettes'),
+        t('cdk46Met.firstlinedrugs.pasDeMonitoringEcg'),
+        t('cdk46Met.firstlinedrugs.pasDeBeneficeOs'),
       ],
       color: '#3B82F6',
     },
   ];
 }
 
-function buildSecondLineDrugs(): DrugCard[] {
+function buildSecondLineDrugs(t: (key: string) => string): DrugCard[] {
   return [
     {
       drug: 'Ribociclib',
-      partner: 'Fulvestrant 500 mg IM J1, J15 C1 · puis J1 chaque cycle',
+      partner: t('cdk46Met.secondlinedrugs.fulvestrant500MgIm'),
       dose: '600 mg/j J1–21',
-      schedule: 'Cycle 28 jours',
+      schedule: t('cdk46Met.secondlinedrugs.cycle28Jours'),
       trial: 'MONALEESA-3',
-      pfsBenefit: 'PFS HR 0,59 (20,5 vs 12,8 mois) — 1ère et 2ème ligne',
-      osBenefit: 'OS HR 0,72 (p = 0,002) — 53,7 vs 41,5 mois',
-      keyToxicity: 'Neutropénie gr3-4 (57 %), QTc',
+      pfsBenefit: t('cdk46Met.secondlinedrugs.pfsHr059'),
+      osBenefit: t('cdk46Met.secondlinedrugs.osHr072'),
+      keyToxicity: t('cdk46Met.secondlinedrugs.neutropenieGr3457'),
       monitoring: [
-        'NFS J1, J14 cycle 1 · puis J1 chaque cycle',
-        'ECG (QTc) avant initiation et J14 C1 · puis J1 chaque cycle',
-        'QTc > 480 ms : pause · > 500 ms : arrêt',
-        'Injection fulvestrant site fessier IM lente — 2 injections × 2,5 mL',
+        t('cdk46Met.secondlinedrugs.nfsJ1J14Cycle'),
+        t('cdk46Met.secondlinedrugs.ecgQtcAvantInitiation'),
+        t('cdk46Met.secondlinedrugs.qtc480MsPause'),
+        t('cdk46Met.secondlinedrugs.injectionFulvestrantSiteFessier'),
       ],
       color: '#8B5CF6',
       preferred: true,
     },
     {
       drug: 'Abemaciclib',
-      partner: 'Fulvestrant 500 mg IM J1, J15 C1 · puis J1 chaque cycle',
+      partner: t('cdk46Met.secondlinedrugs.fulvestrant500MgIm'),
       dose: '150 mg × 2/j',
-      schedule: 'Continu',
+      schedule: t('cdk46Met.secondlinedrugs.continu'),
       trial: 'MONARCH-2',
-      pfsBenefit: 'PFS HR 0,55 (16,4 vs 9,3 mois)',
-      osBenefit: 'OS HR 0,76 (p = 0,01) — 46,7 vs 37,3 mois',
-      keyToxicity: 'Diarrhée gr3 (13 %), neutropénie modérée',
+      pfsBenefit: t('cdk46Met.secondlinedrugs.pfsHr055'),
+      osBenefit: t('cdk46Met.secondlinedrugs.osHr076'),
+      keyToxicity: t('cdk46Met.secondlinedrugs.diarrheeGr313Neutropenie'),
       monitoring: [
-        'NFS J1, J14, J28 C1 · puis J1 cycles suivants',
-        'Lopéramide préventif dès 1ère selle molle',
-        'Réduire dose si diarrhée gr ≥ 2 persistante',
-        'ASAT/ALAT avant initiation et chaque cycle',
+        t('cdk46Met.secondlinedrugs.nfsJ1J14J28'),
+        t('cdk46Met.secondlinedrugs.loperamidePreventifDes1ere'),
+        t('cdk46Met.secondlinedrugs.reduireDoseSiDiarrhee'),
+        t('cdk46Met.secondlinedrugs.asatAlatAvantInitiation'),
       ],
       color: '#F59E0B',
     },
@@ -210,15 +210,15 @@ function buildSecondLineDrugs(): DrugCard[] {
       drug: 'Palbociclib',
       partner: 'Fulvestrant 500 mg IM',
       dose: '125 mg/j J1–21',
-      schedule: 'Cycle 28 jours',
+      schedule: t('cdk46Met.secondlinedrugs.cycle28Jours'),
       trial: 'PALOMA-3',
-      pfsBenefit: 'PFS HR 0,53 (9,5 vs 4,6 mois)',
-      osBenefit: 'OS HR 0,81 (non significatif)',
-      keyToxicity: 'Neutropénie gr3-4 (66 %), fatigue',
+      pfsBenefit: t('cdk46Met.secondlinedrugs.pfsHr053'),
+      osBenefit: t('cdk46Met.secondlinedrugs.osHr081'),
+      keyToxicity: t('cdk46Met.secondlinedrugs.neutropenieGr3466'),
       monitoring: [
-        'NFS J1, J14, J21 C1 · puis J1, J14 C2 · puis J1',
-        'Dose hold si PNN < 1 000/μL grade 4',
-        'Pas de monitoring ECG requis',
+        t('cdk46Met.secondlinedrugs.nfsJ1J14J21'),
+        t('cdk46Met.secondlinedrugs.doseHoldSiPnn'),
+        t('cdk46Met.secondlinedrugs.pasDeMonitoringEcg'),
       ],
       color: '#3B82F6',
     },
@@ -232,35 +232,36 @@ function computeResult(
   line: LineOfTherapy | null,
   esr: EsrMut | null,
   pik3ca: Pik3caMut | null,
+  t: (key: string) => string,
 ): CalcResult | null {
   if (!rh || !her2) return null;
 
   if (rh === 'negative') {
     return {
       type: 'ineligible',
-      title: 'Non éligible — Récepteurs hormonaux négatifs',
-      subtitle: 'Les CDK4/6 inhibiteurs ne sont indiqués qu\'en association avec l\'hormonothérapie (RH+)',
+      title: t('cdk46Met.result.nonEligibleRecepteursHormonaux'),
+      subtitle: t('cdk46Met.result.lesCdk46Inhibiteurs'),
       color: '#6B7280',
       alternativeItems: [
-        'Triple Négatif → Chimiothérapie ± Pembrolizumab (KEYNOTE-522/355)',
+        t('cdk46Met.result.tripleNegatifChimiotherapiePembrolizumab'),
         'gBRCA+ → Olaparib/Talazoparib (OlympiAD / EMBRACA)',
-        'TN 2ème ligne → Sacituzumab govitecan (ASCENT)',
+        t('cdk46Met.result.tn2emeLigneSacituzumab'),
       ],
-      evidence: 'CDK4/6i indiqués uniquement en RH+/HER2-',
+      evidence: t('cdk46Met.result.cdk46iIndiquesUniquement'),
     };
   }
 
   if (her2 === 'positive') {
     return {
       type: 'ineligible',
-      title: 'Indication spécifique HER2+',
-      subtitle: 'En HER2+, les CDK4/6i ne sont pas l\'approche standard de première intention',
+      title: t('cdk46Met.result.indicationSpecifiqueHer2'),
+      subtitle: t('cdk46Met.result.enHer2LesCdk4'),
       color: '#F59E0B',
       alternativeItems: [
-        '1ère ligne HER2+ : Pertuzumab + Trastuzumab + Taxane (CLEOPATRA)',
-        '2ème ligne HER2+ : T-DM1 (EMILIA) ou Tucatinib + Trastuzumab + Capécitabine (HER2CLIMB)',
-        '3ème ligne+ HER2+ : Trastuzumab Deruxtecan (DESTINY-Breast03)',
-        'HER2+ RH+ : Abemaciclib + fulvestrant possible en monTrAL mais hors schéma standard',
+        t('cdk46Met.result.k1ereLigneHer2Pertuzumab'),
+        t('cdk46Met.result.k2emeLigneHer2T'),
+        t('cdk46Met.result.k3emeLigneHer2Trastuzumab'),
+        t('cdk46Met.result.her2RhAbemaciclibFulvestrant'),
       ],
       evidence: 'CLEOPATRA · EMILIA · HER2CLIMB · DESTINY-Breast03',
     };
@@ -275,61 +276,61 @@ function computeResult(
 
     if (esr === 'mutated') {
       items.push(
-        'Elacestrant (EMERALD) : dégradeur ER oral · OS HR 0,75 dans ESR1-muté · 345 mg/j en continu',
-        'Capivasertib + Fulvestrant (CAPItello-291) : si AKT1 muté ou PTEN perdu · PFS HR 0,50',
+        t('cdk46Met.result.elacestrantEmeraldDegradeurEr'),
+        t('cdk46Met.result.capivasertibFulvestrantCapitello291'),
       );
     } else if (esr === 'wildtype') {
       items.push(
-        'Fulvestrant seul ou Exemestane ± Everolimus (BOLERO-2)',
-        'Capivasertib + Fulvestrant si AKT1 muté ou PTEN perdu (CAPItello-291)',
+        t('cdk46Met.result.fulvestrantSeulOuExemestane'),
+        t('cdk46Met.result.capivasertibFulvestrantSiAkt1'),
       );
     } else {
       items.push(
-        'Effectuer séquençage ESR1 (ctDNA plasmatique — ddPCR ou NGS)',
-        'Si ESR1 muté → Elacestrant (EMERALD) ou Capivasertib + Fulvestrant',
-        'Si ESR1 non muté → Everolimus + Exemestane ou Capivasertib',
+        t('cdk46Met.result.effectuerSequencageEsr1Ctdna'),
+        t('cdk46Met.result.siEsr1MuteElacestrant'),
+        t('cdk46Met.result.siEsr1NonMute'),
       );
     }
 
     if (pik3ca === 'mutated') {
       items.push(
-        'Alpelisib 300 mg/j + Fulvestrant (SOLAR-1) : PIK3CA muté · PFS HR 0,65 · contrôle glycémie obligatoire',
-        'Inavolisib + Palbociclib + Fulvestrant (INAVO120) : PFS HR 0,43 · en attente approbation EMA',
+        t('cdk46Met.result.alpelisib300MgJ'),
+        t('cdk46Met.result.inavolisibPalbociclibFulvestrantInavo120'),
       );
     } else if (pik3ca === 'unknown') {
-      items.push('Tester PIK3CA (tissu ou ctDNA) — détermine éligibilité alpelisib');
+      items.push(t('cdk46Met.result.testerPik3caTissuOu'));
     }
 
     items.push(
-      'Chimiothérapie : si progression rapide ou crise viscérale — Capécitabine, Vinorelbine, Eribuline',
-      'gBRCA+ non testé → tester — éligible Olaparib/Talazoparib en métastatique',
+      t('cdk46Met.result.chimiotherapieSiProgressionRapide'),
+      t('cdk46Met.result.gbrcaNonTesteTester'),
     );
 
     return {
       type: 'post_progression',
-      title: 'Progression sous CDK4/6 inhibiteur',
-      subtitle: 'Stratégies après CDK4/6i — selon biologie moléculaire',
+      title: t('cdk46Met.result.progressionSousCdk46'),
+      subtitle: t('cdk46Met.result.strategiesApresCdk46i'),
       color: '#EF4444',
       alternativeItems: items,
       contextNote: esr === 'mutated'
-        ? 'Mutation ESR1 confirmée — Elacestrant en priorité si disponible'
+        ? t('cdk46Met.result.mutationEsr1ConfirmeeElacestrant')
         : esr === 'wildtype'
-        ? 'ESR1 non muté — voie PIK3CA/AKT à explorer'
-        : 'Profil moléculaire incomplet — réaliser NGS/ctDNA avant décision',
+        ? t('cdk46Met.result.esr1NonMuteVoie')
+        : t('cdk46Met.result.profilMoleculaireIncompletRealiser'),
       evidence: 'EMERALD (Bidard, NEJM 2022) · CAPItello-291 (Turner, NEJM 2023) · SOLAR-1 · INAVO120',
     };
   }
 
-  const drugs = line === 'first' ? buildFirstLineDrugs(meno) : buildSecondLineDrugs();
-  const lineLabel = line === 'first' ? '1ère ligne' : '2ème ligne (après IA)';
+  const drugs = line === 'first' ? buildFirstLineDrugs(meno, t) : buildSecondLineDrugs(t);
+  const lineLabel = line === 'first' ? t('cdk46Met.result.k1ereLigne') : t('cdk46Met.result.k2emeLigneApresIa');
   const menoNote = meno === 'pre'
-    ? 'Pré-ménopausée : suppression ovarienne (OFS) obligatoire — Goséréline 3,6 mg SC J1 chaque cycle'
+    ? t('cdk46Met.result.preMenopauseeSuppressionOvarienne')
     : '';
 
   return {
     type: 'agents',
-    title: `CDK4/6 Inhibiteurs — RH+/HER2- Métastatique · ${lineLabel}`,
-    subtitle: '3 agents disponibles — données d\'OS disponibles pour ribociclib et abemaciclib',
+    title: t('cdk46Met.result.cdk46InhibiteursRh').replace('{0}', String(lineLabel)),
+    subtitle: t('cdk46Met.result.k3AgentsDisponiblesDonnees'),
     color: ACCENT,
     drugs,
     contextNote: menoNote || undefined,
@@ -352,7 +353,7 @@ export default function Cdk46MetastaticCalculator() {
   const [esr, setEsr] = useState<EsrMut | null>(null);
   const [pik3ca, setPik3ca] = useState<Pik3caMut | null>(null);
 
-  const result = computeResult(rh, her2, meno, line, esr, pik3ca);
+  const result = computeResult(rh, her2, meno, line, esr, pik3ca, t);
 
   const topPad = Platform.OS === 'web' ? 67 : insets.top;
   const bottomPad = Platform.OS === 'web' ? 100 : insets.bottom + 20;
@@ -389,16 +390,16 @@ export default function Cdk46MetastaticCalculator() {
               {t('toolScreens.cdk46mHeroTitle')}
             </Text>
             <Text style={[s.heroSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              RH+/HER2- · Palbociclib · Ribociclib · Abemaciclib · Post-CDK4/6i
+              {t('cdk46Met.ui.rhHer2PalbociclibRibociclib')}
             </Text>
           </View>
         </View>
 
         <View style={[s.statsRow]}>
           {[
-            { label: 'Ribociclib OS', value: 'HR 0,76', sub: 'MONALEESA-2', color: '#8B5CF6' },
-            { label: 'Abemaciclib OS', value: 'HR 0,75', sub: 'MONARCH-3', color: '#F59E0B' },
-            { label: 'Palbociclib PFS', value: 'HR 0,58', sub: 'PALOMA-2', color: '#3B82F6' },
+            { label: 'Ribociclib OS', value: t('cdk46Met.ui.hr076'), sub: 'MONALEESA-2', color: '#8B5CF6' },
+            { label: 'Abemaciclib OS', value: t('cdk46Met.ui.hr075'), sub: 'MONARCH-3', color: '#F59E0B' },
+            { label: 'Palbociclib PFS', value: t('cdk46Met.ui.hr058'), sub: 'PALOMA-2', color: '#3B82F6' },
           ].map((stat, i) => (
             <View key={i} style={[s.statCard, { backgroundColor: colors.card, borderColor: colors.border, marginRight: i < 2 ? 8 : 0 }]}>
               <Text style={[s.statValue, { color: stat.color, fontFamily: 'Inter-Bold' }]}>{stat.value}</Text>
@@ -417,7 +418,7 @@ export default function Cdk46MetastaticCalculator() {
             label={t('toolScreens.cdk46mRH')}
             sublabel={t('toolScreens.cdk46mRHsub')}
             options={[
-              { value: 'positive' as RhStatus, label: 'RH+ (RE+ et/ou RP+)' },
+              { value: 'positive' as RhStatus, label: t('cdk46Met.ui.rhReEtOu') },
               { value: 'negative' as RhStatus, label: 'RH−' },
             ]}
             value={rh}
@@ -430,8 +431,8 @@ export default function Cdk46MetastaticCalculator() {
             <RadioGroup
               label={t('toolScreens.cdk46mHER2')}
               options={[
-                { value: 'negative' as Her2Status, label: 'HER2− (IHC 0–1+ ou FISH−)' },
-                { value: 'positive' as Her2Status, label: 'HER2+ (IHC 3+ ou FISH+)' },
+                { value: 'negative' as Her2Status, label: t('cdk46Met.ui.her2Ihc01') },
+                { value: 'positive' as Her2Status, label: t('cdk46Met.ui.her2Ihc3Ou') },
               ]}
               value={her2}
               onChange={setHer2}
@@ -445,8 +446,8 @@ export default function Cdk46MetastaticCalculator() {
               label={t('toolScreens.cdk46mMeno')}
               sublabel={t('toolScreens.cdk46mMenoSub')}
               options={[
-                { value: 'post' as MenoStatus, label: 'Post-ménopausée' },
-                { value: 'pre' as MenoStatus, label: 'Pré / peri-ménopausée' },
+                { value: 'post' as MenoStatus, label: t('cdk46Met.ui.postMenopausee') },
+                { value: 'pre' as MenoStatus, label: t('cdk46Met.ui.prePeriMenopausee') },
               ]}
               value={meno}
               onChange={setMeno}
@@ -459,9 +460,9 @@ export default function Cdk46MetastaticCalculator() {
             <RadioGroup
               label={t('toolScreens.cdk46mLine')}
               options={[
-                { value: 'first' as LineOfTherapy, label: '1ère ligne métastatique' },
-                { value: 'second' as LineOfTherapy, label: '2ème ligne — après IA (sans CDK4/6i préalable)' },
-                { value: 'post_cdk46' as LineOfTherapy, label: 'Progression sous CDK4/6 inhibiteur' },
+                { value: 'first' as LineOfTherapy, label: t('cdk46Met.ui.k1ereLigneMetastatique') },
+                { value: 'second' as LineOfTherapy, label: t('cdk46Met.ui.k2emeLigneApresIa') },
+                { value: 'post_cdk46' as LineOfTherapy, label: t('cdk46Met.ui.progressionSousCdk46') },
               ]}
               value={line}
               onChange={setLine}
@@ -475,9 +476,9 @@ export default function Cdk46MetastaticCalculator() {
               label={t('toolScreens.cdk46mESR')}
               sublabel={t('toolScreens.cdk46mESRsub')}
               options={[
-                { value: 'mutated' as EsrMut, label: 'ESR1 muté (D538G, Y537S, etc.)' },
-                { value: 'wildtype' as EsrMut, label: 'ESR1 non muté' },
-                { value: 'unknown' as EsrMut, label: 'Non testé / résultat inconnu' },
+                { value: 'mutated' as EsrMut, label: t('cdk46Met.ui.esr1MuteD538gY537s') },
+                { value: 'wildtype' as EsrMut, label: t('cdk46Met.ui.esr1NonMute') },
+                { value: 'unknown' as EsrMut, label: t('cdk46Met.ui.nonTesteResultatInconnu') },
               ]}
               value={esr}
               onChange={setEsr}
@@ -491,9 +492,9 @@ export default function Cdk46MetastaticCalculator() {
               label={t('toolScreens.cdk46mPIK3CA')}
               sublabel={t('toolScreens.cdk46mPIK3CAsub')}
               options={[
-                { value: 'mutated' as Pik3caMut, label: 'PIK3CA muté' },
-                { value: 'wildtype' as Pik3caMut, label: 'PIK3CA non muté / PTEN perte' },
-                { value: 'unknown' as Pik3caMut, label: 'Non testé' },
+                { value: 'mutated' as Pik3caMut, label: t('cdk46Met.ui.pik3caMute') },
+                { value: 'wildtype' as Pik3caMut, label: t('cdk46Met.ui.pik3caNonMutePten') },
+                { value: 'unknown' as Pik3caMut, label: t('cdk46Met.ui.nonTeste') },
               ]}
               value={pik3ca}
               onChange={setPik3ca}
@@ -595,7 +596,7 @@ export default function Cdk46MetastaticCalculator() {
                   <View style={[s.preferredBanner, { backgroundColor: drug.color + '12', borderBottomColor: drug.color + '25' }]}>
                     <View style={[s.preferredDot, { backgroundColor: drug.color }]} />
                     <Text style={[s.preferredText, { color: drug.color, fontFamily: 'Inter-SemiBold' }]}>
-                      PRÉFÉRÉ — Données OS les plus robustes
+                      {t('cdk46Met.ui.prefereDonneesOsLes')}
                     </Text>
                   </View>
                 )}
@@ -628,7 +629,7 @@ export default function Cdk46MetastaticCalculator() {
                     </View>
                     <View style={[s.divider, { backgroundColor: colors.border }]} />
                     <View style={s.doseBlock}>
-                      <Text style={[s.doseLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>EFFICACITÉ</Text>
+                      <Text style={[s.doseLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>{t('cdk46Met.ui.efficacite')}</Text>
                       <Text style={[s.pfsBenefit, { color: drug.color, fontFamily: 'Inter-SemiBold' }]}>{drug.pfsBenefit}</Text>
                       {drug.osBenefit && (
                         <Text style={[s.osBenefit, { color: colors.text, fontFamily: 'Inter-Medium' }]}>{drug.osBenefit}</Text>
@@ -668,7 +669,7 @@ export default function Cdk46MetastaticCalculator() {
         <View style={[s.disclaimerBox, { backgroundColor: colors.muted }]}>
           <Ionicons name="information-circle-outline" size={12} color={colors.mutedForeground} style={{ marginRight: 7, marginTop: 1 }} />
           <Text style={[s.disclaimerText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-            Outil d'aide à la décision — toute décision doit être validée en RCP. Vérifier la disponibilité et le remboursement de chaque agent au Maroc.
+            {t('cdk46Met.ui.outilDAideA')}
           </Text>
         </View>
 

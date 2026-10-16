@@ -48,7 +48,7 @@ const ACCENTED = /[éèêëàâçôûîïùœÉÈÊËÀÂÇÔÛÎÏÙŒ]/;
 // Function words that essentially never occur in English UI text. Deliberately
 // excludes "en", "a", "non", "on" (locale codes, English words, "non-inferior").
 const FR_WORDS =
-  /\b(le|la|les|des|du|au|aux|et|ou|une|est|sont|pour|avec|sans|dans|sur|par|chez|selon|tout|toute|tous|aucun|aucune|après|avant|si|mois|ans|jours|semaines|patientes?|traitement|recommandée?s?|maladie)\b/i;
+  /\b(le|la|les|des|du|au|aux|et|ou|une|est|sont|pour|avec|sans|dans|sur|par|chez|selon|tout|toute|tous|aucun|aucune|oui|ganglions?|risques?|haut|essais?|cliniques?|conduite|envisager|uniquement|prise|sous|normale|protocoles?|chirurgie|ligne|seuil|surveiller|discuter|nouveau|nouvelle|bilan|suivi|hormonothérapie|chimiothérapie|radiothérapie|seins?|femmes?|hommes?|après|avant|si|mois|ans|jours|semaines|patientes?|traitement|recommandée?s?|maladie)\b/i;
 
 const args = process.argv.slice(2);
 const verbose = args.includes('--verbose');
@@ -81,6 +81,11 @@ function isTCall(node: ts.Node): boolean {
 
 /** True if the literal sits somewhere we never want to flag. */
 function isExcludedContext(node: ts.Node, frProps: Set<string>): boolean {
+  // Identifiers, not text: route paths, and JSX id/name/key attributes (screen names, icons).
+  if ((ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) && node.text.startsWith('/')) return true;
+  const par = node.parent;
+  if (par && ts.isJsxAttribute(par) && /^(id|name|key|testID|nativeID)$/.test(par.name.getText())) return true;
+  if (par && ts.isPropertyAssignment(par) && par.initializer === node && /^(id|route|href|pathname|screen)$/.test(par.name.getText())) return true;
   for (let p = node.parent; p; p = p.parent) {
     if (ts.isPropertyAssignment(p) && ts.isIdentifier(p.name) && frProps.has(p.name.text)) return true;
     if (ts.isImportDeclaration(p) || ts.isExportDeclaration(p)) return true;

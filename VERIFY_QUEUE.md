@@ -127,3 +127,53 @@ untouched. Only presentational chrome was routed through `t()`.
 - `oncologyEmergency.pericardial.eval.e1` (pulsus paradoxus > 10 mmHg), `pericardial.treatment.t1`/`t2` (within 1 h; catheter 1–2 days), `pericardial.prognosis` (90% immediate recovery) · reason: thresholds and outcome figure.
 - `stageCalculator.*.kp*` (PMRT "required" / "Grade A", NAC indications, ALND levels I–II, Oncotype DX / MammaPrint for HR+ HER2− N0, "10-year survival > 90%") and the `prognosis5yr` literals (`~ 99 %` … `~ 28 %`, SEER, kept as DATA) · reason: stage-by-stage recommendations and survival estimates; not verified. Note the per-stage 5-year OS figures duplicate `stagingTnm` `sg5` and `reference.sec.ajcc_stages.r*r`.
 - `stageCalculator.iv.kp5` · FR: "Dépistage métastases cérébrales (IRM cérébrale si HER2+ ou TNBC)" · reason: routine brain-MRI screening in asymptomatic MBC is not uniformly recommended.
+
+---
+
+## Batch 6 — tdm1-calculator / breast-reconstruction / cardiotoxicity / cdk46-metastatic-calculator / radiotherapy (2026-10-16)
+
+### `app/tdm1-calculator.tsx` (`tdm1Calc.*`)
+
+- SUSPECTED SOURCE ERROR · `tdm1Calc.compute.neratinibAdjuvantEtenduExtenet` · FR: "Nératinib adjuvant étendu (ExteNET) : HER2+ RH+ HR− après 1 an trastuzumab" · EN: "… HER2+ HR+ HR− after 1 year of trastuzumab" · reason: "RH+ HR−" is self-contradictory (RH = HR); ExteNET's benefit was in HR+ disease. Translated literally.
+- SUSPECTED SOURCE ERROR · LVEF thresholds inconsistent within the screen: `compute.fevg45OuDysfonction` / `compute.katherineVonMinckwitzNejm2` say exclusion at **LVEF < 45%**, while the input options (`ui.fevg50Normale` / `ui.fevg50OuDysfonction`) split at **50%**, and `compute.trastuzumabIvSeulSi` treats 45–49% separately. The `lvef` input is binary (≥ 50 / < 50), so a 45–49% patient is routed to the "< 45%" contraindication card. Logic not touched.
+- Trial claims copied verbatim: 3-year iDFS 88.3% vs 77.0% (Δ 11.3 → EN "percentage points" per glossary §1), iDFS HR 0.50 (95% CI 0.39–0.64, p < 0.001), 7-year OS HR 0.66 "final analysis, ESMO 2023", APHINITY iDFS HR 0.72 (pN+ or HR−), KAITLIN "no benefit".
+- Doses / thresholds copied verbatim: T-DM1 3.6 mg/kg q3w × 14 cycles (≈ 42 weeks); reductions 3.0 → 2.4 mg/kg, discontinue at 3rd; hold if platelets < 75,000/μL; AST/ALT grade 2 → level −1, grade ≥ 3 interrupt; start ≤ 12 weeks post-surgery; actual body weight if ≤ 100 kg; LVEF monitoring months 3, 6, 12.
+- Wording choice: "RCP du médicament" (Résumé des Caractéristiques du Produit) → "the drug's prescribing information" (not MDT).
+
+### `app/breast-reconstruction.tsx` (`breastRecon.*`)
+
+- SUSPECTED SOURCE ERROR · `breastRecon.ui.mastectomieDeProprete…` (CI absolue row, T4d) · FR: "Mastectomie de propreté possible mais reconstruction différée minimum 2 ans" · EN: "Toilet mastectomy possible, but reconstruction delayed for at least 2 years" · reason: in inflammatory carcinoma the standard surgery after NAC is a modified radical mastectomy, not a "toilet" (palliative) mastectomy; the 2-year delay is also not a uniform guideline figure. Translated literally.
+- DECISION NEEDED · `breastRecon.ui.seinDePetitVolume…` · FR "Reconstruction partielle post-QT" · EN rendered "after quadrantectomy" (QT read as quadrantectomie in a surgical context, not chimiothérapie). Confirm.
+- Figures copied verbatim: capsular contracture grade III–IV × 4 after RT on implant; degraded aesthetic outcome in 40–60% of irradiated patients; implant failure × 3 with active smoking; smoking cessation ≥ 4–6 weeks; HbA1c > 8% (relative CI) vs target < 7.5%; BMI > 35 (relative CI) vs ideal < 30; albumin > 35 g/L; chemo start ≤ 6 weeks after reconstruction; RT completed > 12 months for delayed reconstruction; oncoplastic grades by excised volume (< 20%, 20–50%).
+- Wording: "La symétrie est un droit … est remboursée" kept (local reimbursement statement — may not apply to US readers).
+
+### `app/cardiotoxicity.tsx` (`cardiotox.*`)
+
+- SUSPECTED SOURCE ERROR · `cardiotox.ui.eviterMedicamentsAllongeantLe` · "ondansétron > 32 mg IV" vs `cardiotox.ui.ondansetron16MgIv` "Ondansétron > 16 mg IV" on the same screen · reason: the FDA single-IV-dose limit is 16 mg (32 mg IV was withdrawn for QT prolongation); the two figures disagree.
+- SUSPECTED SOURCE ERROR · `cardiotox.ui.statinesEffetCardioprotecteurDocumente` · "Statines … (études PREVENT, OVERCOME)" · reason: OVERCOME tested enalapril + carvedilol, not a statin.
+- Thresholds copied verbatim: normal LVEF ≥ 55%; significant drop ≥ 10 points; temporary interruption < 50%; permanent discontinuation < 40%; LVEF 40–49% with ≥ 10-point drop → interrupt, reassess 4–6 weeks, resume if ≥ 50%; ACE inhibitor if LVEF < 50%, beta-blocker if < 45%; T-DXd echo every 2 cycles if baseline LVEF < 60%, else every 4.
+- Anthracycline figures copied verbatim: doxorubicin < 360 mg/m², epirubicin < 900 mg/m²; risk ~7% at 360 mg/m² and ~26% at 550 mg/m².
+- QTc thresholds copied verbatim: QTcF normal ≤ 450 ms (men) / ≤ 470 ms (women); ribociclib baseline ≤ 450 ms, interrupt 481–500 ms, discontinue > 500 ms or > 60 ms increase; ECG at C1D15, C2 start, then every 2 cycles; tucatinib QTc prolongation < 1% monotherapy; citalopram > 20 mg, escitalopram > 10 mg.
+- Doses copied verbatim: enalapril 2.5 → 10 mg/day; carvedilol 3.125 → 12.5 mg BID (`× 2/j` → BID).
+- HFA-ICOS risk factors (BMI > 30, GFR < 60, alcohol > 14 units/week, stroke/TIA < 12 months, age ≥ 65) and risk-category criteria copied verbatim.
+
+### `app/cdk46-metastatic-calculator.tsx` (`cdk46Met.*`)
+
+- SUSPECTED SOURCE ERROR · `cdk46Met.computeResult.her2RhAbemaciclibFulvestrant` · FR: "… Abemaciclib + fulvestrant possible en monTrAL …" · reason: no trial named "monTrAL" is known; the abemaciclib + trastuzumab ± fulvestrant HER2+ trial is monarcHER. Copied verbatim.
+- SUSPECTED SOURCE ERROR · abemaciclib OS: `cdk46Met.buildFirstLineDrugs` card "OS HR 0,75 (ESMO 2023, p = 0,0137)" and hero tile "Abemaciclib OS HR 0,75" · reason: the MONARCH 3 final OS was HR 0.804 (not significant), which the `trials.luminal.monarch3.res` key already states (commit 085e486). The two screens now disagree.
+- SUSPECTED SOURCE ERROR · `cdk46Met.computeResult.elacestrantEmeraldDegradeurEr` · "OS HR 0,75 dans ESR1-muté" · reason: EMERALD's reported benefit in ESR1-mutated disease was PFS (HR ≈ 0.55); OS was not reported as significant.
+- SUSPECTED SOURCE ERROR · `cdk46Met.computeResult.capivasertibFulvestrantCapitello291` / `…SiAkt1Mute` · eligibility given as "AKT1 muté ou PTEN perdu" · reason: CAPItello-291's altered population was PIK3CA/AKT1/PTEN; PIK3CA is omitted.
+- DECISION NEEDED · `cdk46Met.ui.inavolisibPalbociclibFulvestrant…` "en attente approbation EMA" · reason: time-sensitive regulatory status; may be outdated.
+- Trial figures copied verbatim: MONALEESA-2 PFS HR 0.56 (25.3 vs 16.0), OS HR 0.76 (63.9 vs 51.4); MONALEESA-7 PFS HR 0.55, OS HR 0.71; MONALEESA-3 PFS HR 0.59 (20.5 vs 12.8), OS HR 0.72 (53.7 vs 41.5); MONARCH 3 PFS HR 0.54 (28.2 vs 14.8); MONARCH 2 PFS HR 0.55 (16.4 vs 9.3), OS HR 0.76 (46.7 vs 37.3); PALOMA-2 PFS HR 0.58 (27.6 vs 14.5); PALOMA-3 PFS HR 0.53 (9.5 vs 4.6; published HR 0.46), OS HR 0.81 NS; SOLAR-1 PFS HR 0.65; CAPItello-291 PFS HR 0.50; INAVO120 PFS HR 0.43; AE rates (neutropenia 57–66%, diarrhea 9–13%).
+- Doses / thresholds copied verbatim: letrozole 2.5 mg/day, anastrozole 1 mg/day, goserelin 3.6 mg SC q28d, fulvestrant 500 mg IM D1/D15/D1 (2 × 2.5 mL), elacestrant 345 mg/day, alpelisib 300 mg/day; QTc > 480 ms hold / > 500 ms discontinue; hold if platelets < 50,000/μL or ANC < 1,000/μL grade 4.
+
+### `app/radiotherapy.tsx` (`radiotherapy.*`)
+
+- SUSPECTED SOURCE ERROR · `radiotherapy.ui.leBoostReduitLe` · "Le boost réduit le risque de rechute locale de 50 % supplémentaire" · reason: EORTC 22881 showed a ~35% relative reduction (HR ≈ 0.65), not 50%.
+- SUSPECTED SOURCE ERROR · `radiotherapy.ui.ciAbsolueGrossesseSurtout` · lists active lupus and scleroderma as **absolute** contraindications · reason: most guidelines class active connective tissue disease as a relative contraindication (the next row, `maladieConnectiveActivePrudence`, already says "prudence").
+- Trial / outcome claims copied verbatim: whole-breast RT reduces local recurrence by ~70%; PMRT −50–60% locoregional recurrence, survival +5–10%; EORTC 22922 IMN OS +1.6%.
+- Doses copied verbatim: FAST-Forward 26 Gy/5 fx; START B 40 Gy/15 fx; conventional 50 Gy/25 fx; IMPORT LOW 36–40 Gy partial; boost 16 Gy/8 fx (total 66 Gy), 10–16 Gy/4–8 fx after hypofractionation, SIB 48–50 + 57–60 Gy; chest wall 40–50 Gy, chest wall boost +10–16 Gy (R1); boost CTV margin 1.5–2 cm; close margins < 2 mm.
+- OAR constraints copied verbatim: heart Dmean < 4–8 Gy, V20 < 10%, V5 < 30%; ipsilateral lung V20 < 20%, V10 < 35%; contralateral breast Dmean < 3 Gy; spinal cord Dmax < 45 Gy; brachial plexus Dmax < 60 Gy; thyroid Dmean < 25 Gy.
+- Timing copied verbatim: RT ≤ 8 weeks after breast-conserving surgery; hold CDK4/6i during RT; avoid concurrent capecitabine.
+- Wording: "CBS gauche" → "left-sided breast cancer"; "Nœuds SCL niveaux I–III axillaires" kept as "SCL nodes: axillary levels I–III" (verbatim structure).
+- Not translated (DATA): tab names `TABS = ['Indications', 'Doses', 'Post-NAC', 'Volumes']` are both discriminants and labels; identical in English.

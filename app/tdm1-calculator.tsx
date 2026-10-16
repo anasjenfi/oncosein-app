@@ -94,43 +94,44 @@ function compute(
   priorTdm1: PriorTdm1 | null,
   lvef: Lvef | null,
   timing: Timing | null,
+  t: (key: string) => string,
 ): Result | null {
   if (!her2 || !pcr || !tras || !priorTdm1 || !lvef || !timing) return null;
 
   if (her2 === 'negative') {
     return {
       eligible: false,
-      title: 'Non éligible — HER2 négatif',
-      subtitle: 'T-DM1 (trastuzumab emtansine) est réservé aux tumeurs HER2+',
+      title: t('tdm1Calc.compute.nonEligibleHer2Negatif'),
+      subtitle: t('tdm1Calc.compute.tDm1TrastuzumabEmtansine'),
       color: '#6B7280',
       sections: [
         {
-          heading: 'Alternative selon le sous-type',
+          heading: t('tdm1Calc.compute.alternativeSelonLeSous'),
           items: [
-            'Triple Négatif non-pCR → Capécitabine adjuvante (CREATE-X)',
-            'RH+/HER2− gBRCA+ non-pCR → Olaparib (OlympiA)',
-            'RH+/HER2− → CDK4/6 inhibiteur adjuvant si haut risque (monarchE)',
+            t('tdm1Calc.compute.tripleNegatifNonPcr'),
+            t('tdm1Calc.compute.rhHer2GbrcaNon'),
+            t('tdm1Calc.compute.rhHer2Cdk46'),
           ],
         },
       ],
-      evidence: 'KATHERINE (von Minckwitz, NEJM 2019) — HER2+ uniquement',
+      evidence: t('tdm1Calc.compute.katherineVonMinckwitzNejm'),
     };
   }
 
   if (pcr === 'pcr') {
     return {
       eligible: false,
-      title: 'Non éligible — pCR atteinte',
-      subtitle: 'KATHERINE concerne la maladie résiduelle invasive après néoadjuvant',
+      title: t('tdm1Calc.compute.nonEligiblePcrAtteinte'),
+      subtitle: t('tdm1Calc.compute.katherineConcerneLaMaladie'),
       color: '#22C55E',
       sections: [
         {
-          heading: 'Conduite pour HER2+ en pCR',
+          heading: t('tdm1Calc.compute.conduitePourHer2En'),
           items: [
-            'Trastuzumab adjuvant pour compléter 1 an total (± pertuzumab si haut risque)',
-            'APHINITY : ajout pertuzumab adjuvant si pN+ ou RH− → iDFS HR 0.72',
-            'RH+ : hormonothérapie adjuvante standard',
-            'Nératinib adjuvant étendu (ExteNET) : HER2+ RH+ HR− après 1 an trastuzumab',
+            t('tdm1Calc.compute.trastuzumabAdjuvantPourCompleter'),
+            t('tdm1Calc.compute.aphinityAjoutPertuzumabAdjuvant'),
+            t('tdm1Calc.compute.rhHormonotherapieAdjuvanteStandard'),
+            t('tdm1Calc.compute.neratinibAdjuvantEtenduExtenet'),
           ],
         },
       ],
@@ -141,16 +142,16 @@ function compute(
   if (tras === 'no') {
     return {
       eligible: false,
-      title: 'Non éligible — pas de trastuzumab en néoadjuvant',
-      subtitle: 'KATHERINE requiert un traitement néoadjuvant incluant le trastuzumab',
+      title: t('tdm1Calc.compute.nonEligiblePasDe'),
+      subtitle: t('tdm1Calc.compute.katherineRequiertUnTraitement'),
       color: '#F59E0B',
       sections: [
         {
-          heading: 'Conduite alternative',
+          heading: t('tdm1Calc.compute.conduiteAlternative'),
           items: [
-            'Initier trastuzumab adjuvant pour compléter 1 an',
-            'HER2+ haut risque pN+ : envisager pertuzumab (APHINITY)',
-            'RH+ : hormonothérapie adjuvante',
+            t('tdm1Calc.compute.initierTrastuzumabAdjuvantPour'),
+            t('tdm1Calc.compute.her2HautRisquePn'),
+            t('tdm1Calc.compute.rhHormonotherapieAdjuvante'),
           ],
         },
       ],
@@ -161,134 +162,134 @@ function compute(
   if (priorTdm1 === 'yes') {
     return {
       eligible: false,
-      title: 'Non éligible — T-DM1 déjà reçu en néoadjuvant',
-      subtitle: 'KATHERINE a exclu les patients ayant reçu T-DM1 dans le schéma néoadjuvant',
+      title: t('tdm1Calc.compute.nonEligibleTDm1'),
+      subtitle: t('tdm1Calc.compute.katherineAExcluLes'),
       color: '#EF4444',
       sections: [
         {
-          heading: 'Alternatives à discuter en RCP',
+          heading: t('tdm1Calc.compute.alternativesADiscuterEn'),
           items: [
-            'Trastuzumab adjuvant pour compléter la durée totale si non atteinte',
-            'Essai clinique (TDM1 + tucatinib, lapatinib, etc.)',
-            'RH+ : hormonothérapie ± CDK4/6 inhibiteur',
+            t('tdm1Calc.compute.trastuzumabAdjuvantPourCompleter2'),
+            t('tdm1Calc.compute.essaiCliniqueTdm1Tucatinib'),
+            t('tdm1Calc.compute.rhHormonotherapieCdk46'),
           ],
         },
       ],
-      evidence: 'KATHERINE (von Minckwitz, NEJM 2019) — critère d\'exclusion',
+      evidence: t('tdm1Calc.compute.katherineVonMinckwitzNejm2'),
     };
   }
 
   if (lvef === 'low') {
     return {
       eligible: false,
-      title: 'Contre-indication — FEVG insuffisante',
-      subtitle: 'FEVG < 45 % ou dysfonction cardiaque symptomatique contre-indique T-DM1',
+      title: t('tdm1Calc.compute.contreIndicationFevgInsuffisante'),
+      subtitle: t('tdm1Calc.compute.fevg45OuDysfonction'),
       color: '#EF4444',
       sections: [
         {
-          heading: 'Prise en charge cardiologique',
+          heading: t('tdm1Calc.compute.priseEnChargeCardiologique'),
           items: [
-            'Évaluation cardiologique urgente — optimiser traitement insuffisance cardiaque',
-            'Réévaluer FEVG après 4–8 semaines de traitement optimal',
-            'Si FEVG ≥ 50 % après récupération : réévaluer l\'éligibilité T-DM1',
-            'Trastuzumab IV seul si FEVG 45–49 % avec surveillance rapprochée',
+            t('tdm1Calc.compute.evaluationCardiologiqueUrgenteOptimiser'),
+            t('tdm1Calc.compute.reevaluerFevgApres4'),
+            t('tdm1Calc.compute.siFevg50Apres'),
+            t('tdm1Calc.compute.trastuzumabIvSeulSi'),
           ],
         },
       ],
-      evidence: 'KATHERINE (von Minckwitz, NEJM 2019) — critère d\'exclusion FEVG < 45 %',
-      warning: 'Contre-indication cardiologique — avis cardio-oncologie recommandé',
+      evidence: t('tdm1Calc.compute.katherineVonMinckwitzNejm3'),
+      warning: t('tdm1Calc.compute.contreIndicationCardiologiqueAvis'),
     };
   }
 
   if (timing === 'beyond12w') {
     return {
       eligible: true,
-      title: 'Éligible T-DM1 — Initiation retardée',
-      subtitle: 'KATHERINE : démarrage idéalement ≤ 12 semaines post-chirurgie. Délai dépassé — bénéfice probable maintenu mais données limitées.',
+      title: t('tdm1Calc.compute.eligibleTDm1Initiation'),
+      subtitle: t('tdm1Calc.compute.katherineDemarrageIdealement12'),
       color: '#F59E0B',
       sections: [
         {
-          heading: 'Protocole T-DM1 — KATHERINE',
+          heading: t('tdm1Calc.compute.protocoleTDm1Katherine'),
           items: [
-            'T-DM1 (trastuzumab emtansine) 3,6 mg/kg IV toutes les 3 semaines',
-            '14 cycles au total (≈ 42 semaines)',
-            'Initiation dès que possible — discuter le rapport bénéfice/risque du délai en RCP',
-            'Réduction dose : Palier 1 → 3,0 mg/kg · Palier 2 → 2,4 mg/kg · Arrêt si nouveau palier requis',
+            t('tdm1Calc.compute.tDm1TrastuzumabEmtansine2'),
+            t('tdm1Calc.compute.k14CyclesAuTotal'),
+            t('tdm1Calc.compute.initiationDesQuePossible'),
+            t('tdm1Calc.compute.reductionDosePalier1'),
           ],
         },
         {
-          heading: 'Surveillance sous T-DM1',
+          heading: t('tdm1Calc.compute.surveillanceSousTDm1'),
           items: [
-            'Thrombocytopénie : NFS avant chaque cycle — dose hold si plaquettes < 75 000/μL',
-            'Hépatotoxicité : ASAT/ALAT avant chaque cycle — réduire si grade ≥ 2',
-            'Neuropathie : évaluation clinique chaque cycle',
-            'FEVG : échocardiographie à M3, M6, M12 et fin de traitement',
-            'Pneumopathie interstitielle : TDM thorax si dyspnée inexpliquée',
+            t('tdm1Calc.compute.thrombocytopenieNfsAvantChaque'),
+            t('tdm1Calc.compute.hepatotoxiciteAsatAlatAvant'),
+            t('tdm1Calc.compute.neuropathieEvaluationCliniqueChaque'),
+            t('tdm1Calc.compute.fevgEchocardiographieAM3'),
+            t('tdm1Calc.compute.pneumopathieInterstitielleTdmThorax'),
           ],
         },
         {
-          heading: 'Efficacité KATHERINE',
+          heading: t('tdm1Calc.compute.efficaciteKatherine'),
           items: [
-            'iDFS HR 0,50 (95 % IC 0,39–0,64) vs trastuzumab adjuvant',
-            'iDFS à 3 ans : 88,3 % T-DM1 vs 77,0 % trastuzumab (Δ 11,3 %)',
-            'Survie globale à 7 ans : HR 0,66 (analyse finale, ESMO 2023)',
-            'Bénéfice maintenu quel que soit le statut RH, pN ou pertuzumab',
+            t('tdm1Calc.compute.idfsHr050'),
+            t('tdm1Calc.compute.idfsA3Ans'),
+            t('tdm1Calc.compute.survieGlobaleA7'),
+            t('tdm1Calc.compute.beneficeMaintenuQuelQue'),
           ],
         },
       ],
-      evidence: 'KATHERINE — von Minckwitz et al., NEJM 2019 · mise à jour ESMO 2023',
+      evidence: t('tdm1Calc.compute.katherineVonMinckwitzEt'),
     };
   }
 
   return {
     eligible: true,
-    title: 'Éligible T-DM1 adjuvant (KATHERINE)',
-    subtitle: 'Maladie résiduelle invasive HER2+ après chimiothérapie néoadjuvante à base de trastuzumab',
+    title: t('tdm1Calc.compute.eligibleTDm1Adjuvant'),
+    subtitle: t('tdm1Calc.compute.maladieResiduelleInvasiveHer2'),
     color: ACCENT,
     sections: [
       {
-        heading: 'Protocole T-DM1 — KATHERINE',
+        heading: t('tdm1Calc.compute.protocoleTDm1Katherine'),
         items: [
-          'T-DM1 (trastuzumab emtansine) 3,6 mg/kg IV toutes les 3 semaines',
-          '14 cycles au total (≈ 42 semaines)',
-          'Démarrer dans les 12 semaines suivant la chirurgie',
-          'Réduction dose : Palier 1 → 3,0 mg/kg · Palier 2 → 2,4 mg/kg · Arrêt si 3ème palier requis',
-          'Pas de préparation BSA — dosage en mg/kg (poids réel si ≤ 100 kg)',
+          t('tdm1Calc.compute.tDm1TrastuzumabEmtansine2'),
+          t('tdm1Calc.compute.k14CyclesAuTotal'),
+          t('tdm1Calc.compute.demarrerDansLes12'),
+          t('tdm1Calc.compute.reductionDosePalier12'),
+          t('tdm1Calc.compute.pasDePreparationBsa'),
         ],
       },
       {
-        heading: 'Surveillance sous T-DM1',
+        heading: t('tdm1Calc.compute.surveillanceSousTDm1'),
         items: [
-          'Thrombocytopénie (toxicité la plus spécifique) : NFS avant chaque cycle',
-          '  · Interruption si Plaquettes < 75 000/μL (grade ≥ 3)',
-          '  · Reprise à dose réduite après récupération ≥ grade 1',
-          'Hépatotoxicité : ASAT/ALAT avant chaque cycle',
-          '  · Palier −1 si grade 2 ; interruption si grade ≥ 3',
-          'Neuropathie périphérique : évaluation clinique à chaque cycle',
-          'FEVG : ETT à M3, M6, M12 (fin du traitement)',
-          'Pneumopathie interstitielle : TDM si dyspnée inexpliquée → arrêt si confirmé',
+          t('tdm1Calc.compute.thrombocytopenieToxiciteLaPlus'),
+          t('tdm1Calc.compute.interruptionSiPlaquettes75'),
+          t('tdm1Calc.compute.repriseADoseReduite'),
+          t('tdm1Calc.compute.hepatotoxiciteAsatAlatAvant2'),
+          t('tdm1Calc.compute.palier1SiGrade'),
+          t('tdm1Calc.compute.neuropathiePeripheriqueEvaluationClinique'),
+          t('tdm1Calc.compute.fevgEttAM3'),
+          t('tdm1Calc.compute.pneumopathieInterstitielleTdmSi'),
         ],
       },
       {
-        heading: 'Efficacité KATHERINE',
+        heading: t('tdm1Calc.compute.efficaciteKatherine'),
         items: [
-          'iDFS HR 0,50 (95 % IC 0,39–0,64, p < 0,001)',
-          'iDFS à 3 ans : 88,3 % T-DM1 vs 77,0 % trastuzumab seul (Δ +11,3 %)',
-          'Survie globale à 7 ans : HR 0,66 — bénéfice OS confirmé (ESMO 2023)',
-          'Bénéfice homogène : RH+ et RH−, pN0 et pN+, ±pertuzumab en néoadjuvant',
+          t('tdm1Calc.compute.idfsHr0502'),
+          t('tdm1Calc.compute.idfsA3Ans2'),
+          t('tdm1Calc.compute.survieGlobaleA72'),
+          t('tdm1Calc.compute.beneficeHomogeneRhEt'),
         ],
       },
       {
-        heading: 'Combinaisons et associations',
+        heading: t('tdm1Calc.compute.combinaisonsEtAssociations'),
         items: [
-          'RH+ : hormonothérapie adjuvante après complétion T-DM1 (séquentielle)',
-          'Pertuzumab : ne pas associer T-DM1 + pertuzumab (KAITLIN — absence de bénéfice)',
-          'Radiothérapie : peut être administrée en concurrence avec T-DM1 (données limitées)',
-          'gBRCA+ : tester si non fait — olaparib adjuvant après T-DM1 possible (OlympiA)',
+          t('tdm1Calc.compute.rhHormonotherapieAdjuvanteApres'),
+          t('tdm1Calc.compute.pertuzumabNePasAssocier'),
+          t('tdm1Calc.compute.radiotherapiePeutEtreAdministree'),
+          t('tdm1Calc.compute.gbrcaTesterSiNon'),
         ],
       },
     ],
-    evidence: 'KATHERINE — von Minckwitz et al., NEJM 2019 · mise à jour 7 ans ESMO 2023',
+    evidence: t('tdm1Calc.compute.katherineVonMinckwitzEt2'),
   };
 }
 
@@ -305,7 +306,7 @@ export default function Tdm1Calculator() {
   const [lvef, setLvef] = useState<Lvef | null>(null);
   const [timing, setTiming] = useState<Timing | null>(null);
 
-  const result = compute(her2, pcr, tras, priorTdm1, lvef, timing);
+  const result = compute(her2, pcr, tras, priorTdm1, lvef, timing, t);
 
   const topPad = Platform.OS === 'web' ? 67 : insets.top;
   const bottomPad = Platform.OS === 'web' ? 100 : insets.bottom + 20;
@@ -341,7 +342,7 @@ export default function Tdm1Calculator() {
               T-DM1 Adjuvant — KATHERINE
             </Text>
             <Text style={[s.heroSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              HER2+ · Maladie résiduelle après néoadjuvant · von Minckwitz, NEJM 2019
+              {t('tdm1Calc.ui.her2MaladieResiduelleApres')}
             </Text>
           </View>
         </View>
@@ -354,7 +355,7 @@ export default function Tdm1Calculator() {
           <RadioGroup
             label={t('toolScreens.tdm1HER2')}
             options={[
-              { value: 'positive' as Her2, label: 'HER2+ (IHC 3+ ou FISH+)' },
+              { value: 'positive' as Her2, label: t('tdm1Calc.ui.her2Ihc3Ou') },
               { value: 'negative' as Her2, label: 'HER2−' },
             ]}
             value={her2}
@@ -367,8 +368,8 @@ export default function Tdm1Calculator() {
             <RadioGroup
               label={t('toolScreens.tdm1PathResponse')}
               options={[
-                { value: 'non_pcr' as PcrStatus, label: 'Non-pCR (maladie résiduelle invasive)' },
-                { value: 'pcr' as PcrStatus, label: 'pCR (absence de maladie résiduelle)' },
+                { value: 'non_pcr' as PcrStatus, label: t('tdm1Calc.ui.nonPcrMaladieResiduelle') },
+                { value: 'pcr' as PcrStatus, label: t('tdm1Calc.ui.pcrAbsenceDeMaladie') },
               ]}
               value={pcr}
               onChange={setPcr}
@@ -381,7 +382,7 @@ export default function Tdm1Calculator() {
             <RadioGroup
               label={t('toolScreens.tdm1Trastuzumab')}
               options={[
-                { value: 'yes' as NeoadjTras, label: 'Oui (±pertuzumab)' },
+                { value: 'yes' as NeoadjTras, label: t('tdm1Calc.ui.ouiPertuzumab') },
                 { value: 'no' as NeoadjTras, label: t('common.no') },
               ]}
               value={tras}
@@ -409,8 +410,8 @@ export default function Tdm1Calculator() {
             <RadioGroup
               label={t('toolScreens.tdm1LVEF')}
               options={[
-                { value: 'adequate' as Lvef, label: 'FEVG ≥ 50 % — normale' },
-                { value: 'low' as Lvef, label: 'FEVG < 50 % ou dysfonction sympt.' },
+                { value: 'adequate' as Lvef, label: t('tdm1Calc.ui.fevg50Normale') },
+                { value: 'low' as Lvef, label: t('tdm1Calc.ui.fevg50OuDysfonction') },
               ]}
               value={lvef}
               onChange={setLvef}
@@ -423,8 +424,8 @@ export default function Tdm1Calculator() {
             <RadioGroup
               label={t('toolScreens.tdm1Timing')}
               options={[
-                { value: 'within12w' as Timing, label: '≤ 12 semaines' },
-                { value: 'beyond12w' as Timing, label: '> 12 semaines' },
+                { value: 'within12w' as Timing, label: t('tdm1Calc.ui.k12Semaines') },
+                { value: 'beyond12w' as Timing, label: t('tdm1Calc.ui.k12Semaines2') },
               ]}
               value={timing}
               onChange={setTiming}
@@ -497,7 +498,7 @@ export default function Tdm1Calculator() {
         <View style={[s.disclaimerBox, { backgroundColor: colors.muted }]}>
           <Ionicons name="information-circle-outline" size={12} color={colors.mutedForeground} style={{ marginRight: 7, marginTop: 1 }} />
           <Text style={[s.disclaimerText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-            Outil d'aide à la décision — toute décision doit être validée en RCP. Vérifier les contre-indications complètes dans le RCP du médicament.
+            {t('tdm1Calc.ui.outilDAideA')}
           </Text>
         </View>
 

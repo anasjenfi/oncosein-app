@@ -87,9 +87,9 @@ export default function BreastReconstructionScreen() {
             <Ionicons name="heart-outline" size={20} color="#FFF" />
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={[s.heroTitle, { color: AC, fontFamily: 'Inter-Bold' }]}>Reconstruction Mammaire</Text>
+            <Text style={[s.heroTitle, { color: AC, fontFamily: 'Inter-Bold' }]}>{t('nav.reconstruction')}</Text>
             <Text style={[s.heroSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              ESMO 2019 · ASBrS 2022 · Timing · Implant vs lambeau · Oncoplastie · Contraindications
+              {t('breastRecon.ui.esmo2019Asbrs2022')}
             </Text>
           </View>
         </View>
@@ -105,33 +105,33 @@ export default function BreastReconstructionScreen() {
 
         {tab === 'Timing' && (
           <>
-            <Alert text="La reconstruction mammaire doit être discutée AVANT la mastectomie, idéalement en RCP pré-opératoire. Elle ne retarde pas la prise en charge oncologique si bien planifiée." level="info" />
+            <Alert text={t('breastRecon.ui.laReconstructionMammaireDoit')} level="info" />
 
-            <SCard title="Reconstruction Immédiate vs Différée" icon="calendar">
+            <SCard title={t('breastRecon.ui.reconstructionImmediateVsDifferee')} icon="calendar">
               {[
                 {
-                  type: 'Reconstruction Immédiate (RI)',
+                  type: t('breastRecon.ui.reconstructionImmediateRi'),
                   color: '#16A34A',
-                  avantages: ['Meilleur résultat esthétique (enveloppe cutanée préservée)', 'Une seule anesthésie générale', 'Meilleur vécu psychologique — pas d\'absence de sein', 'Skin-sparing mastectomy + RI : gold standard si possible'],
-                  inconvenients: ['Nécessite planification chirurgicale conjointe', 'Complications peuvent retarder traitement adjuvant', 'RT post-mastectomie dégrade le résultat (surtout implant)'],
+                  avantages: [t('breastRecon.ui.meilleurResultatEsthetiqueEnveloppe'), t('breastRecon.ui.uneSeuleAnesthesieGenerale'), t('breastRecon.ui.meilleurVecuPsychologiquePas'), t('breastRecon.ui.skinSparingMastectomyRi')],
+                  inconvenients: [t('breastRecon.ui.necessitePlanificationChirurgicaleConjointe'), t('breastRecon.ui.complicationsPeuventRetarderTraitement'), t('breastRecon.ui.rtPostMastectomieDegrade')],
                 },
                 {
-                  type: 'Reconstruction Différée (RD)',
+                  type: t('breastRecon.ui.reconstructionDiffereeRd'),
                   color: '#F59E0B',
-                  avantages: ['Permet RT sans compromettre la reconstruction', 'Décision après traitement complet', 'Tissu de meilleure qualité si RT terminée > 12 mois'],
-                  inconvenients: ['Deux temps opératoires', 'Rétraction cutanée, cicatrices — résultat esthétique moins bon', 'Période sans sein (impact psychologique)'],
+                  avantages: [t('breastRecon.ui.permetRtSansCompromettre'), t('breastRecon.ui.decisionApresTraitementComplet'), t('breastRecon.ui.tissuDeMeilleureQualite')],
+                  inconvenients: [t('breastRecon.ui.deuxTempsOperatoires'), t('breastRecon.ui.retractionCutaneeCicatricesResultat'), t('breastRecon.ui.periodeSansSeinImpact')],
                 },
               ].map((r, i) => (
                 <View key={i} style={[s.typeBlock, { borderLeftColor: r.color, borderLeftWidth: 3, backgroundColor: r.color + '08', marginBottom: 12, borderRadius: 10, padding: 12 }]}>
                   <Text style={[s.typeTitle, { color: r.color, fontFamily: 'Inter-Bold' }]}>{r.type}</Text>
-                  <Text style={[s.subhead, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>Avantages :</Text>
+                  <Text style={[s.subhead, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>{t('breastRecon.ui.avantages')}</Text>
                   {r.avantages.map((a, j) => (
                     <View key={j} style={s.bullet}>
                       <View style={[s.dot, { backgroundColor: r.color }]} />
                       <Text style={[s.bulletTxt, { color: colors.text, fontFamily: 'Inter-Regular' }]}>{a}</Text>
                     </View>
                   ))}
-                  <Text style={[s.subhead, { color: colors.text, fontFamily: 'Inter-SemiBold', marginTop: 6 }]}>Points d'attention :</Text>
+                  <Text style={[s.subhead, { color: colors.text, fontFamily: 'Inter-SemiBold', marginTop: 6 }]}>{t('breastRecon.ui.pointsDAttention')}</Text>
                   {r.inconvenients.map((inc, j) => (
                     <View key={j} style={s.bullet}>
                       <View style={[s.dot, { backgroundColor: '#F59E0B' }]} />
@@ -142,58 +142,58 @@ export default function BreastReconstructionScreen() {
               ))}
             </SCard>
 
-            <SCard title="Timing selon le Traitement Adjuvant" icon="time-outline">
-              <Row label="Chimio adjuvante" value="Démarrer ≤ 6 sem" sub="Délai max post-chirurgie reconstr. → chimio adjuvante" />
-              <Row label="RT adjuvante prévisible" value="Différer implant" sub="Préférer expander temporaire ou lambeau si PMRT prévue" warn />
-              <Row label="Hormonothérapie" value="Compatible RI" sub="Pas de délai supplémentaire requis" />
-              <Row label="Trastuzumab adjuvant" value="Compatible RI" sub="Pas d'impact sur reconstruction" />
-              <Alert text="Si PMRT inévitable : reconstruction par lambeau autologue (DIEP/TRAM) préférable à l'implant. Le lambeau résiste mieux aux effets de la RT." level="warn" />
+            <SCard title={t('breastRecon.ui.timingSelonLeTraitement')} icon="time-outline">
+              <Row label={t('breastRecon.ui.chimioAdjuvante')} value={t('breastRecon.ui.demarrer6Sem')} sub={t('breastRecon.ui.delaiMaxPostChirurgie')} />
+              <Row label={t('breastRecon.ui.rtAdjuvantePrevisible')} value={t('breastRecon.ui.differerImplant')} sub={t('breastRecon.ui.prefererExpanderTemporaireOu')} warn />
+              <Row label={t('breastRecon.ui.hormonotherapie')} value={t('breastRecon.ui.compatibleRi')} sub={t('breastRecon.ui.pasDeDelaiSupplementaire')} />
+              <Row label={t('breastRecon.ui.trastuzumabAdjuvant')} value={t('breastRecon.ui.compatibleRi')} sub={t('breastRecon.ui.pasDImpactSur')} />
+              <Alert text={t('breastRecon.ui.siPmrtInevitableReconstruction')} level="warn" />
             </SCard>
           </>
         )}
 
         {tab === 'Techniques' && (
           <>
-            <SCard title="Reconstruction Prothétique (Implant)" icon="layers">
-              <Alert text="Technique la plus utilisée en 1ère intention. Chirurgie moins lourde que lambeau autologue. Résultats compromis par la radiothérapie." level="info" />
-              <Bullet text="Expander / prothèse définitive : 1 ou 2 temps. Expansion progressive du tissu cutané" color="#16A34A" />
-              <Bullet text="Prothèse directe (direct-to-implant) : si peau de qualité suffisante, conservation cutanée adéquate" color="#16A34A" />
-              <Bullet text="Matrice dermique acellulaire (ADM) : améliore couverture inférieure, réduit contracture capsulaire" />
-              <Bullet text="Reconstruction bilatérale synchrone : possibilité avec mastectomie prophylactique BRCA+" color="#8B5CF6" />
-              <Alert text="RT sur prothèse : risque contracture capsulaire grade III–IV × 4. Résultat esthétique dégradé chez 40–60 % des patientes irradiées. Discuter DIEP si PMRT certaine." level="warn" />
+            <SCard title={t('breastRecon.ui.reconstructionProthetiqueImplant')} icon="layers">
+              <Alert text={t('breastRecon.ui.techniqueLaPlusUtilisee')} level="info" />
+              <Bullet text={t('breastRecon.ui.expanderProtheseDefinitive1')} color="#16A34A" />
+              <Bullet text={t('breastRecon.ui.protheseDirecteDirectTo')} color="#16A34A" />
+              <Bullet text={t('breastRecon.ui.matriceDermiqueAcellulaireAdm')} />
+              <Bullet text={t('breastRecon.ui.reconstructionBilateraleSynchronePossibilite')} color="#8B5CF6" />
+              <Alert text={t('breastRecon.ui.rtSurProtheseRisque')} level="warn" />
             </SCard>
 
-            <SCard title="Reconstruction Autologue — Lambeaux" icon="git-branch">
+            <SCard title={t('breastRecon.ui.reconstructionAutologueLambeaux')} icon="git-branch">
               {[
                 {
-                  name: 'Lambeau DIEP (Deep Inferior Epigastric Perforator)',
-                  detail: 'Lambeau libre · Tissu abdominal · Microchirurgie obligatoire · Gold standard des reconstructions autologues · Résiste mieux à la RT',
-                  indications: 'Si RT prévue/reçue · Sein ptôsé · Patiente avec abdomen disponible',
+                  name: t('breastRecon.ui.lambeauDiepDeepInferior'),
+                  detail: t('breastRecon.ui.lambeauLibreTissuAbdominal'),
+                  indications: t('breastRecon.ui.siRtPrevueRecue'),
                   color: '#16A34A',
                 },
                 {
-                  name: 'Lambeau TRAM (Transverse Rectus Abdominis Myocutaneous)',
-                  detail: 'Pédicule (TRAM pédicule) ou libre (TRAM libre) · Prélève le muscle droit de l\'abdomen partiellement',
-                  indications: 'Alternative DIEP · Moins de microchirurgie (pédicule) · Risque herniation abdominale',
+                  name: t('breastRecon.ui.lambeauTramTransverseRectus'),
+                  detail: t('breastRecon.ui.pediculeTramPediculeOu'),
+                  indications: t('breastRecon.ui.alternativeDiepMoinsDe'),
                   color: '#F59E0B',
                 },
                 {
-                  name: 'Lambeau Grand Dorsal (LD)',
-                  detail: 'Lambeau pédiculé · Tissu dorsal · Souvent associé à une prothèse pour volume suffisant',
-                  indications: 'Sein de petit volume · Contre-indication abdomen · Reconstruction partielle post-QT',
+                  name: t('breastRecon.ui.lambeauGrandDorsalLd'),
+                  detail: t('breastRecon.ui.lambeauPediculeTissuDorsal'),
+                  indications: t('breastRecon.ui.seinDePetitVolume'),
                   color: '#0EA5E9',
                 },
                 {
-                  name: 'Lambeau PAP (Profunda Artery Perforator)',
-                  detail: 'Lambeau libre · Face postérieure cuisse · Cicatrice moins visible que DIEP · Microchirurgie',
-                  indications: 'Patientes minces / insuffisance volume abdominal',
+                  name: t('breastRecon.ui.lambeauPapProfundaArtery'),
+                  detail: t('breastRecon.ui.lambeauLibreFacePosterieure'),
+                  indications: t('breastRecon.ui.patientesMincesInsuffisanceVolume'),
                   color: '#8B5CF6',
                 },
               ].map((r, i) => (
                 <View key={i} style={[s.techBlock, { borderBottomColor: colors.border }]}>
                   <Text style={[s.techName, { color: r.color, fontFamily: 'Inter-Bold' }]}>{r.name}</Text>
                   <Text style={[s.techDetail, { color: colors.text, fontFamily: 'Inter-Regular' }]}>{r.detail}</Text>
-                  <Text style={[s.techInd, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>Indications : {r.indications}</Text>
+                  <Text style={[s.techInd, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>{t('breastRecon.ui.indications')}{r.indications}</Text>
                 </View>
               ))}
             </SCard>
@@ -202,64 +202,64 @@ export default function BreastReconstructionScreen() {
 
         {tab === 'Oncoplastie' && (
           <>
-            <Alert text="L'oncoplastie permet une chirurgie conservatrice élargie tout en maintenant un résultat esthétique satisfaisant. Elle est classée selon l'étendue du défect à combler." level="info" />
+            <Alert text={t('breastRecon.ui.lOncoplastiePermetUne')} level="info" />
 
-            <SCard title="Classification Oncoplastie — Grades" icon="layers">
+            <SCard title={t('breastRecon.ui.classificationOncoplastieGrades')} icon="layers">
               {[
                 {
-                  grade: 'Grade I — Reconstruction de Défect Minime',
+                  grade: t('breastRecon.ui.gradeIReconstructionDe'),
                   color: '#16A34A',
-                  desc: 'Exérèse < 20 % volume glandulaire. Glissement glandulaire simple. Plastie cutanée locale. Techniques : glanduloplastie, glissement glandulaire.',
-                  ind: 'T1–T2 petits, marges étroites. Sein de volume modéré.',
+                  desc: t('breastRecon.ui.exerese20VolumeGlandulaire'),
+                  ind: t('breastRecon.ui.t1T2PetitsMarges'),
                 },
                 {
-                  grade: 'Grade II — Redistribution Glandulaire Majeure',
+                  grade: t('breastRecon.ui.gradeIiRedistributionGlandulaire'),
                   color: '#F59E0B',
-                  desc: 'Exérèse 20–50 % volume. Rotation ou translation glandulaire importante. Pédicules dermoglandulaires.',
-                  ind: 'T2 volumineux, localisation centrale ou jonction quadrants. Sym. controlatérale souvent nécessaire.',
+                  desc: t('breastRecon.ui.exerese2050Volume'),
+                  ind: t('breastRecon.ui.t2VolumineuxLocalisationCentrale'),
                 },
                 {
-                  grade: 'Grade III — Plastie de Réduction / Mastopexy',
+                  grade: t('breastRecon.ui.gradeIiiPlastieDe'),
                   color: '#F97316',
-                  desc: 'Remodelage majeur du sein. Technique de réduction mammaire thérapeutique (Round Block, inverted-T). Cicatrice péri-aréolaire ± verticale.',
-                  ind: 'Sein ptôsé volumineux. Tumeur centrale. Tumeur quadrant inférieur. Permet exérèse large avec beau résultat.',
+                  desc: t('breastRecon.ui.remodelageMajeurDuSein'),
+                  ind: t('breastRecon.ui.seinPtoseVolumineuxTumeur'),
                 },
                 {
-                  grade: 'Grade IV — Mammectomie avec Skin-Sparing',
+                  grade: t('breastRecon.ui.gradeIvMammectomieAvec'),
                   color: '#EF4444',
-                  desc: 'Mastectomie avec préservation enveloppe cutanée. Couplée avec reconstruction immédiate (prothèse ou lambeau).',
-                  ind: 'Tumeur multi-focale, BRCA+, CCIS étendu, T3–T4 après NAC. Décision RCP.',
+                  desc: t('breastRecon.ui.mastectomieAvecPreservationEnveloppe'),
+                  ind: t('breastRecon.ui.tumeurMultiFocaleBrca'),
                 },
               ].map((r, i) => (
                 <View key={i} style={[s.gradeBlock, { borderLeftColor: r.color, borderLeftWidth: 3, backgroundColor: r.color + '08', marginBottom: 10, borderRadius: 10, padding: 12 }]}>
                   <Text style={[s.gradeTitle, { color: r.color, fontFamily: 'Inter-Bold' }]}>{r.grade}</Text>
                   <Text style={[s.gradeDesc, { color: colors.text, fontFamily: 'Inter-Regular' }]}>{r.desc}</Text>
-                  <Text style={[s.gradeInd, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>Indications : {r.ind}</Text>
+                  <Text style={[s.gradeInd, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>{t('breastRecon.ui.indications')}{r.ind}</Text>
                 </View>
               ))}
             </SCard>
 
-            <SCard title="Symétrisations Controlatérales" icon="options-outline">
-              <Alert text="La symétrie est un droit. La symétrisation du sein controlatéral (réduction, mastopexie, augmentation) est remboursée et recommandée si asymétrie post-reconstruction significative." level="info" />
-              <Bullet text="Réduction controlatérale : si sein volumineux ptôsé (oncoplastie Gr II–III)" color={AC} />
-              <Bullet text="Mastopexie controlatérale : correction ptôse pour symétriser" />
-              <Bullet text="Augmentation controlatérale (implant) : si sein controlatéral trop petit vs reconstruction" />
-              <Bullet text="Timing : immédiat (1 temps) ou différé après résultats définitifs de la reconstruction" color="#F59E0B" />
+            <SCard title={t('breastRecon.ui.symetrisationsControlaterales')} icon="options-outline">
+              <Alert text={t('breastRecon.ui.laSymetrieEstUn')} level="info" />
+              <Bullet text={t('breastRecon.ui.reductionControlateraleSiSein')} color={AC} />
+              <Bullet text={t('breastRecon.ui.mastopexieControlateraleCorrectionPtose')} />
+              <Bullet text={t('breastRecon.ui.augmentationControlateraleImplantSi')} />
+              <Bullet text={t('breastRecon.ui.timingImmediat1Temps')} color="#F59E0B" />
             </SCard>
           </>
         )}
 
         {tab === 'CI' && (
           <>
-            <SCard title="Contre-Indications à la Reconstruction Immédiate" icon="close-circle-outline">
+            <SCard title={t('breastRecon.ui.contreIndicationsALa')} icon="close-circle-outline">
               {[
-                { ci: 'Cancer du sein inflammatoire (T4d)', level: 'CI absolue', color: '#EF4444', note: 'Mastectomie de propreté possible mais reconstruction différée minimum 2 ans' },
-                { ci: 'Marges de résection positives prévisibles', level: 'CI relative', color: '#F97316', note: 'Risque de ré-intervention — discuter en RCP' },
-                { ci: 'Comorbidités cardio-vasculaires sévères', level: 'CI relative', color: '#F59E0B', note: 'Chirurgie lourde — évaluation cardiologique préopératoire obligatoire' },
-                { ci: 'Diabète déséquilibré (HbA1c > 8 %)', level: 'CI relative', color: '#F59E0B', note: 'Risque de nécrose cutanée et infection. Contrôle glycémique avant chirurgie.' },
-                { ci: 'Tabagisme actif', level: 'CI relative', color: '#F97316', note: 'Sevrage ≥ 4–6 semaines obligatoire. Risque nécrose cutanée, échec prothèse × 3.' },
-                { ci: 'Obésité sévère (IMC > 35)', level: 'CI relative', color: '#F59E0B', note: 'Risque complication chirurgicale élevé. Discuter cas par cas en RCP.' },
-                { ci: 'PMRT certaine (implant seul)', level: 'CI relative', color: '#F97316', note: 'Préférer expander ou lambeau autologue (DIEP) si RT post-mastectomie prévue.' },
+                { ci: t('breastRecon.ui.cancerDuSeinInflammatoire'), level: t('breastRecon.ui.ciAbsolue'), color: '#EF4444', note: t('breastRecon.ui.mastectomieDePropretePossible') },
+                { ci: t('breastRecon.ui.margesDeResectionPositives'), level: t('breastRecon.ui.ciRelative'), color: '#F97316', note: t('breastRecon.ui.risqueDeReIntervention') },
+                { ci: t('breastRecon.ui.comorbiditesCardioVasculairesSeveres'), level: t('breastRecon.ui.ciRelative'), color: '#F59E0B', note: t('breastRecon.ui.chirurgieLourdeEvaluationCardiologique') },
+                { ci: t('breastRecon.ui.diabeteDesequilibreHba1c8'), level: t('breastRecon.ui.ciRelative'), color: '#F59E0B', note: t('breastRecon.ui.risqueDeNecroseCutanee') },
+                { ci: t('breastRecon.ui.tabagismeActif'), level: t('breastRecon.ui.ciRelative'), color: '#F97316', note: t('breastRecon.ui.sevrage46Semaines') },
+                { ci: t('breastRecon.ui.obesiteSevereImc35'), level: t('breastRecon.ui.ciRelative'), color: '#F59E0B', note: t('breastRecon.ui.risqueComplicationChirurgicaleEleve') },
+                { ci: t('breastRecon.ui.pmrtCertaineImplantSeul'), level: t('breastRecon.ui.ciRelative'), color: '#F97316', note: t('breastRecon.ui.prefererExpanderOuLambeau') },
               ].map((r, i) => (
                 <View key={i} style={[s.ciRow, { borderBottomColor: colors.border }]}>
                   <View style={{ flex: 1 }}>
@@ -275,18 +275,18 @@ export default function BreastReconstructionScreen() {
               ))}
             </SCard>
 
-            <SCard title="Facteurs Péjoratifs — À Optimiser Avant Chirurgie" icon="checkbox-outline">
-              <Row label="Sevrage tabac" value="≥ 4–6 semaines" sub="Réduit nécrose, infection, échec implant" />
-              <Row label="HbA1c cible" value="< 7,5 %" sub="DT2 : contrôle strict avant chirurgie" />
-              <Row label="Poids idéal" value="IMC < 30" sub="Perte 5–10 % si obèse améliore résultat" />
-              <Row label="Albumine préopératoire" value="> 35 g/L" sub="Évaluation nutritionnelle — nutrition préopératoire si dénutrie" />
-              <Row label="Arrêt anticoagulants" value="Selon protocole" sub="Relais HBPM selon risque thromboembolique individuel" />
-              <Alert text="La reconstruction mammaire ne doit jamais retarder la prise en charge oncologique urgente. En cas de doute : RCP multi-disciplinaire avant décision." level="warn" />
+            <SCard title={t('breastRecon.ui.facteursPejoratifsAOptimiser')} icon="checkbox-outline">
+              <Row label={t('breastRecon.ui.sevrageTabac')} value={t('breastRecon.ui.k46Semaines')} sub={t('breastRecon.ui.reduitNecroseInfectionEchec')} />
+              <Row label={t('breastRecon.ui.hba1cCible')} value={t('breastRecon.ui.k75')} sub={t('breastRecon.ui.dt2ControleStrictAvant')} />
+              <Row label={t('breastRecon.ui.poidsIdeal')} value={t('breastRecon.ui.imc30')} sub={t('breastRecon.ui.perte510Si')} />
+              <Row label={t('breastRecon.ui.albuminePreoperatoire')} value="> 35 g/L" sub={t('breastRecon.ui.evaluationNutritionnelleNutritionPreoperatoire')} />
+              <Row label={t('breastRecon.ui.arretAnticoagulants')} value={t('breastRecon.ui.selonProtocole')} sub={t('breastRecon.ui.relaisHbpmSelonRisque')} />
+              <Alert text={t('breastRecon.ui.laReconstructionMammaireNe')} level="warn" />
             </SCard>
 
             <View style={[s.refBox, { backgroundColor: colors.muted }]}>
               <Text style={[s.refTxt, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-                Ref : ASBrS 2022 Consensus · Institut Curie Recommendations · ANSM 2019 · Kronowitz SJ, Ann Surg Oncol 2017 · NCCN Breast Surgery v2.2024
+                {t('breastRecon.ui.refAsbrs2022Consensus')}
               </Text>
             </View>
           </>

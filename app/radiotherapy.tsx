@@ -87,9 +87,9 @@ export default function RadiotherapyScreen() {
             <Ionicons name="radio-outline" size={20} color="#FFF" />
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={[s.heroTitle, { color: AC, fontFamily: 'Inter-Bold' }]}>Radiothérapie — Cancer du Sein</Text>
+            <Text style={[s.heroTitle, { color: AC, fontFamily: 'Inter-Bold' }]}>{t('radiotherapy.ui.radiotherapieCancerDuSein')}</Text>
             <Text style={[s.heroSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              ESMO 2019 · NCCN 2024 · START B · FAST-Forward · RT post-mastectomie · POST-NAC
+              {t('radiotherapy.ui.esmo2019Nccn2024')}
             </Text>
           </View>
         </View>
@@ -106,23 +106,23 @@ export default function RadiotherapyScreen() {
         {/* ── Indications ─── */}
         {tab === 'Indications' && (
           <>
-            <SCard title="Traitement Conservateur — Indications RT" icon="checkmark-circle-outline">
-              <Alert text="RT du sein entier OBLIGATOIRE après chirurgie conservatrice (tumorectomie). Non optionnelle. Réduit risque de rechute locale de ~70 %." level="warn" />
-              <Bullet text="Toute chirurgie conservatrice (tumorectomie, quadrantectomie) → RT sein entier" color="#16A34A" />
-              <Bullet text="DCIS traité chirurgicalement → RT obligatoire si conservation" color="#16A34A" />
-              <Bullet text="Marges saines (R0) : boost lit tumoral si facteurs de risque (âge < 50, grade III, TNBC)" />
-              <Bullet text="Marges positives après conservation : ré-intervention préférable à RT seule" color="#F59E0B" />
+            <SCard title={t('radiotherapy.ui.traitementConservateurIndicationsRt')} icon="checkmark-circle-outline">
+              <Alert text={t('radiotherapy.ui.rtDuSeinEntier')} level="warn" />
+              <Bullet text={t('radiotherapy.ui.touteChirurgieConservatriceTumorectomie')} color="#16A34A" />
+              <Bullet text={t('radiotherapy.ui.dcisTraiteChirurgicalementRt')} color="#16A34A" />
+              <Bullet text={t('radiotherapy.ui.margesSainesR0Boost')} />
+              <Bullet text={t('radiotherapy.ui.margesPositivesApresConservation')} color="#F59E0B" />
             </SCard>
 
-            <SCard title="Post-Mastectomie — PMRT : Indications Formelles" icon="layers">
-              <Alert text="PMRT (Post-Mastectomy Radiation Therapy) : réduction rechute locoregionale de 50–60 %, survie +5–10 %. Décision en RCP." level="info" />
+            <SCard title={t('radiotherapy.ui.postMastectomiePmrtIndications')} icon="layers">
+              <Alert text={t('radiotherapy.ui.pmrtPostMastectomyRadiation')} level="info" />
               {[
-                { ind: 'T3–T4 (tumeur > 5 cm ou envahissement paroi/peau)', level: 'Grade A', color: '#16A34A' },
-                { ind: '≥ 4 ganglions axillaires positifs (pN2–pN3)', level: 'Grade A', color: '#16A34A' },
-                { ind: '1–3 ganglions positifs (pN1) si facteurs de risque additionnels', level: 'Grade B', color: '#F59E0B' },
-                { ind: 'Marges chirurgicales envahies (R1) sans ré-exérèse possible', level: 'Grade A', color: '#16A34A' },
-                { ind: 'Cancer du sein inflammatoire (T4d) après chimiothérapie', level: 'Grade A', color: '#16A34A' },
-                { ind: 'Reconstruction prothétique : possible avec expander, coordination chirurgien plastique', level: 'Info', color: '#0EA5E9' },
+                { ind: t('radiotherapy.ui.t3T4Tumeur5'), level: 'Grade A', color: '#16A34A' },
+                { ind: t('radiotherapy.ui.k4GanglionsAxillairesPositifs'), level: 'Grade A', color: '#16A34A' },
+                { ind: t('radiotherapy.ui.k13GanglionsPositifs'), level: 'Grade B', color: '#F59E0B' },
+                { ind: t('radiotherapy.ui.margesChirurgicalesEnvahiesR1'), level: 'Grade A', color: '#16A34A' },
+                { ind: t('radiotherapy.ui.cancerDuSeinInflammatoire'), level: 'Grade A', color: '#16A34A' },
+                { ind: t('radiotherapy.ui.reconstructionProthetiquePossibleAvec'), level: 'Info', color: '#0EA5E9' },
               ].map((r, i) => (
                 <View key={i} style={[s.indRow, { borderBottomColor: colors.border }]}>
                   <Text style={[s.indTxt, { color: colors.text, fontFamily: 'Inter-Regular', flex: 1 }]}>{r.ind}</Text>
@@ -133,17 +133,17 @@ export default function RadiotherapyScreen() {
               ))}
             </SCard>
 
-            <SCard title="RT Ganglionnaire — Irradiation Régionale" icon="git-branch">
-              <Bullet text="Sus-claviculaire + chaîne mammaire interne : si N2–N3 ou risque ganglionnaire élevé" color="#16A34A" />
-              <Bullet text="Axillaire (niveau III) : si curage insuffisant ou envahissement massif" color="#F59E0B" />
-              <Bullet text="Chaîne mammaire interne : controverse — EORTC 22922 : bénéfice OS marginal (+1,6 %)" />
-              <Bullet text="RT sus-claviculaire systématique si ≥ 4 ganglions positifs" color="#16A34A" />
+            <SCard title={t('radiotherapy.ui.rtGanglionnaireIrradiationRegionale')} icon="git-branch">
+              <Bullet text={t('radiotherapy.ui.susClaviculaireChaineMammaire')} color="#16A34A" />
+              <Bullet text={t('radiotherapy.ui.axillaireNiveauIiiSi')} color="#F59E0B" />
+              <Bullet text={t('radiotherapy.ui.chaineMammaireInterneControverse')} />
+              <Bullet text={t('radiotherapy.ui.rtSusClaviculaireSystematique')} color="#16A34A" />
             </SCard>
 
-            <SCard title="Contre-Indications à la RT" icon="close-circle-outline">
-              <Bullet text="CI absolue : grossesse (surtout 1er trimestre), lupus érythémateux actif, sclérodermie" color="#EF4444" />
-              <Bullet text="CI relative : irradiation thoracique préalable (dosimétrie additionnelle requise)" color="#F59E0B" />
-              <Bullet text="Maladie connective active : prudence · dermatomyosite, connectivite mixte" color="#F59E0B" />
+            <SCard title={t('radiotherapy.ui.contreIndicationsALa')} icon="close-circle-outline">
+              <Bullet text={t('radiotherapy.ui.ciAbsolueGrossesseSurtout')} color="#EF4444" />
+              <Bullet text={t('radiotherapy.ui.ciRelativeIrradiationThoracique')} color="#F59E0B" />
+              <Bullet text={t('radiotherapy.ui.maladieConnectiveActivePrudence')} color="#F59E0B" />
             </SCard>
           </>
         )}
@@ -151,19 +151,19 @@ export default function RadiotherapyScreen() {
         {/* ── Doses ─── */}
         {tab === 'Doses' && (
           <>
-            <Alert text="L'hypofractionation est désormais le standard (START B, FAST-Forward). Elle est équivalente en contrôle local et toxicité, avec moins de séances." level="info" />
+            <Alert text={t('radiotherapy.ui.lHypofractionationEstDesormais')} level="info" />
 
-            <SCard title="Schémas Dose — Sein Entier" icon="layers">
+            <SCard title={t('radiotherapy.ui.schemasDoseSeinEntier')} icon="layers">
               <View style={[s.tableHead, { backgroundColor: colors.muted }]}>
-                <Text style={[s.th, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 2 }]}>Protocole</Text>
+                <Text style={[s.th, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 2 }]}>{t('radiotherapy.ui.protocole')}</Text>
                 <Text style={[s.th, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 1 }]}>Dose</Text>
-                <Text style={[s.th, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 1 }]}>Séances</Text>
+                <Text style={[s.th, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 1 }]}>{t('radiotherapy.ui.seances')}</Text>
               </View>
               {[
-                ['FAST-Forward (2020) ★ Nouveau standard', '26 Gy', '5 fx · 1 sem.'],
-                ['START B ★ Standard ESMO/NCCN', '40 Gy/15 fx', '3 semaines'],
-                ['Normofractionné (historique)', '50 Gy/25 fx', '5 semaines'],
-                ['IMPORT LOW (partiel)', '36–40 Gy partiel', '15 fx · 3 sem.'],
+                [t('radiotherapy.ui.fastForward2020Nouveau'), '26 Gy', t('radiotherapy.ui.k5Fx1Sem')],
+                [t('radiotherapy.ui.startBStandardEsmo'), '40 Gy/15 fx', t('radiotherapy.ui.k3Semaines')],
+                [t('radiotherapy.ui.normofractionneHistorique'), '50 Gy/25 fx', t('radiotherapy.ui.k5Semaines')],
+                [t('radiotherapy.ui.importLowPartiel'), t('radiotherapy.ui.k3640GyPartiel'), t('radiotherapy.ui.k15Fx3Sem')],
               ].map(([proto, dose, fx], i) => (
                 <View key={i} style={[s.tableRow, { borderBottomColor: colors.border }, i % 2 === 0 ? { backgroundColor: colors.muted + '40' } : {}]}>
                   <Text style={[s.td, { color: colors.text, fontFamily: i < 2 ? 'Inter-SemiBold' : 'Inter-Regular', flex: 2 }]}>{proto}</Text>
@@ -173,32 +173,32 @@ export default function RadiotherapyScreen() {
               ))}
             </SCard>
 
-            <SCard title="Boost Lit Tumoral — Indications et Doses" icon="locate-outline">
-              <Alert text="Le boost réduit le risque de rechute locale de 50 % supplémentaire. Surtout bénéfique chez les patientes jeunes (< 50 ans) et grade III." level="info" />
-              <Row label="Dose boost standard" value="16 Gy / 8 fx" sub="Après normofractionné 50 Gy → total 66 Gy" />
-              <Row label="Boost après hypo" value="10–16 Gy / 4–8 fx" sub="Synchrone ou séquentiel — en cours d'évaluation" />
-              <Row label="Boost simultané (SIB)" value="48–50 Gy + 57–60 Gy" sub="Technique avancée IMRT — centres experts" />
+            <SCard title={t('radiotherapy.ui.boostLitTumoralIndications')} icon="locate-outline">
+              <Alert text={t('radiotherapy.ui.leBoostReduitLe')} level="info" />
+              <Row label={t('radiotherapy.ui.doseBoostStandard')} value="16 Gy / 8 fx" sub={t('radiotherapy.ui.apresNormofractionne50Gy')} />
+              <Row label={t('radiotherapy.ui.boostApresHypo')} value="10–16 Gy / 4–8 fx" sub={t('radiotherapy.ui.synchroneOuSequentielEn')} />
+              <Row label={t('radiotherapy.ui.boostSimultaneSib')} value="48–50 Gy + 57–60 Gy" sub={t('radiotherapy.ui.techniqueAvanceeImrtCentres')} />
               <View style={{ marginTop: 10 }}>
-                <Text style={[s.subhead, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>Indications boost (EORTC 22881)</Text>
-                <Bullet text="Âge < 50 ans → fort bénéfice" color="#16A34A" />
-                <Bullet text="Grade SBR III" color="#F59E0B" />
-                <Bullet text="TNBC · HER2+ · Ki67 élevé" color="#F59E0B" />
-                <Bullet text="Marges R0 proches (< 2 mm)" color="#EF4444" />
+                <Text style={[s.subhead, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>{t('radiotherapy.ui.indicationsBoostEortc22881')}</Text>
+                <Bullet text={t('radiotherapy.ui.age50AnsFort')} color="#16A34A" />
+                <Bullet text={t('radiotherapy.ui.gradeSbrIii')} color="#F59E0B" />
+                <Bullet text={t('radiotherapy.ui.tnbcHer2Ki67Eleve')} color="#F59E0B" />
+                <Bullet text={t('radiotherapy.ui.margesR0Proches2')} color="#EF4444" />
               </View>
             </SCard>
 
-            <SCard title="RT Post-Mastectomie — Doses" icon="layers">
-              <Row label="Paroi thoracique" value="40–50 Gy" sub="Hypofractionné possible (40 Gy/15 fx) — données émergentes" />
-              <Row label="Régions ganglionnaires" value="40–50 Gy" sub="Sus-claviculaire ± chaîne mammaire interne" />
-              <Row label="Boost paroi (R1)" value="+10–16 Gy" sub="Si marges microscopiquement envahies" warn />
+            <SCard title={t('radiotherapy.ui.rtPostMastectomieDoses')} icon="layers">
+              <Row label={t('radiotherapy.ui.paroiThoracique')} value="40–50 Gy" sub={t('radiotherapy.ui.hypofractionnePossible40Gy')} />
+              <Row label={t('radiotherapy.ui.regionsGanglionnaires')} value="40–50 Gy" sub={t('radiotherapy.ui.susClaviculaireChaineMammaire2')} />
+              <Row label={t('radiotherapy.ui.boostParoiR1')} value="+10–16 Gy" sub={t('radiotherapy.ui.siMargesMicroscopiquementEnvahies')} warn />
             </SCard>
 
-            <SCard title="Interactions RT — Systémique" icon="warning-outline">
-              <Alert text="Trastuzumab : peut être maintenu pendant RT (données HERA). Capécitabine en même temps que RT : toxicité cutanée accrue — ÉVITER. Anthracyclines et RT simultanées : CI (toxicité cardiaque)." level="warn" />
-              <Row label="Trastuzumab + RT" value="Compatible" sub="HERA — maintien possible" />
-              <Row label="Anthracyclines + RT" value="CI" sub="Toxicité cardiaque cumulée — séquencer" warn />
-              <Row label="Capécitabine + RT sein" value="Éviter" sub="Radiodermite sévère, mucite" warn />
-              <Row label="CDK4/6i + RT" value="Suspendre" sub="Suspendre CDK4/6i pendant RT (radiosensibilisation)" warn />
+            <SCard title={t('radiotherapy.ui.interactionsRtSystemique')} icon="warning-outline">
+              <Alert text={t('radiotherapy.ui.trastuzumabPeutEtreMaintenu')} level="warn" />
+              <Row label="Trastuzumab + RT" value="Compatible" sub={t('radiotherapy.ui.heraMaintienPossible')} />
+              <Row label="Anthracyclines + RT" value="CI" sub={t('radiotherapy.ui.toxiciteCardiaqueCumuleeSequencer')} warn />
+              <Row label={t('radiotherapy.ui.capecitabineRtSein')} value={t('radiotherapy.ui.eviter')} sub={t('radiotherapy.ui.radiodermiteSevereMucite')} warn />
+              <Row label="CDK4/6i + RT" value={t('radiotherapy.ui.suspendre')} sub={t('radiotherapy.ui.suspendreCdk46iPendant')} warn />
             </SCard>
           </>
         )}
@@ -206,14 +206,14 @@ export default function RadiotherapyScreen() {
         {/* ── Post-NAC ─── */}
         {tab === 'Post-NAC' && (
           <>
-            <Alert text="La décision de RT après chimiothérapie néoadjuvante (NAC) est basée sur le statut ganglionnaire INITIAL (cN) et la réponse pathologique. Pas uniquement sur le ypN (post-NAC)." level="warn" />
+            <Alert text={t('radiotherapy.ui.laDecisionDeRt')} level="warn" />
 
-            <SCard title="Algorithme RT Post-NAC — Sein Conservateur" icon="git-branch">
+            <SCard title={t('radiotherapy.ui.algorithmeRtPostNac')} icon="git-branch">
               {[
-                { scenario: 'cN0 → ypN0 (pCR axillaire)', rt: 'RT sein entier ± boost', note: 'Standard · volumes habituels conservation' },
-                { scenario: 'cN+ → ypN0 (réponse ganglionnaire complète)', rt: 'RT sein + RT ganglionnaire', note: 'Irradiation régionale recommandée (ESMO Grade B) · bénéfice démontré' },
-                { scenario: 'cN+ → ypN+ (ganglions résiduels)', rt: 'RT sein + RT ganglionnaire extensive', note: 'Indication formelle · PMRT si mastectomie · Grade A' },
-                { scenario: 'cN0 → ypN+ (upgrade inattendu)', rt: 'RT ganglionnaire à discuter', note: 'RCP selon nombre ganglions, biologie, EFS espérée' },
+                { scenario: t('radiotherapy.ui.cn0Ypn0PcrAxillaire'), rt: t('radiotherapy.ui.rtSeinEntierBoost'), note: t('radiotherapy.ui.standardVolumesHabituelsConservation') },
+                { scenario: t('radiotherapy.ui.cnYpn0ReponseGanglionnaire'), rt: t('radiotherapy.ui.rtSeinRtGanglionnaire'), note: t('radiotherapy.ui.irradiationRegionaleRecommandeeEsmo') },
+                { scenario: t('radiotherapy.ui.cnYpnGanglionsResiduels'), rt: t('radiotherapy.ui.rtSeinRtGanglionnaire2'), note: t('radiotherapy.ui.indicationFormellePmrtSi') },
+                { scenario: t('radiotherapy.ui.cn0YpnUpgradeInattendu'), rt: t('radiotherapy.ui.rtGanglionnaireADiscuter'), note: t('radiotherapy.ui.rcpSelonNombreGanglions') },
               ].map((r, i) => (
                 <View key={i} style={[s.scenRow, { borderBottomColor: colors.border }]}>
                   <Text style={[s.scenTitle, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>{r.scenario}</Text>
@@ -223,20 +223,20 @@ export default function RadiotherapyScreen() {
               ))}
             </SCard>
 
-            <SCard title="Post-Mastectomie après NAC — Indications PMRT" icon="layers">
-              <Alert text="Le statut ganglionnaire INITIAL (cN au diagnostic) guide la décision de PMRT, même si pCR axillaire après NAC." level="info" />
-              <Bullet text="cT3–cT4 au diagnostic → PMRT obligatoire (quelle que soit la réponse)" color="#16A34A" />
-              <Bullet text="cN+ initialement → PMRT recommandée même si ypN0 pCR" color="#16A34A" />
-              <Bullet text="ypN1–N3 (résidu ganglionnaire) → PMRT formellement indiquée" color="#EF4444" />
-              <Bullet text="cT1–cT2 cN0 → pas de PMRT systématique (évaluer selon réponse)" color="#F59E0B" />
+            <SCard title={t('radiotherapy.ui.postMastectomieApresNac')} icon="layers">
+              <Alert text={t('radiotherapy.ui.leStatutGanglionnaireInitial')} level="info" />
+              <Bullet text={t('radiotherapy.ui.ct3Ct4AuDiagnostic')} color="#16A34A" />
+              <Bullet text={t('radiotherapy.ui.cnInitialementPmrtRecommandee')} color="#16A34A" />
+              <Bullet text={t('radiotherapy.ui.ypn1N3ResiduGanglionnaire')} color="#EF4444" />
+              <Bullet text={t('radiotherapy.ui.ct1Ct2Cn0Pas')} color="#F59E0B" />
             </SCard>
 
-            <SCard title="Timing RT / Chirurgie / Systémique" icon="calendar">
-              <Row label="RT après chirurgie conservatrice" value="≤ 8 semaines" sub="Après cicatrisation complète" />
-              <Row label="RT + chimiothérapie adjuvante" value="Séquentiel" sub="RT après chimio adj. complète (sauf capé → éviter concomitant)" />
-              <Row label="RT + trastuzumab" value="Concomitant OK" sub="Maintien trastuzumab pendant RT — données solides" />
-              <Row label="RT + hormonothérapie" value="Concomitant OK" sub="Tamoxifène ou IA pendant RT : aucune interaction" />
-              <Row label="RT + CDK4/6i" value="Suspendre CDK4/6i" sub="Reprise après fin RT — risque radiosensibilisation" warn />
+            <SCard title={t('radiotherapy.ui.timingRtChirurgieSystemique')} icon="calendar">
+              <Row label={t('radiotherapy.ui.rtApresChirurgieConservatrice')} value={t('radiotherapy.ui.k8Semaines')} sub={t('radiotherapy.ui.apresCicatrisationComplete')} />
+              <Row label={t('radiotherapy.ui.rtChimiotherapieAdjuvante')} value={t('radiotherapy.ui.sequentiel')} sub={t('radiotherapy.ui.rtApresChimioAdj')} />
+              <Row label="RT + trastuzumab" value={t('radiotherapy.ui.concomitantOk')} sub={t('radiotherapy.ui.maintienTrastuzumabPendantRt')} />
+              <Row label={t('radiotherapy.ui.rtHormonotherapie')} value={t('radiotherapy.ui.concomitantOk')} sub={t('radiotherapy.ui.tamoxifeneOuIaPendant')} />
+              <Row label="RT + CDK4/6i" value={t('radiotherapy.ui.suspendreCdk46i')} sub={t('radiotherapy.ui.repriseApresFinRt')} warn />
             </SCard>
           </>
         )}
@@ -244,14 +244,14 @@ export default function RadiotherapyScreen() {
         {/* ── Volumes ─── */}
         {tab === 'Volumes' && (
           <>
-            <SCard title="CTV — Volumes Cibles Cliniques" icon="scan-outline">
+            <SCard title={t('radiotherapy.ui.ctvVolumesCiblesCliniques')} icon="scan-outline">
               {[
-                { vol: 'CTV Sein entier', def: 'Tissu glandulaire mammaire visible en TDM de simulation · Limites : sternum, muscle grand dentelé, 4ème EIC, sillon sous-mammaire, 5 mm sous peau' },
-                { vol: 'CTV Paroi thoracique', def: 'Post-mastectomie : peau antérieure thorax + cicatrice + éventuel drain · Limites similaires au sein' },
-                { vol: 'CTV Lit tumoral', def: 'Clips chirurgicaux + sérome + lit visible TDM · Marge 1,5–2 cm sur clip pour CTV boost' },
-                { vol: 'CTV Sus-claviculaire', def: 'Nœuds SCL niveaux I–III axillaires + sus-claviculaires · Vaisseaux sous-claviers ± jugulaires' },
-                { vol: 'CTV Mammaire interne', def: 'Vaisseaux mammaires internes · espaces intercostaux 1–3 · côté concerné seulement' },
-                { vol: 'CTV Axillaire (rare)', def: 'Nœuds axillaires résiduels si curage incomplet · Niveaux I–II ± III si N2–N3' },
+                { vol: t('radiotherapy.ui.ctvSeinEntier'), def: t('radiotherapy.ui.tissuGlandulaireMammaireVisible') },
+                { vol: t('radiotherapy.ui.ctvParoiThoracique'), def: t('radiotherapy.ui.postMastectomiePeauAnterieure') },
+                { vol: t('radiotherapy.ui.ctvLitTumoral'), def: t('radiotherapy.ui.clipsChirurgicauxSeromeLit') },
+                { vol: t('radiotherapy.ui.ctvSusClaviculaire'), def: t('radiotherapy.ui.noeudsSclNiveauxI') },
+                { vol: t('radiotherapy.ui.ctvMammaireInterne'), def: t('radiotherapy.ui.vaisseauxMammairesInternesEspaces') },
+                { vol: t('radiotherapy.ui.ctvAxillaireRare'), def: t('radiotherapy.ui.noeudsAxillairesResiduelsSi') },
               ].map((r, i) => (
                 <View key={i} style={[s.volRow, { borderBottomColor: colors.border }]}>
                   <Text style={[s.volTitle, { color: AC, fontFamily: 'Inter-SemiBold' }]}>{r.vol}</Text>
@@ -260,30 +260,30 @@ export default function RadiotherapyScreen() {
               ))}
             </SCard>
 
-            <SCard title="Organes à Risque (OAR) — Contraintes Dosimètriques" icon="shield">
+            <SCard title={t('radiotherapy.ui.organesARisqueOar')} icon="shield">
               <View style={[s.tableHead, { backgroundColor: colors.muted }]}>
                 <Text style={[s.th, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 1 }]}>OAR</Text>
-                <Text style={[s.th, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 2 }]}>Contrainte (normofractionné)</Text>
+                <Text style={[s.th, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold', flex: 2 }]}>{t('radiotherapy.ui.contrainteNormofractionne')}</Text>
               </View>
               {[
-                ['Cœur (CBS gauche)', 'Dmean < 4–8 Gy · V20 < 10 % · V5 < 30 %'],
-                ['Poumon ipsilatéral', 'V20 < 20 % · V10 < 35 %'],
-                ['Sein controlatéral', 'Dmean < 3 Gy · éviter dose directe'],
-                ['Moelle épinière', 'Dmax < 45 Gy'],
-                ['Plexus brachial', 'Dmax < 60 Gy (ALARA)'],
-                ['Thyroïde', 'Dmean < 25 Gy si RT sus-claviculaire'],
+                [t('radiotherapy.ui.coeurCbsGauche'), t('radiotherapy.ui.dmean48Gy')],
+                [t('radiotherapy.ui.poumonIpsilateral'), t('radiotherapy.ui.v2020V1035')],
+                [t('radiotherapy.ui.seinControlateral'), t('radiotherapy.ui.dmean3GyEviter')],
+                [t('radiotherapy.ui.moelleEpiniere'), 'Dmax < 45 Gy'],
+                [t('radiotherapy.ui.plexusBrachial'), 'Dmax < 60 Gy (ALARA)'],
+                [t('radiotherapy.ui.thyroide'), t('radiotherapy.ui.dmean25GySi')],
               ].map(([oar, constraint], i) => (
                 <View key={i} style={[s.tableRow, { borderBottomColor: colors.border }, i % 2 === 0 ? { backgroundColor: colors.muted + '40' } : {}]}>
                   <Text style={[s.td, { color: colors.text, fontFamily: 'Inter-SemiBold', flex: 1 }]}>{oar}</Text>
                   <Text style={[s.td, { color: colors.mutedForeground, fontFamily: 'Inter-Regular', flex: 2 }]}>{constraint}</Text>
                 </View>
               ))}
-              <Alert text="CBS gauche : RT avec Deep Inspiration Breath Hold (DIBH) recommandée pour réduire la dose cardiaque. Disponibilité limitée au Maroc — mentionner en RCP." level="warn" />
+              <Alert text={t('radiotherapy.ui.cbsGaucheRtAvec')} level="warn" />
             </SCard>
 
             <View style={[s.refBox, { backgroundColor: colors.muted }]}>
               <Text style={[s.refTxt, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-                Ref : Murray Brunt A, et al. FAST-Forward LANCET 2020 · Haviland J, et al. START B Lancet Oncol 2013 · Kunkler IH, et al. Lancet 2023 · NCCN Breast v3.2024 · ESMO Early Breast Guidelines 2019
+                {t('radiotherapy.ui.refMurrayBruntA')}
               </Text>
             </View>
           </>
@@ -291,7 +291,7 @@ export default function RadiotherapyScreen() {
 
         <TouchableOpacity style={[s.backBtn, { borderColor: AB, backgroundColor: AL }]} onPress={() => router.back()} activeOpacity={0.8}>
           <Ionicons name="arrow-back-outline" size={15} color={AC} style={{ marginRight: 8 }} />
-          <Text style={[s.backTxt, { color: AC, fontFamily: 'Inter-SemiBold' }]}>Retour</Text>
+          <Text style={[s.backTxt, { color: AC, fontFamily: 'Inter-SemiBold' }]}>{t('toolScreens.back')}</Text>
         </TouchableOpacity>
       </ScrollView>
     </View>
