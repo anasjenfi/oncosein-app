@@ -2838,7 +2838,7 @@ export const fr = {
       n0NotIndicated: 'N0 : pas d\'envahissement ganglionnaire — abemaciclib non indiqué',
       dose: '150 mg × 2/j en continu',
       duration: '2 ans — démarrer après la fin de la radiothérapie',
-      trial: 'monarchE (Johnston, NEJM 2023) — iDFS HR 0,664 à 5 ans',
+      trial: 'monarchE (Johnston, Lancet Oncol 2023) — iDFS HR 0,664 à 4 ans',
     },
     ribo: {
       reasonNodes: 'ganglions envahis — critère NATALEE rempli',
@@ -3067,7 +3067,7 @@ export const fr = {
       paloma2: { ind: 'RH+ HER2− métastatique post-ménopause — 1ère ligne · Palbociclib + Létrozole', res: 'PFS 24,8 vs 14,5 mois · Palbociclib [Ibrance] 125 mg J1–21/28 · Standard 1L post-ménopause', ebm: 'ESMO Grade A — 1ère ligne Luminal métastatique post-ménopause' },
       paloma3: { ind: 'RH+ HER2− métastatique — Résistance hormonothérapie · Palbociclib + Fulvestrant', res: 'PFS 9,5 vs 4,6 mois · Bénéfice maintenu pré et post-ménopause (+ suppression ovarienne)', ebm: 'ESMO Grade A — Résistance HT ou 2e ligne Luminal métastatique' },
       monarch2: { ind: 'RH+ HER2− métastatique — Abémaciclib + Fulvestrant · 1ère/2e ligne', res: 'PFS 16,4 vs 9,3 mois · OS 46,7 vs 37,3 mois · Abémaciclib [Verzenio] 150 mg ×2/j continu', ebm: 'ESMO Grade A — Seul CDK4/6 avec bénéfice OS validé en 2e ligne' },
-      monarch3: { ind: 'RH+ HER2− métastatique post-ménopause — 1ère ligne · Abémaciclib + AI', res: 'PFS 28,2 vs 14,8 mois · OS HR 0,675 (immature) · Abémaciclib 150 mg ×2/j + Létrozole ou Anastrozole', ebm: 'ESMO Grade A — Alternative PALOMA-2 en 1ère ligne' },
+      monarch3: { ind: 'RH+ HER2− métastatique post-ménopause — 1ère ligne · Abémaciclib + AI', res: 'PFS 28,2 vs 14,8 mois · OS finale HR 0,804 (NS ; 66,8 vs 53,7 mois) · Abémaciclib 150 mg ×2/j + Létrozole ou Anastrozole', ebm: 'ESMO Grade A — Alternative PALOMA-2 en 1ère ligne' },
       monarche: { ind: 'RH+ HER2− précoce haut risque — Adjuvant · Abémaciclib × 2 ans + HT', res: 'iDFS à 5 ans 83,6 % vs 76,0 % · Réduction rechute 30 % · Ki67 ≥ 20 % ou N ≥ 4 ou N1–3 + critères sup.', ebm: 'ESMO Grade A — Standard adjuvant Luminal B haut risque' },
       monaleesa2: { ind: 'RH+ HER2− métastatique post-ménopause — 1ère ligne · Ribociclib + Létrozole', res: 'PFS 25,3 vs 16,0 mois · OS HR 0,76 · Ribociclib [Kisqali] 600 mg J1–21/28', ebm: 'ESMO Grade A — 1ère ligne post-ménopause, alternative Palbociclib' },
       monaleesa7: { ind: 'RH+ HER2− métastatique pré-ménopause — 1ère ligne · Ribociclib + Tamoxifène/AI + OAS', res: 'PFS 23,8 vs 13,0 mois · OS 58,7 vs 48,0 mois · 1er CDK4/6 à montrer bénéfice OS en pré-ménopause', ebm: 'ESMO Grade A — Standard 1ère ligne pré-ménopause Luminal métastatique' },
