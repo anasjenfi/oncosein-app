@@ -117,86 +117,86 @@ interface CalcResult {
   warning?: string;
 }
 
-function buildCascadeItems(brcaStatus: BrcaStatus): CascadeItem[] {
+function buildCascadeItems(brcaStatus: BrcaStatus, t: (key: string) => string): CascadeItem[] {
   const gene = brcaStatus === 'brca1' ? 'BRCA1' : 'BRCA2';
   return [
     {
-      relative: 'Enfants (fils & filles)',
-      probability: '50 %',
-      action: `Test prédictif ${gene} recommandé dès 18 ans · Conseil génétique obligatoire avant test`,
+      relative: t('brcaPathway.cascadeitems.enfantsFilsFilles'),
+      probability: t('brcaPathway.cascadeitems.k50'),
+      action: t('brcaPathway.cascadeitems.testPredictifRecommandeDes').replace('{0}', String(gene)),
       color: '#EF4444',
     },
     {
-      relative: 'Frères & Sœurs',
-      probability: '50 %',
-      action: `Test prédictif ${gene} · Inclure frères (risque cancer sein homme / prostate)`,
+      relative: t('brcaPathway.cascadeitems.freresSoeurs'),
+      probability: t('brcaPathway.cascadeitems.k50'),
+      action: t('brcaPathway.cascadeitems.testPredictifInclureFreres').replace('{0}', String(gene)),
       color: '#F97316',
     },
     {
-      relative: 'Parents (père & mère)',
-      probability: '50 %',
-      action: `Test parental permet identifier la branche transmettrice · Souvent déjà âgés`,
+      relative: t('brcaPathway.cascadeitems.parentsPereMere'),
+      probability: t('brcaPathway.cascadeitems.k50'),
+      action: t('brcaPathway.cascadeitems.testParentalPermetIdentifier'),
       color: '#F59E0B',
     },
     {
-      relative: 'Cousins / cousines (1er degré)',
-      probability: '25 %',
-      action: `Via oncle/tante porteur(se) · Test conseillé si branche familiale confirmée`,
+      relative: t('brcaPathway.cascadeitems.cousinsCousines1erDegre'),
+      probability: t('brcaPathway.cascadeitems.k25'),
+      action: t('brcaPathway.cascadeitems.viaOncleTantePorteur'),
       color: '#3B82F6',
     },
     {
-      relative: 'Nièces & Neveux',
-      probability: '25 %',
-      action: `Test recommandé après 18 ans · Surveillance mammaire selon résultat`,
+      relative: t('brcaPathway.cascadeitems.niecesNeveux'),
+      probability: t('brcaPathway.cascadeitems.k25'),
+      action: t('brcaPathway.cascadeitems.testRecommandeApres18'),
       color: '#8B5CF6',
     },
   ];
 }
 
-function buildRiskItems(brcaStatus: BrcaStatus): string[] {
+function buildRiskItems(brcaStatus: BrcaStatus, t: (key: string) => string): string[] {
   if (brcaStatus === 'brca1') {
     return [
-      'Cancer du sein (risque cumulatif 60–85 % à 80 ans) vs 12 % en population générale',
-      'Cancer de l\'ovaire / trompes (40–60 %) — risque élevé nécessitant surveillance spécifique',
-      'Cancer du sein contro-latéral après 1er cancer (risque annuel ~3–4 %)',
-      'Cancer du pancréas (risque légèrement augmenté)',
-      'Phénotype tumoral BRCA1 : triple négatif (70–80 %), grade élevé, jeune âge de survenue',
+      t('brcaPathway.riskitems.cancerDuSeinRisque'),
+      t('brcaPathway.riskitems.cancerDeLOvaire'),
+      t('brcaPathway.riskitems.cancerDuSeinContro'),
+      t('brcaPathway.riskitems.cancerDuPancreasRisque'),
+      t('brcaPathway.riskitems.phenotypeTumoralBrca1Triple'),
     ];
   }
   return [
-    'Cancer du sein (risque cumulatif 45–65 % à 80 ans) vs 12 % en population générale',
-    'Cancer de l\'ovaire / trompes (15–25 %) — risque moindre que BRCA1 mais significatif',
-    'Cancer du sein chez l\'homme (5–10 % — dépistage mammographique annuel recommandé)',
-    'Cancer de la prostate (risque augmenté, formes agressives) — PSA annuel dès 40 ans',
-    'Cancer du pancréas (risque 5–10 × population générale)',
-    'Phénotype tumoral BRCA2 : souvent RH+ (50 %), grade intermédiaire',
+    t('brcaPathway.riskitems.cancerDuSeinRisque2'),
+    t('brcaPathway.riskitems.cancerDeLOvaire2'),
+    t('brcaPathway.riskitems.cancerDuSeinChez'),
+    t('brcaPathway.riskitems.cancerDeLaProstate'),
+    t('brcaPathway.riskitems.cancerDuPancreasRisque2'),
+    t('brcaPathway.riskitems.phenotypeTumoralBrca2Souvent'),
   ];
 }
 
-function buildParpCards(subtype: Subtype, priorPlat: PriorPlat, priorLines: PriorLines): ParpCard[] {
+function buildParpCards(subtype: Subtype, priorPlat: PriorPlat, priorLines: PriorLines, t: (key: string) => string): ParpCard[] {
   const platNote = priorPlat === 'yes'
-    ? 'Antécédent de platine — sensibilité au PARP inhibiteur maintenue si pas de résistance acquise au platine'
+    ? t('brcaPathway.parpcards.antecedentDePlatineSensibilite')
     : '';
 
   const cards: ParpCard[] = [
     {
       drug: 'Olaparib',
-      dose: '300 mg × 2/j en continu',
-      schedule: 'Comprimés oraux · Pas d\'ajustement selon BSA · Dose fixe',
+      dose: t('brcaPathway.parpcards.k300Mg2J'),
+      schedule: t('brcaPathway.parpcards.comprimesOrauxPasD'),
       trial: subtype === 'tn' ? 'OlympiAD (TN subset)' : 'OlympiAD',
       pfsBenefit: subtype === 'tn'
-        ? 'PFS HR 0,43 dans sous-groupe TN (7,0 vs 4,2 mois)'
-        : 'PFS HR 0,58 vs chimiothérapie au choix (7,0 vs 4,2 mois)',
-      osBenefit: 'OS HR 0,90 — tendance non significative (OlympiAD) · OS HR 0,68 (SOLO-1 setting adjuvant)',
-      keyToxicity: 'Anémie (grd3-4 : 22 %), nausées (58 %), fatigue, neutropénie',
+        ? t('brcaPathway.parpcards.pfsHr043')
+        : t('brcaPathway.parpcards.pfsHr058'),
+      osBenefit: t('brcaPathway.parpcards.osHr090'),
+      keyToxicity: t('brcaPathway.parpcards.anemieGrd3422'),
       monitoring: [
-        'NFS avant initiation puis J1 chaque cycle (Q4 semaines)',
-        'Anémie grade ≥ 3 : interrompre jusqu\'à récupération ≥ grd 1 · réduire 250 mg × 2/j',
-        '2ème réduction : 200 mg × 2/j',
-        'Éviter inhibiteurs CYP3A4 forts (clarithromycine, kétoconazole, itraconazole)',
-        'Éviter millepertuis (inducteur CYP3A4)',
-        'Créatinine + bilan hépatique avant initiation et chaque cycle',
-        'Test grossesse avant initiation — contraception efficace obligatoire',
+        t('brcaPathway.parpcards.nfsAvantInitiationPuis'),
+        t('brcaPathway.parpcards.anemieGrade3Interrompre'),
+        t('brcaPathway.parpcards.k2emeReduction200Mg'),
+        t('brcaPathway.parpcards.eviterInhibiteursCyp3a4Forts'),
+        t('brcaPathway.parpcards.eviterMillepertuisInducteurCyp3a4'),
+        t('brcaPathway.parpcards.creatinineBilanHepatiqueAvant'),
+        t('brcaPathway.parpcards.testGrossesseAvantInitiation'),
       ],
       color: ACCENT,
       preferred: true,
@@ -204,22 +204,22 @@ function buildParpCards(subtype: Subtype, priorPlat: PriorPlat, priorLines: Prio
     },
     {
       drug: 'Talazoparib',
-      dose: '1 mg/j en continu',
-      schedule: 'Gélule orale · Ajustement si DFG 30–59 mL/min : 0,75 mg/j',
+      dose: t('brcaPathway.parpcards.k1MgJEn'),
+      schedule: t('brcaPathway.parpcards.geluleOraleAjustementSi'),
       trial: 'EMBRACA',
-      pfsBenefit: 'PFS HR 0,54 (8,6 vs 5,6 mois) vs chimiothérapie au choix',
-      osBenefit: 'OS HR 0,85 — tendance non significative',
-      keyToxicity: 'Anémie (grade 3-4 : 39 %) — plus sévère qu\'olaparib · Thrombocytopénie, fatigue',
+      pfsBenefit: t('brcaPathway.parpcards.pfsHr054'),
+      osBenefit: t('brcaPathway.parpcards.osHr085'),
+      keyToxicity: t('brcaPathway.parpcards.anemieGrade34'),
       monitoring: [
-        'NFS hebdomadaire les 3 premiers mois puis J1 chaque cycle',
-        'Anémie grade ≥ 3 : interrompre · réduire 0,75 → 0,5 mg/j',
-        'Thrombocytopénie grade ≥ 3 : suspendre · réduire si nécessaire',
-        'Éviter inhibiteurs P-gp forts (amiodarone, azithromycine, vérapamil)',
-        'Ajustement rénal obligatoire si DFG < 60 mL/min',
-        'Contraception efficace obligatoire',
+        t('brcaPathway.parpcards.nfsHebdomadaireLes3'),
+        t('brcaPathway.parpcards.anemieGrade3Interrompre2'),
+        t('brcaPathway.parpcards.thrombocytopenieGrade3Suspendre'),
+        t('brcaPathway.parpcards.eviterInhibiteursPGp'),
+        t('brcaPathway.parpcards.ajustementRenalObligatoireSi'),
+        t('brcaPathway.parpcards.contraceptionEfficaceObligatoire'),
       ],
       color: '#8B5CF6',
-      note: 'Alternative à l\'olaparib · Profil myélotoxicité plus marqué — choisir selon état hématologique initial',
+      note: t('brcaPathway.parpcards.alternativeALOlaparib'),
     },
   ];
 
@@ -233,25 +233,26 @@ function computeResult(
   priorParp: PriorParp | null,
   priorPlat: PriorPlat | null,
   priorLines: PriorLines | null,
+  t: (key: string) => string,
 ): CalcResult | null {
   if (!brcaStatus) return null;
 
   if (brcaStatus === 'untested') {
     return {
       type: 'untested',
-      title: 'Test génétique gBRCA non réalisé',
-      subtitle: 'Indications de test — critères de référence en conseil génétique',
+      title: t('brcaPathway.result.testGenetiqueGbrcaNon'),
+      subtitle: t('brcaPathway.result.indicationsDeTestCriteres'),
       color: '#F59E0B',
       items: [
-        'TOUTE patiente avec cancer du sein métastatique → test gBRCA recommandé (ESMO 2023)',
-        'Cancer du sein triple négatif, quel que soit l\'âge de survenue',
-        'Cancer du sein diagnostiqué avant 40 ans',
-        'Cancer du sein bilatéral (synchrone ou métachrone)',
-        'Antécédent personnel de cancer de l\'ovaire',
-        'Antécédent familial de cancer du sein (< 50 ans), ovaire, pancréas ou prostate agressif',
-        'Origine ashkénaze juive (fréquence mutations fondatrices plus élevée)',
-        'Cancer du sein chez l\'homme (indication formelle)',
-        'Consultation oncogénétique recommandée avant le test — consentement éclairé obligatoire',
+        t('brcaPathway.result.toutePatienteAvecCancer'),
+        t('brcaPathway.result.cancerDuSeinTriple'),
+        t('brcaPathway.result.cancerDuSeinDiagnostique'),
+        t('brcaPathway.result.cancerDuSeinBilateral'),
+        t('brcaPathway.result.antecedentPersonnelDeCancer'),
+        t('brcaPathway.result.antecedentFamilialDeCancer'),
+        t('brcaPathway.result.origineAshkenazeJuiveFrequence'),
+        t('brcaPathway.result.cancerDuSeinChez'),
+        t('brcaPathway.result.consultationOncogenetiqueRecommandeeAvant'),
       ],
       evidence: 'ESMO Breast Guidelines 2023 · NCCN Hereditary Breast/Ovarian Cancer v3.2024',
     };
@@ -260,36 +261,36 @@ function computeResult(
   if (brcaStatus === 'negative') {
     return {
       type: 'ineligible',
-      title: 'gBRCA1/2 négatif — Autres gènes à considérer',
-      subtitle: 'Absence de mutation BRCA germinale — évaluer panel élargi si clinique évocatrice',
+      title: t('brcaPathway.result.gbrca12NegatifAutres'),
+      subtitle: t('brcaPathway.result.absenceDeMutationBrca'),
       color: '#6B7280',
       items: [
-        'Panel génétique élargi si contexte familial fort : PALB2, CHEK2, ATM, RAD51C/D',
-        'PALB2 : risque 35–60 % cancer du sein — éligibilité olaparib en cours d\'évaluation',
-        'ATM biallélique (somatic) : possible sensibilité aux PARP inhibiteurs',
-        'Mutation somatique BRCA (voir catégorie "BRCA somatique") : peut conférer sensibilité',
-        'Test NeoGenomic ou équivalent pour analyse de recombinaison homologue (HRD score)',
+        t('brcaPathway.result.panelGenetiqueElargiSi'),
+        t('brcaPathway.result.palb2Risque3560'),
+        t('brcaPathway.result.atmBialleliqueSomaticPossible'),
+        t('brcaPathway.result.mutationSomatiqueBrcaVoir'),
+        t('brcaPathway.result.testNeogenomicOuEquivalent'),
       ],
-      evidence: 'Pas d\'indication aux PARP inhibiteurs approuvés sans mutation BRCA confirmée (germinale ou somatique)',
+      evidence: t('brcaPathway.result.pasDIndicationAux'),
     };
   }
 
   if (brcaStatus === 'somatic') {
     return {
       type: 'somatic',
-      title: 'Mutation BRCA somatique (tumorale)',
-      subtitle: 'Mutation présente uniquement dans la tumeur — pas de risque héréditaire familial',
+      title: t('brcaPathway.result.mutationBrcaSomatiqueTumorale'),
+      subtitle: t('brcaPathway.result.mutationPresenteUniquementDans'),
       color: '#F97316',
       items: [
-        'Olaparib : données d\'efficacité plus limitées qu\'en gBRCA — pas d\'AMM formelle en somatique seul',
-        'Olaparib en métastatique sein en contexte somatique : données observationnelles favorables',
-        'HRD score (BRCA1-like, RAD51) peut guider la décision en RCP',
-        'Pas de risque héréditaire pour la famille — conseil génétique pour expliquer la différence',
-        'Platine (carboplatine) : activité démontrée en BRCA somatique TN — TNT trial',
-        'Discussion en RCP multidisciplinaire avant décision PARP inhibiteur en somatique',
+        t('brcaPathway.result.olaparibDonneesDEfficacite'),
+        t('brcaPathway.result.olaparibEnMetastatiqueSein'),
+        t('brcaPathway.result.hrdScoreBrca1Like'),
+        t('brcaPathway.result.pasDeRisqueHereditaire'),
+        t('brcaPathway.result.platineCarboplatineActiviteDemontree'),
+        t('brcaPathway.result.discussionEnRcpMultidisciplinaire'),
       ],
-      evidence: 'Données hétérogènes — décision individuelle en RCP · TNT trial (Tutt, Lancet 2018)',
-      contextNote: 'Confirmer statut germinal par test de sang (EDTA) même si somatique tumoral positif — co-existence possible',
+      evidence: t('brcaPathway.result.donneesHeterogenesDecisionIndividuelle'),
+      contextNote: t('brcaPathway.result.confirmerStatutGerminalPar'),
     };
   }
 
@@ -298,41 +299,41 @@ function computeResult(
   if (setting === 'adjuvant') {
     return {
       type: 'adjuvant_redirect',
-      title: 'gBRCA+ — Setting Adjuvant (OlympiA)',
-      subtitle: 'Olaparib adjuvant après chimiothérapie neoadjuvante ou adjuvante — critères spécifiques',
+      title: t('brcaPathway.result.gbrcaSettingAdjuvantOlympia'),
+      subtitle: t('brcaPathway.result.olaparibAdjuvantApresChimiotherapie'),
       color: ACCENT,
       items: [
-        'Olaparib 300 mg × 2/j pendant 1 an (OlympiA : iDFS HR 0,58 · OS HR 0,68)',
-        'Critères : gBRCA1/2 + stade II–III RH+HER2- non-pCR après neoadj · ou TN stade II–III',
-        'Critères complets disponibles dans le calculateur "Olaparib Adjuvant — OlympiA"',
-        'Démarrer après achèvement de la chimiothérapie (adjuvante ou fin neoadjuvante)',
-        'Peut être combiné à capécitabine (non-pCR TN) et au-delà du trastuzumab en parallèle',
+        t('brcaPathway.result.olaparib300Mg2'),
+        t('brcaPathway.result.criteresGbrca12Stade'),
+        t('brcaPathway.result.criteresCompletsDisponiblesDans'),
+        t('brcaPathway.result.demarrerApresAchevementDe'),
+        t('brcaPathway.result.peutEtreCombineA'),
       ],
-      evidence: 'OlympiA (Tutt, NEJM 2021) · Mise à jour OS 2023 : HR 0,68 (p = 0,009)',
-      warning: 'Utiliser le calculateur Olaparib Adjuvant pour vérifier l\'éligibilité complète',
+      evidence: t('brcaPathway.result.olympiaTuttNejm2021'),
+      warning: t('brcaPathway.result.utiliserLeCalculateurOlaparib'),
     };
   }
 
   if (setting === 'prevention') {
     return {
       type: 'prevention',
-      title: `${brcaStatus === 'brca1' ? 'BRCA1' : 'BRCA2'} — Mesures de réduction du risque`,
-      subtitle: 'Surveillance intensive et chirurgie prophylactique selon guide INCA / ESMO',
+      title: t('brcaPathway.result.mesuresDeReductionDu').replace('{0}', String(brcaStatus === 'brca1' ? 'BRCA1' : 'BRCA2')),
+      subtitle: t('brcaPathway.result.surveillanceIntensiveEtChirurgie'),
       color: ACCENT,
-      cascadeItems: buildCascadeItems(brcaStatus),
-      riskItems: buildRiskItems(brcaStatus),
+      cascadeItems: buildCascadeItems(brcaStatus, t),
+      riskItems: buildRiskItems(brcaStatus, t),
       items: [
-        'IRM mammaire annuelle à partir de 30 ans (25 ans si très fort antécédent familial) + mammographie annuelle',
-        'Mammographie de dépistage J1 IRM (double lecture) — pas de remplacement',
-        'Mastectomie prophylactique bilatérale (MPB) : réduction risque 90–95 % — option après information complète',
-        'Annexectomie prophylactique (APR) recommandée entre 35–45 ans selon statut BRCA1/2 et désir de grossesse',
-        '  · BRCA1 : APR entre 35–40 ans (risque ovarien élevé 40–60 %)',
-        '  · BRCA2 : APR entre 40–45 ans (risque ovarien 15–25 %)',
-        'Cancer de l\'ovaire : échographie pelvienne + CA-125 tous les 6 mois si APR non réalisée (sensibilité imparfaite)',
-        'Homme BRCA2 : IRM mammaire annuelle dès 40 ans + PSA annuel dès 40 ans',
-        'Chimioprévention : tamoxifène 5–10 ans discutable en pré-ménopause (données limitées en BRCA+)',
+        t('brcaPathway.result.irmMammaireAnnuelleA'),
+        t('brcaPathway.result.mammographieDeDepistageJ1'),
+        t('brcaPathway.result.mastectomieProphylactiqueBilateraleMpb'),
+        t('brcaPathway.result.annexectomieProphylactiqueAprRecommandee'),
+        t('brcaPathway.result.brca1AprEntre35'),
+        t('brcaPathway.result.brca2AprEntre40'),
+        t('brcaPathway.result.cancerDeLOvaire'),
+        t('brcaPathway.result.hommeBrca2IrmMammaire'),
+        t('brcaPathway.result.chimiopreventionTamoxifene510'),
       ],
-      evidence: 'INCA Recommandations 2021 · ESMO Hereditary Breast Cancer Guidelines 2023 · Domchek JAMA 2010 (APR)',
+      evidence: t('brcaPathway.result.incaRecommandations2021Esmo'),
     };
   }
 
@@ -341,38 +342,38 @@ function computeResult(
   if (priorParp === 'yes') {
     return {
       type: 'prior_parp',
-      title: 'Progression sous PARP Inhibiteur',
-      subtitle: 'Résistance aux PARP inhibiteurs — stratégies de rattrapage',
+      title: t('brcaPathway.result.progressionSousParpInhibiteur'),
+      subtitle: t('brcaPathway.result.resistanceAuxParpInhibiteurs'),
       color: '#EF4444',
       items: [
-        'Chimiothérapie standard : platine si non utilisé (TNT trial — carboplatine en gBRCA+ TN)',
-        '  · Carboplatine AUC 6 Q3W ou AUC 1,5–2 hebdomadaire (Calvert)',
-        'Sacituzumab govitecan (ASCENT) en TN gBRCA+ : OS HR 0,59 après progression',
-        'T-DXd (DESTINY-Breast06 TN) : données préliminaires favorables en HER2-ultralow',
-        'Essai clinique : inhibiteurs de voies de résistance (restauration BRCA — "reversion mutations")',
-        'Re-biopsie : tester mutations de restauration BRCA (reversion mutations) sur ctDNA',
-        '  · Présence de reversion mutations → résistance probable aux platines et PARP inhibiteurs',
-        'En RH+HER2- : CDK4/6i + hormonothérapie peut suivre le PARP inhibiteur (séquence non exclusive)',
+        t('brcaPathway.result.chimiotherapieStandardPlatineSi'),
+        t('brcaPathway.result.carboplatineAuc6Q3w'),
+        t('brcaPathway.result.sacituzumabGovitecanAscentEn'),
+        t('brcaPathway.result.tDxdDestinyBreast06'),
+        t('brcaPathway.result.essaiCliniqueInhibiteursDe'),
+        t('brcaPathway.result.reBiopsieTesterMutations'),
+        t('brcaPathway.result.presenceDeReversionMutations'),
+        t('brcaPathway.result.enRhHer2Cdk4'),
       ],
-      evidence: 'TNT (Tutt, NEJM 2018) · ASCENT (Bardia, NEJM 2021) · Données sur reversion mutations (Quigley, JCO 2017)',
+      evidence: t('brcaPathway.result.tntTuttNejm2018'),
     };
   }
 
-  const parpCards = buildParpCards(subtype, priorPlat, priorLines);
-  const subtypeLabel = subtype === 'tn' ? 'Triple Négatif' : subtype === 'rh_pos' ? 'RH+/HER2−' : 'HER2+';
+  const parpCards = buildParpCards(subtype, priorPlat, priorLines, t);
+  const subtypeLabel = subtype === 'tn' ? t('brcaPathway.result.tripleNegatif') : subtype === 'rh_pos' ? 'RH+/HER2−' : 'HER2+';
 
   return {
     type: 'eligible',
-    title: `gBRCA+ Métastatique — ${subtypeLabel} · PARP Inhibiteur`,
-    subtitle: 'Olaparib ou Talazoparib — monothérapie orale · Résultats PFS supérieurs à chimiothérapie standard',
+    title: t('brcaPathway.result.gbrcaMetastatiqueParpInhibiteur').replace('{0}', String(subtypeLabel)),
+    subtitle: t('brcaPathway.result.olaparibOuTalazoparibMonotherapie'),
     color: ACCENT,
     parpCards,
-    cascadeItems: buildCascadeItems(brcaStatus),
+    cascadeItems: buildCascadeItems(brcaStatus, t),
     evidence: 'OlympiAD (Robson, NEJM 2017) · EMBRACA (Litton, NEJM 2018)',
     contextNote: subtype === 'her2pos'
-      ? 'HER2+ gBRCA+ : les PARP inhibiteurs sont approuvés mais les thérapies anti-HER2 (T-DXd, pertuzumab) restent la priorité. PARP inhibiteur en option ultérieure après progression sur anti-HER2.'
+      ? t('brcaPathway.result.her2GbrcaLesParp')
       : priorPlat === 'yes'
-      ? 'Antécédent de platine : la sensibilité PARP est généralement maintenue si la tumeur était platine-sensible. Résistance au platine → probable résistance croisée aux PARP inhibiteurs.'
+      ? t('brcaPathway.result.antecedentDePlatineLa')
       : undefined,
   };
 }
@@ -390,7 +391,7 @@ export default function BrcaPathway() {
   const [priorPlat, setPriorPlat] = useState<PriorPlat | null>(null);
   const [priorLines, setPriorLines] = useState<PriorLines | null>(null);
 
-  const result = computeResult(brcaStatus, setting, subtype, priorParp, priorPlat, priorLines);
+  const result = computeResult(brcaStatus, setting, subtype, priorParp, priorPlat, priorLines, t);
 
   const bottomPad = Platform.OS === 'web' ? 100 : insets.bottom + 20;
 
@@ -422,19 +423,19 @@ export default function BrcaPathway() {
           </View>
           <View style={{ flex: 1 }}>
             <Text style={[s.heroTitle, { color: ACCENT, fontFamily: 'Inter-Bold' }]}>
-              Voie BRCA — PARP Inhibiteurs &amp; Cascade Familiale
+              {t('brcaPathway.ui.voieBrcaParpInhibiteurs')}
             </Text>
             <Text style={[s.heroSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              gBRCA1/2 · Olaparib · Talazoparib · Réduction du risque · Test familial
+              {t('brcaPathway.ui.gbrca12OlaparibTalazoparib')}
             </Text>
           </View>
         </View>
 
         <View style={s.statsRow}>
           {[
-            { label: 'OlympiAD PFS', value: 'HR 0,58', sub: 'Olaparib vs CT', color: ACCENT },
-            { label: 'EMBRACA PFS', value: 'HR 0,54', sub: 'Talazoparib vs CT', color: '#8B5CF6' },
-            { label: 'OlympiA OS', value: 'HR 0,68', sub: 'Adjuvant BRCA+', color: '#22C55E' },
+            { label: 'OlympiAD PFS', value: t('brcaPathway.ui.hr058'), sub: 'Olaparib vs CT', color: ACCENT },
+            { label: 'EMBRACA PFS', value: t('brcaPathway.ui.hr054'), sub: 'Talazoparib vs CT', color: '#8B5CF6' },
+            { label: 'OlympiA OS', value: t('brcaPathway.ui.hr068'), sub: 'Adjuvant BRCA+', color: '#22C55E' },
           ].map((stat, i) => (
             <View key={i} style={[s.statCard, { backgroundColor: colors.card, borderColor: colors.border, marginRight: i < 2 ? 8 : 0 }]}>
               <Text style={[s.statValue, { color: stat.color, fontFamily: 'Inter-Bold' }]}>{stat.value}</Text>
@@ -446,18 +447,18 @@ export default function BrcaPathway() {
 
         <View style={[s.formCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <Text style={[s.formTitle, { color: colors.text, fontFamily: 'Inter-Bold' }]}>
-            Statut génétique
+            {t('brcaPathway.ui.statutGenetique')}
           </Text>
 
           <RadioGroup
-            label="Statut gBRCA (germinal — sang)"
-            sublabel="Test sur ADN constitutionnel (prise de sang EDTA) — distinct du BRCA somatique (tumeur)"
+            label={t('brcaPathway.ui.statutGbrcaGerminalSang')}
+            sublabel={t('brcaPathway.ui.testSurAdnConstitutionnel')}
             options={[
-              { value: 'brca1' as BrcaStatus, label: 'gBRCA1 muté' },
-              { value: 'brca2' as BrcaStatus, label: 'gBRCA2 muté' },
-              { value: 'somatic' as BrcaStatus, label: 'BRCA somatique (tumeur uniquement)' },
-              { value: 'untested' as BrcaStatus, label: 'Non testé — indications ?' },
-              { value: 'negative' as BrcaStatus, label: 'gBRCA1/2 négatif' },
+              { value: 'brca1' as BrcaStatus, label: t('brcaPathway.ui.gbrca1Mute') },
+              { value: 'brca2' as BrcaStatus, label: t('brcaPathway.ui.gbrca2Mute') },
+              { value: 'somatic' as BrcaStatus, label: t('brcaPathway.ui.brcaSomatiqueTumeurUniquement') },
+              { value: 'untested' as BrcaStatus, label: t('brcaPathway.ui.nonTesteIndications') },
+              { value: 'negative' as BrcaStatus, label: t('brcaPathway.ui.gbrca12Negatif') },
             ]}
             value={brcaStatus}
             onChange={setBrcaStatus}
@@ -467,11 +468,11 @@ export default function BrcaPathway() {
 
           {showSetting && (
             <RadioGroup
-              label="Contexte clinique"
+              label={t('brcaPathway.ui.contexteClinique')}
               options={[
-                { value: 'metastatic' as Setting, label: 'Maladie métastatique' },
-                { value: 'adjuvant' as Setting, label: 'Setting adjuvant / néoadjuvant' },
-                { value: 'prevention' as Setting, label: 'Prévention / Porteur sain' },
+                { value: 'metastatic' as Setting, label: t('brcaPathway.ui.maladieMetastatique') },
+                { value: 'adjuvant' as Setting, label: t('brcaPathway.ui.settingAdjuvantNeoadjuvant') },
+                { value: 'prevention' as Setting, label: t('brcaPathway.ui.preventionPorteurSain') },
               ]}
               value={setting}
               onChange={setSetting}
@@ -482,10 +483,10 @@ export default function BrcaPathway() {
 
           {showSubtype && (
             <RadioGroup
-              label="Sous-type tumoral"
+              label={t('brcaPathway.ui.sousTypeTumoral')}
               options={[
-                { value: 'tn' as Subtype, label: 'Triple Négatif (RH−/HER2−)' },
-                { value: 'rh_pos' as Subtype, label: 'RH+ / HER2−' },
+                { value: 'tn' as Subtype, label: t('brcaPathway.ui.tripleNegatifRhHer2') },
+                { value: 'rh_pos' as Subtype, label: t('brcaPathway.ui.rhHer2') },
                 { value: 'her2pos' as Subtype, label: 'HER2+' },
               ]}
               value={subtype}
@@ -497,11 +498,11 @@ export default function BrcaPathway() {
 
           {showPriorParp && (
             <RadioGroup
-              label="PARP inhibiteur antérieur ?"
-              sublabel="Olaparib ou talazoparib déjà reçu (métastatique ou adjuvant)"
+              label={t('brcaPathway.ui.parpInhibiteurAnterieur')}
+              sublabel={t('brcaPathway.ui.olaparibOuTalazoparibDeja')}
               options={[
-                { value: 'no' as PriorParp, label: 'Non — naïf PARP inhibiteur' },
-                { value: 'yes' as PriorParp, label: 'Oui — déjà reçu' },
+                { value: 'no' as PriorParp, label: t('brcaPathway.ui.nonNaifParpInhibiteur') },
+                { value: 'yes' as PriorParp, label: t('brcaPathway.ui.ouiDejaRecu') },
               ]}
               value={priorParp}
               onChange={setPriorParp}
@@ -512,11 +513,11 @@ export default function BrcaPathway() {
 
           {showPriorPlat && (
             <RadioGroup
-              label="Chimiothérapie à base de platine antérieure ?"
-              sublabel="Carboplatine ou cisplatine — sensibilité croisée avec les PARP inhibiteurs"
+              label={t('brcaPathway.ui.chimiotherapieABaseDe')}
+              sublabel={t('brcaPathway.ui.carboplatineOuCisplatineSensibilite')}
               options={[
                 { value: 'no' as PriorPlat, label: t('common.no') },
-                { value: 'yes' as PriorPlat, label: 'Oui — sans résistance documentée au platine' },
+                { value: 'yes' as PriorPlat, label: t('brcaPathway.ui.ouiSansResistanceDocumentee') },
               ]}
               value={priorPlat}
               onChange={setPriorPlat}
@@ -527,11 +528,11 @@ export default function BrcaPathway() {
 
           {showPriorLines && (
             <RadioGroup
-              label="Lignes antérieures de chimiothérapie"
-              sublabel="Dans le setting métastatique uniquement"
+              label={t('brcaPathway.ui.lignesAnterieuresDeChimiotherapie')}
+              sublabel={t('brcaPathway.ui.dansLeSettingMetastatique')}
               options={[
-                { value: 'zero_one' as PriorLines, label: '0 ou 1 ligne antérieure' },
-                { value: 'two_plus' as PriorLines, label: '2 lignes ou plus' },
+                { value: 'zero_one' as PriorLines, label: t('brcaPathway.ui.k0Ou1Ligne') },
+                { value: 'two_plus' as PriorLines, label: t('brcaPathway.ui.k2LignesOuPlus') },
               ]}
               value={priorLines}
               onChange={setPriorLines}
@@ -611,7 +612,7 @@ export default function BrcaPathway() {
                   <View style={[s.prefBanner, { backgroundColor: card.color + '12', borderBottomColor: card.color + '25' }]}>
                     <View style={[s.prefDot, { backgroundColor: card.color }]} />
                     <Text style={[s.prefText, { color: card.color, fontFamily: 'Inter-SemiBold' }]}>
-                      RECOMMANDÉ EN 1ER — AMM ESMO 2023
+                      {t('brcaPathway.ui.recommandeEn1erAmm')}
                     </Text>
                   </View>
                 )}
@@ -679,7 +680,7 @@ export default function BrcaPathway() {
           <>
             <View style={[s.riskCard, { backgroundColor: '#EF444410', borderColor: '#EF444435' }]}>
               <Text style={[s.sectionHead, { color: '#EF4444', fontFamily: 'Inter-Bold', marginBottom: 12 }]}>
-                RISQUES CUMULATIFS — {brcaStatus === 'brca1' ? 'BRCA1' : 'BRCA2'}
+                {t('brcaPathway.ui.risquesCumulatifs')}{brcaStatus === 'brca1' ? 'BRCA1' : 'BRCA2'}
               </Text>
               {(result.riskItems ?? []).map((item, i) => (
                 <View key={i} style={s.itemRow}>
@@ -691,7 +692,7 @@ export default function BrcaPathway() {
 
             <View style={[s.riskCard, { backgroundColor: ACCENT + '08', borderColor: ACCENT + '30' }]}>
               <Text style={[s.sectionHead, { color: ACCENT, fontFamily: 'Inter-Bold', marginBottom: 12 }]}>
-                MESURES DE SURVEILLANCE ET PRÉVENTION
+                {t('brcaPathway.ui.mesuresDeSurveillanceEt')}
               </Text>
               {(result.items ?? []).map((item, i) => (
                 <View key={i} style={s.itemRow}>
@@ -720,11 +721,11 @@ export default function BrcaPathway() {
             <View style={s.cascadeHead}>
               <Ionicons name="people-outline" size={16} color={ACCENT} style={{ marginRight: 8 }} />
               <Text style={[s.sectionHead, { color: ACCENT, fontFamily: 'Inter-Bold' }]}>
-                TEST EN CASCADE — FAMILLE
+                {t('brcaPathway.ui.testEnCascadeFamille')}
               </Text>
             </View>
             <Text style={[s.cascadeSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              Chaque porteur a 50 % de probabilité de transmettre la mutation à ses enfants — test prédictif recommandé après conseil génétique
+              {t('brcaPathway.ui.chaquePorteurA50')}
             </Text>
             {result.cascadeItems.map((ci, idx) => (
               <View key={idx} style={[s.cascadeRow, { borderTopColor: colors.border, borderTopWidth: idx === 0 ? 0 : 1 }]}>
@@ -743,7 +744,7 @@ export default function BrcaPathway() {
         <View style={[s.disclaimerBox, { backgroundColor: colors.muted }]}>
           <Ionicons name="information-circle-outline" size={12} color={colors.mutedForeground} style={{ marginRight: 7, marginTop: 1 }} />
           <Text style={[s.disclaimerText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-            Outil d'aide à la décision — toute décision en oncogénétique doit être prise par un généticien et validée en RCP. Disponibilité des tests et traitements variable au Maroc.
+            {t('brcaPathway.ui.outilDAideA')}
           </Text>
         </View>
 

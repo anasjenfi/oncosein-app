@@ -236,3 +236,62 @@ untouched. Only presentational chrome was routed through `t()`.
 - Trial figures copied verbatim: KEYNOTE-522 pCR 64.8 vs 51.2% (+13.6 points), EFS HR 0.63, 5-yr EFS 81.3%, OS HR 0.66; CREATE-X DFS HR 0.70 / TNBC 0.52; OlympiA iDFS 0.58, OS 0.68; KEYNOTE-355 OS HR 0.73, mOS 23.0 vs 16.1; OlympiAD PFS HR 0.58 (7.0 vs 4.2), OS HR 0.90; EMBRACA PFS HR 0.54 (8.6 vs 5.6); ASCENT OS HR 0.48 (12.1 vs 6.7), PFS HR 0.41 (5.6 vs 1.7); DB06 PFS HR 0.63; DB04 ILD G1–2 12%, G3–4 1%; EMBRACE OS HR 0.81 (0.67–0.96); sacituzumab neutropenia G3–4 51%, diarrhea G3 10%; MDS/AML < 1%.
 - Doses copied verbatim: pembro 200 mg q3w (35 cycles max metastatic); paclitaxel 80 mg/m² weekly or q3w; carboplatin AUC 5 q3w / AUC 2 weekly; doxorubicin 60 + cyclophosphamide 600 mg/m²; nab-paclitaxel 100 mg/m² D1/8/15 q28d; paclitaxel 90 mg/m²; gemcitabine 1000 mg/m² + carboplatin AUC 2 D1/8 q21d; sacituzumab 10 mg/kg D1/8 q21d; talazoparib 1 mg/day; olaparib 300 mg BID; eribulin 1.25 mg/m² D1/8; capecitabine 1000–1250 mg/m² BID D1–14; vinorelbine 25 mg/m² IV weekly; prednisone 1–2 mg/kg for pneumonitis; corticosteroid exclusion > 10 mg/day.
 - Not translated (DATA): none. Tab ids `neo/adj/met` unchanged; their labels/short labels are now keys.
+
+---
+
+## Batch 8 — brca-pathway / her2-metastatic-calculator / brain-metastasis / geriatric-breast-cancer (2026-10-16)
+
+### `app/brca-pathway.tsx` (`brcaPathway.*`)
+
+- SUSPECTED SOURCE ERROR · "OS HR 0,90 — tendance non significative (OlympiAD) · OS HR 0,68 (**SOLO-1** setting adjuvant)" · reason: SOLO-1 is an ovarian-cancer maintenance trial; the breast adjuvant OS HR 0.68 is OlympiA.
+- SUSPECTED SOURCE ERROR · "T-DXd (DESTINY-Breast06 TN) : données préliminaires favorables en HER2-ultralow" · reason: DB06 excluded TNBC (HR+ only) — same issue as tnbcHub.
+- SUSPECTED SOURCE ERROR · "PFS HR 0,43 dans sous-groupe TN (7,0 vs 4,2 mois)" · reason: reuses the overall OlympiAD medians (7.0 vs 4.2) for the TNBC subgroup.
+- SUSPECTED SOURCE ERROR · TNT trial cited as "Tutt, Lancet 2018" and "Tutt, NEJM 2018" on the same screen · reason: TNT was published in Nature Medicine 2018.
+- SUSPECTED SOURCE ERROR · "RECOMMANDÉ EN 1ER — AMM ESMO 2023" · reason: ESMO does not grant marketing authorizations (AMM = EMA); rendered literally as "ESMO 2023 MARKETING AUTHORIZATION".
+- SUSPECTED SOURCE ERROR · "Peut être combiné à capécitabine (non-pCR TN) et au-delà du trastuzumab en parallèle" · reason: OlympiA excluded HER2+ disease; the trastuzumab clause is unclear.
+- DECISION NEEDED · "Mammographie de dépistage J1 IRM (double lecture)" · "J1 IRM" is ambiguous (same day as MRI? alternating?) — rendered "on MRI day 1".
+- DECISION NEEDED · "Homme BRCA2 : IRM mammaire annuelle dès 40 ans" vs `maleBc` "Mammographie annuelle controlatérale" · reason: screening modality for BRCA2 men differs between screens (NCCN: consider annual mammography from age 50).
+- DECISION NEEDED · "NFS hebdomadaire les 3 premiers mois" (talazoparib) · reason: label suggests monthly CBC; confirm.
+- Figures copied verbatim: BRCA1 breast 60–85% / ovarian 40–60%; BRCA2 breast 45–65% / ovarian 15–25% / male breast 5–10% / pancreas 5–10×; contralateral ~3–4%/year; BRCA1 TNBC 70–80%; BRCA2 HR+ 50%; PALB2 35–60%; BPM 90–95% risk reduction; RRSO 35–40 (BRCA1) / 40–45 (BRCA2); OlympiAD PFS HR 0.58 (7.0 vs 4.2), OS HR 0.90; EMBRACA PFS HR 0.54 (8.6 vs 5.6), OS HR 0.85; OlympiA iDFS 0.58, OS 0.68 (p = 0.009); ASCENT gBRCA OS HR 0.59; olaparib anemia G3–4 22%, nausea 58%; talazoparib anemia G3–4 39%; 50% transmission.
+- Doses copied verbatim: olaparib 300 mg BID (→ 250 → 200 mg BID); talazoparib 1 mg/day (0.75 mg if GFR 30–59; 0.75 → 0.5 mg); carboplatin AUC 6 q3w or AUC 1.5–2 weekly; MRI from 30 (25), PSA from 40, CA-125 + ultrasound every 6 months.
+- DATA: `'2ème'` kept as a `startsWith` styling discriminant (added to checker KNOWN_DATA); the EN sub-bullet starts with two spaces so it keeps the indented style.
+- Wording: "Annexectomie prophylactique (APR)" → "risk-reducing salpingo-oophorectomy (RRSO)"; "Porteur sain" → "unaffected carrier"; `&amp;` in a JSX title became a plain "&" in both values.
+
+### `app/her2-metastatic-calculator.tsx` (`her2Met.*`)
+
+- Typos fixed in FR (ruling 1): "après 1 ligne de chimo" → "chimio"; "Eviter IMP3A4 forts" → "Éviter inhibiteurs CYP3A4 forts".
+- SUSPECTED SOURCE ERROR · T-DXd ILD management (3 places: DB03 2nd-line card, 3rd-line card, DB04 card): "Grade 1 … poursuivre / sans interruption" and "Grade 2 : interrompre + corticoïdes" · reason: per the T-DXd label, grade 1 ILD = interrupt until resolved; **grade ≥ 2 = permanently discontinue**. As written the screen allows rechallenge after grade 2. **Clinically significant.**
+- SUSPECTED SOURCE ERROR · "ILD grade ≥ 2 : 10,5 %" (DB03) and "ILD grade ≥ 2 : 12,1 %" (DB04) · reason: 10.5% / 12.1% are any-grade ILD rates, not grade ≥ 2.
+- SUSPECTED SOURCE ERROR · "Diarrhée (41 % grade 3)" (tucatinib, 3rd-line card) · reason: HER2CLIMB grade ≥ 3 diarrhea was ~13%; the 2nd-line card gives no such figure.
+- SUSPECTED SOURCE ERROR · "Le taux IHC 2+ FISH- représente ~40 % des cancers du sein" · reason: ~40–55% is usually quoted for HER2-low overall (IHC 1+ and 2+/ISH−), not IHC 2+ alone.
+- DECISION NEEDED · "AMM EMA août 2023" (T-DXd HER2-low) · reason: EMA approval for HER2-low was January 2023.
+- Trial figures copied verbatim: CLEOPATRA PFS HR 0.62 (18.7 vs 12.4), OS HR 0.68 (57.1 vs 40.8, +16.3 months); PERUSE median PFS 23.0; HER2CLIMB PFS HR 0.54 (7.8 vs 5.6), OS HR 0.66 (21.9 vs 17.4), brain PFS HR 0.48, OS HR 0.58; DB03 PFS HR 0.28 (28.8 vs 6.8), OS HR 0.64 (p = 0.0037); EMILIA PFS HR 0.65 (9.6 vs 6.4), OS HR 0.68 (30.9 vs 25.1); NALA PFS HR 0.76 (8.8 vs 6.6); EGF100151 PFS HR 0.49 (6.2 vs 4.3); DB04 PFS HR 0.51 / 0.46, OS HR 0.64 / 0.46 (HR− OS published 0.48); ASCENT OS HR 0.59; T-DM1 thrombocytopenia G3–4 13%; neratinib G3 diarrhea 24%; tucatinib G3 hepatotoxicity 5%.
+- Doses copied verbatim: pertuzumab 840 → 420 mg, trastuzumab 8 → 6 mg/kg Q3W; docetaxel 75–100 mg/m² × 6–8; paclitaxel 80 mg/m² D1/8/15 Q4W; tucatinib 300 mg BID (→ 250 → 200 mg BID); capecitabine 1,000 mg/m² BID D1–14 (750 mg/m² with neratinib; 2,000 mg/m²/day with lapatinib); T-DXd 5.4 mg/kg Q3W; T-DM1 3.6 → 3.0 → 2.4 mg/kg; neratinib 240 → 200 → 160 → 120 mg/day; loperamide 4 mg QID × 14 days; lapatinib 1,250 mg/day; methylprednisolone ≥ 1 mg/kg/day; ANC hold < 1,500/μL; platelets hold < 75,000/μL.
+
+### `app/brain-metastasis.tsx` (`brainMets.*`)
+
+- SUSPECTED SOURCE ERROR · HER2CLIMB figures differ from `her2Met`: here "PFS intracrânienne : HR 0,48 (p < 0,001) · OS global : HR 0,54 (p = 0,005)"; `her2Met` gives brain-mets PFS HR 0.48 / OS HR 0.58 and overall OS HR 0.66 · reason: published CNS-PFS HR 0.32, brain-mets OS HR 0.58, overall OS HR 0.66.
+- SUSPECTED SOURCE ERROR · LANDSCAPE cited as "Lin NU, et al. — J Clin Oncol 2009" · reason: LANDSCAPE is Bachelot et al., Lancet Oncol 2013 (Lin JCO 2009 was a single-arm lapatinib study).
+- SUSPECTED SOURCE ERROR · "OlympiAD / SOLO : olaparib ORR 60 % extra-cérébral" · reason: SOLO trials are ovarian; OlympiAD ORR was ~60% (59.9%).
+- SUSPECTED SOURCE ERROR · "Cytarabine liposomale (DepoCyte) 50 mg IT q2S" · reason: DepoCyte was withdrawn from the market in 2017. Also "MTX 15 mg IT" (usual 10–12 mg).
+- SUSPECTED SOURCE ERROR · "WBRT focale" (LMD) · reason: contradictory term (WBRT is whole-brain); likely "focal RT".
+- DECISION NEEDED · PCP prophylaxis threshold "si dexaméthasone > 20 mg × 3 semaines" vs heading "si > 3 semaines de corticoïdes" · reason: thresholds usually expressed as ≥ 20 mg prednisone-equivalent for ≥ 4 weeks; the two lines disagree.
+- Wording: "MC" expanded to "brain metastases" (glossary §2); "LMC" (leptomeningeal carcinomatosis) rendered "LMD" (leptomeningeal disease, US usage); "CBS" → breast cancer; "HICP" → raised ICP.
+- Figures copied verbatim: brain mets 15–30% of MBC (HER2+ 30–50%, TNBC 25–35%, HR+ 15–20%); symptom frequencies (headache 50%, deficits 30–40%, seizures 20–25%); GPA bands 6 / 13 / 24 / 36 months; N0574 cognitive decline 63% vs 92%; post-op SRS local control 70–80%; HER2CLIMB 48% with brain mets, IC-ORR 47.3%; DB03 IC-ORR 63.9%; LANDSCAPE ORR 66%; NALA p = 0.043; LMD OS 4–6 months; CSF cytology sensitivity 50–70%; IT chemo response 25–35%.
+- Doses copied verbatim: SRS 18–24 Gy (< 2 cm), 15–18 Gy (2–3 cm), 3–5 fractions if > 2 cm eloquent; total volume ≤ 15 cm³ for 5–10 lesions; WBRT 30 Gy/10 or 37.5 Gy/15; hippocampal dose < 9 Gy; memantine 20 mg/day × 24 weeks; dexamethasone 4 mg QID (16 mg/day) or 4 mg BID, taper 16 → 12 → 8 → 4 → 2 → 1; co-trimoxazole 480 mg daily or 960 mg 3×/week; tucatinib 300 mg BID + trastuzumab 6 mg/kg q3w + capecitabine 1000 mg/m² BID D1–14; MRI ≤ 48 h for new symptoms; RT to LMD sites 20–30 Gy.
+
+### `app/geriatric-breast-cancer.tsx` (`geriatricBc.*`)
+
+- Typo fixed in FR (ruling 1): "Compléments Nutritionflavor oraux" → "Compléments Nutritionnels Oraux".
+- SUSPECTED SOURCE ERROR · Palbociclib card "Dose 125 mg bid → réduire si G3 neutropénie" · reason: palbociclib is 125 mg **once daily** (D1–21 q28d), not BID. **Dangerous as written.**
+- SUSPECTED SOURCE ERROR · Elacestrant "OS 8,6 vs 5,0 mois (mutation ESR1)" · reason: EMERALD reported PFS, not OS; these figures match no published OS result (ESR1-mut median PFS 3.8 vs 1.9; 8.6 vs 1.9 in the ≥ 12-month CDK4/6i subgroup).
+- SUSPECTED SOURCE ERROR · "BIG 1-98, ATAC : supériorité AI vs tamoxifène en OS et SSP" · reason: ATAC showed no OS difference; BIG 1-98 OS benefit was modest.
+- SUSPECTED SOURCE ERROR · Primary endocrine therapy "Contrôle local inférieur à la chirurgie (recul RESPECT trial 2021)" · reason: RESPECT (JAMA Oncol / JCO 2021?) tested adjuvant trastuzumab ± chemo in older HER2+ patients — not primary endocrine therapy. Also cited in the references as "RESPECT Trial (JAMA 2021)".
+- SUSPECTED SOURCE ERROR · "G-CSF prophylactique systématique recommandé (ASCO Grade 1A) pour toute patiente ≥ 65 ans recevant une chimiothérapie cytotoxique" · reason: ASCO recommends primary prophylaxis by regimen risk (≥ 20% FN, or 10–20% with age ≥ 65 as a risk factor), not for every regimen. Also "G-CSF prophylactique (AC ASCO-grade 1A ≥ 65 ans)" is garbled.
+- SUSPECTED SOURCE ERROR · Olaparib "Réduire à 200 mg bid si Hb < 9 g/dL" · reason: label: hold until recovery, then 250 mg BID (first level), 200 mg BID second.
+- DECISION NEEDED · Capecitabine renal rule "CrCl 30–50 mL/min (800 mg/m² bid)" here vs "1000 mg/m² bid" (same card further down) vs `capeCalc` "75%" — three different rules across screens.
+- DECISION NEEDED · CDK4/6i "Débuter à 80 % de la dose standard" if G8 ≤ 14 — no labeled 80% starting dose exists for palbociclib/ribociclib/abemaciclib.
+- Thresholds copied verbatim: G8 ≤ 14/17 (sensitivity 87%); ADL/IADL loss ≥ 1; CIRS-G ≥ 6 or ≥ 1 grade 4; MoCA < 26, MMSE < 24; MNA < 17 / < 24, albumin < 35 g/L, BMI < 20 / < 22; TUG > 20 s; GDS-15 ≥ 6; ≥ 5 medications; CrCl < 50 / < 30 / < 60 mL/min; LVEF < 55%, < 50% or drop > 10 points; T-score < −2.5 / < −3.5; platelets < 75 G/L; Hb < 9 g/dL; weight loss > 5% / 3 months; MoCA decline > 2 points.
+- Doses copied verbatim: letrozole 2.5 mg/day, anastrozole 1 mg/day, exemestane 25 mg/day, tamoxifen 20 mg/day; abemaciclib 150 → 100 mg BID; fulvestrant 500 mg IM D1/D15/D1; calcium 1000 mg/day + vitamin D 800–1000 IU/day; zoledronic acid 5 mg/year or 4 mg every 6 months; denosumab 60 mg every 6 months; filgrastim 5 µg/kg/day D4–D13, pegfilgrastim 6 mg D2; weekly paclitaxel 80 mg/m² × 12; capecitabine 1000–1250 mg/m² BID; TC 75/600 mg/m² × 4–6; Fortimel 200 mL BID; ET 5 → 10 years.
+- Trial figures copied verbatim: palbociclib G3–4 neutropenia 66%; alpelisib G3 hyperglycemia 36%, rash 9%; elacestrant nausea 35%; MONALEESA-3 OS HR 0.73; OlympiA iDFS HR 0.58; weekly paclitaxel G3–4 neutropenia 2% vs 16% (ECOG 1199); AI arthralgia 40%; pertuzumab diarrhea 60%; FN death risk × 3–5 at ≥ 70; PET response 30–50%.
+- Wording: "HT1" (hormonothérapie première) → "PET" (primary endocrine therapy); "EGS" → CGA; "CNO" → ONS; "HAD" kept with expansion "hospital-at-home".

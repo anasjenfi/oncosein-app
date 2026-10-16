@@ -35,6 +35,8 @@ const KNOWN_DATA: Record<string, string[]> = {
   'app/(tabs)/contact.tsx': ['Français'],
   // Matched against item.title to detect a neoadjuvant plan (FR and EN both checked)
   'app/result.tsx': ['néoadjuvant'],
+  // m.startsWith('2ème') styles the FR sub-bullet; the EN value starts with two spaces instead
+  'app/brca-pathway.tsx': ['2ème'],
 };
 
 // Properties holding the FR half of a paired bilingual record (an `xxxEn`
