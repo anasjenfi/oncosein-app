@@ -18,9 +18,9 @@ import { OptionSelector } from '@/components/OptionSelector';
 import {
   computeNeoadjuvantAdjuvantPlan,
   getMolecularSubtype,
-  MOLECULAR_SUBTYPE_LABELS,
+  MOLECULAR_SUBTYPE_LABEL_KEYS,
   TREATMENT_TYPE_COLORS,
-  TREATMENT_TYPE_LABELS,
+  TREATMENT_TYPE_LABEL_KEYS,
 } from '@/constants/clinical';
 import type {
   BRCAStatus,
@@ -89,7 +89,7 @@ export default function NeoadjuvantResponseScreen() {
       pertuzumabGiven: pertuzumabGiven ?? false,
       brcaStatus,
     };
-    const computed = computeNeoadjuvantAdjuvantPlan(originalData, responseData);
+    const computed = computeNeoadjuvantAdjuvantPlan(t, originalData, responseData);
     setResult(computed);
     if (currentCase) {
       updateCaseNeoadjuvantResult(currentCase.id, computed);
@@ -133,7 +133,7 @@ export default function NeoadjuvantResponseScreen() {
               </Text>
               {subtype && (
                 <Text style={[styles.contextSubtype, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-                  {MOLECULAR_SUBTYPE_LABELS[subtype]} · {t('toolScreens.neoContextSub')}
+                  {t(MOLECULAR_SUBTYPE_LABEL_KEYS[subtype])} · {t('toolScreens.neoContextSub')}
                 </Text>
               )}
             </View>
@@ -180,7 +180,7 @@ export default function NeoadjuvantResponseScreen() {
                       </View>
                       <View style={{ flex: 1 }}>
                         <Text style={[styles.treatType, { color: typeColor, fontFamily: 'Inter-Medium' }]}>
-                          {TREATMENT_TYPE_LABELS[item.type]}
+                          {t(TREATMENT_TYPE_LABEL_KEYS[item.type])}
                         </Text>
                         <Text style={[styles.treatTitle, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>
                           {item.title}

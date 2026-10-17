@@ -866,12 +866,13 @@ export function computeClinicalResult(data: AssessmentData, tFn: (key: string) =
   };
 }
 
-export const MOLECULAR_SUBTYPE_LABELS: Record<MolecularSubtype, string> = {
-  luminal_a: 'Luminal A',
-  luminal_b_her2_neg: 'Luminal B (HER2−)',
-  luminal_b_her2_pos: 'Luminal B (HER2+)',
-  her2_enriched: 'HER2 enrichi (non luminal)',
-  triple_negative: 'Triple Négatif',
+/** Translation keys; resolve with t(). */
+export const MOLECULAR_SUBTYPE_LABEL_KEYS: Record<MolecularSubtype, string> = {
+  luminal_a: 'clinical.subtype.luminalA',
+  luminal_b_her2_neg: 'clinical.subtype.luminalBNeg',
+  luminal_b_her2_pos: 'clinical.subtype.luminalBPos',
+  her2_enriched: 'clinical.subtype.her2Enriched',
+  triple_negative: 'clinical.subtype.tripleNeg',
 };
 
 export const MOLECULAR_SUBTYPE_COLORS: Record<MolecularSubtype, string> = {
@@ -892,14 +893,15 @@ export const TREATMENT_TYPE_COLORS: Record<TreatmentItem['type'], string> = {
   supportive: '#6B7280',
 };
 
-export const TREATMENT_TYPE_LABELS: Record<TreatmentItem['type'], string> = {
-  surgery: 'Chirurgie',
-  chemo: 'Chimiothérapie',
-  radio: 'Radiothérapie',
-  hormone: 'Hormonothérapie',
-  targeted: 'Thérapie Ciblée',
-  immuno: 'Immunothérapie',
-  supportive: 'Soins de support',
+/** Translation keys; resolve with t(). */
+export const TREATMENT_TYPE_LABEL_KEYS: Record<TreatmentItem['type'], string> = {
+  surgery: 'clinical.treatType.surgery',
+  chemo: 'clinical.treatType.chemo',
+  radio: 'clinical.treatType.radio',
+  hormone: 'clinical.treatType.hormone',
+  targeted: 'clinical.treatType.targeted',
+  immuno: 'clinical.treatType.immuno',
+  supportive: 'clinical.treatType.supportive',
 };
 
 export type PathologicalResponse = 'pcr' | 'residual';
@@ -931,6 +933,7 @@ export interface NeoadjuvantAdjuvantResult {
 }
 
 export function computeNeoadjuvantAdjuvantPlan(
+  tFn: (key: string) => string,
   original: AssessmentData,
   response: NeoadjuvantResponseData
 ): NeoadjuvantAdjuvantResult {
@@ -948,66 +951,66 @@ export function computeNeoadjuvantAdjuvantPlan(
   const adjuvantPlan: TreatmentItem[] = [];
   const notes: string[] = [];
 
-  const responseLabel = isPCR ? 'Réponse Complète Pathologique (pCR)' : 'Maladie Résiduelle';
+  const responseLabel = isPCR ? tFn('clinical.neo.responsePcr') : tFn('clinical.neo.responseResidual');
   const responseColor = isPCR ? '#22C55E' : highRCB ? '#EF4444' : '#F59E0B';
   const prognosisNote = isPCR
     ? isTN
-      ? 'pCR après néoadjuvant pour cancer triple négatif : pronostic significativement amélioré. EFS à 3 ans > 85% (KEYNOTE-522).'
+      ? tFn('clinical.neo.progPcrTn')
       : isHER2pos
-      ? 'pCR après néoadjuvant HER2+ : excellent pronostic. iDFS à 5 ans > 85%.'
-      : 'Réponse complète pathologique obtenue. Surveiller la tolérance hormonothérapie.'
+      ? tFn('clinical.neo.progPcrHer2')
+      : tFn('clinical.neo.progPcrOther')
     : isTN
     ? response.rcbClass === 'rcb3'
-      ? 'Maladie résiduelle étendue (RCB III) : risque élevé de récidive. Traitement adjuvant intensif recommandé.'
-      : 'Maladie résiduelle (RCB II) : capécitabine adjuvante réduit significativement le risque de récidive (CREATE-X).'
+      ? tFn('clinical.neo.progResTnRcb3')
+      : tFn('clinical.neo.progResTnRcb2')
     : isHER2pos
-    ? 'Maladie résiduelle HER2+ après néoadjuvant : T-DM1 adjuvant réduit le risque de récidive invasive de 50% (KATHERINE).'
-    : 'Maladie résiduelle après néoadjuvant : optimiser l\'hormonothérapie adjuvante.';
+    ? tFn('clinical.neo.progResHer2')
+    : tFn('clinical.neo.progResOther');
 
   if (isHER2pos) {
     if (isPCR) {
       adjuvantPlan.push({
-        title: 'Anti-HER2 adjuvant (après pCR)',
+        title: tFn('clinical.neo.her2PcrTitle'),
         type: 'targeted',
         details: [
           response.pertuzumabGiven
-            ? 'Compléter trastuzumab + pertuzumab jusqu\'à 12 mois au total (APHINITY si N+ initial)'
-            : 'Compléter trastuzumab jusqu\'à 12 mois au total',
-          'Surveillance FEVG par échocardiographie tous les 3 mois',
+            ? tFn('clinical.neo.her2PcrTp')
+            : tFn('clinical.neo.her2PcrT'),
+          tFn('clinical.neo.her2PcrLvef'),
           initiallyNodePos
-            ? 'Si N+ initial et pertuzumab non donné : discuter ajout pertuzumab pour compléter 12 mois (APHINITY)'
-            : 'Pas d\'escalade thérapeutique nécessaire après pCR',
+            ? tFn('clinical.neo.her2PcrAddPertuzumab')
+            : tFn('clinical.neo.her2PcrNoEscalation'),
         ],
       });
     } else {
       adjuvantPlan.push({
-        title: 'T-DM1 (Trastuzumab Emtansine) — KATHERINE',
+        title: tFn('clinical.neo.tdm1Title'),
         type: 'targeted',
         details: [
-          'T-DM1 3,6 mg/kg IV J1 = J21 × 14 cycles (environ 14 mois)',
-          'Remplace le trastuzumab standard : NE PAS combiner avec trastuzumab seul',
-          'Réduction du risque de récidive invasive de 50% vs trastuzumab (KATHERINE trial)',
-          'Toxicités à surveiller : thrombopénie, neuropathie périphérique, élévation des transaminases',
-          'Surveillance FEVG tous les 3 mois',
+          tFn('clinical.neo.tdm1Dose'),
+          tFn('clinical.neo.tdm1Replace'),
+          tFn('clinical.neo.tdm1Benefit'),
+          tFn('clinical.neo.tdm1Tox'),
+          tFn('clinical.neo.tdm1Lvef'),
         ],
       });
       if (isLuminal) {
-        notes.push('Après T-DM1 : discuter neratinib × 12 mois (ExteNET) chez les patientes HR+ HER2+ à haut risque.');
+        notes.push(tFn('clinical.neo.noteNeratinib'));
       }
     }
     if (isLuminal) {
       adjuvantPlan.push({
-        title: 'Hormonothérapie adjuvante',
+        title: tFn('clinical.neo.hormTitle'),
         type: 'hormone',
         details: [
           isPCR
             ? (isPreMeno
-              ? 'Tamoxifène ± agoniste LH-RH × 5-10 ans (démarrer en parallèle de l\'anti-HER2)'
-              : 'Inhibiteur d\'aromatase × 5-10 ans (démarrer en parallèle de l\'anti-HER2)')
+              ? tFn('clinical.neo.hormPcrPre')
+              : tFn('clinical.neo.hormPcrPost'))
             : (isPreMeno
-              ? 'Tamoxifène ± OFS (goséréline) × 5-10 ans — démarrer PENDANT ou APRÈS T-DM1'
-              : 'Inhibiteur d\'aromatase × 5-10 ans — démarrer PENDANT ou APRÈS T-DM1'),
-          'Durée prolongée à 10 ans si N+ initial ou haut risque',
+              ? tFn('clinical.neo.hormResPre')
+              : tFn('clinical.neo.hormResPost')),
+          tFn('clinical.neo.hormExtended'),
         ],
       });
     }
@@ -1017,62 +1020,62 @@ export function computeNeoadjuvantAdjuvantPlan(
     if (isPCR) {
       if (response.pembrolizumabGiven) {
         adjuvantPlan.push({
-          title: 'Pembrolizumab adjuvant — KEYNOTE-522',
+          title: tFn('clinical.neo.pembroTitle'),
           type: 'immuno',
           details: [
-            'Pembrolizumab 200 mg IV q3w × 9 cycles adjuvants (≈ 27 semaines)',
-            'Continuer indépendamment de la réponse pathologique (pCR ou résidu)',
-            'Arrêt si toxicité immunologique de grade ≥ 3',
-            'Surveillance : bilan thyroïdien, glycémie, transaminases tous les 3 cycles',
+            tFn('clinical.neo.pembroDose'),
+            tFn('clinical.neo.pembroContinue'),
+            tFn('clinical.neo.pembroStop'),
+            tFn('clinical.neo.pembroMonitor'),
           ],
         });
       } else {
         adjuvantPlan.push({
-          title: 'Surveillance post-pCR (Triple Négatif)',
+          title: tFn('clinical.neo.tnPcrTitle'),
           type: 'supportive',
           details: [
-            'pCR = excellent pronostic pour le cancer triple négatif — pas de chimiothérapie adjuvante supplémentaire',
-            'Consultation d\'oncogénétique si non réalisée (BRCA1/2)',
-            'Olaparib adjuvant si BRCA1/2 muté (OlympiA) : discuter à ce stade',
-            'Suivi rapproché : examen clinique + mammographie annuelle',
+            tFn('clinical.neo.tnPcrNoChemo'),
+            tFn('clinical.neo.tnPcrGenetics'),
+            tFn('clinical.neo.tnPcrOlaparib'),
+            tFn('clinical.neo.tnPcrFollowup'),
           ],
         });
       }
     } else {
       adjuvantPlan.push({
-        title: 'Capécitabine adjuvante — CREATE-X',
+        title: tFn('clinical.neo.capeTitle'),
         type: 'chemo',
         details: [
-          'Capécitabine 1250 mg/m² × 2/j, J1-14 / J21 × 8 cycles (6 mois)',
-          'Réduction significative du risque de récidive et de décès (CREATE-X, HR 0.61)',
-          'Réduction de dose à 1000 mg/m² × 2/j si syndrome main-pied ou toxicité digestive',
-          'Bilan pré-traitement : NFS, créatinine, DPD si disponible',
+          tFn('clinical.neo.capeDose'),
+          tFn('clinical.neo.capeBenefit'),
+          tFn('clinical.neo.capeReduce'),
+          tFn('clinical.neo.capeWorkup'),
         ],
       });
       if (response.pembrolizumabGiven) {
         adjuvantPlan.push({
-          title: 'Pembrolizumab adjuvant (continuation) — KEYNOTE-522',
+          title: tFn('clinical.neo.pembroContTitle'),
           type: 'immuno',
           details: [
-            'Pembrolizumab 200 mg IV q3w × 9 cycles — continuer indépendamment du résidu',
-            'Peut être donné en séquentiel ou en parallèle de la capécitabine',
-            'Surveillance immunologique obligatoire (thyroïde, foie, glycémie)',
+            tFn('clinical.neo.pembroContDose'),
+            tFn('clinical.neo.pembroContSeq'),
+            tFn('clinical.neo.pembroContMonitor'),
           ],
         });
       }
       if (response.brcaStatus === 'positive') {
         adjuvantPlan.push({
-          title: 'Olaparib adjuvant — OlympiA',
+          title: tFn('clinical.neo.olaTitle'),
           type: 'targeted',
           details: [
-            'Olaparib 300 mg × 2/j × 12 mois — après chimiothérapie adjuvante (dont capécitabine)',
-            'Réduction du risque de récidive invasive de 42% chez les patientes BRCA1/2 mutées (OlympiA)',
-            'Toxicités : anémie, nausées, fatigue — surveillance NFS tous les mois',
-            'Indication : germline BRCA1/2 muté + haut risque de récidive',
+            tFn('clinical.neo.olaDose'),
+            tFn('clinical.neo.olaBenefit'),
+            tFn('clinical.neo.olaTox'),
+            tFn('clinical.neo.olaIndication'),
           ],
         });
       } else if (response.brcaStatus === 'unknown') {
-        notes.push('Résultat BRCA non disponible : obtenir le résultat de la consultation d\'oncogénétique — olaparib indiqué si BRCA1/2 muté.');
+        notes.push(tFn('clinical.neo.noteBrcaUnknown'));
       }
     }
   }
@@ -1080,50 +1083,50 @@ export function computeNeoadjuvantAdjuvantPlan(
   if (isLuminal && !isHER2pos) {
     if (isPCR) {
       adjuvantPlan.push({
-        title: 'Hormonothérapie adjuvante standard',
+        title: tFn('clinical.neo.hormStdTitle'),
         type: 'hormone',
         details: [
           isPreMeno
-            ? 'Tamoxifène 20 mg/j × 5-10 ans ± agoniste LH-RH si haut risque'
-            : 'Inhibiteur d\'aromatase (létrozole/anastrozole) × 5 ans',
+            ? tFn('clinical.neo.hormStdPre')
+            : tFn('clinical.neo.hormStdPost'),
           initiallyNodePos
-            ? 'Discuter abemaciclib (Verzenio) × 2 ans si N+ initial (monarchE) — réduit risque récidive de 30%'
-            : 'Surveillance clinique et mammographique annuelle',
+            ? tFn('clinical.neo.hormStdAbema')
+            : tFn('clinical.neo.hormStdFollowup'),
         ],
       });
     } else {
       adjuvantPlan.push({
-        title: 'Hormonothérapie adjuvante optimisée',
+        title: tFn('clinical.neo.hormOptTitle'),
         type: 'hormone',
         details: [
           isPreMeno
-            ? 'OFS (goséréline) + Inhibiteur d\'aromatase × 5-10 ans (SOFT/TEXT trials)'
-            : 'Inhibiteur d\'aromatase × 5-10 ans — extension à 10 ans recommandée si N+ ou grade III',
+            ? tFn('clinical.neo.hormOptPre')
+            : tFn('clinical.neo.hormOptPost'),
           residualNodePos || highInitialStage
-            ? 'Abemaciclib (Verzenio) 150 mg × 2/j × 2 ans (monarchE) — fortement recommandé si N+ ou haut risque Ki67'
-            : 'Discuter abemaciclib si facteurs de risque supplémentaires (grade III, Ki67 élevé)',
-          'Biphosphonates (acide zolédronique 4 mg IV q6m × 5 ans) si postménopausée ou sous OFS — réduction du risque de récidive osseuse',
+            ? tFn('clinical.neo.hormOptAbema')
+            : tFn('clinical.neo.hormOptAbemaDiscuss'),
+          tFn('clinical.neo.hormOptBisphos'),
         ],
       });
       if (residualNodePos || highInitialStage) {
-        notes.push('Abemaciclib (monarchE) : indication validée si ≥ 4 ganglions OU 1-3 ganglions + grade III OU Ki67 ≥ 20%. Vérifier éligibilité.');
+        notes.push(tFn('clinical.neo.noteAbemaEligibility'));
       }
     }
   }
 
   const radiotherapyGuidance = response.surgeryType === 'conservative'
-    ? 'Radiothérapie du sein entier obligatoire après chirurgie conservatrice : 40 Gy en 15 fractions (ou 50 Gy/25 fr). Boost sur lit tumoral si âge < 50 ans ou grade III. Irradiation ganglionnaire si N+ initial ou résidu ganglionnaire.'
+    ? tFn('clinical.neo.rtConservative')
     : residualNodePos || highInitialStage
-    ? 'Radiothérapie pariétale obligatoire après mastectomie si N+ au bilan final ou initial T3/T4. Irradiation des aires ganglionnaires (axillaire, sus-claviculaire, mammaire interne).'
-    : 'Radiothérapie après mastectomie à discuter en RCP selon les facteurs de risque initiaux et la réponse obtenue. Non systématique si pCR + N0 initial.';
+    ? tFn('clinical.neo.rtMastectomyHigh')
+    : tFn('clinical.neo.rtMastectomyDiscuss');
 
   const monitoring = [
-    'Examen clinique tous les 3-6 mois pendant 2 ans, puis annuellement',
-    'Mammographie ± échographie annuelle (ipsi et controlatérale si conservatrice)',
-    isHER2pos ? 'FEVG : échocardiographie tous les 3 mois pendant anti-HER2, puis à 6 mois et 12 mois après arrêt' : '',
-    isTN && response.pembrolizumabGiven ? 'Bilan immunologique (TSH, glycémie, bilan hépatique) avant chaque cycle pembrolizumab' : '',
-    isLuminal && !isHER2pos ? 'Densité osseuse (ostéodensitométrie) si inhibiteur d\'aromatase ou OFS — tous les 2 ans' : '',
-    'Bilan sanguin : NFS + bilan hépatique avant chaque cycle de chimiothérapie',
+    tFn('clinical.neo.monExam'),
+    tFn('clinical.neo.monMammo'),
+    isHER2pos ? tFn('clinical.neo.monLvef') : '',
+    isTN && response.pembrolizumabGiven ? tFn('clinical.neo.monImmuno') : '',
+    isLuminal && !isHER2pos ? tFn('clinical.neo.monBone') : '',
+    tFn('clinical.neo.monBlood'),
   ].filter(Boolean) as string[];
 
   return {
@@ -1134,6 +1137,6 @@ export function computeNeoadjuvantAdjuvantPlan(
     radiotherapyGuidance,
     monitoring,
     notes,
-    reference: 'KATHERINE trial (NEJM 2019) · CREATE-X trial (NEJM 2017) · KEYNOTE-522 (NEJM 2022) · OlympiA trial (NEJM 2021) · monarchE trial (JCO 2022) · APHINITY trial · Référentiel Marocain 2022 · SENORIF 2025-2026',
+    reference: tFn('clinical.neo.reference'),
   };
 }
