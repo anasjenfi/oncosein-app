@@ -213,7 +213,7 @@ function HormoContent({ colors }: { colors: ReturnType<typeof useColors> }) {
 
       <View style={[s.refBox, { backgroundColor: colors.muted }]}>
         <Text style={[s.refText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-          ESMO Early Breast Cancer CPG 2023 · ESMO Metastatic Breast Cancer CPG 2021 · SIOG Recommendations — Lancet Oncol 2021 · NCCN Older Adult Oncology v2.2024 · RESPECT Trial (JAMA 2021) · BIG 1-98, ATAC · monarchE (ASCO 2023) · SOLAR-1 (NEJM 2019)
+          ESMO Early Breast Cancer CPG 2023 · ESMO Metastatic Breast Cancer CPG 2021 · SIOG Recommendations — Lancet Oncol 2021 · NCCN Older Adult Oncology v2.2024 · RESPECT (Sawaki, J Clin Oncol 2020) · BIG 1-98, ATAC · monarchE (ASCO 2023) · SOLAR-1 (NEJM 2019)
         </Text>
       </View>
     </>

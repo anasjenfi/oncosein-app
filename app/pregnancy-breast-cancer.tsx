@@ -262,7 +262,7 @@ function FertiliteContent({ colors }: { colors: ReturnType<typeof useColors> }) 
       <SCard title={t('pregnancyBc.ui.gnrhAgonistePendantChimiotherapie')} icon="shield" colors={colors}>
         <Row label={t('pregnancyBc.ui.gosereline36Mg')} detail={t('pregnancyBc.ui.mecanismeMiseAuRepos')} colors={colors} />
         <Row label="POEMS Trial (NEJM 2015) — TN" detail={t('pregnancyBc.ui.prematureOvarianFailure8')} level="safe" colors={colors} />
-        <Row label="PROMISE-GIM6 (Lancet Oncol 2016)" detail={t('pregnancyBc.ui.insuffisanceOvariennePrecoce8')} level="safe" colors={colors} />
+        <Row label="PROMISE-GIM6 (JAMA 2011 / J Clin Oncol 2015)" detail={t('pregnancyBc.ui.insuffisanceOvariennePrecoce8')} level="safe" colors={colors} />
         <Row label={t('pregnancyBc.ui.importantLeGnrhAgoniste')} detail={t('pregnancyBc.ui.methodeComplementaireNonExclusive')} level="critical" colors={colors} />
         <Row label={t('pregnancyBc.ui.effetsIndesirablesPendantChimio')} detail={t('pregnancyBc.ui.bouffeesVasomotricesSecheresseVaginale')} colors={colors} />
       </SCard>
