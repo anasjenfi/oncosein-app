@@ -223,3 +223,110 @@ another file); untick any you disagree with. Unmarked items are new.
   APPLIED b2d5651 (monitors.cyp3a4Inhibitors -> abemaCyp3a4Inhibitors "ÉVITER"; abemaInhibitorsDetail)
 - [x] T5.27 Olaparib monitor: remove the quarterly CBC step "after month 12" (olaparib stops at 12 months) (C)
   APPLIED b2d5651 (olaparib monitor: "Trimestriel (après M12)" step removed (NFS + bilan hépatique, tolérance digestive) and its keys quarterlyAfterM12 / cbcLfts / giTolerance deleted; annual SMD/LAM step kept)
+
+## TIER 6 — Full-app audit (every screen + all 6,528 English strings) — added 2026-10-17
+Labels: C = Confirmed (label / trial / guideline), L = Likely, S = Speculation (verify before changing).
+Each change applies to fr.ts AND en.ts. Key paths are given so Claude Code can find them.
+
+### Already fixed (code / mechanical, commit d1e610c)
+- [x] T6.0a NPI calculator: size typed in mm but formula used 0.2 × mm (score ×10 too high, almost every patient fell in "poor prognosis") -> 0.2 × cm; header text now says cm (C, Galea 1992)
+- [x] T6.0b NPI nodal labels "N1-N3 (1-9 nodes)" / "N>3 (≥ 10)" -> score 2 = 1–3 nodes, 3 = ≥ 4 nodes (C)
+- [x] T6.0c QuickDose widget Calvert had no CrCl cap -> capped at 125 mL/min like the main calculator (C)
+- [x] T6.0d Capecitabine screen called missing keys common.showCriteria/hideCriteria (raw key shown) -> toolScreens.* ; French "× 2/j", CDK4/6 dose strings and "ex :" placeholders moved to translation keys; T-DM1 "J1 = J21" -> "J1 q21d"
+
+### 6A — HIGH RISK (new, needs your approval) — fix first
+- [ ] T6.1 !! anatomopath.her2.d1 HER2 IHC 1+ "faint incomplete staining (< 10% of cells)" -> "> 10% of cells"; ≤ 10% = IHC 0 (ultralow) (C, ASCO/CAP 2023) — drives T-DXd eligibility
+- [ ] T6.2 !! anatomopath.fish.r2/i2 ISH ratio ≥ 2.0 with < 4 copies called "amplified POSITIVE" -> ASCO/CAP 2018 group 2 = NEGATIVE unless concurrent IHC 3+ (C)
+- [ ] T6.3 anatomopath.her2.d2 IHC 2+ wording -> "weak-to-moderate complete membrane staining in > 10% of cells" (C)
+- [ ] T6.4 !! quiz q12 T2N1M0 marks "Stage IIA" correct (QUIZ_CORRECT[11] = 0) -> IIB (index 1) + explanation; the app's own staging table says IIB (C, AJCC)
+- [ ] T6.5 !! tnbcHub.ui.incidenceDb04G12 T-DXd ILD "G1: continue · G2: HOLD + steroids" -> G1 interrupt (resume if resolved ≤ 28 d); G ≥ 2 PERMANENT discontinuation — as her2Met/ctcae already say (C, Enhertu label)
+- [ ] T6.6 !! followup.ui.olaparibOlympiaGbrca12 "… / high-risk TNBC pCR" -> OlympiA excluded pCR; neoadjuvant patients eligible only if non-pCR (C)
+- [ ] T6.7 !! cdk46Met.result HER2+: "2nd line T-DM1 (EMILIA)… 3rd line+ T-DXd (DB-03)" -> 2nd line T-DXd (DB-03, superior to T-DM1); T-DM1 / tucatinib later (C)
+- [ ] T6.8 !! geriatricBc.ui.ganglionSentinelleSlnbStandard "SLNB: standard even at ≥ 70 (SOUND, INSEMA)" -> "SLNB can be omitted at ≥ 70 if cT1 cN0 HR+/HER2− (SOUND, INSEMA; Choosing Wisely)" — the detail line under it already says this (C)
+- [ ] T6.9 imagingGuide.sentinel.d6 "ALND if ≥ 2 positive SLN" (l6 says "> 2") -> ALND if ≥ 3 positive SLN (Z0011) (C)
+- [ ] T6.10 KEYNOTE-522 shown as requiring PD-L1 CPS ≥ 10: clinical.tx.tn.targetedDNoPembro, maleBc.sections.pronosticMoinsFavorableTraitement, maleBc.sections.acTOuFec -> "regardless of PD-L1" (C)
+- [ ] T6.11 TNBC non-pCR after KEYNOTE-522 omits continuing pembrolizumab: reference.nccn.s3.i2, sousTypes.tnbc.x3 -> "continue pembrolizumab × 9 (+ capecitabine or olaparib if gBRCA)" (C)
+- [ ] T6.12 reference.nccn.s3.i3 "Systematic tumor BRCA testing" -> germline BRCA testing (C)
+- [ ] T6.13 ctcae capecitabine ladders "1,250 → 1,000 → 825 mg/m²" (k1250MgM, k1250MgM2, k1250MgM3) -> 100% → 75% → 50% (1,250 → 950 → 625); HFS row on the same screen already uses 75/50 (C, Xeloda label)
+- [ ] T6.14 Abemaciclib diarrhea: clinicalTools.monitors.abemaDiarrheaDetail "G4 permanent discontinuation", ctcae k150Mg2J2 "Grade 3 resolved < 24 h: continue", geriatricBc monarcheAdjuvantNHaut "reduce if grade ≥ 2" -> label: G2 not resolving in 24 h: hold until ≤ G1, same dose; recurrent G2 or G3–4: hold, resume one level lower (C)
+- [ ] T6.15 clinicalTools.monitors.riboLftsDetail "G1–2: continue" -> G2: interrupt until ≤ baseline grade, resume same dose (recurrent: lower); G3 interrupt, resume lower; G4 discontinue. Same family: ctcae grade3Pause600 "G3 hold → 600 mg" -> resume at next lower dose (C, Kisqali label)
+- [ ] T6.16 T-DM1 early-breast-cancer rules in tdm1Calc.compute (interruptionSiPlaquettes75, repriseADoseReduite, palier1SiGrade, hepatotoxiciteAsatAlatAvant, her2Met asatAlatAvantChaque) -> platelets 25–< 75k: hold until ≥ 75k, SAME dose; < 25k: hold then reduce; AST/ALT G2: no change; G3: hold until ≤ G1 then reduce; G4: stop (L, Kadcyla EBC label) — consistent with approved T1.9
+- [ ] T6.17 drugInteractions.urg.u5 "T-DXd + strong CYP3A4 inhibitors → accelerated ILD, avoid absolutely" -> no dose adjustment required per label; monitor (L)
+- [ ] T6.18 cardiotox statins "cardioprotective (PREVENT study)" -> PREVENT negative; STOP-CA (2023) positive (C)
+- [ ] T6.19 recurrence "Anti-HER2 + ET prolongs PFS (BOLERO-1, EGF104900)" -> TAnDEM, eLEcTRA, EGF30008, PERTAIN (C)
+- [ ] T6.20 cdk46Met fulvestrant "2 injections × 2.5 mL" -> 2 × 5 mL (C)
+- [ ] T6.21 radiotherapy post-NAC "cN+ → ypN0: nodal RT, proven benefit" / "PMRT recommended even if ypN0" -> NSABP B-51: no benefit of regional RT for cN1 → ypN0 (C trial; L wording)
+- [ ] T6.22 geriatricBc abemaciclib "Monitor creatinine (often reduced)" -> abemaciclib RAISES creatinine (tubular secretion, not true GFR loss) (C)
+- [ ] T6.23 drugDoses.carbo.dose "AUC 2 weekly (neoadjuvant TNBC)" -> AUC 1.5 weekly or AUC 5 q3w (KEYNOTE-522) (C)
+- [ ] T6.24 pregnancyBc 5-FU "avoid in T1 (antifolate)" -> pyrimidine analog (C wording)
+
+### 6B — Same rule you already approved, still old text elsewhere (pre-marked: approve as a block)
+- [x] T6.25 Ribociclib QTcF (T1.10 / T5.23): reference.esmo.s3.i3, adverseEffects.ribo.alert + r1m, cardiotox.ui.mesurerLEcgBasal / reduireDoseD1 / siQtcf500Ms, cdk46Met qtc480MsSuspendre / qtc480MsPause, ctcae pauseRibociclibCorrigerElectrolytes, recurrence surveillanceQtcSiRibociclib (schedule -> baseline, C1 D14, C2 D1)
+- [x] T6.26 monarchE iDFS + OS HR 0.842 (T2.3): reference.esmo.s4.i3, protocoles.tgt.abe.note, clinical.tx.lumBNeg.parpD5 "no OS data"
+- [x] T6.27 OlympiA iDFS HR 0.58 (T2.25): clinical.tx.tn.targetedDbrca
+- [x] T6.28 Pembro + capecitabine sequential (T5.20): clinical.tx.neoadj.tnD6
+- [x] T6.29 Capecitabine HFS rule (T1.12): clinical.neo.capeReduce; ctcae pauseObligatoireReduire2 "reduce by 2 levels"
+- [x] T6.30 Palbo/abema neutropenia resume at ≤ G2 (T5.13): monitors.palboPltDetail, abemaNeutropeniaDetail; cdk46Met doseHoldSiPlaquettes / doseHoldSiPnn grade wording
+- [x] T6.31 Weekly paclitaxel premed dexamethasone 10 mg IV + famotidine (T5.16): drugDoses.ptxHeb.cautions.premed, drugDoses.ptxQ3.cautions.premed (ranitidine)
+- [x] T6.32 T-DM1 thrombocytopenia (T1.9): drugDoses.tdm1.cautions.thrombocytopenia34
+- [x] T6.33 CYP3A4 "avoid / reduce" not "contraindicated" (T5.9 / T5.26): drugDoses.palbo.cautions.cyp3a4, drugDoses.olap.cautions.cyp3a4 (olaparib 100 mg BID strong / 150 mg BID moderate), drugInteractions.urg.u3a / u4a, drugInteractions.cyp3a4.i3e "AUC × 3.7" -> ~+87%, abemaAlert both steps
+- [x] T6.34 Pembrolizumab TSH every 6 weeks (T5.19): drugDoses.pembro.monitoring.thyroid, recurrence nfsAvantChaqueCycle "every 3 months"
+- [x] T6.35 Alpelisib wording (T2.11): drugDoses.alpel.indication
+- [x] T6.36 Sacituzumab UGT1A1 no mandatory reduction (T1.18): drugDoses.sacitu.cautions.ugt1a1
+- [x] T6.37 Zoledronic acid renal table, not recommended < 30 (D7): drugDoses.zol.monitoring.creatinine "< 35"
+- [x] T6.38 Olaparib CBC monthly × 12 (T5.24): protocoles.tgt.ola.note "× 6 months"
+- [x] T6.39 MSCC dexamethasone 10 mg bolus then 4 mg q6h (ruling 2): quiz.q7.exp "QID"
+- [x] T6.40 irAE grade 2 prednisone 0.5–1 mg/kg (T1.7): adverseEffects.irae.a2
+- [x] T6.41 monarchE criteria (T5.15): quiz.q9, trials.luminal.monarche.res, clinical.neo.hormOptAbema, followup abemaciclibMonarcheRhHer2 "N+, Ki-67 ≥ 20%"
+- [x] T6.42 Loperamide at first loose stool, not prophylactic (label): adverseEffects.abema.alert, cdk46Met loperamidePreventifDes1ere (×2)
+- [x] T6.43 KEYNOTE-355 not "522/355" in metastatic lines: clinical.tx.meta.tnD2, cdk46Met tripleNegatifChimiotherapiePembrolizumab
+- [x] T6.44 BI-RADS 4C = 50–95%: reference.sec.birads, clinical.birads.management4c
+- [x] T6.45 Capivasertib only if PIK3CA/AKT1/PTEN altered: cdk46Met siEsr1NonMute, siEsr1MuteElacestrant
+- [x] T6.46 Pembrolizumab only CPS ≥ 10 in metastatic: tnbcHub k1lGbrcaPdL1 "2L … or Pembro + Chemo"
+- [x] T6.47 Internal number mismatches: her2Met DB04 HR− OS 0.46 -> 0.48; ASCENT OS 0.59 -> 0.48 (brcaPathway, her2Met); tnbcHub olaparib eligibility "stage III" -> ≥ pT2 or ≥ pN1; geriatricBc capecitabine "CrCl < 60" -> < 50; tnbcHub "test TROP-2" (same screen says not required)
+
+### 6C — Trial facts / citations / wording (low risk, approve in bulk)
+- [ ] T6.48 reference.esmo.s2.i4 "(MAIA)" -> postMONARCH (C)
+- [ ] T6.49 reference.nccn.s0.i1 / sousTypes.genomic.i1 "RS < 26 → no chemo" -> add: premenopausal ≤ 50 with RS 16–25 may benefit (TAILORx) (C)
+- [ ] T6.50 reference.nccn.s1.i3 / sousTypes.lumBm capecitabine for Luminal B residual disease -> TNBC only (C)
+- [ ] T6.51 APHINITY: targetedDNodePos "1.6% at 6 years in N+" -> 87.9% vs 83.4%; trials.her2.aphinity 6-yr ITT -> 90.6% vs 87.8% (C / L)
+- [ ] T6.52 clinical.neo.tdm1Dose "14 cycles (about 14 months)" -> ≈ 42 weeks (C)
+- [ ] T6.53 Pembro "× 9 cycles (~1 year)": protocoles.chemo.kn.c3p, sousTypes.tnbc.x2 -> 9 cycles ≈ 27 weeks (≈ 1 year incl. neoadjuvant) (C)
+- [ ] T6.54 searchIndex: evero "BOLERO-3" -> BOLERO-2; predict-breast "v2.2" -> v3; marget "FCyRn" -> FcγR; predictBreast.refText add Grootes 2024 (C)
+- [ ] T6.55 monitors.abemaInducersDetail "reduce efficacy" -> reduce exposure (C)
+- [ ] T6.56 trials.brca.embraca "better hematologic toxicity" -> more anemia (G3–4 ~39%) (C)
+- [ ] T6.57 sousTypes.her2low.p2 DB04 "doubling of survival" -> PFS nearly doubled; OS HR 0.64 (C)
+- [ ] T6.58 quiz.q8.o1 "40 Gy / 15 fx (FAST-Forward)" -> START B (C)
+- [ ] T6.59 drugInteractions.cyp2d6.r6e venlafaxine "SSRI" -> SNRI (C)
+- [ ] T6.60 PALOMA-3 PFS HR 0.53 -> 0.46 (L)
+- [ ] T6.61 her2Met "IHC 2+ FISH− ≈ 40% of breast cancers" -> HER2-low (1+ and 2+/ISH−) ≈ 45–55% (L)
+- [ ] T6.62 NALA loperamide "4 mg QID × 14 d" -> 4 mg TID d1–14, then BID d15–56 (L, Nerlynx label)
+- [ ] T6.63 boneMets denosumab "D1, D8 loading" for SRE prevention -> no loading (D8/D15 only for hypercalcemia) (L); stop -> bisphosphonate ~4 weeks after last 120 mg dose (L)
+- [ ] T6.64 tucatinib QTc monitoring / baseline ECG (cardiotox) -> not required per label (L)
+- [ ] T6.65 Pembrolizumab skin G3 "permanent discontinuation" -> G3 withhold, G4/SJS-TEN discontinue (L)
+- [ ] T6.66 Tucatinib triplet listed as FIRST line (her2Met.firstlineher2pos) -> HER2CLIMB was after trastuzumab/pertuzumab/T-DM1 (L)
+- [ ] T6.67 Loperamide "prophylactic" with pertuzumab (her2Met) -> treat when it occurs (L)
+- [ ] T6.68 brainMets T-DXd "second line after tucatinib" -> DESTINY-Breast12 supports T-DXd with brain mets (L)
+- [ ] T6.69 brcaPathway BRCA2 risk "45–65%" -> ~69% by 80; BRCA2 "HR+ 50%" -> ~70–80%; contralateral "3–4%/yr" -> ~2%/yr (L, Kuchenbaecker 2017)
+- [ ] T6.70 brcaPathway olaparib "combined with capecitabine … beyond trastuzumab in parallel" -> concurrent use not studied; HER2+ excluded (L)
+- [ ] T6.71 BRCA2 men "annual breast MRI from 40" vs "annual mammography" -> clinical exam from 35, consider mammography (L)
+- [ ] T6.72 tdm1Calc "actual body weight if ≤ 100 kg" -> actual body weight, no cap (L); KATHERINE OS "ESMO 2023" -> SABCS 2023 / NEJM 2025 (L)
+- [ ] T6.73 breastRecon inflammatory BC "MRM possible … ≥ 2 years" -> MRM is standard; delayed reconstruction (no fixed 2-year rule) (L)
+- [ ] T6.74 GeparNuevo nab-paclitaxel "×8" -> ×12; ASCENT eligibility "≥ 2 prior lines" -> ≥ 2 prior systemic therapies, ≥ 1 metastatic (L)
+- [ ] T6.75 pembroCalc "EMA approval 2021" -> 2022 (L); followup IDEAL "JCO 2019" -> JNCI 2018 (L)
+- [ ] T6.76 oncologyEmergency.sepsis.t2 vancomycin "1 g BID" -> 15–20 mg/kg q8–12 h (L)
+- [ ] T6.77 rtDose START B "≥ 50 y", FAST-Forward "postmenopausal" -> no such trial restriction (L); radiotherapy "whole-breast RT REQUIRED, not optional" -> omission acceptable ≥ 65–70 low-risk HR+ on ET (PRIME II) (L)
+- [ ] T6.78 capeCalc "anthracycline ± taxane in 74% … all had taxanes" contradicts itself (L); C9 neratinib after T-DM1 not studied in ExteNET (L); Luminal B "NAC if ≥ 2 cm" (L)
+- [ ] T6.79 pregnancyBc 99mTc SLNB "fetal dose 5 mGy" -> ≤ 0.05 mGy (L)
+
+### 6D — Questions only you can answer
+- [ ] T6.80 "MH" in your French source (followup examenNeurologiqueSiAntecedent, hticMhSymptomatic) — brain metastases (MC)? ______
+- [ ] T6.81 "DI" in recurrence contreIndiqueSiDi (alpelisib) — insulin-dependent diabetes? ______
+- [ ] T6.82 Geriatric title "≥ 60 years" vs ≥ 65 everywhere else ______
+- [ ] T6.83 Zoledronic acid adjuvant 3 years vs 5 years (two screens) ______
+- [ ] T6.84 Heart dose constraints: clinicalTools "V30 < 10%, MHD < 2 Gy" vs radiotherapy "Dmean < 4–8 Gy" — which one? ______
+- [ ] T6.85 Sources still cite "ANAM/SMSM 2022" (reference.sourcesText) — keep or remove? ______
+- [ ] T6.86 tnbcHub capecitabine "cap 1500 mg per intake" = same question as T5.22 ______
+- [ ] T6.87 S: CTCAE grade thresholds labelled "v6" (ANC G4 < 100; platelets G3 50–10k) differ from v5 — check against the official v6.0 table before release ______
+- [ ] T6.88 S: CREATE-X HR+ subgroup "HR 0.79 (0.58–1.08)" and PROMISE "pregnancy 10% vs 2%" — verify against the papers ______
+- [ ] T6.89 BRCA MRI from age 30 (INCa) vs 25 (NCCN) — keep INCa? ______
