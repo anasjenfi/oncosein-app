@@ -40,7 +40,7 @@ const buildQuestions = (t: (k: string) => string): QuizQuestion[] =>
   });
 
 // Correct-answer indices are stable data — never derived from translated text.
-const QUIZ_CORRECT = [0, 2, 1, 0, 1, 1, 1, 3, 1, 1, 2, 0, 1, 1, 0];
+const QUIZ_CORRECT = [0, 2, 1, 0, 1, 1, 1, 3, 1, 1, 2, 1, 1, 1, 0];
 
 export default function QuizScreen() {
   const colors = useColors();
