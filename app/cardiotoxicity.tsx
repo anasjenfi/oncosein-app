@@ -190,7 +190,7 @@ export default function CardiotoxicityScreen() {
             </SCard>
 
             <SCard title={t('cardiotox.ui.tucatinibTukysaSurveillanceQtc')} icon="flash-outline" >
-              <Row label={t('cardiotox.ui.ecgBasal')} value={t('cardiotox.ui.recommande')} sub={t('cardiotox.ui.surtoutSiFacteursDe')} />
+              <Row label={t('cardiotox.ui.ecgBasal')} value={t('cardiotox.ui.nonRequisRcp')} sub={t('cardiotox.ui.surtoutSiFacteursDe')} />
               <Row label={t('cardiotox.ui.allongementQtc')} value={t('cardiotox.ui.faibleRisque')} sub={t('cardiotox.ui.k1EnMonotherapieAttention')} />
               <Row label={t('cardiotox.ui.siQtcf500Ms')} value={t('cardiotox.ui.suspension')} sub={t('cardiotox.ui.evaluationCardiologiqueAvantReintroduction')} warn />
               <Alert text={t('cardiotox.ui.capecitabineSeulePeutAllonger')} level="info" />
