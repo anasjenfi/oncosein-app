@@ -46,7 +46,7 @@ const RL_COLOR: Record<RLevel, string> = {
   CI: '#EF4444', Éviter: '#F97316', Précaution: '#F59E0B', OK: '#16A34A',
 };
 const severityLabel = (a: RLevel, t: (k: string) => string): string =>
-  a === 'CI' ? 'CI' : a === 'OK' ? 'OK' : a === 'Éviter' ? t('drugInteractions.sevAvoid') : t('drugInteractions.sevCaution');
+  a === 'CI' ? t('drugInteractions.sevContra') : a === 'OK' ? 'OK' : a === 'Éviter' ? t('drugInteractions.sevAvoid') : t('drugInteractions.sevCaution');
 
 function InterTable({ rows }: {
   rows: { drug: string; molecule: string; effect: string; action: RLevel }[]
@@ -125,10 +125,10 @@ export default function DrugInteractionsScreen() {
             <SCard title={t('drugInteractions.cyp3a4.inhibTitle')} icon="warning-outline" >
               <InterTable rows={[
                 { drug: t('drugInteractions.cyp3a4.i1d'), molecule: t('drugInteractions.cyp3a4.i1m'), effect: t('drugInteractions.cyp3a4.i1e'), action: 'Éviter' },
-                { drug: t('drugInteractions.cyp3a4.i2d'), molecule: t('drugInteractions.cyp3a4.i2m'), effect: t('drugInteractions.cyp3a4.i2e'), action: 'CI' },
-                { drug: t('drugInteractions.cyp3a4.i3d'), molecule: t('drugInteractions.cyp3a4.i3m'), effect: t('drugInteractions.cyp3a4.i3e'), action: 'CI' },
-                { drug: t('drugInteractions.cyp3a4.i4d'), molecule: t('drugInteractions.cyp3a4.i4m'), effect: t('drugInteractions.cyp3a4.i4e'), action: 'CI' },
-                { drug: t('drugInteractions.cyp3a4.i5d'), molecule: t('drugInteractions.cyp3a4.i5m'), effect: t('drugInteractions.cyp3a4.i5e'), action: 'CI' },
+                { drug: t('drugInteractions.cyp3a4.i2d'), molecule: t('drugInteractions.cyp3a4.i2m'), effect: t('drugInteractions.cyp3a4.i2e'), action: 'Éviter' },
+                { drug: t('drugInteractions.cyp3a4.i3d'), molecule: t('drugInteractions.cyp3a4.i3m'), effect: t('drugInteractions.cyp3a4.i3e'), action: 'Éviter' },
+                { drug: t('drugInteractions.cyp3a4.i4d'), molecule: t('drugInteractions.cyp3a4.i4m'), effect: t('drugInteractions.cyp3a4.i4e'), action: 'Éviter' },
+                { drug: t('drugInteractions.cyp3a4.i5d'), molecule: t('drugInteractions.cyp3a4.i5m'), effect: t('drugInteractions.cyp3a4.i5e'), action: 'Éviter' },
                 { drug: t('drugInteractions.cyp3a4.i6d'), molecule: t('drugInteractions.cyp3a4.i6m'), effect: t('drugInteractions.cyp3a4.i6e'), action: 'Précaution' },
                 { drug: t('drugInteractions.cyp3a4.i7d'), molecule: t('drugInteractions.cyp3a4.i7m'), effect: t('drugInteractions.cyp3a4.i7e'), action: 'Éviter' },
                 { drug: t('drugInteractions.cyp3a4.i8d'), molecule: t('drugInteractions.cyp3a4.i8m'), effect: t('drugInteractions.cyp3a4.i8e'), action: 'Éviter' },
@@ -137,10 +137,10 @@ export default function DrugInteractionsScreen() {
 
             <SCard title={t('drugInteractions.cyp3a4.indTitle')} icon="trending-down-outline" >
               <InterTable rows={[
-                { drug: t('drugInteractions.cyp3a4.n1d'), molecule: t('drugInteractions.cyp3a4.n1m'), effect: t('drugInteractions.cyp3a4.n1e'), action: 'CI' },
+                { drug: t('drugInteractions.cyp3a4.n1d'), molecule: t('drugInteractions.cyp3a4.n1m'), effect: t('drugInteractions.cyp3a4.n1e'), action: 'Éviter' },
                 { drug: t('drugInteractions.cyp3a4.n2d'), molecule: t('drugInteractions.cyp3a4.n2m'), effect: t('drugInteractions.cyp3a4.n2e'), action: 'Éviter' },
                 { drug: t('drugInteractions.cyp3a4.n3d'), molecule: t('drugInteractions.cyp3a4.n3m'), effect: t('drugInteractions.cyp3a4.n3e'), action: 'Éviter' },
-                { drug: t('drugInteractions.cyp3a4.n4d'), molecule: t('drugInteractions.cyp3a4.n4m'), effect: t('drugInteractions.cyp3a4.n4e'), action: 'CI' },
+                { drug: t('drugInteractions.cyp3a4.n4d'), molecule: t('drugInteractions.cyp3a4.n4m'), effect: t('drugInteractions.cyp3a4.n4e'), action: 'Éviter' },
                 { drug: t('drugInteractions.cyp3a4.n5d'), molecule: t('drugInteractions.cyp3a4.n5m'), effect: t('drugInteractions.cyp3a4.n5e'), action: 'Précaution' },
               ]} />
               <Alert text={t('drugInteractions.cyp3a4.indAlert')} level="info" />
@@ -159,8 +159,8 @@ export default function DrugInteractionsScreen() {
 
             <SCard title={t('drugInteractions.cyp2d6.tableTitle')} icon="warning-outline" >
               <InterTable rows={[
-                { drug: t('drugInteractions.cyp2d6.r1d'), molecule: t('drugInteractions.cyp2d6.r1m'), effect: t('drugInteractions.cyp2d6.r1e'), action: 'CI' },
-                { drug: t('drugInteractions.cyp2d6.r2d'), molecule: t('drugInteractions.cyp2d6.r2m'), effect: t('drugInteractions.cyp2d6.r2e'), action: 'CI' },
+                { drug: t('drugInteractions.cyp2d6.r1d'), molecule: t('drugInteractions.cyp2d6.r1m'), effect: t('drugInteractions.cyp2d6.r1e'), action: 'Éviter' },
+                { drug: t('drugInteractions.cyp2d6.r2d'), molecule: t('drugInteractions.cyp2d6.r2m'), effect: t('drugInteractions.cyp2d6.r2e'), action: 'Éviter' },
                 { drug: t('drugInteractions.cyp2d6.r3d'), molecule: t('drugInteractions.cyp2d6.r3m'), effect: t('drugInteractions.cyp2d6.r3e'), action: 'Éviter' },
                 { drug: t('drugInteractions.cyp2d6.r4d'), molecule: t('drugInteractions.cyp2d6.r4m'), effect: t('drugInteractions.cyp2d6.r4e'), action: 'Précaution' },
                 { drug: t('drugInteractions.cyp2d6.r5d'), molecule: t('drugInteractions.cyp2d6.r5m'), effect: t('drugInteractions.cyp2d6.r5e'), action: 'Précaution' },
@@ -201,7 +201,7 @@ export default function DrugInteractionsScreen() {
                 { drug: t('drugInteractions.tamox.r1d'), molecule: t('drugInteractions.tamox.r1m'), effect: t('drugInteractions.tamox.r1e'), action: 'Précaution' },
                 { drug: t('drugInteractions.tamox.r2d'), molecule: t('drugInteractions.tamox.r2m'), effect: t('drugInteractions.tamox.r2e'), action: 'CI' },
                 { drug: t('drugInteractions.tamox.r3d'), molecule: t('drugInteractions.tamox.r3m'), effect: t('drugInteractions.tamox.r3e'), action: 'CI' },
-                { drug: t('drugInteractions.tamox.r4d'), molecule: t('drugInteractions.tamox.r4m'), effect: t('drugInteractions.tamox.r4e'), action: 'CI' },
+                { drug: t('drugInteractions.tamox.r4d'), molecule: t('drugInteractions.tamox.r4m'), effect: t('drugInteractions.tamox.r4e'), action: 'Éviter' },
                 { drug: t('drugInteractions.tamox.r5d'), molecule: t('drugInteractions.tamox.r5m'), effect: t('drugInteractions.tamox.r5e'), action: 'Précaution' },
                 { drug: t('drugInteractions.tamox.r6d'), molecule: t('drugInteractions.tamox.r6m'), effect: t('drugInteractions.tamox.r6e'), action: 'Précaution' },
               ]} />
