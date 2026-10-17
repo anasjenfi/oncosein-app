@@ -191,7 +191,7 @@ function computeCapecitabine(
       doseInfo: {
         standard: crclCat === 'moderate'
           ? t('capeCalc.capecitabine.k2JDoseReduite').replace('{0}', String(reducedDose)).replace('{1}', String(crcl))
-          : `${stdDose1250} × 2/j (dose pleine 1250 mg/m²)`,
+          : t('capeCalc.capecitabine.k2JDosePleine').replace('{0}', stdDose1250),
         reduced: crclCat !== 'moderate' ? t('capeCalc.capecitabine.k2JEnAlternative').replace('{0}', String(stdDose1000)) : undefined,
         cycles: t('capeCalc.capecitabine.k8Cycles21Jours'),
         duration: t('capeCalc.capecitabine.k6MoisDemarrerApres'),
@@ -220,7 +220,7 @@ function computeCapecitabine(
     doseInfo: {
       standard: crclCat === 'moderate'
         ? t('capeCalc.capecitabine.k2JDoseReduite').replace('{0}', String(reducedDose)).replace('{1}', String(crcl))
-        : `${stdDose1250} × 2/j (dose pleine 1250 mg/m²)`,
+        : t('capeCalc.capecitabine.k2JDosePleine').replace('{0}', stdDose1250),
       reduced: crclCat !== 'moderate' ? t('capeCalc.capecitabine.k2JEnAlternative2').replace('{0}', String(stdDose1000)) : undefined,
       cycles: t('capeCalc.capecitabine.k8Cycles21Jours'),
       duration: t('capeCalc.capecitabine.k6MoisEnAssociation'),
@@ -440,9 +440,9 @@ export default function CapecitabineCalculator() {
                   BSA = {bsa.toFixed(2)} m²
                 </Text>
                 <Text style={[s.bsaResultSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-                  {t('capeCalc.ui.dose1250MgM')}{Math.round(1250 * bsa)} mg × 2/j{'\n'}
-                  {t('capeCalc.ui.dose1000MgM')}{Math.round(1000 * bsa)} mg × 2/j{'\n'}
-                  {t('capeCalc.ui.dose75IrModeree')}{Math.round(1250 * bsa * 0.75)} mg × 2/j
+                  {t('capeCalc.ui.dose1250MgM')}{Math.round(1250 * bsa)}{t('capeCalc.ui.mgBid')}{'\n'}
+                  {t('capeCalc.ui.dose1000MgM')}{Math.round(1000 * bsa)}{t('capeCalc.ui.mgBid')}{'\n'}
+                  {t('capeCalc.ui.dose75IrModeree')}{Math.round(1250 * bsa * 0.75)}{t('capeCalc.ui.mgBid')}
                 </Text>
               </View>
             )}
@@ -523,7 +523,7 @@ export default function CapecitabineCalculator() {
 
               <TouchableOpacity onPress={() => setExpanded(!expanded)} style={s.detailToggle} activeOpacity={0.7}>
                 <Text style={[s.detailToggleText, { color: ACCENT, fontFamily: 'Inter-Medium' }]}>
-                  {expanded ? t('common.hideCriteria') : t('common.showCriteria')}
+                  {expanded ? t('toolScreens.hideCriteria') : t('toolScreens.showCriteria')}
                 </Text>
                 <Ionicons name={expanded ? 'chevron-up' : 'chevron-down'} size={14} color={ACCENT} style={{ marginLeft: 4 }} />
               </TouchableOpacity>

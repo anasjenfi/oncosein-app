@@ -523,7 +523,7 @@ export default function OlaparibCalculator() {
                 value={cpseEGStr}
                 onChangeText={setCpseEGStr}
                 keyboardType="decimal-pad"
-                placeholder="ex : 3"
+                placeholder={`${t('toolScreens.exAbbr')} 3`}
                 placeholderTextColor={colors.mutedForeground}
               />
               <Text style={[s.inputUnit, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>pts</Text>

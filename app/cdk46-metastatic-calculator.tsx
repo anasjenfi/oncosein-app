@@ -117,7 +117,7 @@ function buildFirstLineDrugs(meno: MenoStatus, t: (key: string) => string): Drug
     {
       drug: 'Ribociclib',
       partner,
-      dose: '600 mg/j J1–21',
+      dose: t('cdk46Met.firstlinedrugs.doseRibo'),
       schedule: t('cdk46Met.firstlinedrugs.cycle28Jours3'),
       trial: meno === 'post' ? 'MONALEESA-2' : 'MONALEESA-7',
       pfsBenefit: meno === 'post' ? t('cdk46Met.firstlinedrugs.pfsHr056') : t('cdk46Met.firstlinedrugs.pfsHr055'),
@@ -135,7 +135,7 @@ function buildFirstLineDrugs(meno: MenoStatus, t: (key: string) => string): Drug
     {
       drug: 'Abemaciclib',
       partner: meno === 'post' ? t('cdk46Met.firstlinedrugs.letrozoleOuAnastrozole1') : t('cdk46Met.firstlinedrugs.letrozole25Mg2'),
-      dose: '150 mg × 2/j',
+      dose: t('cdk46Met.firstlinedrugs.doseAbema'),
       schedule: t('cdk46Met.firstlinedrugs.continuSansSemaineD'),
       trial: 'MONARCH-3',
       pfsBenefit: t('cdk46Met.firstlinedrugs.pfsHr054'),
@@ -152,7 +152,7 @@ function buildFirstLineDrugs(meno: MenoStatus, t: (key: string) => string): Drug
     {
       drug: 'Palbociclib',
       partner,
-      dose: '125 mg/j J1–21',
+      dose: t('cdk46Met.firstlinedrugs.dosePalbo'),
       schedule: t('cdk46Met.firstlinedrugs.cycle28Jours3'),
       trial: 'PALOMA-2',
       pfsBenefit: t('cdk46Met.firstlinedrugs.pfsHr058'),
@@ -174,7 +174,7 @@ function buildSecondLineDrugs(t: (key: string) => string): DrugCard[] {
     {
       drug: 'Ribociclib',
       partner: t('cdk46Met.secondlinedrugs.fulvestrant500MgIm'),
-      dose: '600 mg/j J1–21',
+      dose: t('cdk46Met.firstlinedrugs.doseRibo'),
       schedule: t('cdk46Met.secondlinedrugs.cycle28Jours'),
       trial: 'MONALEESA-3',
       pfsBenefit: t('cdk46Met.secondlinedrugs.pfsHr059'),
@@ -192,7 +192,7 @@ function buildSecondLineDrugs(t: (key: string) => string): DrugCard[] {
     {
       drug: 'Abemaciclib',
       partner: t('cdk46Met.secondlinedrugs.fulvestrant500MgIm'),
-      dose: '150 mg × 2/j',
+      dose: t('cdk46Met.firstlinedrugs.doseAbema'),
       schedule: t('cdk46Met.secondlinedrugs.continu'),
       trial: 'MONARCH-2',
       pfsBenefit: t('cdk46Met.secondlinedrugs.pfsHr055'),
@@ -209,7 +209,7 @@ function buildSecondLineDrugs(t: (key: string) => string): DrugCard[] {
     {
       drug: 'Palbociclib',
       partner: 'Fulvestrant 500 mg IM',
-      dose: '125 mg/j J1–21',
+      dose: t('cdk46Met.firstlinedrugs.dosePalbo'),
       schedule: t('cdk46Met.secondlinedrugs.cycle28Jours'),
       trial: 'PALOMA-3',
       pfsBenefit: t('cdk46Met.secondlinedrugs.pfsHr053'),

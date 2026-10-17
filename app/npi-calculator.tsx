@@ -82,7 +82,7 @@ export default function NPICalculatorScreen() {
   const calculate = () => {
     const s = parseFloat(size);
     if (isNaN(s) || grade === null || nodes === null) return;
-    const npi = 0.2 * s + grade + nodes;
+    const npi = 0.2 * (s / 10) + grade + nodes; // size entered in mm; NPI uses cm
     let group = '';
     let color = '';
     let sg = '';

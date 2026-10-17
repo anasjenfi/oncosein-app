@@ -125,10 +125,10 @@ export default function DoseCalculatorScreen() {
 
         <View style={f.inputRow2}>
           <View style={{ flex: 1, marginRight: 10 }}>
-            <InputField label={t('quickDose.height')} value={height} onChange={setHeight} unit="cm" placeholder="ex: 165" colors={colors} />
+            <InputField label={t('quickDose.height')} value={height} onChange={setHeight} unit="cm" placeholder={`${t('toolScreens.exAbbr')} 165`} colors={colors} />
           </View>
           <View style={{ flex: 1 }}>
-            <InputField label={t('quickDose.weight')} value={weight} onChange={setWeight} unit="kg" placeholder="ex: 62" colors={colors} />
+            <InputField label={t('quickDose.weight')} value={weight} onChange={setWeight} unit="kg" placeholder={`${t('toolScreens.exAbbr')} 62`} colors={colors} />
           </View>
         </View>
 
@@ -150,10 +150,10 @@ export default function DoseCalculatorScreen() {
 
             <View style={f.inputRow2}>
               <View style={{ flex: 1, marginRight: 10 }}>
-                <InputField label={t('quickDose.age')} value={age} onChange={setAge} unit={t('quickDose.agePlaceholder')} placeholder="ex: 52" colors={colors} />
+                <InputField label={t('quickDose.age')} value={age} onChange={setAge} unit={t('quickDose.agePlaceholder')} placeholder={`${t('toolScreens.exAbbr')} 52`} colors={colors} />
               </View>
               <View style={{ flex: 1 }}>
-                <InputField label={t('toolScreens.creatineLabel')} value={creat} onChange={setCreat} unit="mg/dL" placeholder="ex: 0.82" colors={colors} />
+                <InputField label={t('toolScreens.creatineLabel')} value={creat} onChange={setCreat} unit="mg/dL" placeholder={`${t('toolScreens.exAbbr')} 0.82`} colors={colors} />
               </View>
             </View>
 
