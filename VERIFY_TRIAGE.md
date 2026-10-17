@@ -423,7 +423,9 @@ All pre-marked [x]. Apply in fr.ts AND en.ts (and code where stated). C = Confir
 
 ### HER2 ISH table (anatomopath.fish) (C, ASCO/CAP 2018)
 - [x] T7.4 r3/i3 (ratio < 2.0, ≥ 6 copies = group 3) -> "IHC 3+: POSITIVE · IHC 2+: recount by a second observer — POSITIVE if still group 3 · IHC 0–1+: NEGATIVE"
+  APPLIED 00c7e59 (anatomopath.fish.i3 (group 3 rule by IHC))
 - [x] T7.5 add a missing row for group 4: "HER2/CEP17 ratio < 2.0 AND HER2 copies ≥ 4 and < 6 signals/cell" -> "NEGATIVE unless concurrent IHC 3+ (with comment)". Existing r4 (< 4 copies) becomes group 5, NEGATIVE. Add the row in the screen code too, in order 1–5.
+  APPLIED 00c7e59 (anatomopath.fish.r4/i4 now group 4 (≥ 4 and < 6 copies); former row moved to new keys r5/i5 (group 5, NEGATIVE); app/anatomopathologie.tsx buildFish renders rows 1–5)
 
 ### Text leftovers
 - [x] T7.6 drugInteractions.urg.u5 (T-DXd + CYP3A4): move out of the "Life-Threatening Interactions" list into the moderate/monitor list (or remove the row); its text already says no dose adjustment (C, Enhertu label)
