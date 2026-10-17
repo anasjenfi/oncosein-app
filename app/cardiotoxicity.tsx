@@ -185,7 +185,7 @@ export default function CardiotoxicityScreen() {
               <Row label={t('cardiotox.ui.debutCycle2')} value="ECG" sub={t('cardiotox.ui.avantDoseDuCycle')} />
               <Row label={t('cardiotox.ui.puisChaque2Cycles')} value="ECG" sub={t('cardiotox.ui.siQtcfStable')} />
               <Row label={t('cardiotox.ui.siQtcf481500')} value="Interruption" sub={t('cardiotox.ui.reduireDoseD1')} warn />
-              <Row label={t('cardiotox.ui.siQtcf500Ms')} value={t('cardiotox.ui.arretDefinitif')} sub={t('cardiotox.ui.ouAllongement60Ms')} warn />
+              <Row label={t('cardiotox.ui.siQtcf500Ms')} value={t('cardiotox.ui.riboQtc500Action')} sub={t('cardiotox.ui.riboQtc500Detail')} warn />
               <Alert text={t('cardiotox.ui.eviterMedicamentsAllongeantLe')} level="warn" />
             </SCard>
 
