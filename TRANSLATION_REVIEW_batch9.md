@@ -1,6 +1,6 @@
-# Translation Review — Batch 9 (partial): bone-metastasis, pregnancy-breast-cancer
+# Translation Review — Batch 9: bone-metastasis, pregnancy-breast-cancer, followup-surveillance
 
-Continuous mode. Same rules/key scheme as batches 6–8. followup-surveillance not yet done.
+Continuous mode. Same rules/key scheme as batches 6–8. followup-surveillance was completed in a second commit.
 
 ## `app/bone-metastasis.tsx`
 
@@ -381,3 +381,196 @@ Continuous mode. Same rules/key scheme as batches 6–8. followup-surveillance n
 | 368 | `pregnancyBc.ui.k74` | 74 % | 74% |
 | 369 | `pregnancyBc.ui.naissancesVivantes` | naissances vivantes | live births |
 | 370 | `pregnancyBc.ui.t114SaChimio` | T1 (< 14 SA) : Chimio CI | T1 (< 14 weeks): Chemo contraindicated |
+
+## `app/followup-surveillance.tsx`
+
+Tab labels: new keys `followup.tabs.calendar|agents|signals|lifestyle` (Calendrier → Schedule, HT & Agents → ET & Agents, Signaux → Warning Signs, Mode de vie → Lifestyle) via `TAB_LABEL_KEYS`; tab ids unchanged.
+
+| # | key | FR | EN |
+|---|---|---|---|
+| 189 | `followup.ui.surveillancePostTraitement` | Surveillance Post-Traitement | Post-Treatment Surveillance |
+| 190 | `followup.ui.scannerScintigraphiePetScan` | Scanner, scintigraphie, PET-scan et marqueurs tumoraux (CA 15-3, CEA, CA 125) NE SONT PAS recommandés en routine chez les patientes asymptomatiques. (ESMO 2023, Grade IA ; SENOREF 2026) | CT, bone scan, PET scan, and tumor markers (CA 15-3, CEA, CA 125) are NOT recommended routinely in asymptomatic patients. (ESMO 2023, Grade IA; SENOREF 2026) |
+| 191 | `followup.ui.consultationsDeSuiviRythme` | Consultations de Suivi — Rythme (ESMO 2023) | Follow-Up Visits — Schedule (ESMO 2023) |
+| 192 | `followup.ui.periode` | Période | Period |
+| 193 | `followup.ui.modalites` | Modalités | Modalities |
+| 194 | `followup.ui.annees15` | Années 1–5 | Years 1–5 |
+| 195 | `followup.ui.tousLes36` | Tous les 3–6 mois · Examen clinique complet · Évaluation tolérance traitements en cours · Interrogatoire systématique des symptômes | Every 3–6 months · Complete physical exam · Assessment of tolerance to ongoing treatments · Systematic symptom review |
+| 196 | `followup.ui.apres5Ans` | Après 5 ans | After 5 years |
+| 197 | `followup.ui.annuelAVieMedecin` | Annuel à vie · Médecin traitant ou oncologue référent · Mammographie annuelle · Évaluation HT prolongée | Annually for life · Primary care physician or referring oncologist · Annual mammography · Assessment of extended ET |
+| 198 | `followup.ui.siSuspicionDeRechute` | Si suspicion de rechute locale ou métastatique · Si nouvel événement intercurrent · Avant toute modification de stratégie | If local or metastatic relapse is suspected · If a new intercurrent event · Before any change in strategy |
+| 199 | `followup.ui.seinConserveBcs1re` | Sein conservé (BCS) : 1re mammographie bilatérale 6 mois après la fin de la radiothérapie, puis annuelle à vie | Conserved breast (BCS): first bilateral mammogram 6 months after the end of radiation therapy, then annually for life |
+| 200 | `followup.ui.postMastectomieMammographieAnnuelle` | Post-mastectomie : mammographie annuelle du sein controlatéral | Post-mastectomy: annual mammography of the contralateral breast |
+| 201 | `followup.ui.irmMammaireIndicationsMutation` | IRM mammaire — indications : mutation BRCA1/2 (annuelle alternée avec mammo tous les 6 mois) · risque cumulatif > 20 % · carcinome lobulaire infiltrant · seins très denses + ATCD familiaux | Breast MRI — indications: BRCA1/2 mutation (annual, alternating with mammography every 6 months) · cumulative risk > 20% · invasive lobular carcinoma · very dense breasts + family history |
+| 202 | `followup.ui.pasDEchographieAxillaire` | Pas d'échographie axillaire systématique · Pas de PET ou scanner thoraco-abdominal en l'absence de symptôme | No routine axillary ultrasound · No PET or chest/abdominal CT in the absence of symptoms |
+| 203 | `followup.ui.bilansBiologiquesCiblesPar` | Bilans Biologiques Ciblés par Agent | Targeted Laboratory Tests by Agent |
+| 204 | `followup.ui.aucunBilanBiologiqueDe` | Aucun bilan biologique de routine systématique n'est recommandé en dehors des bilans liés aux traitements en cours (ESMO 2023). | No routine laboratory testing is recommended apart from tests related to ongoing treatments (ESMO 2023). |
+| 205 | `followup.ui.nfsJ1c1J1c2J1c3` | NFS : J1C1 → J1C2 → J1C3 (q2 semaines × 1 mois), puis mensuel × 2 mois, puis q3 mois | CBC: C1D1 → C2D1 → C3D1 (q2 weeks × 1 month), then monthly × 2 months, then every 3 months |
+| 206 | `followup.ui.asatAlatChaqueCycle` | ASAT/ALAT : chaque cycle · Créatinine : baseline + si symptômes | AST/ALT: each cycle · Creatinine: baseline + if symptoms |
+| 207 | `followup.ui.nfsMensuelAnemieThrombopenie` | NFS : mensuel (anémie + thrombopénie) | CBC: monthly (anemia + thrombocytopenia) |
+| 208 | `followup.ui.creatinineBaselineArretSi` | Créatinine : baseline · Arrêt si anémie grade ≥ 3 | Creatinine: baseline · Stop if grade ≥ 3 anemia |
+| 209 | `followup.ui.lvefEchocardiographieAvantTraitement` | LVEF (échocardiographie) : avant traitement, puis q3 mois pendant, puis à 6 mois post-fin | LVEF (echocardiogram): before treatment, then every 3 months during, then 6 months after completion |
+| 210 | `followup.ui.arretSiBaisseLvef` | Arrêt si baisse LVEF ≥ 10 points + LVEF < 50 % | Stop if LVEF drops ≥ 10 points + LVEF < 50% |
+| 211 | `followup.ui.bilanHepatiqueChaqueCycle` | Bilan hépatique : chaque cycle (veinoocclusion hepatique T-DM1) | LFTs: each cycle (T-DM1 hepatic veno-occlusive disease) |
+| 212 | `followup.ui.nfsThrombopenieTdmThoracique` | NFS (thrombopénie) · TDM thoracique si dyspnée progressive (ILD T-DXd) | CBC (thrombocytopenia) · Chest CT if progressive dyspnea (T-DXd ILD) |
+| 213 | `followup.ui.tshGlycemieCortisolChaque` | TSH, glycémie, cortisol : chaque cycle (irAE endocrinien) | TSH, blood glucose, cortisol: each cycle (endocrine irAE) |
+| 214 | `followup.ui.nfsAsatAlatChaque` | NFS, ASAT/ALAT : chaque cycle · Créatinine : q2 cycles | CBC, AST/ALT: each cycle · Creatinine: every 2 cycles |
+| 215 | `followup.ui.dxaOsteodensitometrieAvantInitiation` | DXA (ostéodensitométrie) : avant initiation puis tous les 2 ans | DXA (bone densitometry): before initiation, then every 2 years |
+| 216 | `followup.ui.bilanLipidiqueAnastrozoleLetrozole` | Bilan lipidique : anastrozole/létrozole → surveillance LDL | Lipid panel: anastrozole/letrozole → monitor LDL |
+| 217 | `followup.ui.surveillanceParSousType` | Surveillance par Sous-Type Moléculaire | Surveillance by Molecular Subtype |
+| 218 | `followup.ui.hormonotherapie510Ans` | Hormonothérapie 5–10 ans : évaluation tolérance et adhérence systématique | Endocrine therapy 5–10 years: systematic assessment of tolerance and adherence |
+| 219 | `followup.ui.dxaSiInhibiteurD` | DXA si inhibiteur d'aromatase : basale + tous les 2 ans | DXA if aromatase inhibitor: baseline + every 2 years |
+| 220 | `followup.ui.bilanLipidiqueSiAnastrozole` | Bilan lipidique si anastrozole/létrozole | Lipid panel if anastrozole/letrozole |
+| 221 | `followup.ui.pasDeBilanBiologique` | Pas de bilan biologique ou d'imagerie supplémentaire si asymptomatique | No additional laboratory tests or imaging if asymptomatic |
+| 222 | `followup.ui.lvefQ3MoisPendant` | LVEF q3 mois pendant trastuzumab adjuvant, puis 6 mois post-fin | LVEF every 3 months during adjuvant trastuzumab, then 6 months after completion |
+| 223 | `followup.ui.nfsAsatAlatSi` | NFS + ASAT/ALAT si abemaciclib (monarchE) — protocole supra | CBC + AST/ALT if abemaciclib (monarchE) — protocol above |
+| 224 | `followup.ui.htProlongeeReevaluationRisque` | HT prolongée : réévaluation risque/bénéfice annuelle | Extended ET: annual risk/benefit reassessment |
+| 225 | `followup.ui.lvefQ3MoisPendant2` | LVEF : q3 mois pendant trastuzumab ± pertuzumab | LVEF: every 3 months during trastuzumab ± pertuzumab |
+| 226 | `followup.ui.tDxdAdjuvantSi` | T-DXd adjuvant (si émergent) : TDM thorax si symptômes (ILD, grade ≥ 2) | Adjuvant T-DXd (if emerging): chest CT if symptoms (ILD, grade ≥ 2) |
+| 227 | `followup.ui.bilanHepatiqueQCycle` | Bilan hépatique q cycle si T-DM1 (KATHERINE) | LFTs every cycle if T-DM1 (KATHERINE) |
+| 228 | `followup.ui.examenNeurologiqueSiAntecedent` | Examen neurologique si antécédent MH ou HER2+ avancé | Neurologic exam if history of MH or advanced HER2+ |
+| 229 | `followup.ui.tripleNegatifTnbc` | Triple Négatif (TNBC) | Triple-Negative (TNBC) |
+| 230 | `followup.ui.rechutePrecoce6070` | Rechute précoce (60–70 % dans les 3 ans) : consultation q3 mois × 3 ans recommandée | Early relapse (60–70% within 3 years): visits every 3 months × 3 years recommended |
+| 231 | `followup.ui.testBrca12Germinal` | Test BRCA1/2 germinal si non réalisé — cascade familiale | Germline BRCA1/2 testing if not done — family cascade |
+| 232 | `followup.ui.siPembrolizumabAdjuvantTsh` | Si pembrolizumab adjuvant : TSH, glycémie, cortisol, NFS, bilan hép. chaque cycle | If adjuvant pembrolizumab: TSH, blood glucose, cortisol, CBC, LFTs each cycle |
+| 233 | `followup.ui.capecitabinePostNeoadjCreate` | Capécitabine post-néoadj. (CREATE-X) : NFS + bilan hép. q cycle; DFG si CrCl < 50 | Post-neoadjuvant capecitabine (CREATE-X): CBC + LFTs each cycle; GFR if CrCl < 50 |
+| 234 | `followup.ui.irmMammaireAnnuelleMammographie` | IRM mammaire annuelle + mammographie tous les 6 mois (alternées) | Annual breast MRI + mammography every 6 months (alternating) |
+| 235 | `followup.ui.olaparibOlympiaNfsMensuelle` | Olaparib (OlympiA) : NFS mensuelle · Créatinine baseline | Olaparib (OlympiA): monthly CBC · Baseline creatinine |
+| 236 | `followup.ui.discussionProphylaxieSalpingoOvariectomie` | Discussion prophylaxie : salpingo-ovariectomie bilatérale (risque OC cumulatif 15–40 %) | Discuss prophylaxis: bilateral salpingo-oophorectomy (cumulative ovarian cancer risk 15–40%) |
+| 237 | `followup.ui.cascadeGenetiqueFamilialeInformer` | Cascade génétique familiale : informer dès la consultation | Family genetic cascade: inform from the first visit |
+| 238 | `followup.ui.laDureeOptimaleDe` | La durée optimale de l'hormonothérapie est de 5 à 10 ans selon le risque de rechute. L'extension au-delà de 5 ans est recommandée pour les patientes N+ ou à risque intermédiaire/élevé. (ESMO 2023, Grade IA) | The optimal duration of endocrine therapy is 5 to 10 years depending on the risk of relapse. Extension beyond 5 years is recommended for N+ or intermediate/high-risk patients. (ESMO 2023, Grade IA) |
+| 239 | `followup.ui.essaisCliniquesDureeOptimale` | Essais Cliniques — Durée Optimale HT | Clinical Trials — Optimal ET Duration |
+| 240 | `followup.ui.atlasTamoxifene10Vs` | ATLAS — Tamoxifène 10 vs 5 ans | ATLAS — Tamoxifen 10 vs 5 years |
+| 241 | `followup.ui.csmHr083` | CSM HR 0,83 (p = 0,01) · Rechute HR 0,84 · Bénéfice différé (années 10–19) · Davies C, Lancet 2013 | BCSM HR 0.83 (p = 0.01) · Recurrence HR 0.84 · Delayed benefit (years 10–19) · Davies C, Lancet 2013 |
+| 242 | `followup.ui.attomTamoxifene10Vs` | aTTom — Tamoxifène 10 vs 5 ans | aTTom — Tamoxifen 10 vs 5 years |
+| 243 | `followup.ui.rechuteRr085` | Rechute RR 0,85 (p = 0,003) · Survie globale bénéfice à long terme · Gray RG, J Clin Oncol 2013 | Recurrence RR 0.85 (p = 0.003) · Long-term overall survival benefit · Gray RG, J Clin Oncol 2013 |
+| 244 | `followup.ui.ma17rLetrozoleEtendu` | MA.17R — Létrozole étendu 10 vs 5 ans | MA.17R — Extended Letrozole 10 vs 5 years |
+| 245 | `followup.ui.dfsHr066` | DFS HR 0,66 (p = 0,01) · SG non significative HR 0,97 · Bénéfice N+ · Goss PE, NEJM 2016 | DFS HR 0.66 (p = 0.01) · OS not significant HR 0.97 · Benefit in N+ · Goss PE, NEJM 2016 |
+| 246 | `followup.ui.dataAnastrozole6Vs` | DATA — Anastrozole 6 vs 3 ans post-tamox | DATA — Anastrozole 6 vs 3 years after tamoxifen |
+| 247 | `followup.ui.dfsHr079` | DFS HR 0,79 (p = 0,07) · Bénéfice sous-groupe N+ et RH+ · Tjan-Heijnen VC, Lancet Oncol 2017 | DFS HR 0.79 (p = 0.07) · Benefit in N+ and HR+ subgroups · Tjan-Heijnen VC, Lancet Oncol 2017 |
+| 248 | `followup.ui.idealLetrozoleAnastrozole5` | IDEAL — Létrozole/Anastrozole 5 vs 2,5 ans | IDEAL — Letrozole/Anastrozole 5 vs 2.5 years |
+| 249 | `followup.ui.pasDeDifferenceSignificative` | Pas de différence significative DFS ni OS · Groupe BOOG, J Clin Oncol 2019 | No significant difference in DFS or OS · BOOG group, J Clin Oncol 2019 |
+| 250 | `followup.ui.later2Letrozole5` | LATER-2 — Létrozole 5 ans supplémentaires | LATER-2 — 5 Additional Years of Letrozole |
+| 251 | `followup.ui.resultatsPreliminairesReductionRechutes` | Résultats préliminaires : réduction rechutes tardives N+ · Données 2024 en cours | Preliminary results: fewer late relapses in N+ · 2024 data pending |
+| 252 | `followup.ui.strategieParProfilDe` | Stratégie par Profil de Risque (SENOREF 2026) | Strategy by Risk Profile (SENOREF 2026) |
+| 253 | `followup.ui.k5AnsTamoxifeneOu` | 5 ans tamoxifène ou IA → arrêt · Pas d'extension systématique | 5 years of tamoxifen or AI → stop · No routine extension |
+| 254 | `followup.ui.n0GradeIiIii` | N0, Grade II–III ou pT1c–T2 | N0, Grade II–III or pT1c–T2 |
+| 255 | `followup.ui.k5AnsReevaluationExtension` | 5 ans → réévaluation : extension 2–5 ans si tolérance correcte et risque clinico-pathologique | 5 years → reassess: extend 2–5 years if well tolerated and clinicopathologic risk |
+| 256 | `followup.ui.pn13Ganglions` | pN+ 1–3 ganglions | pN+ 1–3 nodes |
+| 257 | `followup.ui.extensionA710` | Extension à 7–10 ans recommandée · MA.17R, ATLAS · Selon tolérance et comorbidités | Extension to 7–10 years recommended · MA.17R, ATLAS · Depending on tolerance and comorbidities |
+| 258 | `followup.ui.pn4Ganglions` | pN+ ≥ 4 ganglions | pN+ ≥ 4 nodes |
+| 259 | `followup.ui.k10AnsDHormonotherapie` | 10 ans d'hormonothérapie recommandés · Bénéfice absolu > bénéfice N1 | 10 years of endocrine therapy recommended · Absolute benefit > N1 benefit |
+| 260 | `followup.ui.premenopauseeEnCoursDe` | Préménopausée en cours de traitement | Premenopausal during treatment |
+| 261 | `followup.ui.switchTamoxifeneIaApres` | Switch tamoxifène → IA après ménopause confirmée × 2 ans consécutifs · FSH + E2 | Switch tamoxifen → AI after menopause confirmed for 2 consecutive years · FSH + E2 |
+| 262 | `followup.ui.desirDeGrossessePositive` | Désir de grossesse (POSITIVE Trial) | Pregnancy wish (POSITIVE Trial) |
+| 263 | `followup.ui.interruptionTemporaireHt18` | Interruption temporaire HT 18–30 mois : faisable · Nabihi et al., NEJM 2023 · Reprendre HT après | Temporary ET interruption after 18–30 months: feasible · Nabihi et al., NEJM 2023 · Resume ET afterward |
+| 264 | `followup.ui.surveillanceSousInhibiteursD` | Surveillance sous Inhibiteurs d'Aromatase | Monitoring on Aromatase Inhibitors |
+| 265 | `followup.ui.dxaOsteodensitometrieAvantInitiation2` | DXA (ostéodensitométrie) : avant initiation · puis tous les 2 ans sous IA | DXA (bone densitometry): before initiation · then every 2 years on AI |
+| 266 | `followup.ui.tScore1A` | T-score −1 à −2,5 (ostéopénie) : calcium 1 000–1 200 mg/j + vitamine D 800–1 000 UI/j · Réévaluation 1–2 ans | T-score −1 to −2.5 (osteopenia): calcium 1,000–1,200 mg/day + vitamin D 800–1,000 IU/day · Reassess at 1–2 years |
+| 267 | `followup.ui.tScore25` | T-score < −2,5 (ostéoporose) : bisphosphonate obligatoire · Acide zolédronique 4 mg IV/6 mois ou Alendronate 70 mg PO/sem. | T-score < −2.5 (osteoporosis): bisphosphonate required · Zoledronic acid 4 mg IV every 6 months or Alendronate 70 mg PO weekly |
+| 268 | `followup.ui.arthralgies4050Des` | Arthralgies (40–50 % des patientes) : activité physique, switch IA → IA, ou passage au tamoxifène si intolérable | Arthralgia (40–50% of patients): physical activity, switch AI → AI, or change to tamoxifen if intolerable |
+| 269 | `followup.ui.bilanLipidiqueAnastrozoleEt` | Bilan lipidique : anastrozole et létrozole élèvent le LDL-cholestérol · Surveillance annuelle | Lipid panel: anastrozole and letrozole raise LDL cholesterol · Annual monitoring |
+| 270 | `followup.ui.bouffeesDeChaleurSeveres` | Bouffées de chaleur sévères sous tamoxifène : venlafaxine 37,5–75 mg/j (1er choix) · Éviter paroxétine (CYP2D6) | Severe hot flashes on tamoxifen: venlafaxine 37.5–75 mg/day (first choice) · Avoid paroxetine (CYP2D6) |
+| 271 | `followup.ui.agentsAdjuvantsRecentsProtocoles` | Agents Adjuvants Récents — Protocoles de Surveillance | Recent Adjuvant Agents — Monitoring Protocols |
+| 272 | `followup.ui.k2Ans` | 2 ans | 2 years |
+| 273 | `followup.ui.nfsJ1c1J1c2J1c32` | NFS : J1C1 → J1C2 → J1C3 (q14j), puis à chaque cycle mensuel × 2, puis q3 mois | CBC: C1D1 → C2D1 → C3D1 (q14d), then at each monthly cycle × 2, then every 3 months |
+| 274 | `followup.ui.asatAlatAvantChaque` | ASAT/ALAT : avant chaque cycle. Pause si grade ≥ 3 (> 5× LSN) — arrêt si > 20× LSN | AST/ALT: before each cycle. Hold if grade ≥ 3 (> 5× ULN) — discontinue if > 20× ULN |
+| 275 | `followup.ui.diarrheesGrade2Loperamide` | Diarrhées grade ≥ 2 : lopéramide d'emblée · Réduction dose codifiée : 150 → 100 → 50 mg | Grade ≥ 2 diarrhea: loperamide immediately · Standard dose reduction: 150 → 100 → 50 mg |
+| 276 | `followup.ui.emboliePulmonaireRare2` | Embolie pulmonaire (rare, ~2 %) : surveillance clinique | Pulmonary embolism (rare, ~2%): clinical monitoring |
+| 277 | `followup.ui.neutraliteSurLvefPas` | Neutralité sur LVEF : pas d'échocardiographie spécifique requise | No effect on LVEF: no specific echocardiogram required |
+| 278 | `followup.ui.olaparibOlympiaGbrca12` | Olaparib (OlympiA) — gBRCA1/2, RH+ ou TN non-pCR / TN pCR à haut risque | Olaparib (OlympiA) — gBRCA1/2, HR+ or TNBC non-pCR / high-risk TNBC pCR |
+| 279 | `followup.ui.nfsAvantTraitementPuis` | NFS : avant traitement puis chaque mois (anémie, neutropénie, thrombopénie) | CBC: before treatment, then monthly (anemia, neutropenia, thrombocytopenia) |
+| 280 | `followup.ui.siAnemieGrade3` | Si anémie grade ≥ 3 (Hb < 8 g/dL) : pause + transfusion si nécessaire · Reprendre à dose réduite | If grade ≥ 3 anemia (Hb < 8 g/dL): hold + transfusion if needed · Resume at a reduced dose |
+| 281 | `followup.ui.creatinineDfgBaselineElevation` | Créatinine + DFG : baseline (élévation légère attendue par compétition tubulaire, non toxique) | Creatinine + GFR: baseline (mild rise expected from tubular competition, not toxic) |
+| 282 | `followup.ui.pasDeSurveillanceCardiaque` | Pas de surveillance cardiaque spécifique requise | No specific cardiac monitoring required |
+| 283 | `followup.ui.mdsLmaTresRare` | MDS/LMA : très rare (< 1 %) · signaler toute cytopénie persistante | MDS/AML: very rare (< 1%) · report any persistent cytopenia |
+| 284 | `followup.ui.pembrolizumabKeynote522Triple` | Pembrolizumab (KEYNOTE-522) — Triple Négatif stade II–III | Pembrolizumab (KEYNOTE-522) — Stage II–III Triple-Negative |
+| 285 | `followup.ui.nfsAsatAlatCreatinine` | NFS, ASAT/ALAT, créatinine : avant chaque cycle de 21 jours | CBC, AST/ALT, creatinine: before each 21-day cycle |
+| 286 | `followup.ui.tshHypothyroidieIrae10` | TSH (hypothyroïdie irAE ~10 %) : q6 semaines × 1 an, puis q3 mois | TSH (hypothyroidism irAE ~10%): every 6 weeks × 1 year, then every 3 months |
+| 287 | `followup.ui.glycemieAJeunDiabete` | Glycémie à jeun (diabète irAE ~1 %) : chaque cycle | Fasting blood glucose (diabetes irAE ~1%): each cycle |
+| 288 | `followup.ui.cortisolMatinalSiAsthenie` | Cortisol matinal si asthénie sévère (insuffisance surrénale irAE) | Morning cortisol if severe fatigue (adrenal insufficiency irAE) |
+| 289 | `followup.ui.toxicitePulmonairePneumopathieIrae` | Toxicité pulmonaire (pneumopathie irAE, ~2 %) : TDM thorax si toux/dyspnée · Arrêt définitif si grade ≥ 3 | Pulmonary toxicity (pneumonitis irAE, ~2%): chest CT if cough/dyspnea · Permanent discontinuation if grade ≥ 3 |
+| 290 | `followup.ui.toxiciteCutaneeGrade3` | Toxicité cutanée grade ≥ 3 : arrêt définitif · Grade 1–2 : poursuite + dermocorticoïdes | Grade ≥ 3 skin toxicity: permanent discontinuation · Grade 1–2: continue + topical corticosteroids |
+| 291 | `followup.ui.tDm1KatherineHer2` | T-DM1 (KATHERINE) — HER2+ non-pCR après NAC | T-DM1 (KATHERINE) — HER2+ Non-pCR After NAC |
+| 292 | `followup.ui.nfsThrombopenieAvantChaque` | NFS (thrombopénie) : avant chaque cycle · Paliers de réduction : 3,6 → 3,0 → 2,4 mg/kg | CBC (thrombocytopenia): before each cycle · Reduction levels: 3.6 → 3.0 → 2.4 mg/kg |
+| 293 | `followup.ui.asatAlatAvantChaque2` | ASAT/ALAT : avant chaque cycle · Veino-occlusion hépatique si cholestase | AST/ALT: before each cycle · Hepatic veno-occlusive disease if cholestasis |
+| 294 | `followup.ui.lvefAvantCycle1` | LVEF : avant cycle 1, puis q3 cycles · Arrêt si LVEF < 40 % ou baisse ≥ 10 pts + < 50 % | LVEF: before cycle 1, then every 3 cycles · Stop if LVEF < 40% or drop ≥ 10 points + < 50% |
+| 295 | `followup.ui.neuropathiePeripheriqueGrade3` | Neuropathie périphérique grade ≥ 3 : pause puis réduction de dose | Grade ≥ 3 peripheral neuropathy: hold, then reduce dose |
+| 296 | `followup.ui.toutSigneDAlarme` | Tout signe d'alarme ci-dessous doit déclencher une évaluation diagnostique IMMÉDIATE sans attendre la prochaine consultation programmée. Adresser en urgence si nécessaire. | Any warning sign below must trigger an IMMEDIATE diagnostic evaluation without waiting for the next scheduled visit. Refer urgently if needed. |
+| 297 | `followup.ui.masseOuIndurationNouvelle` | Masse ou induration nouvelle dans le sein traité ou sur la cicatrice de mastectomie | New mass or induration in the treated breast or on the mastectomy scar |
+| 298 | `followup.ui.modificationCutaneeErythemeLocalise` | Modification cutanée : érythème localisé, peau d'orange, ulcération ou nodule cutané | Skin change: localized erythema, peau d'orange, ulceration, or skin nodule |
+| 299 | `followup.ui.adenopathieAxillaireSusOu` | Adénopathie axillaire, sus- ou sous-claviculaire homolatérale nouvelle | New ipsilateral axillary, supraclavicular, or infraclavicular lymphadenopathy |
+| 300 | `followup.ui.retractionOuAsymetrieMamelonnaire` | Rétraction ou asymétrie mamelonnaire nouvelle (sein traité ou controlatéral) | New nipple retraction or asymmetry (treated or contralateral breast) |
+| 301 | `followup.ui.ecoulementMamelonnaireUnilateralSero` | Écoulement mamelonnaire unilatéral, séro-sanglant (sein controlatéral non traité) | Unilateral serosanguineous nipple discharge (untreated contralateral breast) |
+| 302 | `followup.ui.rechuteMetastatiqueSignesD` | Rechute Métastatique — Signes d'Alarme par Site | Metastatic Relapse — Warning Signs by Site |
+| 303 | `followup.ui.douleurOsseusePersistanteEt` | Douleur osseuse persistante et progressive (rachis, bassin, côtes, fémur) — diurne et nocturne | Persistent, progressive bone pain (spine, pelvis, ribs, femur) — day and night |
+| 304 | `followup.ui.dyspneeProgressiveDEffort` | Dyspnée progressive d'effort, toux sèche persistante sans infection, hémoptysie | Progressive exertional dyspnea, persistent dry cough without infection, hemoptysis |
+| 305 | `followup.ui.cephaleesPersistantesInhabituellesTroubles` | Céphalées persistantes inhabituelles, troubles cognitifs, déficit neurologique focal, crise épileptique, vomissements en jet | Unusual persistent headache, cognitive disorders, focal neurologic deficit, seizure, projectile vomiting |
+| 306 | `followup.ui.hepatomegalieDouloureuseDouleurHypochondre` | Hépatomégalie douloureuse, douleur hypochondre droit, ictère, ascite inexpliquée | Painful hepatomegaly, right upper quadrant pain, jaundice, unexplained ascites |
+| 307 | `followup.ui.asthenieMajeureInexpliqueeAmaigrissement` | Asthénie majeure inexpliquée + amaigrissement > 5 % du poids corporel en 1 mois | Major unexplained fatigue + weight loss > 5% of body weight in 1 month |
+| 308 | `followup.ui.systemique` | Systémique | Systemic |
+| 309 | `followup.ui.polyuriePolydipsieConfusionNausees` | Polyurie, polydipsie, confusion, nausées/vomissements, constipation, bradycardie (hypercalcémie) | Polyuria, polydipsia, confusion, nausea/vomiting, constipation, bradycardia (hypercalcemia) |
+| 310 | `followup.ui.compressionMedullaireDouleurRachidienne` | Compression médullaire : douleur rachidienne irradiante + déficit sensitivo-moteur → URGENCE neurochirurgicale | Spinal cord compression: radiating spinal pain + sensorimotor deficit → neurosurgical EMERGENCY |
+| 311 | `followup.ui.toxicitesTardivesSurveillanceSpecifique` | Toxicités Tardives — Surveillance Spécifique | Late Toxicities — Specific Monitoring |
+| 312 | `followup.ui.cesEffetsPeuventSurvenir` | Ces effets peuvent survenir des mois à années après la fin du traitement. Les rechercher systématiquement à chaque consultation. | These effects can occur months to years after the end of treatment. Look for them systematically at every visit. |
+| 313 | `followup.ui.lymphoedemeDuMembreSuperieur` | Lymphœdème du membre supérieur : apparition tardive possible jusqu'à 10 ans · Orientation kinésithérapeute spécialisé · Manchon compressif | Upper-limb lymphedema: late onset possible up to 10 years · Referral to a specialized physical therapist · Compression sleeve |
+| 314 | `followup.ui.cardiotoxiciteTardiveAnthracyclinesCardiomyopathie` | Cardiotoxicité tardive (anthracyclines) : cardiomyopathie dilatée (médiane 1–3 ans) · Échocardiographie si symptômes (dyspnée, OMI, asthénie) | Late cardiotoxicity (anthracyclines): dilated cardiomyopathy (median 1–3 years) · Echocardiogram if symptoms (dyspnea, leg edema, fatigue) |
+| 315 | `followup.ui.osteoporoseSousIaFractures` | Ostéoporose sous IA : fractures vertébrales et col fémoral spontanées · DXA + traitement si T-score < −2,5 | Osteoporosis on AI: spontaneous vertebral and femoral neck fractures · DXA + treatment if T-score < −2.5 |
+| 316 | `followup.ui.leucemieMyeloideAigueLma` | Leucémie myéloïde aiguë (LMA) post-anthracyclines : très rare (< 1 %) · Médiane 3 ans · Signaler toute pancytopénie | Acute myeloid leukemia (AML) after anthracyclines: very rare (< 1%) · Median 3 years · Report any pancytopenia |
+| 317 | `followup.ui.fibrosePulmonairePostRt` | Fibrose pulmonaire post-RT : toux sèche chronique progressive si V20 poumon > 20 Gy · TDM thorax + EFR | Post-RT pulmonary fibrosis: chronic progressive dry cough if lung V20 > 20 Gy · Chest CT + PFTs |
+| 318 | `followup.ui.plexopathieBrachialePostRt` | Plexopathie brachiale post-RT : douleurs ou paresthésies bras/avant-bras ipsilatéral · Si dose axillaire > 50 Gy | Post-RT brachial plexopathy: pain or paresthesias of the ipsilateral arm/forearm · If axillary dose > 50 Gy |
+| 319 | `followup.ui.ildTDxdPembrolizumab` | ILD (T-DXd/pembrolizumab) : dyspnée progressive, toux sèche · TDM thorax + EFR si suspicion · Corticothérapie si grade ≥ 2 | ILD (T-DXd/pembrolizumab): progressive dyspnea, dry cough · Chest CT + PFTs if suspected · Corticosteroids if grade ≥ 2 |
+| 320 | `followup.ui.troublesCognitifsPostChimiotherapie` | Troubles cognitifs post-chimiothérapie (chemo-brain) : difficultés de concentration et mémoire · Prise en charge neuropsychologique | Post-chemotherapy cognitive impairment (chemo brain): concentration and memory difficulties · Neuropsychological care |
+| 321 | `followup.ui.urgencesOncologiquesConduiteA` | Urgences Oncologiques — Conduite à Tenir | Oncologic Emergencies — Management |
+| 322 | `followup.ui.hypercalcemie3MmolL` | Hypercalcémie > 3 mmol/L | Hypercalcemia > 3 mmol/L |
+| 323 | `followup.ui.hyperhydratation34L` | Hyperhydratation 3–4 L/j NaCl 0,9 % · Acide zolédronique 4 mg IV en 15 min · Calcitonine si urgence | Hyperhydration 3–4 L/day 0.9% NaCl · Zoledronic acid 4 mg IV over 15 min · Calcitonin if urgent |
+| 324 | `followup.ui.compressionMedullaire` | Compression médullaire | Spinal cord compression |
+| 325 | `followup.ui.dexamethasone10MgIv` | Dexaméthasone 10 mg IV bolus → 4 mg q6h · IRM en urgence · Neurochirurgie ± RT stéréotaxique | Dexamethasone 10 mg IV bolus → 4 mg q6h · Urgent MRI · Neurosurgery ± stereotactic RT |
+| 326 | `followup.ui.dexamethasone816Mg` | Dexaméthasone 8–16 mg/j · IRM cérébrale · Discussion SRS vs WBRT en RCP | Dexamethasone 8–16 mg/day · Brain MRI · Discuss SRS vs WBRT at MDT |
+| 327 | `followup.ui.arretPembrolizumabTDxd` | Arrêt pembrolizumab/T-DXd · Méthylprednisolone 1–2 mg/kg/j · Pneumologue urgent | Stop pembrolizumab/T-DXd · Methylprednisolone 1–2 mg/kg/day · Urgent pulmonology referral |
+| 328 | `followup.ui.lActivitePhysiqueReguliere` | L'activité physique régulière réduit le risque de rechute de 30–40 % et améliore la survie globale. L'obésité est un facteur pronostique indépendant péjoratif. (ESMO 2023, Grade I Level A) | Regular physical activity reduces the risk of relapse by 30–40% and improves overall survival. Obesity is an independent adverse prognostic factor. (ESMO 2023, Grade I Level A) |
+| 329 | `followup.ui.activitePhysiqueEsmo2023` | Activité Physique — ESMO 2023 (Grade I, Niveau A) | Physical Activity — ESMO 2023 (Grade I, Level A) |
+| 330 | `followup.ui.objectif150300Min` | Objectif : 150–300 min/semaine d'activité modérée (marche rapide, natation, vélo) OU 75–150 min d'activité intense | Goal: 150–300 min/week of moderate activity (brisk walking, swimming, cycling) OR 75–150 min of vigorous activity |
+| 331 | `followup.ui.renforcementMusculaire2Seances` | Renforcement musculaire : 2 séances/semaine (résistance, poids, Pilates) | Muscle strengthening: 2 sessions/week (resistance, weights, Pilates) |
+| 332 | `followup.ui.reduireLaSedentariteNe` | Réduire la sédentarité : ne pas rester assise > 7 h/j sans pause active | Reduce sedentary time: do not sit > 7 h/day without an active break |
+| 333 | `followup.ui.donneesProbantesSgHr` | Données probantes : SG HR 0,72 (Holmes MV, JAMA 2005) · SSM HR 0,82 (Holick KA, J Clin Oncol 2008) · RH+ : bénéfice maximal | Evidence: OS HR 0.72 (Holmes MV, JAMA 2005) · BCSS HR 0.82 (Holick KA, J Clin Oncol 2008) · HR+: greatest benefit |
+| 334 | `followup.ui.lymphoedemeLExerciceMusculaire` | Lymphœdème : l'exercice musculaire des bras N'EST PAS contre-indiqué — bénéfique (WHEL, PAL trials) | Lymphedema: arm muscle exercise is NOT contraindicated — it is beneficial (WHEL, PAL trials) |
+| 335 | `followup.ui.fatiguePostTraitementL` | Fatigue post-traitement : l'exercice aérobique est plus efficace que le repos · Programme de réhabilitation oncologique recommandé | Post-treatment fatigue: aerobic exercise is more effective than rest · Oncology rehabilitation program recommended |
+| 336 | `followup.ui.regimeMediterraneenRecommandeFruits` | Régime méditerranéen recommandé : fruits et légumes variés (≥ 5 portions/j) · légumineuses · huile d'olive · poissons gras · noix | Mediterranean diet recommended: varied fruits and vegetables (≥ 5 servings/day) · legumes · olive oil · oily fish · nuts |
+| 337 | `followup.ui.alcoolAbstinenceRecommandeeChaque` | Alcool : abstinence recommandée · Chaque verre/j augmente le risque de rechute et de second cancer — il n'y a PAS de seuil sûr (ESMO 2023) | Alcohol: abstinence recommended · Each drink/day increases the risk of relapse and second cancer — there is NO safe threshold (ESMO 2023) |
+| 338 | `followup.ui.obesiteImc30Kg` | Obésité (IMC > 30 kg/m²) : perte de 5–10 % améliore le pronostic · Programme structuré multidisciplinaire · Lien entre adiposité et aromatases périphériques | Obesity (BMI > 30 kg/m²): 5–10% weight loss improves prognosis · Structured multidisciplinary program · Link between adiposity and peripheral aromatase |
+| 339 | `followup.ui.phytoestrogenesSojaConsommationAlimentaire` | Phytoestrogènes/soja : consommation alimentaire modérée acceptable (non associée à surrisque) · Éviter les suppléments concentrés | Phytoestrogens/soy: moderate dietary intake acceptable (not associated with excess risk) · Avoid concentrated supplements |
+| 340 | `followup.ui.sucreRaffineCharcuterieViandes` | Sucre raffiné, charcuterie, viandes rouges transformées : limiter (inflammation chronique et insulinorésistance) | Refined sugar, processed meats, processed red meat: limit (chronic inflammation and insulin resistance) |
+| 341 | `followup.ui.fibresAlimentaires2530` | Fibres alimentaires : ≥ 25–30 g/j · Impact positif sur le microbiote intestinal et la réponse immunitaire | Dietary fiber: ≥ 25–30 g/day · Positive impact on the gut microbiota and immune response |
+| 342 | `followup.ui.supplementsQueDireAux` | Suppléments — Que Dire aux Patientes | Supplements — What to Tell Patients |
+| 343 | `followup.ui.vitamineDSupplementerSystematiquement` | Vitamine D : supplémenter systématiquement si IA (800–1 000 UI/j) · Corriger si 25-OH-VD < 30 ng/mL (1 000–2 000 UI/j) | Vitamin D: routine supplementation if AI (800–1,000 IU/day) · Correct if 25-OH vitamin D < 30 ng/mL (1,000–2,000 IU/day) |
+| 344 | `followup.ui.calcium10001` | Calcium : 1 000–1 200 mg/j (alimentaire de préférence) · Supplémenter si IA ou régime pauvre en calcium | Calcium: 1,000–1,200 mg/day (preferably dietary) · Supplement if AI or low-calcium diet |
+| 345 | `followup.ui.omega3EpaDha` | Oméga-3 (EPA/DHA) : données biologiquement plausibles, insuffisantes pour recommandation formelle · 1–2 g/j acceptable | Omega-3 (EPA/DHA): biologically plausible data, insufficient for a formal recommendation · 1–2 g/day acceptable |
+| 346 | `followup.ui.antioxydantsAHauteDose` | Antioxydants à haute dose (vit C > 1 g, vit E, bêta-carotène) : DÉCONSEILLÉS pendant chimio et RT (réduction de la cytotoxicité) | High-dose antioxidants (vitamin C > 1 g, vitamin E, beta-carotene): NOT ADVISED during chemo and RT (reduced cytotoxicity) |
+| 347 | `followup.ui.millepertuisHypericumPerforatumContre` | Millepertuis (Hypericum perforatum) : CONTRE-INDIQUÉ avec tamoxifène et inhibiteurs de CDK4/6 (inducteur CYP3A4 puissant) | St. John's wort (Hypericum perforatum): CONTRAINDICATED with tamoxifen and CDK4/6 inhibitors (potent CYP3A4 inducer) |
+| 348 | `followup.ui.melatonineValerianePhytotherapiesSignaler` | Mélatonine, valériane, phytothérapies : signaler en consultation · Interactions CYP possibles · Évaluation cas par cas | Melatonin, valerian, herbal medicines: report at the visit · Possible CYP interactions · Case-by-case assessment |
+| 349 | `followup.ui.santeSexuelleEtQualite` | Santé Sexuelle et Qualité de Vie | Sexual Health and Quality of Life |
+| 350 | `followup.ui.secheresseVaginaleSousIa` | Sécheresse vaginale sous IA/tamoxifène : lubrifiants à base d'eau · Laser CO2 vaginal (hors HRT systémique) · Promestriène topique discutable | Vaginal dryness on AI/tamoxifen: water-based lubricants · Vaginal CO2 laser (no systemic HRT) · Topical promestriene debatable |
+| 351 | `followup.ui.ostradiolTopiqueVaginalFaible` | Ostradiol topique vaginal : faible absorption systémique · Peut être envisagé si sécheresse sévère et vie qualité très altérée (RCP) | Topical vaginal estradiol: low systemic absorption · May be considered if severe dryness and greatly impaired quality of life (MDT) |
+| 352 | `followup.ui.troublesDuSommeilTcc` | Troubles du sommeil : TCC-insomnie en 1re ligne · Mélatonine 0,5–3 mg (courte durée) · Éviter benzodiazépines au long cours | Sleep disorders: CBT for insomnia first line · Melatonin 0.5–3 mg (short term) · Avoid long-term benzodiazepines |
+| 353 | `followup.ui.anxieteDepressionFrequentesEn` | Anxiété/dépression : fréquentes en post-traitement · Prise en charge psycho-oncologique systématiquement proposée | Anxiety/depression: common after treatment · Psycho-oncology care routinely offered |
+| 354 | `followup.ui.repriseActiviteProfessionnelleAccompagnement` | Reprise activité professionnelle : accompagnement social systématique · Mi-temps thérapeutique si nécessaire | Return to work: routine social support · Part-time therapeutic return if needed |
+| 355 | `followup.ui.refCardosoFEt` | Réf : Cardoso F et al. ESMO Breast Guidelines 2023 (Ann Oncol) · SENOREF 2026 (Référentiel Sénologique National) · monarchE Johnston SR, NEJM 2023 · OlympiA Tutt ANJ, NEJM 2021 · KEYNOTE-522 Schmid P, NEJM 2022 · POSITIVE Partridge AH, NEJM 2023 · MA.17R Goss PE, NEJM 2016 · ATLAS Davies C, Lancet 2013 · WCRF/AICR Third Expert Report 2018 · Holmes MV, JAMA 2005 | Ref: Cardoso F et al. ESMO Breast Guidelines 2023 (Ann Oncol) · SENOREF 2026 (National Breast Guideline) · monarchE Johnston SR, NEJM 2023 · OlympiA Tutt ANJ, NEJM 2021 · KEYNOTE-522 Schmid P, NEJM 2022 · POSITIVE Partridge AH, NEJM 2023 · MA.17R Goss PE, NEJM 2016 · ATLAS Davies C, Lancet 2013 · WCRF/AICR Third Expert Report 2018 · Holmes MV, JAMA 2005 |
+| 356 | `followup.ui.rcpObligatoire` | RCP obligatoire | MDT required |
+| 357 | `followup.ui.imagerieMammaireSenoref2026` | Imagerie Mammaire (SENOREF 2026) | Breast Imaging (SENOREF 2026) |
+| 358 | `followup.ui.inhibiteursDAromatase` | Inhibiteurs d'Aromatase | Aromatase Inhibitors |
+| 359 | `followup.ui.luminalARhHer2` | Luminal A — RH+/HER2−, Grade I–II | Luminal A — HR+/HER2−, Grade I–II |
+| 360 | `followup.ui.luminalBRhHer2` | Luminal B / RH+ & HER2+ adjuvant | Luminal B / HR+ & HER2+ adjuvant |
+| 361 | `followup.ui.her2RhAdjuvant` | HER2+ (RH−) — Adjuvant | HER2+ (HR−) — Adjuvant |
+| 362 | `followup.ui.mutationBrca12Gbrca` | Mutation BRCA1/2 — gBRCA+ | BRCA1/2 Mutation — gBRCA+ |
+| 363 | `followup.ui.n0GradeIPt1a` | N0, Grade I, pT1a–b, Ki67 bas | N0, Grade I, pT1a–b, low Ki-67 |
+| 364 | `followup.ui.tScore1Surveillance` | T-score > −1 : surveillance simple + calcium/vit D | T-score > −1: routine monitoring + calcium/vitamin D |
+| 365 | `followup.ui.abemaciclibMonarcheRhHer2` | Abemaciclib (monarchE) — RH+/HER2−, N+, Ki67 ≥ 20 % | Abemaciclib (monarchE) — HR+/HER2−, N+, Ki-67 ≥ 20% |
+| 366 | `followup.ui.rechuteLocaleSignesD` | Rechute Locale — Signes d'Alarme | Local Relapse — Warning Signs |
+| 367 | `followup.ui.urgence` | Urgence | Emergency |
+| 368 | `followup.ui.poumon` | Poumon | Lung |
+| 369 | `followup.ui.cerveau` | Cerveau | Brain |
+| 370 | `followup.ui.foie` | Foie | Liver |
+| 371 | `followup.ui.moelle` | Moelle | Spinal cord |
+| 372 | `followup.ui.hticMhSymptomatic` | HTIC (MH symptomatic) | Raised ICP (symptomatic MH) |
+| 373 | `followup.ui.pneumopathieIraeGrade2` | Pneumopathie irAE grade ≥ 2 | Grade ≥ 2 irAE pneumonitis |
+| 374 | `followup.ui.alimentationWcrfAicr2022` | Alimentation — WCRF/AICR 2022 + ESMO 2023 | Diet — WCRF/AICR 2022 + ESMO 2023 |

@@ -298,7 +298,7 @@ untouched. Only presentational chrome was routed through `t()`.
 
 ---
 
-## Batch 9 — bone-metastasis / pregnancy-breast-cancer (2026-10-16)
+## Batch 9 — bone-metastasis / pregnancy-breast-cancer / followup-surveillance (2026-10-16/17)
 
 ### `app/bone-metastasis.tsx` (`boneMets.*`)
 
@@ -325,3 +325,14 @@ untouched. Only presentational chrome was routed through `t()`.
 - Thresholds copied verbatim: no chemo < 14 weeks; organogenesis D15–D56; last chemo ≥ 3 weeks before delivery; delivery ≥ 36–37 weeks (lungs mature 37); induced ≥ 34 weeks if RT needed; IUGR on chemo 15–25%; preterm birth ~5% after surgery; fetal dose limit 50 mGy, mammography < 0.03 mGy; breastfeeding ≥ 2 weeks after chemo; RT 4–6 weeks postpartum; tamoxifen washout 3 months; trastuzumab washout ≥ 7 months; olaparib ≥ 6 months; TNBC ≥ 2 years; POSITIVE ≥ 18 months ET, 518 women ≤ 42; relapse 8.9% vs 9.2%; 55% spontaneous / 45% ART; embryo 40–50% / oocyte 35–45% live birth per transfer; POI 8% vs 22% (POEMS), 8.9% vs 25.9% (PROMISE); pregnancy 10% vs 2%; goserelin 3.6 mg monthly started 1–2 weeks before chemo.
 - Wording: "SA" (semaines d'aménorrhée) → "weeks"; "CAG" → PABC; "AMP" → ART; "RCIU" → IUGR; "IMG" → medical termination of pregnancy.
 - DATA: tab id `'traitement'` kept (checker KNOWN_DATA); its label is now a key.
+
+### `app/followup-surveillance.tsx` (`followup.*`)
+
+- Typos fixed in FR (ruling 1): "veinoocclusion hepatique" → "veino-occlusion hépatique"; "Ostradiol topique vaginal" → "Estradiol topique vaginal".
+- SUSPECTED SOURCE ERROR · POSITIVE cited as "Nabihi et al., NEJM 2023" (risk-profile table) · reason: POSITIVE is Partridge AH et al., NEJM 2023 (correctly cited in the references line). Also "Interruption temporaire HT 18–30 mois" reads as an 18–30-month interruption; in POSITIVE, ET was interrupted after 18–30 months of treatment, for up to 2 years.
+- SUSPECTED SOURCE ERROR · "Fibrose pulmonaire post-RT : … si V20 poumon > 20 Gy" · reason: V20 is a volume percentage (e.g. V20 > 20–30%), not a dose in Gy.
+- SUSPECTED SOURCE ERROR · physical-activity evidence "Holmes MV, JAMA 2005" / "Holick KA, J Clin Oncol 2008" · reason: authors are Holmes MD and Holick CN; "(WHEL, PAL trials)" — WHEL was a diet trial; the lymphedema exercise trial is PAL.
+- DECISION NEEDED · "MH" in "antécédent MH ou HER2+ avancé" and "HTIC (MH symptomatic)" · reason: abbreviation unclear (brain metastases are "MC" elsewhere); kept as "MH" in EN.
+- DECISION NEEDED · "Abemaciclib (monarchE) — RH+/HER2−, N+, Ki67 ≥ 20 %" · reason: monarchE cohort 1 did not require Ki-67 ≥ 20% (and the FDA restriction was later removed); `cdk46Calc` criteria may differ.
+- Figures / thresholds copied verbatim: follow-up every 3–6 months years 1–5, annual after; first mammogram 6 months post-RT; MRI if lifetime risk > 20%; TNBC relapse 60–70% within 3 years; ovarian cancer risk 15–40%; ATLAS BCSM HR 0.83 / recurrence 0.84; aTTom RR 0.85 (p = 0.003); MA.17R DFS HR 0.66, OS 0.97; DATA DFS HR 0.79 (p = 0.07); IDEAL NS; menopause confirmed × 2 years before AI switch; calcium 1,000–1,200 mg/day + vitamin D 800–1,000 IU/day; ZA 4 mg every 6 months or alendronate 70 mg weekly if T < −2.5; AI arthralgia 40–50%; venlafaxine 37.5–75 mg/day; abemaciclib ALT hold > 5× ULN, stop > 20× ULN, doses 150 → 100 → 50 mg; PE ~2%; olaparib Hb < 8 g/dL; pembrolizumab hypothyroidism ~10%, diabetes ~1%, pneumonitis ~2%, TSH every 6 weeks × 1 year; T-DM1 3.6 → 3.0 → 2.4 mg/kg, LVEF < 40% or drop ≥ 10 + < 50%; weight loss > 5% / 1 month; plexopathy if axillary dose > 50 Gy; hypercalcemia > 3 mmol/L with NaCl 3–4 L/day + ZA 4 mg; dexamethasone 10 mg bolus → 4 mg q6h (consistent with ruling 2), 8–16 mg/day for brain mets; methylprednisolone 1–2 mg/kg/day; activity 150–300 min/week, relapse −30–40%, OS HR 0.72, BCSS HR 0.82; BMI > 30, fiber ≥ 25–30 g/day, omega-3 1–2 g/day, vitamin C > 1 g, vitamin D < 30 ng/mL → 1,000–2,000 IU/day, melatonin 0.5–3 mg.
+- DATA: tab values `TABS = ["Calendrier", "HT & Agents", "Signaux", "Mode de vie"]` stay as discriminants; display goes through `TAB_LABEL_KEYS` → `followup.tabs.*` (the map callback variable was renamed `t` → `tb`, which also stops it shadowing the translator).
