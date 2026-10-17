@@ -74,8 +74,8 @@ function walkDir(dir: string): string[] {
 }
 
 function looksFrench(s: string): boolean {
-  // "et al." is citation Latin, not French.
-  return ACCENTED.test(s) || FR_WORDS.test(s.replace(/\bet al\b/g, ''));
+  // "et al." is citation Latin, not French; "sans-serif" is CSS (HTML export templates).
+  return ACCENTED.test(s) || FR_WORDS.test(s.replace(/\bet al\b/g, '').replace(/\bsans-serif\b/g, ''));
 }
 
 function isTCall(node: ts.Node): boolean {
