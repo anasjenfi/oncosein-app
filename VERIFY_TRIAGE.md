@@ -441,14 +441,23 @@ All pre-marked [x]. Apply in fr.ts AND en.ts (and code where stated). C = Confir
 
 ### 6D answers
 - [x] T7.10 (T6.80) "MH" -> French "MC", English "brain metastases" (followup examenNeurologiqueSiAntecedent, hticMhSymptomatic)
+  APPLIED 3187bd4 (followup.ui.examenNeurologiqueSiAntecedent, followup.ui.hticMhSymptomatic (FR also had English 'symptomatic'))
 - [x] T7.11 (T6.81) recurrence contreIndiqueSiDi -> EN "Not recommended in type 1 or uncontrolled type 2 diabetes (excluded from SOLAR-1); avoid after a severe skin reaction (SJS/TEN)" / FR equivalent (C, SOLAR-1 + label)
+  APPLIED 3187bd4 (recurrence.recurrence.contreIndiqueSiDi)
 - [x] T7.12 (T6.82) geriatric title "≥ 60" -> "≥ 65" (geriatricBc.ui.cancerDuSein60, tools_data.geriatric and any search/tool title); keep "SIOG ≥ 70, or ≥ 65 with comorbidities" detail (C, ASCO geriatric oncology 2018)
+  APPLIED 3187bd4 (geriatricBc.ui.cancerDuSein60, tools_data.geriatric-breast-cancer.title + badge, searchIndex.geriatric-breast-cancer.title; the SIOG detail unchanged)
 - [x] T7.13 (T6.83) adjuvant zoledronic acid everywhere (lumA/lumBNeg/her2plus, clinical.neo.hormOptBisphos) -> "4 mg IV every 6 months for 3 years (ABCSG-12; ASCO–OH 2017); up to 5 years acceptable (AZURE)" (L)
+  APPLIED 3187bd4 (clinical.tx.lumA.hormoneD3Bisphos, lumBNeg.hormoneDBisphos, her2plus.hormoneDBisphos, clinical.neo.hormOptBisphos, drugDoses.zol.schedule)
 - [x] T7.14 (T6.84) heart constraint — unify clinicalTools constraint and radiotherapy dmean48Gy -> "Mean heart dose as low as reasonably achievable (≈ +7% major coronary events per Gy, no safe threshold — Darby 2013) · target < 4 Gy, ideally ≤ 2 Gy without IMN irradiation · conventional fractionation: V25 < 10% (QUANTEC)" (L)
+  APPLIED 3187bd4 (radiotherapy.ui.dmean48Gy (V20/V5 dropped, replaced by the unified text), clinicalTools.monitors.leftBreastCardioprotectionDetail (DIBH sentence kept); cardiologyLeftDetail follow-up threshold 'MHD > 3 Gy' unchanged)
 - [x] T7.15 (T6.86) remove "Cap per dose: 1500 mg (BSA > 1.43 m²)" from tnbcHub.ui.reduireA1000Mg and the per-dose cap from clinicalTools.protocols.capecitabinePerDose (C, Xeloda label: BSA-based, no per-dose cap)
+  APPLIED 3187bd4 (tnbcHub.ui.reduireA1000Mg; the per-intake cap was in protocol note clinicalTools.protocols.capecitabineCap (capecitabinePerDose had none): note removed from the capecitabine protocol and key deleted)
 - [x] T7.16 (T6.87) CTCAE v6 table: no change (verified correct) — see T7.9
+  APPLIED 3187bd4 (no change (CTCAE v6 table verified); counts handled in T7.9)
 - [x] T7.17 (T6.88) CREATE-X HR+ subgroup (capeCalc createXSousGroupe, capeCalc.ui.dfsHr079, evaluerLeBeneficeEn): remove the HR/CI numbers -> "HR+ subgroup: smaller benefit, not statistically significant" (S on exact numbers, so do not print them)
+  APPLIED 3187bd4 (capeCalc.capecitabine.createXSousGroupe, capeCalc.ui.dfsHr079, capeCalc.capecitabine.evaluerLeBeneficeEn (key names keep '079'))
 - [x] T7.18 (T6.89) BRCA MRI start (brcaPathway.result.irmMammaireAnnuelleA, maleBc testCascadeProposeA) -> "annual breast MRI from age 25–30 (NCCN/ESMO: 25; INCa: 30)" (C)
+  APPLIED 3187bd4 (brcaPathway.result.irmMammaireAnnuelleA, maleBc.sections.testCascadeProposeA)
 
 ### Still open (your input)
 - [ ] T7.19 (T6.85) "ANAM/SMSM 2022" in reference.sourcesText — keep only if you have the document ______
