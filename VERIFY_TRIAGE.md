@@ -415,8 +415,11 @@ All pre-marked [x]. Apply in fr.ts AND en.ts (and code where stated). C = Confir
 
 ### Code
 - [x] T7.1 constants/clinical-tools.ts line ~205: delete `capMg: 360` on T-DM1 — label doses 3.6 mg/kg actual body weight, no maximum (C, Kadcyla label)
+  APPLIED 205b4a8 (constants/clinical-tools.ts: capMg 360 removed from T-DM1)
 - [x] T7.2 constants/clinical-tools.ts: remove all BSA-based capMg values (doxorubicin 120, epirubicin 200, docetaxel 200, paclitaxel 200, capecitabine 3000). Show the full computed dose and add a note key under the dose result: "Full weight-based dose recommended in obesity (ASCO); any cap is a clinician decision" (C, ASCO obesity dosing guideline). Keep the Calvert CrCl cap of 125 (different rule). Remove the then-unused cappedAt key only if nothing else uses it. Covers T5.22.
+  APPLIED 205b4a8 (capMg removed from doxorubicin 120, epirubicin 200, docetaxel 200 (×5), paclitaxel 200, capecitabine 3000 and from the ProtocolDrug type + compute code; new key clinicalTools.dose.obesityNote shown under the dose table (app/dose-calculator.tsx); clinicalTools.dose.cappedAt removed (no other use); Calvert CrCl 125 cap kept; also keyed the hardcoded 'fixe' badge (toolScreens.fixedShort). Covers T5.22)
 - [x] T7.3 app/quiz.tsx: nothing — already done in T6.4 (verify QUIZ_CORRECT[11] = 1)
+  APPLIED 205b4a8 (verified: app/quiz.tsx QUIZ_CORRECT[11] = 1 (since ae36354); no change)
 
 ### HER2 ISH table (anatomopath.fish) (C, ASCO/CAP 2018)
 - [x] T7.4 r3/i3 (ratio < 2.0, ≥ 6 copies = group 3) -> "IHC 3+: POSITIVE · IHC 2+: recount by a second observer — POSITIVE if still group 3 · IHC 0–1+: NEGATIVE"
