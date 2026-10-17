@@ -1859,6 +1859,7 @@ export const fr = {
       monthlyFirst12: 'Mensuel × 12 premiers mois',
       fullCbc: 'NFS complète',
       anemiaHoldHb8: "Anémie fréquente — si Hb < 8 g/dL : suspendre jusqu'à récupération ; reprendre à 250 mg bid, puis 200 mg bid",
+      giTolerance: 'Évaluation tolérance digestive (nausées, vomissements)',
       mdsAmlScreen: 'Recherche SMD/LAM (rare)',
       mdsAmlDetail: 'NFS + frottis sanguin si cytopénies inexpliquées',
       tdm1MonitorName: 'T-DM1 — Trastuzumab emtansine',

@@ -532,6 +532,7 @@ export function buildTREATMENT_MONITORS(t: (key: string) => string): TreatmentMo
             { label: t('clinicalTools.monitors.fullCbc'), detail: t('clinicalTools.monitors.anemiaHoldHb8'), urgency: 'critical' },
             { label: t('clinicalTools.monitors.lfts'), urgency: 'important' },
             { label: t('clinicalTools.monitors.creatinine'), urgency: 'routine' },
+            { label: t('clinicalTools.monitors.giTolerance'), urgency: 'routine' },
           ],
         },
         {

@@ -1859,6 +1859,7 @@ export const en = {
       monthlyFirst12: 'Monthly × first 12 months',
       fullCbc: 'Complete CBC',
       anemiaHoldHb8: 'Anemia is common — if Hb < 8 g/dL: hold until recovery; resume at 250 mg BID, then 200 mg BID',
+      giTolerance: 'GI tolerance assessment (nausea, vomiting)',
       mdsAmlScreen: 'MDS/AML screening (rare)',
       mdsAmlDetail: 'CBC + blood smear if unexplained cytopenias',
       tdm1MonitorName: 'T-DM1 — Trastuzumab emtansine',
