@@ -160,3 +160,42 @@ S = Speculation (check before approving).
 - monarchE OS: OncLive, Oct 17 2025 — HR 0.842 (0.722–0.981), p = .0273, median FU 76 months.
 - MONARCH 3 final OS: Goetz, Ann Oncol 2024 — HR 0.804, NS.
 - CTCAE v6 neutrophil change: "A paradigm shift in neutrophil adverse event grading" (PMC12558435, PMC12745037); NCI CTCAE v6 PDF.
+
+---
+
+## TIER 5 — Batch 11 (constants/ data files) — added 2026-10-17
+
+Items pre-marked [x] repeat a fix you ALREADY approved above (same error in
+another file); untick any you disagree with. Unmarked items are new.
+
+### Same as already-approved items (pre-marked for consistency)
+- [x] T5.1 Olaparib protocol "Durée : 2 ans / 24 cycles" -> "1 year (12 months)" (same as T2.20) (C)
+  APPLIED aea09ae (clinicalTools.protocols.olaparibCycles "12 (1 an)", olaparibDuration "Durée : 1 an")
+- [x] T5.2 Ribociclib ECG: "start only if QTcF < 450 ms; QTcF > 500 ms: interrupt, resume one dose level lower once ≤ 480 ms; if it recurs, discontinue" (same as T1.10) (C)
+  APPLIED aea09ae (monitors.ecgQtcBaselineDetail: contradictory "450–480 ms" line removed; ecgD14Detail: > 500 ms rule; the 480–500 ms row left as is)
+- [x] T5.3 Capecitabine HFS grade 2 "réduire 25 %" -> label rule as T1.12 (C)
+  APPLIED aea09ae (protocols.capecitabineReduce, monitors.hfsDetail; grade 3 "suspendre" unchanged)
+- [x] T5.4 Olaparib monitor "réduire si Hb < 9" -> as T1.19 (hold until recovery, resume 250 mg BID) (L)
+  APPLIED aea09ae (monitors.anemiaReduceHb9; the "Hb < 9" trigger kept verbatim)
+- [x] T5.5 T-DM1 "réduire si plaquettes < 75" -> as T1.9 (hold until ≥ 75, resume same dose; reduce only for grade 4) (L)
+  APPLIED aea09ae (monitors.reducePlt75)
+- [x] T5.6 "Arrêt si irAE grade ≥ 3" -> as T1.5 (withhold grade 3; permanent for grade 4 or selected grade 3) (C)
+  APPLIED aea09ae (clinical.neo.pembroStop, full T1.5 wording incl. methylprednisolone 1–2 mg/kg/day)
+
+### New
+- [ ] T5.7 CREATE-X "HR 0.61" -> "overall DFS HR 0.70, OS HR 0.59; TNBC DFS HR 0.58, OS HR 0.52" (C)
+- [ ] T5.8 TN pCR branch "Olaparib adjuvant (OlympiA) : discuter" -> "Not applicable after pCR (OlympiA post-neoadjuvant eligibility = residual invasive disease)" (C)
+- [ ] T5.9 Palbociclib + strong CYP3A4 inhibitors "× 5, CONTRE-INDIQUÉS" -> "AUC ↑ ~87%: avoid; if unavoidable, reduce palbociclib to 75 mg/day" (C, label)
+- [ ] T5.10 Palbociclib + inducers "efficacité -85 %" -> "exposure (AUC) -85%: avoid" (C)
+- [ ] T5.11 Palbociclib anemia "G3 (Hb 8–10)" -> "G2 (Hb 8–10); G3 = Hb < 8 g/dL" (C, CTCAE v5; L for v6)
+- [ ] T5.12 Ribociclib hepatotoxicity "G3 (3–20× LSN)" -> "G3 (> 5–20× ULN)" (C, CTCAE v5)
+- [ ] T5.13 Palbociclib grade 3 neutropenia "suspendre jusqu'à G1" -> "D1: hold, recheck within 1 week, resume same dose when ≤ grade 2 (ANC ≥ 1,000/mm³); D15 of cycles 1–2: continue current dose, recheck CBC on D22" (C, label)
+- [ ] T5.14 Abemaciclib fever "antibioprophylaxie" -> "empiric antibiotics per febrile neutropenia protocol" (C)
+- [ ] T5.15 monarchE criteria -> "≥ 4 N+, or 1–3 N+ with grade 3 or tumor ≥ 5 cm (cohort 1); Ki-67 ≥ 20% counts only with 1–3 N+ (cohort 2)" (C)
+- [ ] T5.16 Weekly paclitaxel premedication -> "dexamethasone 10 mg IV (taper per tolerance); famotidine 20 mg IV (ranitidine withdrawn 2020)" (C withdrawal / L dose)
+- [ ] T5.17 RT fibrosis -> "pentoxifylline 800 mg/day + vitamin E 1,000 IU/day (Delanian; + clodronate in PENTOCLO)" (L)
+- [ ] T5.18 Doxorubicin cumulative dose, unify "450–500" vs "≤ 360" -> "cardiotoxicity risk rises above 400 mg/m²; usual lifetime maximum 450–550 mg/m² (lower if mediastinal RT or other cardiotoxic drugs)" (L)
+- [ ] T5.19 Pembrolizumab monitoring, unify -> "before each cycle: LFTs, creatinine, glucose; TSH every 6 weeks" (L)
+- [ ] T5.20 Pembrolizumab + capecitabine -> "sequential; concurrent combination not evaluated in phase III" (L)
+- [ ] T5.21 DECISION: "(RCB II)" shown for every non-RCB III case -> show the actual RCB class computed (logic fix) ______
+- [ ] T5.22 DECISION: capecitabine note "cap 1500 mg per intake" vs code cap 3,000 mg -> which cap? ______ (S: no standard per-intake cap; BSA-based dosing)
