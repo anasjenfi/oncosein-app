@@ -216,7 +216,7 @@ export default function DoseCalculatorScreen() {
             </View>
             <View style={[f.cycleTag, { backgroundColor: colors.muted }]}>
               <Text style={[f.cycleTagText, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>
-                {p.totalCycles} cycles  q{p.cycleInterval}j
+                {t('toolScreens.cyclesInterval').replace('{0}', String(p.totalCycles)).replace('{1}', String(p.cycleInterval))}
               </Text>
             </View>
           </TouchableOpacity>

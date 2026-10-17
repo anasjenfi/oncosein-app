@@ -450,6 +450,7 @@ export const en = {
     showCriteria: 'View criteria detail',
     hideCriteria: 'Hide detail',
     exAbbr: 'e.g.',
+    cyclesInterval: '{0} cycles · q{1}d',
     fillParams: 'Enter the parameters above to evaluate eligibility',
     doseLabel: 'Dose: ',
     durationLabel: 'Duration: ',
