@@ -210,7 +210,7 @@ const LUMINAL_ACCENT = '#F97316';
 const PARP_ACCENT = '#D946EF';
 const IMMUNO_ACCENT = '#06B6D4';
 
-function computeRecurrence(data: RecurrenceData): RecurrenceResult {
+function computeRecurrence(data: RecurrenceData, t: (key: string) => string): RecurrenceResult {
   const { subtype, line, her2Status, menoStatus, visceralCrisis, brainMets,
     priorTreatments, esr1, pik3ca, pd_l1, brca, boneMets, ecog, metSites } = data;
 
@@ -238,7 +238,7 @@ function computeRecurrence(data: RecurrenceData): RecurrenceResult {
   const monitoring: string[] = [];
   const notes: string[] = [];
   let urgency: 'routine' | 'urgent' | 'semi_urgent' = 'urgent';
-  let title = 'Traitement de la Récurrence / Métastatique';
+  let title = t('recurrence.recurrence.traitementDeLaRecurrence');
   let subtitle = '';
 
   // ── HER2+ / HER2-Low ──────────────────────────────────────────────
@@ -247,16 +247,16 @@ function computeRecurrence(data: RecurrenceData): RecurrenceResult {
       const lines: TreatmentLine[] = [];
       if (!isVisceralCrisis) {
         lines.push({
-          name: 'CLEOPATRA (1ère ligne standard)',
-          regimen: 'Pertuzumab + Trastuzumab + Docétaxel (ou Paclitaxel) q3w',
-          evidence: 'OS médiane > 57 mois (NEJM 2012/2019) — HR 0,66 vs placebo + H + T',
+          name: t('recurrence.recurrence.cleopatra1ereLigneStandard'),
+          regimen: t('recurrence.recurrence.pertuzumabTrastuzumabDocetaxelOu'),
+          evidence: t('recurrence.recurrence.osMediane57Mois'),
           source: 'CLEOPATRA (NEJM 2012)',
           doi: '10.1056/NEJMoa1113066',
-          duration: "Jusqu'à progression ou toxicité non gérable (sans limite à priori)",
+          duration: t('recurrence.recurrence.jusquAProgressionOu'),
           notes: [
-            'Vérifier FEVG baseline et à M3, M6, M9 puis q6m',
-            'Si toxicité neurosensory grade ≥ 3 : arrêt taxane, maintenir double anti-HER2',
-            'Pertuzumab : remboursement au Maroc selon N+ initial ou T4d en néoadjuvant',
+            t('recurrence.recurrence.verifierFevgBaselineEt'),
+            t('recurrence.recurrence.siToxiciteNeurosensoryGrade'),
+            t('recurrence.recurrence.pertuzumabRemboursementAuMaroc'),
           ],
           color: HER2_ACCENT,
           icon: 'water',
@@ -264,48 +264,48 @@ function computeRecurrence(data: RecurrenceData): RecurrenceResult {
         });
       } else {
         lines.push({
-          name: 'Trastuzumab + Taxane (crise viscérale)',
-          regimen: 'Trastuzumab + Docétaxel 100 mg/m² q3w — réponse rapide attendue',
-          evidence: 'En crise viscérale : chimiothérapie rapide (taxane) avec anti-HER2 — éviter pertuzumab initial si instabilité',
-          duration: "Jusqu'à stabilisation puis discuter ajout pertuzumab",
+          name: t('recurrence.recurrence.trastuzumabTaxaneCriseViscerale'),
+          regimen: t('recurrence.recurrence.trastuzumabDocetaxel100Mg'),
+          evidence: t('recurrence.recurrence.enCriseVisceraleChimiotherapie'),
+          duration: t('recurrence.recurrence.jusquAStabilisationPuis'),
           notes: [
-            'Pertuzumab peut être ajouté après stabilisation si accessible',
-            'FEVG à M3, M6, M9 puis q6m',
+            t('recurrence.recurrence.pertuzumabPeutEtreAjoute'),
+            t('recurrence.recurrence.fevgAM3M6'),
           ],
           color: HER2_ACCENT,
           icon: 'water',
           isPreferred: true,
         });
       }
-      blocks.push({ subtitle: '1ère ligne — HER2+ Métastatique', lines });
+      blocks.push({ subtitle: t('recurrence.recurrence.k1ereLigneHer2Metastatique'), lines });
     } else if (line === 'second') {
       blocks.push({
-        subtitle: '2ème ligne — HER2+ Métastatique',
+        subtitle: t('recurrence.recurrence.k2emeLigneHer2Metastatique'),
         lines: [
           {
             name: 'T-DXd (Trastuzumab Deruxtecan) — DESTINY-Breast03',
-            regimen: 'T-DXd 5,4 mg/kg IV q3w',
-            evidence: 'PFS médiane 28,8 mois vs 6,8 mois T-DM1 (HR 0,33) — OS médiane non atteinte vs 47,3 mois',
+            regimen: t('recurrence.recurrence.tDxd54'),
+            evidence: t('recurrence.recurrence.pfsMediane288'),
             source: 'DESTINY-Breast03 (NEJM 2022)',
             doi: '10.1056/NEJMoa2115022',
-            duration: "Jusqu'à progression ou toxicité",
+            duration: t('recurrence.recurrence.jusquAProgressionOu2'),
             notes: [
-              'ILD/pneumopathie : surveillance clinique et radiographique à chaque cycle (toxicité dans 10–15%)',
-              'FEVG baseline et à M3, M6 puis q3m',
-              'T-DXd actif aussi en HER2-low (IHC 1+ ou 2+/ISH-) — DESTINY-Breast04',
+              t('recurrence.recurrence.ildPneumopathieSurveillanceClinique'),
+              t('recurrence.recurrence.fevgBaselineEtA'),
+              t('recurrence.recurrence.tDxdActifAussi'),
             ],
             color: HER2_ACCENT,
             icon: 'locate',
             isPreferred: true,
           },
           {
-            name: 'T-DM1 (Trastuzumab Emtansine) — historique',
-            regimen: 'T-DM1 3,6 mg/kg IV J1 = J21',
-            evidence: 'EMILIA — PFS 9,6 mois (HR 0,65 vs lapatinib + capécitabine)',
-            duration: "Jusqu'à progression",
+            name: t('recurrence.recurrence.tDm1TrastuzumabEmtansine'),
+            regimen: t('recurrence.recurrence.tDm136'),
+            evidence: t('recurrence.recurrence.emiliaPfs96'),
+            duration: t('recurrence.recurrence.jusquAProgression'),
             notes: [
-              'Alternative si T-DXd indisponible ou contre-indiqué (ILD)',
-              'Surveillance thrombopénie (grade 3 dans 10%) et neuropathie périphérique',
+              t('recurrence.recurrence.alternativeSiTDxd'),
+              t('recurrence.recurrence.surveillanceThrombopenieGrade3'),
             ],
             color: '#8B5CF6',
             icon: 'shield',
@@ -316,15 +316,15 @@ function computeRecurrence(data: RecurrenceData): RecurrenceResult {
     } else if (line === 'third_plus') {
       const lines: TreatmentLine[] = [
         {
-          name: 'Tucatinib + Trastuzumab + Capécitabine — HER2CLIMB',
-          regimen: 'Tucatinib 300 mg × 2/j PO + Trastuzumab 6 mg/kg IV q3w + Capécitabine 1000 mg/m² × 2/j J1-14/q3w',
-          evidence: 'OS médiane 21,9 mois vs 17,4 mois (HR 0,66) — bénéfice confirmé en métastases cérébrales',
+          name: t('recurrence.recurrence.tucatinibTrastuzumabCapecitabineHer2climb'),
+          regimen: t('recurrence.recurrence.tucatinib300Mg2'),
+          evidence: t('recurrence.recurrence.osMediane219'),
           source: 'HER2CLIMB (NEJM 2020)',
           doi: '10.1056/NEJMoa1914609',
-          duration: "Jusqu'à progression",
+          duration: t('recurrence.recurrence.jusquAProgression'),
           notes: [
-            'Option préférée si T-DXd épuisé ou indisponible',
-            "Diarrhée fréquente (grade 3 dans 12%) — lopéramide prophylactique",
+            t('recurrence.recurrence.optionPrefereeSiT'),
+            t('recurrence.recurrence.diarrheeFrequenteGrade3'),
           ],
           color: HER2_ACCENT,
           icon: 'heart',
@@ -334,14 +334,14 @@ function computeRecurrence(data: RecurrenceData): RecurrenceResult {
       if (her2Status === 'her2low' && !priorTdxd) {
         lines.unshift({
           name: 'T-DXd — DESTINY-Breast04 (HER2-Low)',
-          regimen: 'T-DXd 5,4 mg/kg IV q3w',
-          evidence: 'PFS médiane 9,9 mois vs 5,1 mois chimiothérapie (HR 0,50) — RH+ et RH-',
+          regimen: t('recurrence.recurrence.tDxd54'),
+          evidence: t('recurrence.recurrence.pfsMediane99'),
           source: 'DESTINY-Breast04 (NEJM 2022)',
           doi: '10.1056/NEJMoa2203696',
-          duration: "Jusqu'à progression",
+          duration: t('recurrence.recurrence.jusquAProgression'),
           notes: [
-            'Indication : HER2 IHC 1+ ou 2+/ISH- après échec 1ère ligne',
-            'ILD surveillance identique à HER2+',
+            t('recurrence.recurrence.indicationHer2Ihc1'),
+            t('recurrence.recurrence.ildSurveillanceIdentiqueA'),
           ],
           color: HER2_ACCENT,
           icon: 'locate',
@@ -349,28 +349,28 @@ function computeRecurrence(data: RecurrenceData): RecurrenceResult {
         });
       }
       lines.push({
-        name: 'Neratinib + Capécitabine — HER2CLIMB / SUMMIT',
-        regimen: 'Neratinib 240 mg/j + Capécitabine 1500 mg/m² × 2/j J1-14/q3w',
-        evidence: 'Phase II — bénéfice en résistance multiple à trastuzumab',
-        duration: "Jusqu'à progression",
-        notes: ["Diarrhée importante — lopéramide obligatoire les 2 premiers cycles"],
+        name: t('recurrence.recurrence.neratinibCapecitabineHer2climbSummit'),
+        regimen: t('recurrence.recurrence.neratinib240MgJ'),
+        evidence: t('recurrence.recurrence.phaseIiBeneficeEn'),
+        duration: t('recurrence.recurrence.jusquAProgression'),
+        notes: [t('recurrence.recurrence.diarrheeImportanteLoperamideObligatoire')],
         color: '#F59E0B',
         icon: 'flash',
         isPreferred: false,
       });
-      blocks.push({ subtitle: '3ème ligne et plus — HER2+', lines });
+      blocks.push({ subtitle: t('recurrence.recurrence.k3emeLigneEtPlus'), lines });
     }
     // HER2+ brain mets
     if (hasBrainMets) {
       blocks.push({
-        subtitle: 'Métastases cérébrales — HER2+',
+        subtitle: t('recurrence.recurrence.metastasesCerebralesHer2'),
         lines: [
           {
-            name: 'Tucatinib + Trastuzumab + Capécitabine',
-            regimen: 'Schéma HER2CLIMB — tucatinib pénètre BHE',
-            evidence: 'Survie intracrébrale 9,9 mois vs 4,2 mois (HR 0,32)',
+            name: t('recurrence.recurrence.tucatinibTrastuzumabCapecitabine'),
+            regimen: t('recurrence.recurrence.schemaHer2climbTucatinibPenetre'),
+            evidence: t('recurrence.recurrence.survieIntracrebrale99'),
             duration: 'Continue',
-            notes: ['SRS ou WBRT selon taille/nombre si symptômes ou progression intracréniale'],
+            notes: [t('recurrence.recurrence.srsOuWbrtSelon')],
             color: '#4F46E5',
             icon: 'brain',
             isPreferred: true,
@@ -381,20 +381,20 @@ function computeRecurrence(data: RecurrenceData): RecurrenceResult {
     // HER2+ + luminal: add endocrine
     if (isLuminal) {
       blocks.push({
-        subtitle: 'Hormonothérapie (HER2+ / RH+)',
+        subtitle: t('recurrence.recurrence.hormonotherapieHer2Rh'),
         lines: [
           {
-            name: 'HT en parallèle de l\'anti-HER2',
+            name: t('recurrence.recurrence.htEnParalleleDe'),
             regimen: isPostMeno
-              ? 'Inhibiteur d\'aromatase (létrozole/anastrozole/exémestane) en continu'
-              : 'Tamoxifène 20 mg/j + supression ovarienne si préménopausée',
-            evidence: 'Combinaison anti-HER2 + HT prolonge le PFS (BOLERO-1, EGF104900)',
+              ? t('recurrence.recurrence.inhibiteurDAromataseLetrozole')
+              : t('recurrence.recurrence.tamoxifene20MgJ'),
+            evidence: t('recurrence.recurrence.combinaisonAntiHer2Ht'),
             source: 'EGF104900 (Lancet Oncol 2012)',
             doi: '10.1016/S1470-2045(12)70251-1',
-            duration: "Jusqu'à progression de l\'HT ou de l\'anti-HER2",
+            duration: t('recurrence.recurrence.jusquAProgressionDe'),
             notes: [
-              'Ne pas arrêter l\'anti-HER2 quand on ajoute l\'HT',
-              'Si progression sous HT : fulvestrant + éverolimus (BOLERO-2)',
+              t('recurrence.recurrence.nePasArreterL'),
+              t('recurrence.recurrence.siProgressionSousHt'),
             ],
             color: '#BE185D',
             icon: 'thermometer',
@@ -404,8 +404,8 @@ function computeRecurrence(data: RecurrenceData): RecurrenceResult {
       });
     }
     urgency = 'urgent';
-    subtitle = 'Rechute / Métastatique HER2+';
-    title = 'HER2+ / HER2-Low — Thérapie Systémique';
+    subtitle = t('recurrence.recurrence.rechuteMetastatiqueHer2');
+    title = t('recurrence.recurrence.her2Her2LowTherapie');
   }
 
   // ── Luminal (HER2-) ───────────────────────────────────────────────
@@ -414,14 +414,14 @@ function computeRecurrence(data: RecurrenceData): RecurrenceResult {
       const lines: TreatmentLine[] = [];
       if (isVisceralCrisis) {
         lines.push({
-          name: 'Chimiothérapie (crise viscérale)',
-          regimen: 'Taxane (docétaxel 75–100 mg/m² q3w ou nab-paclitaxel 100 mg/m² q1w) ± endocrine si stabilisation',
-          evidence: 'Crise viscérale : chimiothérapie rapide préférée — endocrine seul trop lent (2–3 mois avant réponse)',
-          duration: '6–8 cycles puis discuter transition endocrine + CDK4/6i si réponse',
+          name: t('recurrence.recurrence.chimiotherapieCriseViscerale'),
+          regimen: t('recurrence.recurrence.taxaneDocetaxel75100'),
+          evidence: t('recurrence.recurrence.criseVisceraleChimiotherapieRapide'),
+          duration: t('recurrence.recurrence.k68CyclesPuis'),
           notes: [
-            'Alternative : capecitabine si patiente fragile (monothérapie orale)',
-            'Biphosphonate/dénosumab si MO',
-            'Après stabilisation : discuter CDK4/6i + IA (ou OFS + IA + CDK4/6i si pré-ménopausée)',
+            t('recurrence.recurrence.alternativeCapecitabineSiPatiente'),
+            t('recurrence.recurrence.biphosphonateDenosumabSiMo'),
+            t('recurrence.recurrence.apresStabilisationDiscuterCdk4'),
           ],
           color: '#DC2626',
           icon: 'water',
@@ -429,16 +429,16 @@ function computeRecurrence(data: RecurrenceData): RecurrenceResult {
         });
       } else if (isPostMeno) {
         lines.push({
-          name: 'CDK4/6i + Inhibiteur d\'aromatase (1ère ligne)',
-          regimen: 'Palbociclib 125 mg × 21j/28j + Létrozole 2,5 mg/j (ou Anastrozole)',
-          evidence: 'PALOMA-2 : PFS 24,8 mois (HR 0,58) — OS HR 0,78 (22,4 mois médiane)',
+          name: t('recurrence.recurrence.cdk46iInhibiteurD'),
+          regimen: t('recurrence.recurrence.palbociclib125Mg21j'),
+          evidence: t('recurrence.recurrence.paloma2Pfs24'),
           source: 'PALOMA-2 (NEJM 2016)',
           doi: '10.1056/NEJMoa1605273',
-          duration: "Jusqu'à progression ou toxicité (palbo)",
+          duration: t('recurrence.recurrence.jusquAProgressionOu3'),
           notes: [
-            'Alternatives CDK4/6i : Ribociclib (MONALEESA-2, OS HR 0,76) ou Abemaciclib (MONARCH-3)',
-            'NFS J14/J21 du cycle 1 puis avant chaque cycle',
-            'Surveillance QTc si ribociclib (baseline, M1, M3, puis q3m)',
+            t('recurrence.recurrence.alternativesCdk46iRibociclib'),
+            t('recurrence.recurrence.nfsJ14J21Du'),
+            t('recurrence.recurrence.surveillanceQtcSiRibociclib'),
           ],
           color: LUMINAL_ACCENT,
           icon: 'cell-cycle',
@@ -446,16 +446,16 @@ function computeRecurrence(data: RecurrenceData): RecurrenceResult {
         });
         if (pik3ca === 'true') {
           lines.push({
-            name: 'Alpelisib + Fulvestrant (PIK3CA muté) — SOLAR-1',
-            regimen: 'Alpelisib 300 mg/j + Fulvestrant 500 mg IM J1, J15, J29 puis q4w',
-            evidence: 'PFS 11,0 mois vs 5,7 mois (HR 0,65) — PIK3CA muté après échec CDK4/6i',
+            name: t('recurrence.recurrence.alpelisibFulvestrantPik3caMute'),
+            regimen: t('recurrence.recurrence.alpelisib300MgJ'),
+            evidence: t('recurrence.recurrence.pfs110Mois'),
             source: 'SOLAR-1 (NEJM 2019)',
             doi: '10.1056/NEJMoa1813904',
-            duration: "Jusqu'à progression",
+            duration: t('recurrence.recurrence.jusquAProgression'),
             notes: [
-              "Hyperglycémie fréquente (grade 3 dans 25%) — surveillance glycémie à J1, J15, M1, M3",
-              'Rash cutané (grade 3 dans 18%) — antihistaminiques prophylactiques',
-              'Contre-indiqué si DI antécédents graves',
+              t('recurrence.recurrence.hyperglycemieFrequenteGrade3'),
+              t('recurrence.recurrence.rashCutaneGrade3'),
+              t('recurrence.recurrence.contreIndiqueSiDi'),
             ],
             color: '#7C3AED',
             icon: 'flash',
@@ -466,37 +466,37 @@ function computeRecurrence(data: RecurrenceData): RecurrenceResult {
         // Premenopausal
         lines.push({
           name: 'OFS + IA + CDK4/6i — MONALEESA-7',
-          regimen: 'Goséréline 3,6 mg SC q4w + Létrozole/Anastrozole + Ribociclib 600 mg × 21j/28j',
-          evidence: 'OS HR 0,71 (préménopausées) — seul essai validé dans cette population',
+          regimen: t('recurrence.recurrence.gosereline36Mg'),
+          evidence: t('recurrence.recurrence.osHr071'),
           source: 'MONALEESA-7 (NEJM 2018)',
           doi: '10.1056/NEJMoa1814700',
-          duration: "Jusqu'à progression",
+          duration: t('recurrence.recurrence.jusquAProgression'),
           notes: [
-            'Alternative : OFS + tamoxifène + ribociclib (si CI IA)',
-            'OFS injectable q4w ou implant q12m',
-            'Surveillance densité osseuse tous les 2 ans',
+            t('recurrence.recurrence.alternativeOfsTamoxifeneRibociclib'),
+            t('recurrence.recurrence.ofsInjectableQ4wOu'),
+            t('recurrence.recurrence.surveillanceDensiteOsseuseTous'),
           ],
           color: LUMINAL_ACCENT,
           icon: 'cell-cycle',
           isPreferred: true,
         });
       }
-      blocks.push({ subtitle: '1ère ligne — RH+/HER2- Métastatique', lines });
+      blocks.push({ subtitle: t('recurrence.recurrence.k1ereLigneRhHer2'), lines });
     } else if (line === 'second') {
       const lines: TreatmentLine[] = [];
       if (priorCdk46) {
         if (esr1 === 'true') {
           lines.push({
-            name: 'Elacestrant (EMERALD) — ESR1 muté',
-            regimen: 'Elacestrant 345 mg/j PO',
-            evidence: 'PFS 3,8 mois vs 1,9 mois (HR 0,55) — ESR1 muté après échec CDK4/6i',
+            name: t('recurrence.recurrence.elacestrantEmeraldEsr1Mute'),
+            regimen: t('recurrence.recurrence.elacestrant345MgJ'),
+            evidence: t('recurrence.recurrence.pfs38Mois'),
             source: 'EMERALD (NEJM 2022)',
             doi: '10.1056/NEJMoa2208803',
-            duration: "Jusqu'à progression",
+            duration: t('recurrence.recurrence.jusquAProgression'),
             notes: [
-              'Premier SERM oral sélectif (SERD) à durée d\'action prolongée',
-              "Bilan lipidique à J1, M1, M3 — dyslipidémie fréquente",
-              'Alternative : fulvestrant IM si élécestrant indisponible',
+              t('recurrence.recurrence.premierSermOralSelectif'),
+              t('recurrence.recurrence.bilanLipidiqueAJ1'),
+              t('recurrence.recurrence.alternativeFulvestrantImSi'),
             ],
             color: '#7C3AED',
             icon: 'flash',
@@ -505,11 +505,11 @@ function computeRecurrence(data: RecurrenceData): RecurrenceResult {
         }
         if (pik3ca === 'true') {
           lines.push({
-            name: 'Alpelisib + Fulvestrant (PIK3CA muté) — SOLAR-1',
-            regimen: 'Alpelisib 300 mg/j + Fulvestrant 500 mg IM',
-            evidence: 'PFS 11,0 mois vs 5,7 mois (HR 0,65) — PIK3CA muté post-CDK4/6i',
-            duration: "Jusqu'à progression",
-            notes: ["Hyperglycémie + rash — surveillance étroite"],
+            name: t('recurrence.recurrence.alpelisibFulvestrantPik3caMute'),
+            regimen: t('recurrence.recurrence.alpelisib300MgJ2'),
+            evidence: t('recurrence.recurrence.pfs110Mois2'),
+            duration: t('recurrence.recurrence.jusquAProgression'),
+            notes: [t('recurrence.recurrence.hyperglycemieRashSurveillanceEtroite')],
             color: '#7C3AED',
             icon: 'flash',
             isPreferred: esr1 === 'false',
@@ -518,13 +518,13 @@ function computeRecurrence(data: RecurrenceData): RecurrenceResult {
         // Endocrine exhausted
         if (lines.length === 0 || esr1 === 'false') {
           lines.push({
-            name: 'Chimiothérapie (endocrine épuisé)',
-            regimen: 'Capécitabine 1000 mg/m² × 2/j J1-14/q3w × 8 cycles (ou éribuline, vinorelbine)',
-            evidence: 'Chimiothérapie standard après épuisement des options endocrine',
-            duration: '6-8 cycles puis pause si réponse, ou continue selon tolérance',
+            name: t('recurrence.recurrence.chimiotherapieEndocrineEpuise'),
+            regimen: t('recurrence.recurrence.capecitabine1000MgM'),
+            evidence: t('recurrence.recurrence.chimiotherapieStandardApresEpuisement'),
+            duration: t('recurrence.recurrence.k68CyclesPuis2'),
             notes: [
-              'Alternative : éribuline 1,4 mg/m² J1, J8 q3w (EMBRACE)',
-              'Si patiente fragile : vinorelbine oral ou capecitabine dose réduite',
+              t('recurrence.recurrence.alternativeEribuline14'),
+              t('recurrence.recurrence.siPatienteFragileVinorelbine'),
             ],
             color: '#DC2626',
             icon: 'water',
@@ -533,31 +533,31 @@ function computeRecurrence(data: RecurrenceData): RecurrenceResult {
         }
       } else {
         lines.push({
-          name: 'Chimiothérapie (post-CDK4/6i ou échec rapide)',
-          regimen: 'Capécitabine, éribuline, vinorelbine, ou taxane selon historique',
-          evidence: 'Post-CDK4/6i : chimiothérapie à discuter si progression rapide (< 6 mois)',
-          duration: 'Selon agent choisi',
+          name: t('recurrence.recurrence.chimiotherapiePostCdk46i'),
+          regimen: t('recurrence.recurrence.capecitabineEribulineVinorelbineOu'),
+          evidence: t('recurrence.recurrence.postCdk46iChimiotherapie'),
+          duration: t('recurrence.recurrence.selonAgentChoisi'),
           notes: [
-            'Préménopausée : maintenir OFS + HT sous chimiothérapie si toléré',
-            'Biphosphonate ou dénosumab si MO',
+            t('recurrence.recurrence.premenopauseeMaintenirOfsHt'),
+            t('recurrence.recurrence.biphosphonateOuDenosumabSi'),
           ],
           color: '#DC2626',
           icon: 'water',
           isPreferred: true,
         });
       }
-      blocks.push({ subtitle: '2ème ligne — RH+/HER2- Métastatique', lines });
+      blocks.push({ subtitle: t('recurrence.recurrence.k2emeLigneRhHer2'), lines });
     } else if (line === 'third_plus') {
       const lines: TreatmentLine[] = [];
       if (her2Status === 'her2low' && !priorTdxd) {
         lines.push({
           name: 'T-DXd — DESTINY-Breast04 (HER2-Low)',
-          regimen: 'T-DXd 5,4 mg/kg IV q3w',
-          evidence: 'PFS médiane 9,9 mois vs 5,1 mois chimiothérapie (HR 0,50) — post-endocrine + post-chimio',
-          duration: "Jusqu'à progression",
+          regimen: t('recurrence.recurrence.tDxd54'),
+          evidence: t('recurrence.recurrence.pfsMediane992'),
+          duration: t('recurrence.recurrence.jusquAProgression'),
           notes: [
-            'Indication : HER2-low (IHC 1+ ou 2+/ISH-) après échec endocrine + chimio',
-            'ILD surveillance identique à HER2+',
+            t('recurrence.recurrence.indicationHer2LowIhc'),
+            t('recurrence.recurrence.ildSurveillanceIdentiqueA'),
           ],
           color: '#0EA5E9',
           icon: 'locate',
@@ -567,13 +567,13 @@ function computeRecurrence(data: RecurrenceData): RecurrenceResult {
       if (brca === 'positive' && !priorParp) {
         lines.push({
           name: 'Olaparib / Talazoparib (gBRCA+ Luminal) — OlympiAD / EMBRACA',
-          regimen: 'Olaparib 300 mg × 2/j PO ou talazoparib 1 mg/j',
-          evidence: 'PFS 7,0 mois vs 4,2 mois chimiothérapie (HR 0,58) — gBRCA+ métastatique (tous sous-types)',
-          duration: "Jusqu'à progression",
+          regimen: t('recurrence.recurrence.olaparib300Mg2'),
+          evidence: t('recurrence.recurrence.pfs70Mois'),
+          duration: t('recurrence.recurrence.jusquAProgression'),
           notes: [
-            'Indication : gBRCA1/2 muté — valable pour Luminal aussi (même réglementation EMA/FDA)',
-            'NFS mensuelle, surveillance hépatique',
-            'Alternative : talazoparib si intolérance olaparib',
+            t('recurrence.recurrence.indicationGbrca12Mute'),
+            t('recurrence.recurrence.nfsMensuelleSurveillanceHepatique'),
+            t('recurrence.recurrence.alternativeTalazoparibSiIntolerance'),
           ],
           color: PARP_ACCENT,
           icon: 'dna',
@@ -581,39 +581,39 @@ function computeRecurrence(data: RecurrenceData): RecurrenceResult {
         });
       }
       lines.push({
-        name: 'Sacituzumab Govitécan (TROP-2) — TROPiCS-02',
-        regimen: 'Sacituzumab govitecan 10 mg/kg IV J1, J8 q3w',
-        evidence: 'PFS 5,5 mois vs 4,0 mois chimiothérapie (HR 0,66) — post-CDK4/6i, post-chimio',
+        name: t('recurrence.recurrence.sacituzumabGovitecanTrop2'),
+        regimen: t('recurrence.recurrence.sacituzumabGovitecan10Mg'),
+        evidence: t('recurrence.recurrence.pfs55Mois'),
         source: 'TROPiCS-02 (NEJM 2023)',
         doi: '10.1056/NEJMoa2305515',
-        duration: "Jusqu'à progression",
+        duration: t('recurrence.recurrence.jusquAProgression'),
         notes: [
-          'Toxicités : neutropénie (grade 3 dans 50%), diarrhée (10%), fatigue',
-          'G-CSF prophylaxie recommandée cycle 1-2',
-          'Alternative : trastuzumab déruxtecan (T-DXd) en HER2-low si épuisement',
+          t('recurrence.recurrence.toxicitesNeutropenieGrade3'),
+          t('recurrence.recurrence.gCsfProphylaxieRecommandee'),
+          t('recurrence.recurrence.alternativeTrastuzumabDeruxtecanT'),
         ],
         color: '#8B5CF6',
         icon: 'shield',
         isPreferred: her2Status !== 'her2low' && brca !== 'positive',
       });
       lines.push({
-        name: 'Chimiothérapie (séquentielle)',
-        regimen: 'Éribuline, gemcitabine, capécitabine, vinorelbine, taxane selon historique',
-        evidence: 'Séquence mono-chimiothérapie par agent actif (non anthracycline si dose cumulée atteinte)',
-        duration: '6-8 cycles par agent puis pause ou rotation',
+        name: t('recurrence.recurrence.chimiotherapieSequentielle'),
+        regimen: t('recurrence.recurrence.eribulineGemcitabineCapecitabineVinorelbine'),
+        evidence: t('recurrence.recurrence.sequenceMonoChimiotherapiePar'),
+        duration: t('recurrence.recurrence.k68CyclesPar'),
         notes: [
-          'Biphosphonate/dénosumab si MO continue',
-          'Si HER2-low : T-DXd peut être envisagé (DESTINY-Breast04)',
+          t('recurrence.recurrence.biphosphonateDenosumabSiMo2'),
+          t('recurrence.recurrence.siHer2LowT'),
         ],
         color: '#DC2626',
         icon: 'water',
         isPreferred: false,
       });
-      blocks.push({ subtitle: '3ème ligne et plus — RH+/HER2-', lines });
+      blocks.push({ subtitle: t('recurrence.recurrence.k3emeLigneEtPlus2'), lines });
     }
     urgency = 'semi_urgent';
-    subtitle = 'Rechute / Métastatique RH+/HER2-';
-    title = 'RH+/HER2- — Thérapie Endocrine + Séquentielle';
+    subtitle = t('recurrence.recurrence.rechuteMetastatiqueRhHer2');
+    title = t('recurrence.recurrence.rhHer2TherapieEndocrine');
   }
 
   // ── Triple Négatif ────────────────────────────────────────────────
@@ -622,16 +622,16 @@ function computeRecurrence(data: RecurrenceData): RecurrenceResult {
       const lines: TreatmentLine[] = [];
       if (pd_l1 === 'positive' && !priorPembro) {
         lines.push({
-          name: 'Pembrolizumab + Chimiothérapie — KEYNOTE-355',
-          regimen: 'Pembrolizumab 200 mg IV q3w + nab-paclitaxel 100 mg/m² (ou paclitaxel, gemcitabine-carboplatine)',
-          evidence: 'PD-L1 CPS ≥ 10 : PFS 9,7 mois vs 5,6 mois (HR 0,65) — OS HR 0,67',
+          name: t('recurrence.recurrence.pembrolizumabChimiotherapieKeynote355'),
+          regimen: t('recurrence.recurrence.pembrolizumab200MgIv'),
+          evidence: t('recurrence.recurrence.pdL1Cps10'),
           source: 'KEYNOTE-355 (NEJM 2020)',
           doi: '10.1056/NEJMoa2012805',
-          duration: "Jusqu'à progression (2 ans maximum pembrolizumab)",
+          duration: t('recurrence.recurrence.jusquAProgression2'),
           notes: [
-            "Bilan CPS obligatoire avant décision",
-            'NFS avant chaque cycle, bilan immunologique (TSH, glycémie) q3m',
-            'Alternative : atezolizumab + nab-paclitaxel (IMpassion130) — CPS ≥ 1 (sans AMM systématique)',
+            t('recurrence.recurrence.bilanCpsObligatoireAvant'),
+            t('recurrence.recurrence.nfsAvantChaqueCycle'),
+            t('recurrence.recurrence.alternativeAtezolizumabNabPaclitaxel'),
           ],
           color: IMMUNO_ACCENT,
           icon: 'shield',
@@ -639,35 +639,35 @@ function computeRecurrence(data: RecurrenceData): RecurrenceResult {
         });
       } else if (pd_l1 === 'negative' || pd_l1 === 'unknown' || priorPembro) {
         lines.push({
-          name: 'Chimiothérapie (1ère ligne)',
-          regimen: 'Capécitabine, éribuline, nab-paclitaxel, gemcitabine-carboplatine selon contexte',
-          evidence: 'TN sans PD-L1 : chimiothérapie standard (pas de bénéfice immunothérapie démontré)',
-          duration: '6-8 cycles puis pause si réponse',
+          name: t('recurrence.recurrence.chimiotherapie1ereLigne'),
+          regimen: t('recurrence.recurrence.capecitabineEribulineNabPaclitaxel'),
+          evidence: t('recurrence.recurrence.tnSansPdL1'),
+          duration: t('recurrence.recurrence.k68CyclesPuis3'),
           notes: [
-            'Si PD-L1 inconnu : obtenir le bilan PD-L1 avant décision',
-            'Alternative : sacituzumab govitecan (ASCENT) — 2ème ligne ou plus',
+            t('recurrence.recurrence.siPdL1Inconnu'),
+            t('recurrence.recurrence.alternativeSacituzumabGovitecanAscent'),
           ],
           color: '#DC2626',
           icon: 'water',
           isPreferred: true,
         });
       }
-      blocks.push({ subtitle: '1ère ligne — Triple Négatif Métastatique', lines });
+      blocks.push({ subtitle: t('recurrence.recurrence.k1ereLigneTripleNegatif'), lines });
     } else if (line === 'second') {
       const lines: TreatmentLine[] = [];
       if (brca === 'positive') {
         lines.push({
-          name: 'Olaparib (gBRCA1/2 muté) — OlympiAD',
-          regimen: 'Olaparib 300 mg × 2/j PO',
-          evidence: 'PFS 7,0 mois vs 4,2 mois chimiothérapie (HR 0,58) — gBRCA+ TN métastatique',
+          name: t('recurrence.recurrence.olaparibGbrca12Mute'),
+          regimen: t('recurrence.recurrence.olaparib300Mg22'),
+          evidence: t('recurrence.recurrence.pfs70Mois2'),
           source: 'OlympiAD (NEJM 2017)',
           doi: '10.1056/NEJMoa1706450',
-          duration: "Jusqu'à progression",
+          duration: t('recurrence.recurrence.jusquAProgression'),
           notes: [
-            'Alternative : talazoparib 1 mg/j (EMBRACA) — même classe, tolérance différente',
-            'NFS mensuelle, surveillance hépatique',
-            'Si BRCA inconnu : tester obligatoirement avant décision',
-            'Prior pembrolizumab n\'affecte pas l\'efficacité du PARP',
+            t('recurrence.recurrence.alternativeTalazoparib1Mg'),
+            t('recurrence.recurrence.nfsMensuelleSurveillanceHepatique'),
+            t('recurrence.recurrence.siBrcaInconnuTester'),
+            t('recurrence.recurrence.priorPembrolizumabNAffecte'),
           ],
           color: PARP_ACCENT,
           icon: 'dna',
@@ -675,34 +675,34 @@ function computeRecurrence(data: RecurrenceData): RecurrenceResult {
         });
       }
       lines.push({
-        name: 'Sacituzumab Govitécan — ASCENT',
-        regimen: 'Sacituzumab govitecan 10 mg/kg IV J1, J8 q3w',
-        evidence: 'PFS 5,6 mois vs 1,7 mois (HR 0,41) — OS HR 0,48 vs chimiothérapie',
+        name: t('recurrence.recurrence.sacituzumabGovitecanAscent'),
+        regimen: t('recurrence.recurrence.sacituzumabGovitecan10Mg'),
+        evidence: t('recurrence.recurrence.pfs56Mois'),
         source: 'ASCENT (NEJM 2021)',
         doi: '10.1056/NEJMoa2018481',
-        duration: "Jusqu'à progression",
+        duration: t('recurrence.recurrence.jusquAProgression'),
         notes: [
-          'Option préférée si BRCAwt ou olaparib indisponible',
-          'G-CSF prophylaxie cycle 1-2, surveillance neutropénie',
-          'Prior pembrolizumab n\'affecte pas l\'efficacité',
+          t('recurrence.recurrence.optionPrefereeSiBrcawt'),
+          t('recurrence.recurrence.gCsfProphylaxieCycle'),
+          t('recurrence.recurrence.priorPembrolizumabNAffecte2'),
         ],
         color: '#8B5CF6',
         icon: 'shield',
         isPreferred: brca !== 'positive',
       });
-      blocks.push({ subtitle: '2ème ligne — Triple Négatif', lines });
+      blocks.push({ subtitle: t('recurrence.recurrence.k2emeLigneTripleNegatif'), lines });
     } else if (line === 'third_plus') {
       blocks.push({
-        subtitle: '3ème ligne et plus — Triple Négatif',
+        subtitle: t('recurrence.recurrence.k3emeLigneEtPlus3'),
         lines: [
           {
-            name: 'Chimiothérapie séquentielle (agent non utilisé)',
-            regimen: 'Éribuline, vinorelbine, gemcitabine, taxane selon historique de traitement',
-            evidence: 'Séquence mono-chimiothérapie à agents actifs alternés',
-            duration: '6-8 cycles par agent',
+            name: t('recurrence.recurrence.chimiotherapieSequentielleAgentNon'),
+            regimen: t('recurrence.recurrence.eribulineVinorelbineGemcitabineTaxane'),
+            evidence: t('recurrence.recurrence.sequenceMonoChimiotherapieA'),
+            duration: t('recurrence.recurrence.k68CyclesPar2'),
             notes: [
-              'Si T-DXd disponible : discuter en HER2-low (IHC 1+ ou 2+/ISH-) — DESTINY-Breast04',
-              'Biphosphonate/dénosumab si MO',
+              t('recurrence.recurrence.siTDxdDisponible'),
+              t('recurrence.recurrence.biphosphonateDenosumabSiMo'),
             ],
             color: '#DC2626',
             icon: 'water',
@@ -712,39 +712,39 @@ function computeRecurrence(data: RecurrenceData): RecurrenceResult {
       });
     }
     urgency = 'urgent';
-    subtitle = 'Rechute / Métastatique Triple Négatif';
-    title = 'Triple Négatif — Thérapie Systémique';
+    subtitle = t('recurrence.recurrence.rechuteMetastatiqueTripleNegatif');
+    title = t('recurrence.recurrence.tripleNegatifTherapieSystemique');
   }
 
   // ── Supportive Care ──────────────────────────────────────────────
   if (boneMets) {
-    supportive.push('Dénosumab 120 mg SC q4w ou acide zolédronique 4 mg IV q4w — prévention événements osseux (ONJ < 1%)');
-    supportive.push('Calcium 1000 mg + Vit D 800 UI/j — supplémentation osseuse');
-    supportive.push('Radiothérapie osseuse ciblée si douleur ou risque de fracture');
+    supportive.push(t('recurrence.recurrence.denosumab120MgSc'));
+    supportive.push(t('recurrence.recurrence.calcium1000MgVit'));
+    supportive.push(t('recurrence.recurrence.radiotherapieOsseuseCibleeSi'));
   }
   if (hasBrainMets) {
-    supportive.push('Anti-épileptiques prophylactiques non systématiques — discuter si crises');
-    supportive.push('Corticoïdes (dexaméthasone 4 mg/j) si œdème péritumoral ou symptômes neurologiques');
+    supportive.push(t('recurrence.recurrence.antiEpileptiquesProphylactiquesNon'));
+    supportive.push(t('recurrence.recurrence.corticoidesDexamethasone4Mg'));
   }
   if (isVisceralCrisis) {
-    supportive.push('Crise viscérale : chimiothérapie de préférence (réponse rapide attendue) — éviter l\'endocrine seul');
+    supportive.push(t('recurrence.recurrence.criseVisceraleChimiotherapieDe'));
   }
   if (isECOG2Plus) {
-    supportive.push('ECOG ≥ 2 : privilégier les schémas de monochimiothérapie — éviter les combinaisons agressives');
+    supportive.push(t('recurrence.recurrence.ecog2PrivilegierLes'));
   }
   if (isMultipleMets) {
-    supportive.push('≥ 3 sites métastatiques : maladie de haut risque — discuter RCP multidisciplinaire et biopsie si possible');
+    supportive.push(t('recurrence.recurrence.k3SitesMetastatiquesMaladie'));
   }
   if (supportive.length === 0) {
-    supportive.push("Soins de support : gestion douleur, nutrition, psychologie, annonce");
-    supportive.push('Biphosphonate ou dénosumab si MO à discuter en RCP');
+    supportive.push(t('recurrence.recurrence.soinsDeSupportGestion'));
+    supportive.push(t('recurrence.recurrence.biphosphonateOuDenosumabSi2'));
   }
 
   // ── Monitoring ───────────────────────────────────────────────────
-  monitoring.push('Examen clinique + bilan biologique (NFS, bilan hépatique) tous les cycles');
-  if (boneMets) monitoring.push('Calcium, phosphore, créatinine — surveillance néphrotoxicité (zolédronique)');
-  if (isTN) monitoring.push("Bilan PD-L1 et BRCA si non réalisé — impacte directement les options thérapeutiques");
-  if (isLuminal && !isHER2) monitoring.push("Bilan ESR1 et PIK3CA si progression sous CDK4/6i — guide la 2e ligne");
+  monitoring.push(t('recurrence.recurrence.examenCliniqueBilanBiologique'));
+  if (boneMets) monitoring.push(t('recurrence.recurrence.calciumPhosphoreCreatinineSurveillance'));
+  if (isTN) monitoring.push(t('recurrence.recurrence.bilanPdL1Et'));
+  if (isLuminal && !isHER2) monitoring.push(t('recurrence.recurrence.bilanEsr1EtPik3ca'));
 
   return {
     title,
@@ -810,24 +810,24 @@ export default function RecurrenceDecisionScreen() {
       text += `--- ${block.subtitle} ---\n`;
       block.lines.forEach(line => {
         text += `${line.isPreferred ? '★ ' : '  '}${line.name}\n`;
-        text += `   Régimen: ${line.regimen}\n`;
+        text += t('recurrence.ui.regimen').replace('{0}', String(line.regimen));
         text += `   Evidence: ${line.evidence}\n`;
-        text += `   Durée: ${line.duration}\n`;
+        text += t('recurrence.ui.duree').replace('{0}', String(line.duration));
         line.notes.forEach(n => { text += `   • ${n}\n`; });
         text += `\n`;
       });
     });
     if (result.supportive.length) {
-      text += '--- Soins de Support ---\n';
+      text += t('recurrence.ui.soinsDeSupport');
       result.supportive.forEach(s => { text += `• ${s}\n`; });
       text += '\n';
     }
     if (result.monitoring.length) {
-      text += '--- Surveillance ---\n';
+      text += t('recurrence.ui.surveillance');
       result.monitoring.forEach(m => { text += `• ${m}\n`; });
       text += '\n';
     }
-    text += `Références: ${result.reference}\n`;
+    text += t('recurrence.ui.references').replace('{0}', String(result.reference));
     Clipboard.setString(text);
   };
 
@@ -875,7 +875,7 @@ export default function RecurrenceDecisionScreen() {
       ecog,
       metSites,
     };
-    setResult(computeRecurrence(data));
+    setResult(computeRecurrence(data, t));
   };
 
   return (
@@ -1055,7 +1055,7 @@ export default function RecurrenceDecisionScreen() {
               >
                 <Ionicons name="airplane-outline" size={15} color="#1A7B6E" style={{ marginRight: 6 }} />
                 <Text style={[styles.actionBtnText, { color: '#1A7B6E', fontFamily: 'Inter-SemiBold' }]}>
-                  Exporter RCP (QR Code)
+                  {t('recurrence.ui.exporterRcpQrCode')}
                 </Text>
               </TouchableOpacity>
             )}
@@ -1111,12 +1111,12 @@ export default function RecurrenceDecisionScreen() {
               { value: 'luminal_b_her2_neg', label: 'Luminal B', sublabel: 'RH+/HER2-' },
               { value: 'luminal_b_her2_pos', label: 'Luminal B', sublabel: 'RH+/HER2+' },
               { value: 'her2_enriched', label: 'HER2+', sublabel: 'HER2 Enriched' },
-              { value: 'triple_negative', label: 'Triple Négatif', sublabel: 'RH-/HER2-', color: '#DC2626' },
+              { value: 'triple_negative', label: t('recurrence.ui.tripleNegatif'), sublabel: 'RH-/HER2-', color: '#DC2626' },
             ]}
           />
 
           <RadioGroup
-            label="Ligne de traitement métastatique"
+            label={t('recurrence.ui.ligneDeTraitementMetastatique')}
             required
             value={line}
             onChange={setLine}
@@ -1124,14 +1124,14 @@ export default function RecurrenceDecisionScreen() {
             accent="#B91C1C"
             columns={3}
             options={[
-              { value: 'first', label: '1ère ligne', sublabel: 'Début' },
-              { value: 'second', label: '2ème ligne', sublabel: '1ère rechute' },
-              { value: 'third_plus', label: '3ème+', sublabel: 'Multiréfractaire' },
+              { value: 'first', label: t('recurrence.ui.k1ereLigne'), sublabel: t('recurrence.ui.debut') },
+              { value: 'second', label: t('recurrence.ui.k2emeLigne'), sublabel: t('recurrence.ui.k1ereRechute') },
+              { value: 'third_plus', label: t('recurrence.ui.k3eme'), sublabel: t('recurrence.ui.multirefractaire') },
             ]}
           />
 
           <RadioGroup
-            label="Statut HER2 actuel"
+            label={t('recurrence.ui.statutHer2Actuel')}
             required
             value={her2Status}
             onChange={setHer2Status}
@@ -1139,14 +1139,14 @@ export default function RecurrenceDecisionScreen() {
             accent="#B91C1C"
             columns={3}
             options={[
-              { value: 'positive', label: 'HER2+', sublabel: 'IHC 3+ ou 2+/ISH+', color: '#0EA5E9' },
-              { value: 'her2low', label: 'HER2-Low', sublabel: 'IHC 1+ ou 2+/ISH-', color: '#64748B' },
+              { value: 'positive', label: 'HER2+', sublabel: t('recurrence.ui.ihc3Ou2'), color: '#0EA5E9' },
+              { value: 'her2low', label: 'HER2-Low', sublabel: t('recurrence.ui.ihc1Ou2'), color: '#64748B' },
               { value: 'negative', label: 'HER2-', sublabel: 'IHC 0', color: '#94A3B8' },
             ]}
           />
 
           <RadioGroup
-            label="Statut ménopausique"
+            label={t('recurrence.ui.statutMenopausique')}
             required
             value={menoStatus}
             onChange={setMenoStatus}
@@ -1154,13 +1154,13 @@ export default function RecurrenceDecisionScreen() {
             accent="#B91C1C"
             columns={2}
             options={[
-              { value: 'pre', label: 'Préménopausée', sublabel: 'Cycles actifs' },
-              { value: 'post', label: 'Postménopausée', sublabel: 'IHH' },
+              { value: 'pre', label: t('recurrence.ui.premenopausee'), sublabel: t('recurrence.ui.cyclesActifs') },
+              { value: 'post', label: t('recurrence.ui.postmenopausee'), sublabel: 'IHH' },
             ]}
           />
 
           <RadioGroup
-            label="Crise viscérale / Progression rapide"
+            label={t('recurrence.ui.criseVisceraleProgressionRapide')}
             required
             value={visceralCrisis}
             onChange={setVisceralCrisis}
@@ -1168,13 +1168,13 @@ export default function RecurrenceDecisionScreen() {
             accent="#B91C1C"
             columns={2}
             options={[
-              { value: 'no', label: t('common.no'), sublabel: 'Stable / Lente' },
-              { value: 'yes', label: t('common.yes'), sublabel: 'Instable / Rapide', color: '#EF4444' },
+              { value: 'no', label: t('common.no'), sublabel: t('recurrence.ui.stableLente') },
+              { value: 'yes', label: t('common.yes'), sublabel: t('recurrence.ui.instableRapide'), color: '#EF4444' },
             ]}
           />
 
           <RadioGroup
-            label="Métastases cérébrales"
+            label={t('recurrence.ui.metastasesCerebrales')}
             value={brainMets}
             onChange={setBrainMets}
             colors={colors}
@@ -1182,27 +1182,27 @@ export default function RecurrenceDecisionScreen() {
             columns={3}
             options={[
               { value: 'no', label: t('common.no') },
-              { value: 'yes', label: t('common.yes'), sublabel: 'Associées', color: '#4F46E5' },
-              { value: 'only', label: 'Uniquement', sublabel: 'Seules', color: '#4F46E5' },
+              { value: 'yes', label: t('common.yes'), sublabel: t('recurrence.ui.associees'), color: '#4F46E5' },
+              { value: 'only', label: t('recurrence.ui.uniquement'), sublabel: t('recurrence.ui.seules'), color: '#4F46E5' },
             ]}
           />
 
-          <Toggle label="Métastases osseuses" value={boneMets} onChange={setBoneMets} colors={colors} accent="#B91C1C" />
+          <Toggle label={t('recurrence.ui.metastasesOsseuses')} value={boneMets} onChange={setBoneMets} colors={colors} accent="#B91C1C" />
 
           {/* Prior Treatments Multi-Select */}
           <Text style={[styles.formLabel, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>
-            Traitements antérieurs (métastatique)
+            {t('recurrence.ui.traitementsAnterieursMetastatique')}
           </Text>
           <View style={[styles.priorGrid, { borderColor: colors.border }]}>
             {([
               { key: 'cdk46', label: 'CDK4/6i', desc: 'Palbo/Ribo/Abema', accent: LUMINAL_ACCENT },
               { key: 'endocrine', label: 'Endocrine', desc: 'AI/TAM/Fulvestrant', accent: LUMINAL_ACCENT },
-              { key: 'tdxd', label: 'T-DXd', desc: 'Trastuzumab déruxtecan', accent: HER2_ACCENT },
+              { key: 'tdxd', label: 'T-DXd', desc: t('recurrence.ui.trastuzumabDeruxtecan'), accent: HER2_ACCENT },
               { key: 'tdm1', label: 'T-DM1', desc: 'Ado-trastuzumab', accent: HER2_ACCENT },
               { key: 'pertuzumab', label: 'Pertuzumab', desc: 'Perjeta', accent: HER2_ACCENT },
               { key: 'parp', label: 'PARPi', desc: 'Olaparib/Talazoparib', accent: PARP_ACCENT },
               { key: 'pembro', label: 'Pembrolizumab', desc: 'Keytruda', accent: IMMUNO_ACCENT },
-              { key: 'chemo_metastatic', label: 'Chimio', desc: 'Métastatique', accent: '#DC2626' },
+              { key: 'chemo_metastatic', label: t('recurrence.ui.chimio'), desc: t('recurrence.ui.metastatique'), accent: '#DC2626' },
             ] as { key: PriorTreatment; label: string; desc: string; accent: string }[]).map((t) => (
               <TouchableOpacity
                 key={t.key}
@@ -1237,27 +1237,27 @@ export default function RecurrenceDecisionScreen() {
           {isLuminal && !isHER2 && (
             <>
               <RadioGroup
-                label="Mutation ESR1 (si progression sous CDK4/6i)"
+                label={t('recurrence.ui.mutationEsr1SiProgression')}
                 value={esr1}
                 onChange={(v) => setEsr1(v)}
                 colors={colors}
                 accent={LUMINAL_ACCENT}
                 columns={2}
                 options={[
-                  { value: 'true', label: 'Muté', color: '#7C3AED' },
-                  { value: 'false', label: 'Non muté / Inconnu' },
+                  { value: 'true', label: t('recurrence.ui.mute'), color: '#7C3AED' },
+                  { value: 'false', label: t('recurrence.ui.nonMuteInconnu') },
                 ]}
               />
               <RadioGroup
-                label="Mutation PIK3CA"
+                label={t('recurrence.ui.mutationPik3ca')}
                 value={pik3ca}
                 onChange={(v) => setPik3ca(v)}
                 colors={colors}
                 accent={LUMINAL_ACCENT}
                 columns={2}
                 options={[
-                  { value: 'true', label: 'Muté', color: '#7C3AED' },
-                  { value: 'false', label: 'Non muté / Inconnu' },
+                  { value: 'true', label: t('recurrence.ui.mute'), color: '#7C3AED' },
+                  { value: 'false', label: t('recurrence.ui.nonMuteInconnu') },
                 ]}
               />
               <RadioGroup
@@ -1268,9 +1268,9 @@ export default function RecurrenceDecisionScreen() {
                 accent={LUMINAL_ACCENT}
                 columns={3}
                 options={[
-                  { value: 'positive', label: 'Muté', color: PARP_ACCENT },
-                  { value: 'negative', label: 'Non muté', color: '#22C55E' },
-                  { value: 'unknown', label: 'Inconnu', color: '#94A3B8' },
+                  { value: 'positive', label: t('recurrence.ui.mute'), color: PARP_ACCENT },
+                  { value: 'negative', label: t('recurrence.ui.nonMute'), color: '#22C55E' },
+                  { value: 'unknown', label: t('recurrence.ui.inconnu'), color: '#94A3B8' },
                 ]}
               />
             </>
@@ -1289,7 +1289,7 @@ export default function RecurrenceDecisionScreen() {
                 options={[
                   { value: 'positive', label: 'CPS ≥ 10', color: IMMUNO_ACCENT },
                   { value: 'negative', label: 'CPS < 10', color: '#94A3B8' },
-                  { value: 'unknown', label: 'Inconnu', color: '#94A3B8' },
+                  { value: 'unknown', label: t('recurrence.ui.inconnu'), color: '#94A3B8' },
                 ]}
               />
               <RadioGroup
@@ -1300,9 +1300,9 @@ export default function RecurrenceDecisionScreen() {
                 accent={TN_ACCENT}
                 columns={3}
                 options={[
-                  { value: 'positive', label: 'Muté', color: PARP_ACCENT },
-                  { value: 'negative', label: 'Non muté', color: '#22C55E' },
-                  { value: 'unknown', label: 'Inconnu', color: '#94A3B8' },
+                  { value: 'positive', label: t('recurrence.ui.mute'), color: PARP_ACCENT },
+                  { value: 'negative', label: t('recurrence.ui.nonMute'), color: '#22C55E' },
+                  { value: 'unknown', label: t('recurrence.ui.inconnu'), color: '#94A3B8' },
                 ]}
               />
             </>
@@ -1317,23 +1317,23 @@ export default function RecurrenceDecisionScreen() {
             accent="#B91C1C"
             columns={3}
             options={[
-              { value: '0_1', label: 'ECOG 0-1', sublabel: 'Autonome', color: '#22C55E' },
-              { value: '2', label: 'ECOG 2', sublabel: 'Ambulatoire', color: '#F59E0B' },
-              { value: '3_4', label: 'ECOG 3-4', sublabel: 'Alité', color: '#EF4444' },
+              { value: '0_1', label: 'ECOG 0-1', sublabel: t('recurrence.ui.autonome'), color: '#22C55E' },
+              { value: '2', label: 'ECOG 2', sublabel: t('recurrence.ui.ambulatoire'), color: '#F59E0B' },
+              { value: '3_4', label: 'ECOG 3-4', sublabel: t('recurrence.ui.alite'), color: '#EF4444' },
             ]}
           />
 
           {/* Number of metastatic sites */}
           <RadioGroup
-            label="Nombre de sites métastatiques"
+            label={t('recurrence.ui.nombreDeSitesMetastatiques')}
             value={metSites}
             onChange={setMetSites}
             colors={colors}
             accent="#B91C1C"
             columns={2}
             options={[
-              { value: '1_2', label: '1-2 sites', sublabel: 'Limité', color: '#22C55E' },
-              { value: '3_plus', label: '3+ sites', sublabel: 'Disseminé', color: '#EF4444' },
+              { value: '1_2', label: '1-2 sites', sublabel: t('recurrence.ui.limite'), color: '#22C55E' },
+              { value: '3_plus', label: '3+ sites', sublabel: t('recurrence.ui.dissemine'), color: '#EF4444' },
             ]}
           />
         </View>
@@ -1356,7 +1356,7 @@ export default function RecurrenceDecisionScreen() {
               { color: canSubmit ? '#FFFFFF' : colors.mutedForeground, fontFamily: 'Inter-SemiBold' },
             ]}
           >
-            {result ? 'Recalculer' : 'Générer le plan thérapeutique'}
+            {result ? t('recurrence.ui.recalculer') : t('recurrence.ui.genererLePlanTherapeutique')}
           </Text>
         </TouchableOpacity>
       </ScrollView>
