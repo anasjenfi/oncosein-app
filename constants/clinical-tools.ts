@@ -34,194 +34,196 @@ export interface ComputedDrug {
   isFixed: boolean;
 }
 
-export const PROTOCOLS: Protocol[] = [
-  {
-    id: 'ac',
-    name: 'AC — Doxorubicine + Cyclophosphamide',
-    shortName: 'AC',
-    indication: 'Néoadjuvant / adjuvant — Luminal B, TN',
-    setting: 'both',
-    cycleInterval: 21,
-    totalCycles: '4',
-    color: '#8B5CF6',
-    drugs: [
-      { name: 'Doxorubicine', dose: 60, doseUnit: 'mg/m²', route: 'IV', timing: 'Jour 1', capMg: 120 },
-      { name: 'Cyclophosphamide', dose: 600, doseUnit: 'mg/m²', route: 'IV', timing: 'Jour 1' },
-    ],
-    premedication: ['Ondansétron 8 mg IV avant chimio', 'Dexaméthasone 8 mg IV', 'Hyperhydratation'],
-    notes: ['Dose cumulée Doxorubicine max : 450–500 mg/m²', 'LVEF baseline obligatoire', 'Ne pas combiner avec Trastuzumab concomitant'],
-  },
-  {
-    id: 'ec',
-    name: 'EC — Épirubicine + Cyclophosphamide',
-    shortName: 'EC',
-    indication: 'Alternative à AC — néoadjuvant / adjuvant',
-    setting: 'both',
-    cycleInterval: 21,
-    totalCycles: '4',
-    color: '#8B5CF6',
-    drugs: [
-      { name: 'Épirubicine', dose: 100, doseUnit: 'mg/m²', route: 'IV', timing: 'Jour 1', capMg: 200 },
-      { name: 'Cyclophosphamide', dose: 600, doseUnit: 'mg/m²', route: 'IV', timing: 'Jour 1' },
-    ],
-    premedication: ['Ondansétron 8 mg IV', 'Dexaméthasone 8 mg IV', 'Hyperhydratation'],
-    notes: ['Dose cumulée Épirubicine max : 900 mg/m²', 'LVEF baseline obligatoire'],
-  },
-  {
-    id: 'tc',
-    name: 'TC — Docétaxel + Cyclophosphamide',
-    shortName: 'TC',
-    indication: 'Adjuvant — alternative aux anthracyclines (N0–N1, T1–T2)',
-    setting: 'adj',
-    cycleInterval: 21,
-    totalCycles: '4–6',
-    color: '#1A7B6E',
-    drugs: [
-      { name: 'Docétaxel', dose: 75, doseUnit: 'mg/m²', route: 'IV', timing: 'Jour 1', capMg: 200 },
-      { name: 'Cyclophosphamide', dose: 600, doseUnit: 'mg/m²', route: 'IV', timing: 'Jour 1' },
-    ],
-    premedication: ['Dexaméthasone 8 mg PO ×2/j — J-1, J0, J+1', 'Hyperhydratation cyclophosphamide'],
-    notes: ['Réduction de risque identique à AC×4 (EBCTCG)', 'Moins de cardiotoxicité que les anthracyclines'],
-  },
-  {
-    id: 'docetaxel',
-    name: 'Docétaxel (monothérapie)',
-    shortName: 'Docétaxel',
-    indication: 'Phase 2 adjuvante après AC ou EC',
-    setting: 'adj',
-    cycleInterval: 21,
-    totalCycles: '4',
-    color: '#3B82F6',
-    drugs: [
-      { name: 'Docétaxel', dose: 100, doseUnit: 'mg/m²', route: 'IV', timing: 'Jour 1', capMg: 200 },
-    ],
-    premedication: ['Dexaméthasone 8 mg PO ×2/j — J-1, J0, J+1'],
-    notes: ['Phase 2 du protocole AC→T ou FEC→D'],
-  },
-  {
-    id: 'paclitaxel_qw',
-    name: 'Paclitaxel hebdomadaire',
-    shortName: 'Paclitaxel qw',
-    indication: 'Phase 2 après AC — ou HER2+ avec Trastuzumab',
-    setting: 'both',
-    cycleInterval: 7,
-    totalCycles: '12',
-    color: '#3B82F6',
-    drugs: [
-      { name: 'Paclitaxel', dose: 80, doseUnit: 'mg/m²', route: 'IV', timing: 'Jour 1 (hebdomadaire)', capMg: 200 },
-    ],
-    premedication: ['Dexaméthasone 20 mg IV', 'Diphénhydramine 50 mg IV', 'Ranitidine 50 mg IV'],
-    notes: ['Moins de neuropathie que Paclitaxel q3w', 'Surveiller réaction hypersensibilité 30–60 min post-injection'],
-  },
-  {
-    id: 'tch',
-    name: 'TCH — Docétaxel + Carboplatine + Trastuzumab',
-    shortName: 'TCH',
-    indication: 'HER2+ néoadjuvant / adjuvant (stade I–II)',
-    setting: 'both',
-    cycleInterval: 21,
-    totalCycles: '6',
-    color: '#F97316',
-    drugs: [
-      { name: 'Docétaxel', dose: 75, doseUnit: 'mg/m²', route: 'IV', timing: 'Jour 1', capMg: 200 },
-      { name: 'Carboplatine', dose: 6, doseUnit: 'AUC', route: 'IV', timing: 'Jour 1', notes: 'Calvert: Dose (mg) = AUC × (CrCl + 25)' },
-      { name: 'Trastuzumab', dose: null, doseUnit: 'mg/kg', route: 'IV', timing: 'Jour 1', notes: 'Charge: 8 mg/kg J1 cycle 1 → Maint.: 6 mg/kg' },
-    ],
-    premedication: ['Dexaméthasone 8 mg PO ×2/j — J-1, J0, J+1', 'Paracétamol 1g + Diphénhydramine avant Trastuzumab (1ère dose)'],
-    notes: [
-      'Trastuzumab : charge 8 mg/kg, puis 6 mg/kg q21j',
-      'Carboplatine : Calvert avec CrCl Cockcroft-Gault (entrer CrCl ci-dessus)',
-      'LVEF avant chaque cycle',
-      'Suite adjuvante : Trastuzumab seul pour compléter 12 mois',
-    ],
-  },
-  {
-    id: 'tchp',
-    name: 'TCHP — Docétaxel + Carboplatine + Trastuzumab + Pertuzumab',
-    shortName: 'TCHP',
-    indication: 'HER2+ stade II–III néoadjuvant (standard de soins)',
-    setting: 'neo',
-    cycleInterval: 21,
-    totalCycles: '6',
-    color: '#EC4899',
-    drugs: [
-      { name: 'Docétaxel', dose: 75, doseUnit: 'mg/m²', route: 'IV', timing: 'Jour 1', capMg: 200 },
-      { name: 'Carboplatine', dose: 6, doseUnit: 'AUC', route: 'IV', timing: 'Jour 1', notes: 'Calvert: Dose (mg) = AUC × (CrCl + 25)' },
-      { name: 'Trastuzumab', dose: null, doseUnit: 'mg/kg', route: 'IV', timing: 'Jour 1', notes: 'Charge: 8 mg/kg → Maint.: 6 mg/kg' },
-      { name: 'Pertuzumab', dose: null, fixedMg: 840, doseUnit: 'mg', route: 'IV', timing: 'Jour 1', notes: 'Charge: 840 mg → Maint.: 420 mg (dose fixe, indépendant du poids)' },
-    ],
-    premedication: ['Dexaméthasone 8 mg PO ×2/j — J-1, J0, J+1'],
-    notes: [
-      'Standard néoadjuvant HER2+ localement avancé (NEOSPHERE, TRYPHAENA)',
-      'Pertuzumab : dose fixe – pas de calcul BSA',
-      'Trastuzumab : charge 8 mg/kg, puis 6 mg/kg',
-      'LVEF surveillance à chaque cycle',
-    ],
-  },
-  {
-    id: 'fec_d',
-    name: 'FEC × 3 → Docétaxel × 3',
-    shortName: 'FEC-D',
-    indication: 'Néoadjuvant / adjuvant — ganglions positifs',
-    setting: 'both',
-    cycleInterval: 21,
-    totalCycles: '6 (3+3)',
-    color: '#8B5CF6',
-    drugs: [
-      { name: '5-Fluoro-uracile (FEC – cycles 1–3)', dose: 500, doseUnit: 'mg/m²', route: 'IV', timing: 'Jour 1' },
-      { name: 'Épirubicine (FEC – cycles 1–3)', dose: 100, doseUnit: 'mg/m²', route: 'IV', timing: 'Jour 1' },
-      { name: 'Cyclophosphamide (FEC – cycles 1–3)', dose: 500, doseUnit: 'mg/m²', route: 'IV', timing: 'Jour 1' },
-      { name: 'Docétaxel (cycles 4–6)', dose: 100, doseUnit: 'mg/m²', route: 'IV', timing: 'Jour 1', capMg: 200 },
-    ],
-    premedication: ['FEC : Ondansétron + Dexaméthasone', 'Docétaxel : Dexaméthasone 8 mg ×2/j J-1 à J+1'],
-    notes: ['Calculer les doses séparément pour chaque phase', 'Switch vers Docétaxel au cycle 4'],
-  },
-  {
-    id: 'capecitabine',
-    name: 'Capécitabine (Xeloda)',
-    shortName: 'Capécitabine',
-    indication: 'Adjuvant résidu TN (CREATE-X) — ou métastatique',
-    setting: 'both',
-    cycleInterval: 21,
-    totalCycles: '8',
-    color: '#F59E0B',
-    drugs: [
-      { name: 'Capécitabine', dose: 1250, doseUnit: 'mg/m² bid', route: 'PO', timing: 'bid × 14 jours (J1–J14), repos J15–J21', capMg: 3000, notes: 'Dose par prise ; dose/j totale = 2× cette valeur' },
-    ],
-    premedication: [],
-    notes: ['Prendre avec les repas', 'Réduire de 25 % si HFS grade ≥ 2', 'Créatinine avant chaque cycle', 'Cap par prise : 1500 mg max'],
-  },
-  {
-    id: 'tdm1',
-    name: 'T-DM1 — Trastuzumab emtansine (Kadcyla)',
-    shortName: 'T-DM1',
-    indication: 'Adjuvant HER2+ résidu post-néoadjuvant (KATHERINE)',
-    setting: 'adj',
-    cycleInterval: 21,
-    totalCycles: '14',
-    color: '#EC4899',
-    drugs: [
-      { name: 'T-DM1 (Trastuzumab emtansine)', dose: 3.6, doseUnit: 'mg/kg', route: 'IV', timing: 'Jour 1', capMg: 360 },
-    ],
-    premedication: [],
-    notes: ['LVEF tous les 3 cycles', 'NFS + LFTs avant chaque cycle', 'Neuropathie périphérique : évaluer à chaque visite'],
-  },
-  {
-    id: 'olaparib',
-    name: 'Olaparib (Lynparza)',
-    shortName: 'Olaparib',
-    indication: 'Adjuvant BRCA1/2 muté, HER2−, résidu ou stade III (OlympiA)',
-    setting: 'adj',
-    cycleInterval: 28,
-    totalCycles: '24 (2 ans)',
-    color: '#8B5CF6',
-    drugs: [
-      { name: 'Olaparib', dose: null, fixedMg: 300, doseUnit: 'mg', route: 'PO', timing: 'bid quotidien (600 mg/j total)', notes: 'Dose fixe — indépendant du poids/BSA' },
-    ],
-    premedication: [],
-    notes: ['Dose fixe 300 mg bid — pas de calcul BSA', 'Durée : 2 ans (OlympiA, HR 0.58)', 'NFS mensuel × 6 mois, puis trimestriel', 'Risque rare de SMD/LAM — surveiller NFS'],
-  },
-];
+export function buildPROTOCOLS(t: (key: string) => string): Protocol[] {
+  return [
+    {
+      id: 'ac',
+      name: t('clinicalTools.protocols.acName'),
+      shortName: 'AC',
+      indication: t('clinicalTools.protocols.acIndication'),
+      setting: 'both',
+      cycleInterval: 21,
+      totalCycles: '4',
+      color: '#8B5CF6',
+      drugs: [
+        { name: t('clinicalTools.protocols.doxorubicine'), dose: 60, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1'), capMg: 120 },
+        { name: 'Cyclophosphamide', dose: 600, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1') },
+      ],
+      premedication: [t('clinicalTools.protocols.ondansetron8IvAvantChimio'), t('clinicalTools.protocols.dexamethasone8Iv'), t('clinicalTools.protocols.hyperhydratation')],
+      notes: [t('clinicalTools.protocols.acCumDose'), t('clinicalTools.protocols.lvefBaselineMandatory'), t('clinicalTools.protocols.noConcurrentTrastuzumab')],
+    },
+    {
+      id: 'ec',
+      name: t('clinicalTools.protocols.ecName'),
+      shortName: 'EC',
+      indication: t('clinicalTools.protocols.ecIndication'),
+      setting: 'both',
+      cycleInterval: 21,
+      totalCycles: '4',
+      color: '#8B5CF6',
+      drugs: [
+        { name: t('clinicalTools.protocols.epirubicine'), dose: 100, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1'), capMg: 200 },
+        { name: 'Cyclophosphamide', dose: 600, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1') },
+      ],
+      premedication: [t('clinicalTools.protocols.ondansetron8Iv'), t('clinicalTools.protocols.dexamethasone8Iv'), t('clinicalTools.protocols.hyperhydratation')],
+      notes: [t('clinicalTools.protocols.ecCumDose'), t('clinicalTools.protocols.lvefBaselineMandatory')],
+    },
+    {
+      id: 'tc',
+      name: t('clinicalTools.protocols.tcName'),
+      shortName: 'TC',
+      indication: t('clinicalTools.protocols.tcIndication'),
+      setting: 'adj',
+      cycleInterval: 21,
+      totalCycles: '4–6',
+      color: '#1A7B6E',
+      drugs: [
+        { name: t('clinicalTools.protocols.docetaxel'), dose: 75, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1'), capMg: 200 },
+        { name: 'Cyclophosphamide', dose: 600, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1') },
+      ],
+      premedication: [t('clinicalTools.protocols.dexa8PoBid'), t('clinicalTools.protocols.hyperhydrationCyclo')],
+      notes: [t('clinicalTools.protocols.tcSameRiskReduction'), t('clinicalTools.protocols.tcLessCardiotox')],
+    },
+    {
+      id: 'docetaxel',
+      name: t('clinicalTools.protocols.docetaxelMonoName'),
+      shortName: t('clinicalTools.protocols.docetaxel'),
+      indication: t('clinicalTools.protocols.docetaxelIndication'),
+      setting: 'adj',
+      cycleInterval: 21,
+      totalCycles: '4',
+      color: '#3B82F6',
+      drugs: [
+        { name: t('clinicalTools.protocols.docetaxel'), dose: 100, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1'), capMg: 200 },
+      ],
+      premedication: [t('clinicalTools.protocols.dexa8PoBid')],
+      notes: [t('clinicalTools.protocols.docetaxelNote')],
+    },
+    {
+      id: 'paclitaxel_qw',
+      name: t('clinicalTools.protocols.paclitaxelWeeklyName'),
+      shortName: 'Paclitaxel qw',
+      indication: t('clinicalTools.protocols.paclitaxelIndication'),
+      setting: 'both',
+      cycleInterval: 7,
+      totalCycles: '12',
+      color: '#3B82F6',
+      drugs: [
+        { name: 'Paclitaxel', dose: 80, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1Weekly'), capMg: 200 },
+      ],
+      premedication: [t('clinicalTools.protocols.dexamethasone20Iv'), t('clinicalTools.protocols.diphenhydramine50Iv'), 'Ranitidine 50 mg IV'],
+      notes: [t('clinicalTools.protocols.paclitaxelLessNeuropathy'), t('clinicalTools.protocols.paclitaxelHypersensitivity')],
+    },
+    {
+      id: 'tch',
+      name: t('clinicalTools.protocols.tchName'),
+      shortName: 'TCH',
+      indication: t('clinicalTools.protocols.tchIndication'),
+      setting: 'both',
+      cycleInterval: 21,
+      totalCycles: '6',
+      color: '#F97316',
+      drugs: [
+        { name: t('clinicalTools.protocols.docetaxel'), dose: 75, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1'), capMg: 200 },
+        { name: t('clinicalTools.protocols.carboplatine'), dose: 6, doseUnit: 'AUC', route: 'IV', timing: t('clinicalTools.protocols.jour1'), notes: 'Calvert: Dose (mg) = AUC × (CrCl + 25)' },
+        { name: 'Trastuzumab', dose: null, doseUnit: 'mg/kg', route: 'IV', timing: t('clinicalTools.protocols.jour1'), notes: t('clinicalTools.protocols.trastuzumabLoadingC1') },
+      ],
+      premedication: [t('clinicalTools.protocols.dexa8PoBid'), t('clinicalTools.protocols.acetaminophenDiphenhydramine')],
+      notes: [
+        t('clinicalTools.protocols.trastuzumabLoadingQ21'),
+        t('clinicalTools.protocols.carboCalvertNote'),
+        t('clinicalTools.protocols.lvefBeforeEachCycle'),
+        t('clinicalTools.protocols.tchAdjuvantFollowOn'),
+      ],
+    },
+    {
+      id: 'tchp',
+      name: t('clinicalTools.protocols.tchpName'),
+      shortName: 'TCHP',
+      indication: t('clinicalTools.protocols.tchpIndication'),
+      setting: 'neo',
+      cycleInterval: 21,
+      totalCycles: '6',
+      color: '#EC4899',
+      drugs: [
+        { name: t('clinicalTools.protocols.docetaxel'), dose: 75, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1'), capMg: 200 },
+        { name: t('clinicalTools.protocols.carboplatine'), dose: 6, doseUnit: 'AUC', route: 'IV', timing: t('clinicalTools.protocols.jour1'), notes: 'Calvert: Dose (mg) = AUC × (CrCl + 25)' },
+        { name: 'Trastuzumab', dose: null, doseUnit: 'mg/kg', route: 'IV', timing: t('clinicalTools.protocols.jour1'), notes: t('clinicalTools.protocols.trastuzumabLoading') },
+        { name: 'Pertuzumab', dose: null, fixedMg: 840, doseUnit: 'mg', route: 'IV', timing: t('clinicalTools.protocols.jour1'), notes: t('clinicalTools.protocols.pertuzumabLoading') },
+      ],
+      premedication: [t('clinicalTools.protocols.dexa8PoBid')],
+      notes: [
+        t('clinicalTools.protocols.tchpStandard'),
+        t('clinicalTools.protocols.pertuzumabFixed'),
+        t('clinicalTools.protocols.trastuzumabLoadingThen6'),
+        t('clinicalTools.protocols.lvefEachCycle'),
+      ],
+    },
+    {
+      id: 'fec_d',
+      name: t('clinicalTools.protocols.fecDName'),
+      shortName: 'FEC-D',
+      indication: t('clinicalTools.protocols.fecDIndication'),
+      setting: 'both',
+      cycleInterval: 21,
+      totalCycles: '6 (3+3)',
+      color: '#8B5CF6',
+      drugs: [
+        { name: t('clinicalTools.protocols.fluorouracilFec'), dose: 500, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1') },
+        { name: t('clinicalTools.protocols.epirubicineFec'), dose: 100, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1') },
+        { name: 'Cyclophosphamide (FEC – cycles 1–3)', dose: 500, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1') },
+        { name: t('clinicalTools.protocols.docetaxelCycles46'), dose: 100, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1'), capMg: 200 },
+      ],
+      premedication: [t('clinicalTools.protocols.fecPremed'), t('clinicalTools.protocols.docetaxelPremed')],
+      notes: [t('clinicalTools.protocols.fecDSeparateDoses'), t('clinicalTools.protocols.fecDSwitch')],
+    },
+    {
+      id: 'capecitabine',
+      name: t('clinicalTools.protocols.capecitabineName'),
+      shortName: t('clinicalTools.protocols.capecitabine'),
+      indication: t('clinicalTools.protocols.capecitabineIndication'),
+      setting: 'both',
+      cycleInterval: 21,
+      totalCycles: '8',
+      color: '#F59E0B',
+      drugs: [
+        { name: t('clinicalTools.protocols.capecitabine'), dose: 1250, doseUnit: 'mg/m² bid', route: 'PO', timing: t('clinicalTools.protocols.capecitabineTiming'), capMg: 3000, notes: t('clinicalTools.protocols.capecitabinePerDose') },
+      ],
+      premedication: [],
+      notes: [t('clinicalTools.protocols.takeWithMeals'), t('clinicalTools.protocols.capecitabineReduce'), t('clinicalTools.protocols.creatinineBeforeEachCycle'), t('clinicalTools.protocols.capecitabineCap')],
+    },
+    {
+      id: 'tdm1',
+      name: t('clinicalTools.protocols.tdm1Name'),
+      shortName: 'T-DM1',
+      indication: t('clinicalTools.protocols.tdm1Indication'),
+      setting: 'adj',
+      cycleInterval: 21,
+      totalCycles: '14',
+      color: '#EC4899',
+      drugs: [
+        { name: 'T-DM1 (Trastuzumab emtansine)', dose: 3.6, doseUnit: 'mg/kg', route: 'IV', timing: t('clinicalTools.protocols.jour1'), capMg: 360 },
+      ],
+      premedication: [],
+      notes: [t('clinicalTools.protocols.lvefEvery3Cycles'), t('clinicalTools.protocols.cbcLftsBeforeEachCycle'), t('clinicalTools.protocols.neuropathyEachVisit')],
+    },
+    {
+      id: 'olaparib',
+      name: 'Olaparib (Lynparza)',
+      shortName: 'Olaparib',
+      indication: t('clinicalTools.protocols.olaparibIndication'),
+      setting: 'adj',
+      cycleInterval: 28,
+      totalCycles: t('clinicalTools.protocols.olaparibCycles'),
+      color: '#8B5CF6',
+      drugs: [
+        { name: 'Olaparib', dose: null, fixedMg: 300, doseUnit: 'mg', route: 'PO', timing: t('clinicalTools.protocols.olaparibTiming'), notes: t('clinicalTools.protocols.olaparibFixedDose') },
+      ],
+      premedication: [],
+      notes: [t('clinicalTools.protocols.olaparibFixedNoBsa'), t('clinicalTools.protocols.olaparibDuration'), t('clinicalTools.protocols.olaparibCbc'), t('clinicalTools.protocols.olaparibMdsAml')],
+    },
+  ];
+}
 
 export function computeBSA(heightCm: number, weightKg: number): number {
   return Math.sqrt((heightCm * weightKg) / 3600);
@@ -232,6 +234,7 @@ export function computeCrCl(age: number, weightKg: number, creatMgDl: number, fe
 }
 
 export function computeProtocolDoses(
+  t: (key: string) => string,
   protocol: Protocol,
   bsa: number,
   weightKg: number,
@@ -245,7 +248,7 @@ export function computeProtocolDoses(
       if (drug.dose !== null) {
         const raw = drug.dose * bsa;
         computedMg = drug.capMg ? Math.min(raw, drug.capMg) : raw;
-        doseFormula = `${drug.dose} ${drug.doseUnit} × ${bsa.toFixed(2)} m²${drug.capMg && raw > drug.capMg ? ` (plafonné à ${drug.capMg} mg)` : ''}`;
+        doseFormula = `${drug.dose} ${drug.doseUnit} × ${bsa.toFixed(2)} m²${drug.capMg && raw > drug.capMg ? t('clinicalTools.dose.cappedAt').replace('{mg}', String(drug.capMg)) : ''}`;
       }
     } else if (drug.doseUnit === 'mg/kg') {
       if (drug.dose !== null) {
@@ -253,20 +256,20 @@ export function computeProtocolDoses(
         computedMg = drug.capMg ? Math.min(raw, drug.capMg) : raw;
         doseFormula = `${drug.dose} mg/kg × ${weightKg} kg`;
       } else {
-        doseFormula = 'Voir notes (charge vs maintenance)';
+        doseFormula = t('clinicalTools.dose.seeNotesLoading');
       }
     } else if (drug.doseUnit === 'AUC') {
       if (drug.dose !== null && crCl !== undefined) {
         const cappedCrCl = Math.min(crCl, 125);
         const wasCapped = crCl > 125;
         computedMg = drug.dose * (cappedCrCl + 25);
-        doseFormula = `AUC ${drug.dose} × (CrCl ${Math.round(crCl)} + 25)${wasCapped ? ' → plafonné à 125 mL/min' : ''}`;
+        doseFormula = `AUC ${drug.dose} × (CrCl ${Math.round(crCl)} + 25)${wasCapped ? t('clinicalTools.dose.crclCapped') : ''}`;
       } else {
-        doseFormula = `AUC ${drug.dose} — CrCl requis`;
+        doseFormula = t('clinicalTools.dose.crclRequired').replace('{auc}', String(drug.dose));
       }
     } else if (drug.doseUnit === 'mg') {
       computedMg = drug.fixedMg ?? null;
-      doseFormula = 'Dose fixe';
+      doseFormula = t('clinicalTools.dose.fixedDose');
     }
 
     return {
@@ -308,565 +311,567 @@ export interface TreatmentMonitor {
   schedule: MonitoringPeriod[];
 }
 
-export const TREATMENT_MONITORS: TreatmentMonitor[] = [
-  {
-    id: 'anthracyclines',
-    name: 'Anthracyclines (Doxo / Épirubicine)',
-    colorHex: '#8B5CF6',
-    maxCumulativeDose: 'Doxorubicine ≤ 450–500 mg/m²  |  Épirubicine ≤ 900 mg/m²',
-    schedule: [
-      {
-        timing: 'Avant chaque cycle',
-        icon: 'refresh-cw',
-        items: [
-          { label: 'NFS + différentielle', detail: 'Reporter si PNN < 1,5 G/L ou plaquettes < 100 G/L', urgency: 'critical' },
-          { label: 'Bilan hépatique (ALAT, ASAT, bilirubine)', detail: 'Réduire dose si bilirubine > 1,5× LSN', urgency: 'important' },
-          { label: 'Créatinine', urgency: 'routine' },
-          { label: 'Symptômes cardiaques (dyspnée, palpitations)', urgency: 'critical' },
-        ],
-      },
-      {
-        timing: 'Surveillance cardiaque (LVEF)',
-        icon: 'heart',
-        items: [
-          { label: 'Échocardiographie baseline', detail: 'Avant le 1er cycle — LVEF de référence', urgency: 'critical' },
-          { label: 'LVEF après cycle 4', detail: 'Suspendre si chute > 10 pts ou LVEF < 50 %', urgency: 'critical' },
-          { label: 'LVEF en fin de traitement', urgency: 'important' },
-          { label: 'LVEF à M6 post-traitement', urgency: 'important' },
-        ],
-      },
-      {
-        timing: 'Suivi cumulatif',
-        icon: 'bar-chart-2',
-        items: [
-          { label: 'Dose cumulée anthracycline — tenir un registre', urgency: 'critical' },
-          { label: 'Évaluation nadir NFS à J14', urgency: 'routine' },
-          { label: 'Mucite — grade NCI-CTCAE chaque cycle', urgency: 'routine' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'taxanes',
-    name: 'Taxanes (Docétaxel / Paclitaxel)',
-    colorHex: '#3B82F6',
-    schedule: [
-      {
-        timing: 'Avant chaque cycle',
-        icon: 'refresh-cw',
-        items: [
-          { label: 'NFS + différentielle', detail: 'Reporter si PNN < 1,5 G/L', urgency: 'critical' },
-          { label: 'Bilan hépatique', detail: 'Docétaxel : réduire si ALAT/ASAT > 1,5× LSN', urgency: 'important' },
-          { label: 'Score neuropathie périphérique (NCI-CTCAE)', detail: 'Réduire ou arrêter si grade ≥ 3', urgency: 'important' },
-          { label: 'Onychodystrophie (Docétaxel)', urgency: 'routine' },
-        ],
-      },
-      {
-        timing: 'Pendant la perfusion',
-        icon: 'alert-triangle',
-        items: [
-          { label: 'Paclitaxel : surveiller hypersensibilité (30–60 min)', detail: 'Fièvre, frissons, rash, dyspnée — arrêter immédiatement', urgency: 'critical' },
-          { label: 'Prémédication vérifiée (dexaméthasone, antihistaminique)', urgency: 'critical' },
-        ],
-      },
-      {
-        timing: 'Suivi à distance',
-        icon: 'activity',
-        items: [
-          { label: 'Neuropathie sensorielle — suivi à long terme', urgency: 'important' },
-          { label: 'Œdème périphérique (Docétaxel q3w)', urgency: 'routine' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'trastuzumab',
-    name: 'Trastuzumab (Herceptin)',
-    colorHex: '#EC4899',
-    schedule: [
-      {
-        timing: 'Avant chaque injection',
-        icon: 'heart',
-        items: [
-          { label: 'Symptômes cardiaques', detail: 'Dyspnée d\'effort, palpitations, œdèmes des membres inférieurs', urgency: 'critical' },
-          { label: 'LVEF si symptômes cardiaques', urgency: 'critical' },
-        ],
-      },
-      {
-        timing: 'Tous les 3 mois',
-        icon: 'activity',
-        items: [
-          { label: 'Échocardiographie — LVEF', detail: 'Suspendre si LVEF < 50 % ou chute > 10 pts symptomatique', urgency: 'critical' },
-          { label: 'NFS (si combiné avec chimio)', urgency: 'routine' },
-        ],
-      },
-      {
-        timing: 'Durée totale',
-        icon: 'calendar',
-        items: [
-          { label: 'Durée standard : 12 mois adjuvant', detail: 'HERA, BCIRG006, BETH trials', urgency: 'important' },
-          { label: 'Écho fin de traitement + M6 post-arrêt', urgency: 'important' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'cyclophosphamide',
-    name: 'Cyclophosphamide',
-    colorHex: '#1A7B6E',
-    schedule: [
-      {
-        timing: 'Avant chaque cycle',
-        icon: 'refresh-cw',
-        items: [
-          { label: 'NFS + différentielle', detail: 'Reporter si PNN < 1,5 G/L', urgency: 'critical' },
-          { label: 'Analyse d\'urines (bandelette)', detail: 'Hématurie → cystite hémorragique → arrêt + mesna', urgency: 'important' },
-          { label: 'Créatinine', urgency: 'routine' },
-        ],
-      },
-      {
-        timing: 'Pendant et après la perfusion',
-        icon: 'droplet',
-        items: [
-          { label: 'Hyperhydratation : boire > 2 L/j pendant le cycle', urgency: 'important' },
-          { label: 'Signaler hématurie, douleurs vésicales', urgency: 'critical' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'capecitabine',
-    name: 'Capécitabine (Xeloda)',
-    colorHex: '#F59E0B',
-    schedule: [
-      {
-        timing: 'Avant chaque cycle (J1)',
-        icon: 'refresh-cw',
-        items: [
-          { label: 'NFS + différentielle', urgency: 'important' },
-          { label: 'Bilan hépatique + créatinine', detail: 'Adapter dose si CrCl < 50 mL/min', urgency: 'important' },
-          { label: 'Score syndrome mains-pieds (HFS)', detail: 'Grade 2 → réduire 25 % ; Grade 3 → suspendre', urgency: 'critical' },
-          { label: 'Diarrhée — grade NCI-CTCAE', detail: 'Grade ≥ 2 persistante → suspendre', urgency: 'important' },
-        ],
-      },
-      {
-        timing: 'Mensuel',
-        icon: 'bar-chart-2',
-        items: [
-          { label: 'Bilan hépatique', urgency: 'routine' },
-          { label: 'Évaluation stomatite, nausées', urgency: 'routine' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'tamoxifene',
-    name: 'Tamoxifène',
-    colorHex: '#D64E7B',
-    schedule: [
-      {
-        timing: 'Annuel',
-        icon: 'calendar',
-        items: [
-          { label: 'Consultation gynécologique', detail: 'Surveillance endomètre — risque de cancer de l\'endomètre ×2–3', urgency: 'important' },
-          { label: 'Bilan lipidique', urgency: 'routine' },
-          { label: 'Ophthalmologie si > 5 ans de traitement', urgency: 'routine' },
-        ],
-      },
-      {
-        timing: 'Si symptômes',
-        icon: 'alert-triangle',
-        items: [
-          { label: 'Saignements vaginaux → URGENCE gynécologique', detail: 'Echographie pelvienne + biopsie endomètre', urgency: 'critical' },
-          { label: 'Signes de TVP/EP → bilan thromboembolique', urgency: 'critical' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'ai',
-    name: 'Inhibiteurs d\'Aromatase (Létrozole / Anastrozole / Exémestane)',
-    colorHex: '#D64E7B',
-    schedule: [
-      {
-        timing: 'Baseline',
-        icon: 'shield',
-        items: [
-          { label: 'DEXA scan (densité osseuse)', detail: 'Référence — si T-score < –2,5 : bisphosphonate d\'emblée', urgency: 'critical' },
-          { label: 'Bilan lipidique', urgency: 'routine' },
-          { label: 'NFS, bilan hépatique, glycémie', urgency: 'routine' },
-        ],
-      },
-      {
-        timing: 'Tous les 6 mois',
-        icon: 'activity',
-        items: [
-          { label: 'Évaluation arthralgies / myalgies (NCI-CTCAE)', detail: 'Grade ≥ 2 : switch AI ou traitement symptomatique', urgency: 'important' },
-          { label: 'Observance et tolérance', urgency: 'routine' },
-        ],
-      },
-      {
-        timing: 'Annuel (à 2 ans et 5 ans)',
-        icon: 'calendar',
-        items: [
-          { label: 'DEXA scan repeat', detail: 'Si T-score < –2,5 : Acide Zolédronique 4 mg IV/6 mois ou Denosumab 60 mg SC/6 mois', urgency: 'critical' },
-          { label: 'Bilan lipidique', urgency: 'routine' },
-          { label: 'Ionogramme + créatinine (si bisphosphonate)', urgency: 'important' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'olaparib',
-    name: 'Olaparib (Lynparza)',
-    colorHex: '#8B5CF6',
-    schedule: [
-      {
-        timing: 'Mensuel × 6 premiers mois',
-        icon: 'refresh-cw',
-        items: [
-          { label: 'NFS complète', detail: 'Anémie fréquente — réduire si Hb < 9 g/dL', urgency: 'critical' },
-          { label: 'Bilan hépatique', urgency: 'important' },
-          { label: 'Créatinine', urgency: 'routine' },
-        ],
-      },
-      {
-        timing: 'Trimestriel (après M6)',
-        icon: 'bar-chart-2',
-        items: [
-          { label: 'NFS + bilan hépatique', urgency: 'important' },
-          { label: 'Évaluation tolérance digestive (nausées, vomissements)', urgency: 'routine' },
-        ],
-      },
-      {
-        timing: 'Annuel',
-        icon: 'calendar',
-        items: [
-          { label: 'Recherche SMD/LAM (rare)', detail: 'NFS + frottis sanguin si cytopénies inexpliquées', urgency: 'critical' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'tdm1',
-    name: 'T-DM1 — Trastuzumab emtansine',
-    colorHex: '#EC4899',
-    schedule: [
-      {
-        timing: 'Avant chaque cycle (J1)',
-        icon: 'refresh-cw',
-        items: [
-          { label: 'NFS + plaquettes', detail: 'Réduire dose si plaquettes < 75 G/L', urgency: 'critical' },
-          { label: 'Bilan hépatique (ASAT, ALAT, bilirubine)', detail: 'Grade ≥ 3 → réduction ou arrêt', urgency: 'critical' },
-          { label: 'Score neuropathie périphérique', detail: 'Grade ≥ 3 → réduction de dose', urgency: 'important' },
-        ],
-      },
-      {
-        timing: 'Tous les 3 cycles',
-        icon: 'heart',
-        items: [
-          { label: 'LVEF (échocardiographie)', detail: 'Suspendre si LVEF < 40 % ou chute > 15 pts', urgency: 'critical' },
-        ],
-      },
-    ],
-  },
+export function buildTREATMENT_MONITORS(t: (key: string) => string): TreatmentMonitor[] {
+  return [
+    {
+      id: 'anthracyclines',
+      name: t('clinicalTools.monitors.anthraName'),
+      colorHex: '#8B5CF6',
+      maxCumulativeDose: t('clinicalTools.monitors.anthraMaxCum'),
+      schedule: [
+        {
+          timing: t('clinicalTools.monitors.beforeEachCycle'),
+          icon: 'refresh-cw',
+          items: [
+            { label: t('clinicalTools.monitors.cbcDiff'), detail: t('clinicalTools.monitors.delayAncPlt'), urgency: 'critical' },
+            { label: t('clinicalTools.monitors.lftsAltAstBili'), detail: t('clinicalTools.monitors.reduceBili'), urgency: 'important' },
+            { label: t('clinicalTools.monitors.creatinine'), urgency: 'routine' },
+            { label: t('clinicalTools.monitors.cardiacSymptomsDyspnea'), urgency: 'critical' },
+          ],
+        },
+        {
+          timing: t('clinicalTools.monitors.cardiacMonitoringLvef'),
+          icon: 'heart',
+          items: [
+            { label: t('clinicalTools.monitors.echoBaseline'), detail: t('clinicalTools.monitors.echoBaselineDetail'), urgency: 'critical' },
+            { label: t('clinicalTools.monitors.lvefAfterC4'), detail: t('clinicalTools.monitors.lvefAfterC4Detail'), urgency: 'critical' },
+            { label: t('clinicalTools.monitors.lvefEndOfTreatment'), urgency: 'important' },
+            { label: t('clinicalTools.monitors.lvefM6'), urgency: 'important' },
+          ],
+        },
+        {
+          timing: t('clinicalTools.monitors.cumulativeFollowup'),
+          icon: 'bar-chart-2',
+          items: [
+            { label: t('clinicalTools.monitors.cumDoseRegister'), urgency: 'critical' },
+            { label: t('clinicalTools.monitors.nadirD14'), urgency: 'routine' },
+            { label: t('clinicalTools.monitors.mucositisEachCycle'), urgency: 'routine' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'taxanes',
+      name: t('clinicalTools.monitors.taxanesName'),
+      colorHex: '#3B82F6',
+      schedule: [
+        {
+          timing: t('clinicalTools.monitors.beforeEachCycle'),
+          icon: 'refresh-cw',
+          items: [
+            { label: t('clinicalTools.monitors.cbcDiff'), detail: t('clinicalTools.monitors.delayAnc'), urgency: 'critical' },
+            { label: t('clinicalTools.monitors.lfts'), detail: t('clinicalTools.monitors.docetaxelReduceLfts'), urgency: 'important' },
+            { label: t('clinicalTools.monitors.neuropathyScoreCtcae'), detail: t('clinicalTools.monitors.reduceOrStopG3'), urgency: 'important' },
+            { label: t('clinicalTools.monitors.onychodystrophy'), urgency: 'routine' },
+          ],
+        },
+        {
+          timing: t('clinicalTools.monitors.duringInfusion'),
+          icon: 'alert-triangle',
+          items: [
+            { label: t('clinicalTools.monitors.paclitaxelHsr'), detail: t('clinicalTools.monitors.paclitaxelHsrDetail'), urgency: 'critical' },
+            { label: t('clinicalTools.monitors.premedChecked'), urgency: 'critical' },
+          ],
+        },
+        {
+          timing: t('clinicalTools.monitors.longTermFollowup'),
+          icon: 'activity',
+          items: [
+            { label: t('clinicalTools.monitors.sensoryNeuropathyLongTerm'), urgency: 'important' },
+            { label: t('clinicalTools.monitors.peripheralEdemaDocetaxel'), urgency: 'routine' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'trastuzumab',
+      name: 'Trastuzumab (Herceptin)',
+      colorHex: '#EC4899',
+      schedule: [
+        {
+          timing: t('clinicalTools.monitors.beforeEachInjection'),
+          icon: 'heart',
+          items: [
+            { label: t('clinicalTools.monitors.cardiacSymptoms'), detail: t('clinicalTools.monitors.cardiacSymptomsDetail'), urgency: 'critical' },
+            { label: t('clinicalTools.monitors.lvefIfSymptoms'), urgency: 'critical' },
+          ],
+        },
+        {
+          timing: t('clinicalTools.monitors.every3Months'),
+          icon: 'activity',
+          items: [
+            { label: t('clinicalTools.monitors.echoLvef'), detail: t('clinicalTools.monitors.trastuzumabHoldLvef'), urgency: 'critical' },
+            { label: t('clinicalTools.monitors.cbcIfChemo'), urgency: 'routine' },
+          ],
+        },
+        {
+          timing: t('clinicalTools.monitors.totalDuration'),
+          icon: 'calendar',
+          items: [
+            { label: t('clinicalTools.monitors.standardDuration12m'), detail: 'HERA, BCIRG006, BETH trials', urgency: 'important' },
+            { label: t('clinicalTools.monitors.echoEndM6'), urgency: 'important' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'cyclophosphamide',
+      name: 'Cyclophosphamide',
+      colorHex: '#1A7B6E',
+      schedule: [
+        {
+          timing: t('clinicalTools.monitors.beforeEachCycle'),
+          icon: 'refresh-cw',
+          items: [
+            { label: t('clinicalTools.monitors.cbcDiff'), detail: t('clinicalTools.monitors.delayAnc'), urgency: 'critical' },
+            { label: t('clinicalTools.monitors.urinalysis'), detail: t('clinicalTools.monitors.hematuriaDetail'), urgency: 'important' },
+            { label: t('clinicalTools.monitors.creatinine'), urgency: 'routine' },
+          ],
+        },
+        {
+          timing: t('clinicalTools.monitors.duringAfterInfusion'),
+          icon: 'droplet',
+          items: [
+            { label: t('clinicalTools.monitors.hydration2L'), urgency: 'important' },
+            { label: t('clinicalTools.monitors.reportHematuria'), urgency: 'critical' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'capecitabine',
+      name: t('clinicalTools.protocols.capecitabineName'),
+      colorHex: '#F59E0B',
+      schedule: [
+        {
+          timing: t('clinicalTools.monitors.beforeEachCycleD1'),
+          icon: 'refresh-cw',
+          items: [
+            { label: t('clinicalTools.monitors.cbcDiff'), urgency: 'important' },
+            { label: t('clinicalTools.monitors.lftsCreatinine'), detail: t('clinicalTools.monitors.adjustCrCl50'), urgency: 'important' },
+            { label: t('clinicalTools.monitors.hfsScore'), detail: t('clinicalTools.monitors.hfsDetail'), urgency: 'critical' },
+            { label: t('clinicalTools.monitors.diarrheaGrade'), detail: t('clinicalTools.monitors.diarrheaHold'), urgency: 'important' },
+          ],
+        },
+        {
+          timing: t('clinicalTools.monitors.monthly'),
+          icon: 'bar-chart-2',
+          items: [
+            { label: t('clinicalTools.monitors.lfts'), urgency: 'routine' },
+            { label: t('clinicalTools.monitors.stomatitisNausea'), urgency: 'routine' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'tamoxifene',
+      name: t('clinicalTools.monitors.tamoxifene'),
+      colorHex: '#D64E7B',
+      schedule: [
+        {
+          timing: t('clinicalTools.monitors.annual'),
+          icon: 'calendar',
+          items: [
+            { label: t('clinicalTools.monitors.gynConsult'), detail: t('clinicalTools.monitors.endometrialDetail'), urgency: 'important' },
+            { label: t('clinicalTools.monitors.lipidPanel'), urgency: 'routine' },
+            { label: t('clinicalTools.monitors.ophthalmology5y'), urgency: 'routine' },
+          ],
+        },
+        {
+          timing: t('clinicalTools.monitors.ifSymptoms'),
+          icon: 'alert-triangle',
+          items: [
+            { label: t('clinicalTools.monitors.vaginalBleeding'), detail: t('clinicalTools.monitors.vaginalBleedingDetail'), urgency: 'critical' },
+            { label: t('clinicalTools.monitors.dvtPeSigns'), urgency: 'critical' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'ai',
+      name: t('clinicalTools.monitors.aiName'),
+      colorHex: '#D64E7B',
+      schedule: [
+        {
+          timing: 'Baseline',
+          icon: 'shield',
+          items: [
+            { label: t('clinicalTools.monitors.dexaScan'), detail: t('clinicalTools.monitors.dexaBaselineDetail'), urgency: 'critical' },
+            { label: t('clinicalTools.monitors.lipidPanel'), urgency: 'routine' },
+            { label: t('clinicalTools.monitors.cbcLftsGlucose'), urgency: 'routine' },
+          ],
+        },
+        {
+          timing: t('clinicalTools.monitors.every6Months'),
+          icon: 'activity',
+          items: [
+            { label: t('clinicalTools.monitors.arthralgiaAssessment'), detail: t('clinicalTools.monitors.arthralgiaDetail'), urgency: 'important' },
+            { label: t('clinicalTools.monitors.adherenceTolerance'), urgency: 'routine' },
+          ],
+        },
+        {
+          timing: t('clinicalTools.monitors.annual2y5y'),
+          icon: 'calendar',
+          items: [
+            { label: t('clinicalTools.monitors.dexaRepeat'), detail: t('clinicalTools.monitors.dexaRepeatDetail'), urgency: 'critical' },
+            { label: t('clinicalTools.monitors.lipidPanel'), urgency: 'routine' },
+            { label: t('clinicalTools.monitors.electrolytesCreatinine'), urgency: 'important' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'olaparib',
+      name: 'Olaparib (Lynparza)',
+      colorHex: '#8B5CF6',
+      schedule: [
+        {
+          timing: t('clinicalTools.monitors.monthlyFirst6'),
+          icon: 'refresh-cw',
+          items: [
+            { label: t('clinicalTools.monitors.fullCbc'), detail: t('clinicalTools.monitors.anemiaReduceHb9'), urgency: 'critical' },
+            { label: t('clinicalTools.monitors.lfts'), urgency: 'important' },
+            { label: t('clinicalTools.monitors.creatinine'), urgency: 'routine' },
+          ],
+        },
+        {
+          timing: t('clinicalTools.monitors.quarterlyAfterM6'),
+          icon: 'bar-chart-2',
+          items: [
+            { label: t('clinicalTools.monitors.cbcLfts'), urgency: 'important' },
+            { label: t('clinicalTools.monitors.giTolerance'), urgency: 'routine' },
+          ],
+        },
+        {
+          timing: t('clinicalTools.monitors.annual'),
+          icon: 'calendar',
+          items: [
+            { label: t('clinicalTools.monitors.mdsAmlScreen'), detail: t('clinicalTools.monitors.mdsAmlDetail'), urgency: 'critical' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'tdm1',
+      name: t('clinicalTools.monitors.tdm1MonitorName'),
+      colorHex: '#EC4899',
+      schedule: [
+        {
+          timing: t('clinicalTools.monitors.beforeEachCycleD1'),
+          icon: 'refresh-cw',
+          items: [
+            { label: t('clinicalTools.monitors.cbcPlatelets'), detail: t('clinicalTools.monitors.reducePlt75'), urgency: 'critical' },
+            { label: t('clinicalTools.monitors.lftsAstAltBili'), detail: t('clinicalTools.monitors.g3ReduceOrStop'), urgency: 'critical' },
+            { label: t('clinicalTools.monitors.neuropathyScore'), detail: t('clinicalTools.monitors.g3Reduce'), urgency: 'important' },
+          ],
+        },
+        {
+          timing: t('clinicalTools.monitors.every3Cycles'),
+          icon: 'heart',
+          items: [
+            { label: t('clinicalTools.monitors.lvefEcho'), detail: t('clinicalTools.monitors.tdm1HoldLvef'), urgency: 'critical' },
+          ],
+        },
+      ],
+    },
 
-  // ── RADIOTHÉRAPIE ────────────────────────────────────────────────────────
-  {
-    id: 'radiotherapy_breast',
-    name: 'Radiothérapie mammaire / pariétale',
-    colorHex: '#F97316',
-    schedule: [
-      {
-        timing: 'Toxicités aiguës — Pendant et ≤ 3 mois',
-        icon: 'zap',
-        items: [
-          {
-            label: 'Radiodermatite',
-            detail: 'G1 (érythème) : émollients, savon doux, éviter soleil → G2 (desquamation sèche) : crème à base d\'urée 10 % ou calendula → G3 (desquamation humide, douleurs) : pansements hydrogel, arrêt transitoire RT, antidouleurs → G4 (ulcération, nécrose) : avis dermatologique urgent, arrêt RT',
-            urgency: 'critical',
-          },
-          {
-            label: 'Fatigue radique',
-            detail: 'G1–2 : activité physique adaptée (marche 30 min/j), gestion du sommeil → G3 : bilan anémie (NFS), thyroïde, dépression — traiter la cause',
-            urgency: 'routine',
-          },
-          {
-            label: 'Œdème mammaire',
-            detail: 'G1–2 : soutien-gorge adapté, drainage lymphatique manuel → G3 : échographie si douleurs pour éliminer collection — corticoïdes locaux discutés',
-            urgency: 'routine',
-          },
-          {
-            label: 'Pneumopathie radique (si champ pulmonaire)',
-            detail: 'Apparition 1–3 mois : toux sèche, fièvre, dyspnée d\'effort → TDM thorax → G2 : corticoïdes (prednisone 1 mg/kg/j, décroissance sur 6 semaines) → G3 : hospitalisation, O2, antibiothérapie si surinfection',
-            urgency: 'critical',
-          },
-          {
-            label: 'Œsophagite (irradiation sus-claviculaire)',
-            detail: 'G1 : alimentation molle, antiacides, lidocaïne gel → G2 : IPP, bains de bouche, antalgiques → G3 : nutrition entérale, pause RT discutée',
-            urgency: 'important',
-          },
-          {
-            label: 'Lymphœdème précoce du membre supérieur',
-            detail: 'Mesure circonférentielle bras en début de RT — différence > 2 cm : drainage lymphatique manuel + compression → référer kinésithérapeute formé',
-            urgency: 'important',
-          },
-        ],
-      },
-      {
-        timing: 'Surveillance pendant la radiothérapie (J1 chaque semaine)',
-        icon: 'refresh-cw',
-        items: [
-          { label: 'Évaluation cutanée hebdomadaire — score RTOG', detail: 'RTOG 0 (normal) → 1 (érythème léger) → 2 (érythème fort, desquamation sèche) → 3 (desquamation humide, œdème) → 4 (nécrose)', urgency: 'important' },
-          { label: 'Pesée et état général', urgency: 'routine' },
-          { label: 'NFS si anémie clinique (pâleur, tachycardie)', detail: 'Hb < 8 g/dL : transfusion à discuter avant de poursuivre RT', urgency: 'important' },
-          { label: 'Douleurs — EVA', detail: 'EVA ≥ 5 : analgésie palier II (tramadol), antineuropathiques si douleur neuropathique', urgency: 'important' },
-          { label: 'Cardioprotection sein gauche', detail: 'Vérification paramètres dosimétrie : V30 cœur < 10 %, DMH < 2 Gy → Deep Inspiration Breath Hold (DIBH) recommandé si volume cardiaque > seuil', urgency: 'critical' },
-        ],
-      },
-      {
-        timing: 'Toxicités tardives — > 3 mois (à vie)',
-        icon: 'calendar',
-        items: [
-          {
-            label: 'Fibrose sous-cutanée et rétraction',
-            detail: 'G1–2 : massage, physiothérapie, pentoxifylline 400 mg × 3/j + vitamine E 400 UI/j (données PENTOCLO) → G3 (rétraction sévère) : avis chirurgical pour correction',
-            urgency: 'important',
-          },
-          {
-            label: 'Lymphœdème chronique du bras',
-            detail: 'Dépistage : mesure circonférentielle à M3, M6, M12, M24 → G1 : drainage lymphatique, manchon de compression classe 2 → G2–3 : kinésithérapie intensive, prise en charge pluridisciplinaire',
-            urgency: 'important',
-          },
-          {
-            label: 'Cardiotoxicité tardive (sein gauche)',
-            detail: 'ECG + consultation cardiologie si symptômes → Contrôle facteurs de risque cardiovasculaires (HTA, diabète, dyslipidémie, tabac) — risque coronarien augmenté > 10–20 ans après RT',
-            urgency: 'important',
-          },
-          {
-            label: 'Pneumofibrose (rare)',
-            detail: 'TDM thorax si toux chronique, dyspnée → Corticoïdes si évolution progressive : prednisone 0,5 mg/kg/j décroissance lente',
-            urgency: 'important',
-          },
-          {
-            label: 'Fractures costales (rare)',
-            detail: 'Douleurs thoraciques → TDM ou IRM (fracture de stress) → Repos, antalgiques, bisphosphonates si ostéoporose associée',
-            urgency: 'routine',
-          },
-          {
-            label: 'Plexopathie brachiale (rare, > 5 ans)',
-            detail: 'Paresthésies, faiblesse main/bras côté irradié → IRM plexus brachial → Avis neurologique — kinésithérapie, neuropathiques (prégabaline, amitriptyline)',
-            urgency: 'important',
-          },
-          {
-            label: 'Cancer radio-induit secondaire (< 1 %)',
-            detail: 'Risque angiosarcome cutané (mammaire) > 5 ans : toute lésion cutanée évolutive → biopsie → Risque cancer poumon ipsilatéral (long terme, surtout si tabac)',
-            urgency: 'critical',
-          },
-        ],
-      },
-      {
-        timing: 'Suivi post-RT (calendrier)',
-        icon: 'activity',
-        items: [
-          { label: 'Consultation à M1 post-RT', detail: 'Évaluation cutanée, douleurs, lymphœdème — prescrire kinésithérapie si besoin', urgency: 'important' },
-          { label: 'Mammographie annuelle bilatérale', detail: '+ IRM si dense ou BRCA+ → Côté irradié : évaluation fibrose, œdème (peut masquer récidive)', urgency: 'important' },
-          { label: 'Consultation cardiologie (sein gauche)', detail: 'À M6 et M12 si DMH cœur > 3 Gy — puis tous les 5 ans', urgency: 'important' },
-          { label: 'DEXA scan si ménopausée sous AI', detail: 'RT + AI + ménopause = risque ostéoporose cumulé', urgency: 'routine' },
-        ],
-      },
-    ],
-  },
+    // ── RADIOTHÉRAPIE ────────────────────────────────────────────────────────
+    {
+      id: 'radiotherapy_breast',
+      name: t('clinicalTools.monitors.rtName'),
+      colorHex: '#F97316',
+      schedule: [
+        {
+          timing: t('clinicalTools.monitors.rtAcute'),
+          icon: 'zap',
+          items: [
+            {
+              label: t('clinicalTools.monitors.radiodermatitis'),
+              detail: t('clinicalTools.monitors.radiodermatitisDetail'),
+              urgency: 'critical',
+            },
+            {
+              label: t('clinicalTools.monitors.radiationFatigue'),
+              detail: t('clinicalTools.monitors.radiationFatigueDetail'),
+              urgency: 'routine',
+            },
+            {
+              label: t('clinicalTools.monitors.breastEdema'),
+              detail: t('clinicalTools.monitors.breastEdemaDetail'),
+              urgency: 'routine',
+            },
+            {
+              label: t('clinicalTools.monitors.radiationPneumonitis'),
+              detail: t('clinicalTools.monitors.radiationPneumonitisDetail'),
+              urgency: 'critical',
+            },
+            {
+              label: t('clinicalTools.monitors.esophagitis'),
+              detail: t('clinicalTools.monitors.esophagitisDetail'),
+              urgency: 'important',
+            },
+            {
+              label: t('clinicalTools.monitors.earlyLymphedema'),
+              detail: t('clinicalTools.monitors.earlyLymphedemaDetail'),
+              urgency: 'important',
+            },
+          ],
+        },
+        {
+          timing: t('clinicalTools.monitors.duringRtWeekly'),
+          icon: 'refresh-cw',
+          items: [
+            { label: t('clinicalTools.monitors.weeklySkinRtog'), detail: t('clinicalTools.monitors.weeklySkinRtogDetail'), urgency: 'important' },
+            { label: t('clinicalTools.monitors.weightGeneral'), urgency: 'routine' },
+            { label: t('clinicalTools.monitors.cbcIfAnemia'), detail: t('clinicalTools.monitors.cbcIfAnemiaDetail'), urgency: 'important' },
+            { label: t('clinicalTools.monitors.painVas'), detail: t('clinicalTools.monitors.painVasDetail'), urgency: 'important' },
+            { label: t('clinicalTools.monitors.leftBreastCardioprotection'), detail: t('clinicalTools.monitors.leftBreastCardioprotectionDetail'), urgency: 'critical' },
+          ],
+        },
+        {
+          timing: t('clinicalTools.monitors.rtLate'),
+          icon: 'calendar',
+          items: [
+            {
+              label: t('clinicalTools.monitors.fibrosis'),
+              detail: t('clinicalTools.monitors.fibrosisDetail'),
+              urgency: 'important',
+            },
+            {
+              label: t('clinicalTools.monitors.chronicLymphedema'),
+              detail: t('clinicalTools.monitors.chronicLymphedemaDetail'),
+              urgency: 'important',
+            },
+            {
+              label: t('clinicalTools.monitors.lateCardiotox'),
+              detail: t('clinicalTools.monitors.lateCardiotoxDetail'),
+              urgency: 'important',
+            },
+            {
+              label: t('clinicalTools.monitors.pulmonaryFibrosis'),
+              detail: t('clinicalTools.monitors.pulmonaryFibrosisDetail'),
+              urgency: 'important',
+            },
+            {
+              label: t('clinicalTools.monitors.ribFractures'),
+              detail: t('clinicalTools.monitors.ribFracturesDetail'),
+              urgency: 'routine',
+            },
+            {
+              label: t('clinicalTools.monitors.brachialPlexopathy'),
+              detail: t('clinicalTools.monitors.brachialPlexopathyDetail'),
+              urgency: 'important',
+            },
+            {
+              label: t('clinicalTools.monitors.secondaryCancer'),
+              detail: t('clinicalTools.monitors.secondaryCancerDetail'),
+              urgency: 'critical',
+            },
+          ],
+        },
+        {
+          timing: t('clinicalTools.monitors.postRtSchedule'),
+          icon: 'activity',
+          items: [
+            { label: t('clinicalTools.monitors.visitM1'), detail: t('clinicalTools.monitors.visitM1Detail'), urgency: 'important' },
+            { label: t('clinicalTools.monitors.annualBilateralMammo'), detail: t('clinicalTools.monitors.annualBilateralMammoDetail'), urgency: 'important' },
+            { label: t('clinicalTools.monitors.cardiologyLeft'), detail: t('clinicalTools.monitors.cardiologyLeftDetail'), urgency: 'important' },
+            { label: t('clinicalTools.monitors.dexaIfMenoAi'), detail: t('clinicalTools.monitors.dexaIfMenoAiDetail'), urgency: 'routine' },
+          ],
+        },
+      ],
+    },
 
-  // ── CDK4/6 INHIBITEURS ───────────────────────────────────────────────────
-  {
-    id: 'cdk46_palbociclib',
-    name: 'Palbociclib (Ibrance) — CDK4/6i',
-    colorHex: '#3B82F6',
-    schedule: [
-      {
-        timing: 'Avant chaque cycle (J1) + J14 cycle 1–2',
-        icon: 'refresh-cw',
-        items: [
-          {
-            label: 'NFS complète — neutropénie (effet de classe)',
-            detail: 'G1 (PNN 1,5–2 G/L) : continuer · G2 (PNN 1,0–1,5) : continuer, surveiller J14 · G3 (PNN 0,5–1,0) : SUSPENDRE jusqu\'à G1 → reprendre même dose (1er épisode) → réduire 100 mg bid (2ème épisode) → réduire 75 mg bid (3ème) → arrêter · G4 (PNN < 0,5 G/L) ou G3 fébrile : SUSPENDRE → réduire dose (palier –1) à reprise · Nadir typique J14 — vérifier NFS J14 cycle 1 et 2',
-            urgency: 'critical',
-          },
-          {
-            label: 'Thrombocytopénie',
-            detail: 'G1–2 : continuer · G3 (plaquettes 25–50 G/L) : suspendre jusqu\'à G1 → reprendre même dose · G4 (< 25 G/L) : suspendre → réduire dose à reprise',
-            urgency: 'important',
-          },
-          {
-            label: 'Anémie',
-            detail: 'G1–2 : continuer, supplémenter si carence martiale · G3 (Hb 8–10 g/dL) : transfusion si symptomatique, réduire dose si persistante',
-            urgency: 'routine',
-          },
-        ],
-      },
-      {
-        timing: 'Chaque cycle — évaluation clinique',
-        icon: 'activity',
-        items: [
-          {
-            label: 'Alopécie partielle',
-            detail: 'Information préalable obligatoire : alopécie diffuse légère à modérée (~25 %) — soins capillaires doux, pas de réduction de dose requise',
-            urgency: 'routine',
-          },
-          {
-            label: 'Fatigue',
-            detail: 'G1–2 : activité physique adaptée, gestion du sommeil · G3 : bilan (anémie, hypothyroïdie, dépression) — réduire dose si aucune cause retrouvée',
-            urgency: 'routine',
-          },
-          {
-            label: 'Nausées / vomissements',
-            detail: 'G1–2 : antiémétiques à la demande (métoclopramide, dompéridone) · G3 : 5HT3 antagoniste, réduire dose si persistant',
-            urgency: 'routine',
-          },
-          {
-            label: 'Stomatite / mucite',
-            detail: 'G1 : bains de bouche bicarbonate · G2 : bains de bouche chlorhexidine, antifongiques si suspicion candidose · G3 : suspendre jusqu\'à G1 → réduire dose',
-            urgency: 'routine',
-          },
-        ],
-      },
-      {
-        timing: 'Interactions médicamenteuses — à vérifier avant initiation',
-        icon: 'alert-triangle',
-        items: [
-          { label: 'Inhibiteurs CYP3A4 forts : CONTRE-INDIQUÉS', detail: 'Clarithromycine, kétoconazole, itraconazole, ritonavir → augmentent concentration palbociclib × 5 → toxicité grave → substituer ou arrêter l\'inhibiteur 5 demi-vies avant', urgency: 'critical' },
-          { label: 'Inducteurs CYP3A4 forts : ÉVITER', detail: 'Rifampicine, phénytoine, carbamazépine, millepertuis → réduisent efficacité palbociclib de 85 % → changer antiépileptique si possible', urgency: 'critical' },
-          { label: 'Millepertuis (automédication) : CONTRE-INDIQUÉ', detail: 'Informer la patiente et ses proches — automédication très répandue', urgency: 'important' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'cdk46_ribociclib',
-    name: 'Ribociclib (Kisqali) — CDK4/6i',
-    colorHex: '#8B5CF6',
-    schedule: [
-      {
-        timing: 'Avant initiation (bilan de base obligatoire)',
-        icon: 'shield',
-        items: [
-          { label: 'ECG — intervalle QTc de base', detail: 'QTc > 450 ms : CONTRE-INDICATION FORMELLE — ne pas initier · QTc 450–480 ms : réévaluer facteurs de risque (hypokaliémie, hypoMg, médicaments allongeant QTc)', urgency: 'critical' },
-          { label: 'Ionogramme (K+, Mg²+, Ca²+)', detail: 'Corriger toute hypokaliémie et hypomagnésémie AVANT initiation — risque QTc additif', urgency: 'critical' },
-          { label: 'NFS + bilan hépatique de base', urgency: 'important' },
-          { label: 'Liste des médicaments QT-prolongateurs', detail: 'Anti-arythmiques (amiodarone, sotalol), antipsychotiques, fluoroquinolones, azithromycine, hydroxychloroquine → CONTRE-INDIQUÉS ou à éviter — vérifier sur crediblemeds.org', urgency: 'critical' },
-        ],
-      },
-      {
-        timing: 'J14 cycle 1 — surveillance QTc critique',
-        icon: 'heart',
-        items: [
-          { label: 'ECG à J14 cycle 1 (nadir QTc prévisible)', detail: 'QTc < 480 ms : continuer · QTc 480–500 ms : SUSPENDRE → répéter ECG J7 → si retour ≤ 480 ms reprendre à dose réduite 400 mg/j · QTc > 500 ms : ARRÊT DÉFINITIF', urgency: 'critical' },
-          { label: 'Ionogramme J14 si QTc > 450 ms', urgency: 'critical' },
-        ],
-      },
-      {
-        timing: 'J1 chaque cycle — surveillance continue',
-        icon: 'refresh-cw',
-        items: [
-          {
-            label: 'NFS — neutropénie (grade 3-4 : 59 %)',
-            detail: 'G3 (PNN 0,5–1,0) : suspendre → reprendre même dose si 1er épisode → 400 mg/j si 2ème → 200 mg/j si 3ème → arrêt · G4 ou G3 fébrile : suspendre → réduire dose (palier –1) à reprise',
-            urgency: 'critical',
-          },
-          {
-            label: 'Bilan hépatique (ALAT, ASAT)',
-            detail: 'G1–2 : continuer, surveillance rapprochée (J14) · G3 (3–20× LSN) : SUSPENDRE → surveiller hebdomadaire → si retour G1 reprendre 400 mg/j · G3 récidivant ou G4 (> 20× LSN) : ARRÊT DÉFINITIF',
-            urgency: 'critical',
-          },
-          { label: 'ECG J1 (facultatif sauf si antécédent QTc > 450 ms)', detail: 'À répéter si nouveau médicament QT-prolongateur ou symptôme cardiaque', urgency: 'important' },
-          { label: 'Ionogramme si traitement diurétique associé', urgency: 'important' },
-        ],
-      },
-      {
-        timing: 'Effets indésirables spécifiques — gestion',
-        icon: 'alert-triangle',
-        items: [
-          { label: 'Nausées / vomissements (49 %)', detail: 'Prendre ribociclib avec un repas léger · G1–2 : dompéridone, métoclopramide · G3 : 5HT3 antagoniste + réduire dose si persistant', urgency: 'routine' },
-          { label: 'Alopécie (33 %)', detail: 'Diffuse, non cicatricielle — réversible à l\'arrêt · Soins capillaires doux, éviter chaleur', urgency: 'routine' },
-          { label: 'Fatigue (37 %)', detail: 'Bilan anémie, thyroïde · Activité physique adaptée · Réduire dose si grade ≥ 3 invalidante', urgency: 'routine' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'cdk46_abemaciclib',
-    name: 'Abemaciclib (Verzenios) — CDK4/6i',
-    colorHex: '#F59E0B',
-    schedule: [
-      {
-        timing: 'J1, J14, J28 cycle 1 — puis J1 chaque cycle',
-        icon: 'refresh-cw',
-        items: [
-          {
-            label: 'Diarrhée — TOXICITÉ PRINCIPALE (85 %, G3 : 9–13 %)',
-            detail: 'INITIATION : lopéramide 4 mg à la première selle molle, puis 2 mg après chaque selle liquide (max 16 mg/j) · G1 (1–3 selles/j vs baseline) : lopéramide, régime pauvre en fibres, hydratation · G2 (4–6 selles/j) : lopéramide intensif + suspendre abémaciclib si persistance > 24 h malgré tt → reprendre même dose si résolution G1 sous 7 j · G3 (≥ 7 selles/j, hospitalisation) : SUSPENDRE → réduire palier –1 (150 → 100 → 50 mg bid) → racécadotril ou smectite en alternative · G4 (complications vitales) : ARRÊT DÉFINITIF',
-            urgency: 'critical',
-          },
-          {
-            label: 'NFS — neutropénie (grade 3-4 : 23 % — moindre que palbo/ribo)',
-            detail: 'G3 (PNN 0,5–1,0) : suspendre jusqu\'à G1 → même dose 1er épisode → 100 mg bid 2ème → 50 mg bid 3ème · G4 ou fébrile : suspendre → réduire palier –1',
-            urgency: 'important',
-          },
-          {
-            label: 'Bilan hépatique (ALAT, ASAT)',
-            detail: 'G1–2 (< 5× LSN) : continuer, surveiller hebdomadairement · G3 (5–20× LSN) : SUSPENDRE → si retour G1 reprendre 100 mg bid · G3 récidivant ou G4 : ARRÊT DÉFINITIF',
-            urgency: 'critical',
-          },
-          {
-            label: 'Thromboembolie veineuse (TVE) — 5 %',
-            detail: 'Abémaciclib SPÉCIFIQUE — risque TVP/EP : mobilisation active, hydratation · Symptômes (douleur mollet, dyspnée, tachycardie) → écho-Doppler ou angioscanner en urgence · TVE confirmée : anticoagulation HBPM ou AOD — continuer abémaciclib si TVE sous contrôle',
-            urgency: 'critical',
-          },
-        ],
-      },
-      {
-        timing: 'Effets indésirables additionnels',
-        icon: 'activity',
-        items: [
-          {
-            label: 'Pneumopathie interstitielle / ILD (rare, < 2 %)',
-            detail: 'Dyspnée nouvelle, toux sèche, hypoxémie → TDM thorax en urgence · G1 asymptomatique : surveillance étroite · G2 : SUSPENDRE + corticoïdes (prednisone 1 mg/kg/j) → reprendre si retour G1 · G3–4 : ARRÊT DÉFINITIF + corticoïdes haute dose',
-            urgency: 'critical',
-          },
-          {
-            label: 'Nausées / vomissements (45 %)',
-            detail: 'Prendre abémaciclib avec repas · G1–2 : antiémétiques à la demande · G3 : 5HT3 antagoniste + réduire dose',
-            urgency: 'routine',
-          },
-          {
-            label: 'Fatigue (40 %)',
-            detail: 'Bilan anémie, hypothyroïdie · Activité physique adaptée · G3 : réduire dose palier –1',
-            urgency: 'routine',
-          },
-          {
-            label: 'Alopécie (27 %) — plus faible que palbo/ribo',
-            detail: 'Information préalable · Soins capillaires doux · Réversible à l\'arrêt',
-            urgency: 'routine',
-          },
-          {
-            label: 'Infection (35 % — toutes grades)',
-            detail: 'Neutropénie modérée + ILD possible → risque infectieux · Vaccination antigrippale et pneumococcique recommandée avant initiation · Fièvre > 38,5 °C : NFS, hémocultures, antibioprophylaxie selon contexte',
-            urgency: 'important',
-          },
-        ],
-      },
-      {
-        timing: 'Interactions médicamenteuses',
-        icon: 'alert-triangle',
-        items: [
-          { label: 'Inhibiteurs CYP3A4 forts : CONTRE-INDIQUÉS', detail: 'Clarithromycine, kétoconazole, itraconazole, ritonavir → augmentent exposition abémaciclib → substituer', urgency: 'critical' },
-          { label: 'Inducteurs CYP3A4 forts : ÉVITER', detail: 'Rifampicine, carbamazépine, phénytoine → diminuent efficacité → changer antiépileptique', urgency: 'critical' },
-        ],
-      },
-    ],
-  },
-];
+    // ── CDK4/6 INHIBITEURS ───────────────────────────────────────────────────
+    {
+      id: 'cdk46_palbociclib',
+      name: t('clinicalTools.monitors.palboName'),
+      colorHex: '#3B82F6',
+      schedule: [
+        {
+          timing: t('clinicalTools.monitors.beforeEachCycleD14'),
+          icon: 'refresh-cw',
+          items: [
+            {
+              label: t('clinicalTools.monitors.palboCbcNeutropenia'),
+              detail: t('clinicalTools.monitors.palboNeutropeniaDetail'),
+              urgency: 'critical',
+            },
+            {
+              label: t('clinicalTools.monitors.thrombocytopenia'),
+              detail: t('clinicalTools.monitors.palboPltDetail'),
+              urgency: 'important',
+            },
+            {
+              label: t('clinicalTools.monitors.anemia'),
+              detail: t('clinicalTools.monitors.palboAnemiaDetail'),
+              urgency: 'routine',
+            },
+          ],
+        },
+        {
+          timing: t('clinicalTools.monitors.eachCycleClinical'),
+          icon: 'activity',
+          items: [
+            {
+              label: t('clinicalTools.monitors.partialAlopecia'),
+              detail: t('clinicalTools.monitors.partialAlopeciaDetail'),
+              urgency: 'routine',
+            },
+            {
+              label: t('clinicalTools.monitors.fatigue'),
+              detail: t('clinicalTools.monitors.palboFatigueDetail'),
+              urgency: 'routine',
+            },
+            {
+              label: t('clinicalTools.monitors.nauseaVomiting'),
+              detail: t('clinicalTools.monitors.palboNauseaDetail'),
+              urgency: 'routine',
+            },
+            {
+              label: t('clinicalTools.monitors.stomatitis'),
+              detail: t('clinicalTools.monitors.stomatitisDetail'),
+              urgency: 'routine',
+            },
+          ],
+        },
+        {
+          timing: t('clinicalTools.monitors.interactionsBeforeStart'),
+          icon: 'alert-triangle',
+          items: [
+            { label: t('clinicalTools.monitors.cyp3a4Inhibitors'), detail: t('clinicalTools.monitors.palboInhibitorsDetail'), urgency: 'critical' },
+            { label: t('clinicalTools.monitors.cyp3a4Inducers'), detail: t('clinicalTools.monitors.palboInducersDetail'), urgency: 'critical' },
+            { label: t('clinicalTools.monitors.stJohnsWort'), detail: t('clinicalTools.monitors.stJohnsWortDetail'), urgency: 'important' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'cdk46_ribociclib',
+      name: t('clinicalTools.monitors.riboName'),
+      colorHex: '#8B5CF6',
+      schedule: [
+        {
+          timing: t('clinicalTools.monitors.beforeStartBaseline'),
+          icon: 'shield',
+          items: [
+            { label: t('clinicalTools.monitors.ecgQtcBaseline'), detail: t('clinicalTools.monitors.ecgQtcBaselineDetail'), urgency: 'critical' },
+            { label: t('clinicalTools.monitors.electrolytesKMgCa'), detail: t('clinicalTools.monitors.electrolytesKMgCaDetail'), urgency: 'critical' },
+            { label: t('clinicalTools.monitors.cbcLftsBaseline'), urgency: 'important' },
+            { label: t('clinicalTools.monitors.qtDrugsList'), detail: t('clinicalTools.monitors.qtDrugsListDetail'), urgency: 'critical' },
+          ],
+        },
+        {
+          timing: t('clinicalTools.monitors.d14C1Qtc'),
+          icon: 'heart',
+          items: [
+            { label: t('clinicalTools.monitors.ecgD14'), detail: t('clinicalTools.monitors.ecgD14Detail'), urgency: 'critical' },
+            { label: t('clinicalTools.monitors.electrolytesD14'), urgency: 'critical' },
+          ],
+        },
+        {
+          timing: t('clinicalTools.monitors.d1EachCycle'),
+          icon: 'refresh-cw',
+          items: [
+            {
+              label: t('clinicalTools.monitors.riboCbcNeutropenia'),
+              detail: t('clinicalTools.monitors.riboNeutropeniaDetail'),
+              urgency: 'critical',
+            },
+            {
+              label: t('clinicalTools.monitors.lftsAltAst'),
+              detail: t('clinicalTools.monitors.riboLftsDetail'),
+              urgency: 'critical',
+            },
+            { label: t('clinicalTools.monitors.ecgD1Optional'), detail: t('clinicalTools.monitors.ecgD1OptionalDetail'), urgency: 'important' },
+            { label: t('clinicalTools.monitors.electrolytesIfDiuretic'), urgency: 'important' },
+          ],
+        },
+        {
+          timing: t('clinicalTools.monitors.specificAeManagement'),
+          icon: 'alert-triangle',
+          items: [
+            { label: t('clinicalTools.monitors.riboNausea'), detail: t('clinicalTools.monitors.riboNauseaDetail'), urgency: 'routine' },
+            { label: t('clinicalTools.monitors.riboAlopecia'), detail: t('clinicalTools.monitors.riboAlopeciaDetail'), urgency: 'routine' },
+            { label: t('clinicalTools.monitors.riboFatigue'), detail: t('clinicalTools.monitors.riboFatigueDetail'), urgency: 'routine' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'cdk46_abemaciclib',
+      name: t('clinicalTools.monitors.abemaName'),
+      colorHex: '#F59E0B',
+      schedule: [
+        {
+          timing: t('clinicalTools.monitors.abemaSchedule'),
+          icon: 'refresh-cw',
+          items: [
+            {
+              label: t('clinicalTools.monitors.abemaDiarrhea'),
+              detail: t('clinicalTools.monitors.abemaDiarrheaDetail'),
+              urgency: 'critical',
+            },
+            {
+              label: t('clinicalTools.monitors.abemaCbc'),
+              detail: t('clinicalTools.monitors.abemaNeutropeniaDetail'),
+              urgency: 'important',
+            },
+            {
+              label: t('clinicalTools.monitors.lftsAltAst'),
+              detail: t('clinicalTools.monitors.abemaLftsDetail'),
+              urgency: 'critical',
+            },
+            {
+              label: t('clinicalTools.monitors.abemaVte'),
+              detail: t('clinicalTools.monitors.abemaVteDetail'),
+              urgency: 'critical',
+            },
+          ],
+        },
+        {
+          timing: t('clinicalTools.monitors.additionalAe'),
+          icon: 'activity',
+          items: [
+            {
+              label: t('clinicalTools.monitors.ild'),
+              detail: t('clinicalTools.monitors.ildDetail'),
+              urgency: 'critical',
+            },
+            {
+              label: t('clinicalTools.monitors.abemaNausea'),
+              detail: t('clinicalTools.monitors.abemaNauseaDetail'),
+              urgency: 'routine',
+            },
+            {
+              label: t('clinicalTools.monitors.abemaFatigue'),
+              detail: t('clinicalTools.monitors.abemaFatigueDetail'),
+              urgency: 'routine',
+            },
+            {
+              label: t('clinicalTools.monitors.abemaAlopecia'),
+              detail: t('clinicalTools.monitors.abemaAlopeciaDetail'),
+              urgency: 'routine',
+            },
+            {
+              label: t('clinicalTools.monitors.abemaInfection'),
+              detail: t('clinicalTools.monitors.abemaInfectionDetail'),
+              urgency: 'important',
+            },
+          ],
+        },
+        {
+          timing: t('clinicalTools.monitors.drugInteractions'),
+          icon: 'alert-triangle',
+          items: [
+            { label: t('clinicalTools.monitors.cyp3a4Inhibitors'), detail: t('clinicalTools.monitors.abemaInhibitorsDetail'), urgency: 'critical' },
+            { label: t('clinicalTools.monitors.cyp3a4Inducers'), detail: t('clinicalTools.monitors.abemaInducersDetail'), urgency: 'critical' },
+          ],
+        },
+      ],
+    },
+  ];
+}
 
 // ══ PROGNOSIS ESTIMATOR ════════════════════════════════════════════════════
 
@@ -915,19 +920,21 @@ export function getPrognosis(stage: ProgStage, subtype: ProgSubtype): PrognosisE
   return TABLE[stage][subtype];
 }
 
-export const PROG_STAGE_LABELS: Record<ProgStage, string> = {
-  I: 'Stade I',
-  II: 'Stade II',
-  III: 'Stade III',
-  IV: 'Stade IV (Métastatique)',
+/** Translation keys; resolve with t(). */
+export const PROG_STAGE_LABEL_KEYS: Record<ProgStage, string> = {
+  I: 'clinicalTools.stage.I',
+  II: 'clinicalTools.stage.II',
+  III: 'clinicalTools.stage.III',
+  IV: 'clinicalTools.stage.IV',
 };
 
-export const PROG_SUBTYPE_LABELS: Record<ProgSubtype, string> = {
-  luminal_a: 'Luminal A',
-  luminal_b_her2_neg: 'Luminal B (HER2−)',
-  luminal_b_her2_pos: 'Luminal B (HER2+)',
-  her2_enriched: 'HER2 enrichi',
-  triple_negative: 'Triple Négatif',
+/** Translation keys (shared subtypes.* labels); resolve with t(). */
+export const PROG_SUBTYPE_LABEL_KEYS: Record<ProgSubtype, string> = {
+  luminal_a: 'subtypes.luminal_a',
+  luminal_b_her2_neg: 'subtypes.luminal_b_her2_neg',
+  luminal_b_her2_pos: 'subtypes.luminal_b_her2_pos',
+  her2_enriched: 'subtypes.her2_enriched',
+  triple_negative: 'subtypes.triple_negative',
 };
 
 export const PROG_SUBTYPE_COLORS: Record<ProgSubtype, string> = {

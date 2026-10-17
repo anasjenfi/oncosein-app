@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Stack } from 'expo-router';
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -14,7 +14,7 @@ import {
 import { useColors } from '@/hooks/useColors';
 import { useLanguage } from '@/context/LanguageContext';
 import {
-  PROTOCOLS,
+  buildPROTOCOLS,
   computeBSA,
   computeCrCl,
   computeProtocolDoses,
@@ -89,7 +89,9 @@ export default function DoseCalculatorScreen() {
   const [age, setAge] = useState('');
   const [creat, setCreat] = useState('');
   const [sex, setSex] = useState<'female' | 'male'>('female');
-  const [selectedProtocol, setSelectedProtocol] = useState<Protocol | null>(null);
+  const protocols = useMemo(() => buildPROTOCOLS(t), [t]);
+  const [selectedProtocolId, setSelectedProtocolId] = useState<string | null>(null);
+  const selectedProtocol: Protocol | null = protocols.find((p) => p.id === selectedProtocolId) ?? null;
 
   const h = parseFloat(height);
   const w = parseFloat(weight);
@@ -103,7 +105,7 @@ export default function DoseCalculatorScreen() {
 
   const needsCrCl = selectedProtocol ? protocolNeedsCrCl(selectedProtocol) : false;
   const doses: ComputedDrug[] = bsa && selectedProtocol
-    ? computeProtocolDoses(selectedProtocol, bsa, w, crCl)
+    ? computeProtocolDoses(t, selectedProtocol, bsa, w, crCl)
     : [];
 
   const hasAllForDoses = bsa !== null && selectedProtocol !== null && (!needsCrCl || crCl !== undefined);
@@ -189,7 +191,7 @@ export default function DoseCalculatorScreen() {
           {t('toolScreens.protocol')}
         </Text>
 
-        {PROTOCOLS.map((p) => (
+        {protocols.map((p) => (
           <TouchableOpacity
             key={p.id}
             style={[
@@ -200,7 +202,7 @@ export default function DoseCalculatorScreen() {
                 marginBottom: 8,
               },
             ]}
-            onPress={() => setSelectedProtocol(selectedProtocol?.id === p.id ? null : p)}
+            onPress={() => setSelectedProtocolId(selectedProtocol?.id === p.id ? null : p.id)}
             activeOpacity={0.8}
           >
             <View style={[f.protocolDot, { backgroundColor: p.color }]} />

@@ -12,8 +12,8 @@ import { useColors } from '@/hooks/useColors';
 import { useLanguage } from '@/context/LanguageContext';
 import {
   getPrognosis,
-  PROG_STAGE_LABELS,
-  PROG_SUBTYPE_LABELS,
+  PROG_STAGE_LABEL_KEYS,
+  PROG_SUBTYPE_LABEL_KEYS,
   PROG_SUBTYPE_COLORS,
   type ProgStage,
   type ProgSubtype,
@@ -175,7 +175,7 @@ export default function PrognosisScreen() {
               <Text
                 style={[p.subtypeLabel, { color: active ? sc : colors.text, fontFamily: active ? 'Inter-SemiBold' : 'Inter-Regular' }]}
               >
-                {PROG_SUBTYPE_LABELS[st]}
+                {t(PROG_SUBTYPE_LABEL_KEYS[st])}
               </Text>
               {active && <Ionicons name="checkmark-circle-outline" size={16} color={sc} />}
             </TouchableOpacity>
@@ -189,7 +189,7 @@ export default function PrognosisScreen() {
             <View style={[p.resultHeader, { backgroundColor: subtypeColor + '10', borderColor: subtypeColor + '30' }]}>
               <View>
                 <Text style={[p.resultTitle, { color: subtypeColor, fontFamily: 'Inter-Bold' }]}>
-                  {PROG_SUBTYPE_LABELS[subtype!]}  —  {PROG_STAGE_LABELS[stage!]}
+                  {t(PROG_SUBTYPE_LABEL_KEYS[subtype!])}  —  {t(PROG_STAGE_LABEL_KEYS[stage!])}
                 </Text>
                 <Text style={[p.resultSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
                   {t('prognosisScreen.resultSub')}

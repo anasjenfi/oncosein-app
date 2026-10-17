@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Stack } from 'expo-router';
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   ScrollView,
   StyleSheet,
@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import { useColors } from '@/hooks/useColors';
 import { useLanguage } from '@/context/LanguageContext';
-import { TREATMENT_MONITORS, type TreatmentMonitor } from '@/constants/clinical-tools';
+import { buildTREATMENT_MONITORS, type TreatmentMonitor } from '@/constants/clinical-tools';
 
 const URGENCY_COLOR: Record<string, string> = {
   routine: '#6B7280',
@@ -21,6 +21,7 @@ const URGENCY_COLOR: Record<string, string> = {
 export default function ToxicityScreen() {
   const colors = useColors();
   const { t } = useLanguage();
+  const monitors = useMemo(() => buildTREATMENT_MONITORS(t), [t]);
   const [selected, setSelected] = useState<Set<string>>(new Set());
 
   const toggle = (id: string) => {
@@ -32,7 +33,7 @@ export default function ToxicityScreen() {
     });
   };
 
-  const activeMonitors = TREATMENT_MONITORS.filter((m) => selected.has(m.id));
+  const activeMonitors = monitors.filter((m) => selected.has(m.id));
 
   return (
     <>
@@ -50,7 +51,7 @@ export default function ToxicityScreen() {
         </Text>
 
         <View style={s.chipGrid}>
-          {TREATMENT_MONITORS.map((m, i) => {
+          {monitors.map((m, i) => {
             const active = selected.has(m.id);
             return (
               <TouchableOpacity
