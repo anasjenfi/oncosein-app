@@ -189,7 +189,7 @@ export function buildPROTOCOLS(t: (key: string) => string): Protocol[] {
         { name: t('clinicalTools.protocols.capecitabine'), dose: 1250, doseUnit: 'mg/m² bid', route: 'PO', timing: t('clinicalTools.protocols.capecitabineTiming'), notes: t('clinicalTools.protocols.capecitabinePerDose') },
       ],
       premedication: [],
-      notes: [t('clinicalTools.protocols.takeWithMeals'), t('clinicalTools.protocols.capecitabineReduce'), t('clinicalTools.protocols.creatinineBeforeEachCycle'), t('clinicalTools.protocols.capecitabineCap')],
+      notes: [t('clinicalTools.protocols.takeWithMeals'), t('clinicalTools.protocols.capecitabineReduce'), t('clinicalTools.protocols.creatinineBeforeEachCycle')],
     },
     {
       id: 'tdm1',
