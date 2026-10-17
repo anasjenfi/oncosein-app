@@ -262,28 +262,51 @@ Each change applies to fr.ts AND en.ts. Key paths are given so Claude Code can f
 
 ### 6B — Same rule you already approved, still old text elsewhere (pre-marked: approve as a block)
 - [x] T6.25 Ribociclib QTcF (T1.10 / T5.23): reference.esmo.s3.i3, adverseEffects.ribo.alert + r1m, cardiotox.ui.mesurerLEcgBasal / reduireDoseD1 / siQtcf500Ms, cdk46Met qtc480MsSuspendre / qtc480MsPause, ctcae pauseRibociclibCorrigerElectrolytes, recurrence surveillanceQtcSiRibociclib (schedule -> baseline, C1 D14, C2 D1)
+  APPLIED 511129c (reference.esmo.s3.i3, adverseEffects.ribo.alert, adverseEffects.ribo.r1m, cardiotox.ui.mesurerLEcgBasal, cardiotox.ui.reduireDoseD1, cardiotox.ui.riboQtc500Action (new), cardiotox.ui.riboQtc500Detail (new), cdk46Met.firstlinedrugs.qtc480MsSuspendre, cdk46Met.secondlinedrugs.qtc480MsPause, ctcae.toxicities.pauseRibociclibCorrigerElectrolytes, recurrence.recurrence.surveillanceQtcSiRibociclib; app/cardiotoxicity.tsx > 500 ms row now uses riboQtc500Action / riboQtc500Detail (unused ouAllongement60Ms removed); cardiotox "Cycle 1 J15" / "Puis chaque 2 cycles" schedule rows not listed, unchanged)
 - [x] T6.26 monarchE iDFS + OS HR 0.842 (T2.3): reference.esmo.s4.i3, protocoles.tgt.abe.note, clinical.tx.lumBNeg.parpD5 "no OS data"
+  APPLIED 511129c (reference.esmo.s4.i3, protocoles.tgt.abe.note, clinical.tx.lumBNeg.parpD5)
 - [x] T6.27 OlympiA iDFS HR 0.58 (T2.25): clinical.tx.tn.targetedDbrca
+  APPLIED 511129c (clinical.tx.tn.targetedDbrca)
 - [x] T6.28 Pembro + capecitabine sequential (T5.20): clinical.tx.neoadj.tnD6
+  APPLIED 511129c (clinical.tx.neoadj.tnD6)
 - [x] T6.29 Capecitabine HFS rule (T1.12): clinical.neo.capeReduce; ctcae pauseObligatoireReduire2 "reduce by 2 levels"
+  APPLIED 511129c (clinical.neo.capeReduce, ctcae.toxicities.pauseObligatoireReduire2; grade 3: resume at 75% then 50% (label))
 - [x] T6.30 Palbo/abema neutropenia resume at ≤ G2 (T5.13): monitors.palboPltDetail, abemaNeutropeniaDetail; cdk46Met doseHoldSiPlaquettes / doseHoldSiPnn grade wording
+  APPLIED 511129c (clinicalTools.monitors.palboPltDetail, clinicalTools.monitors.abemaNeutropeniaDetail, cdk46Met.firstlinedrugs.doseHoldSiPlaquettes, cdk46Met.secondlinedrugs.doseHoldSiPnn)
 - [x] T6.31 Weekly paclitaxel premed dexamethasone 10 mg IV + famotidine (T5.16): drugDoses.ptxHeb.cautions.premed, drugDoses.ptxQ3.cautions.premed (ranitidine)
+  APPLIED 511129c (drugDoses.ptxHeb.cautions.premed, drugDoses.ptxQ3.cautions.premed; q3w paclitaxel keeps dexamethasone 20 mg (only ranitidine replaced))
 - [x] T6.32 T-DM1 thrombocytopenia (T1.9): drugDoses.tdm1.cautions.thrombocytopenia34
+  APPLIED 511129c (drugDoses.tdm1.cautions.thrombocytopenia34)
 - [x] T6.33 CYP3A4 "avoid / reduce" not "contraindicated" (T5.9 / T5.26): drugDoses.palbo.cautions.cyp3a4, drugDoses.olap.cautions.cyp3a4 (olaparib 100 mg BID strong / 150 mg BID moderate), drugInteractions.urg.u3a / u4a, drugInteractions.cyp3a4.i3e "AUC × 3.7" -> ~+87%, abemaAlert both steps
+  APPLIED 511129c (drugDoses.palbo.cautions.cyp3a4, drugDoses.olap.cautions.cyp3a4, drugInteractions.urg.u3a, drugInteractions.urg.u4a, drugInteractions.cyp3a4.i3e, drugInteractions.cyp3a4.abemaAlert)
 - [x] T6.34 Pembrolizumab TSH every 6 weeks (T5.19): drugDoses.pembro.monitoring.thyroid, recurrence nfsAvantChaqueCycle "every 3 months"
+  APPLIED 511129c (drugDoses.pembro.monitoring.thyroid, recurrence.recurrence.nfsAvantChaqueCycle)
 - [x] T6.35 Alpelisib wording (T2.11): drugDoses.alpel.indication
+  APPLIED 511129c (drugDoses.alpel.indication)
 - [x] T6.36 Sacituzumab UGT1A1 no mandatory reduction (T1.18): drugDoses.sacitu.cautions.ugt1a1
+  APPLIED 511129c (drugDoses.sacitu.cautions.ugt1a1)
 - [x] T6.37 Zoledronic acid renal table, not recommended < 30 (D7): drugDoses.zol.monitoring.creatinine "< 35"
+  APPLIED 511129c (drugDoses.zol.monitoring.creatinine)
 - [x] T6.38 Olaparib CBC monthly × 12 (T5.24): protocoles.tgt.ola.note "× 6 months"
+  APPLIED 511129c (protocoles.tgt.ola.note)
 - [x] T6.39 MSCC dexamethasone 10 mg bolus then 4 mg q6h (ruling 2): quiz.q7.exp "QID"
+  APPLIED 511129c (quiz.q7.exp)
 - [x] T6.40 irAE grade 2 prednisone 0.5–1 mg/kg (T1.7): adverseEffects.irae.a2
+  APPLIED 511129c (adverseEffects.irae.a2)
 - [x] T6.41 monarchE criteria (T5.15): quiz.q9, trials.luminal.monarche.res, clinical.neo.hormOptAbema, followup abemaciclibMonarcheRhHer2 "N+, Ki-67 ≥ 20%"
+  APPLIED 511129c (quiz.q9.o2, quiz.q9.exp, trials.luminal.monarche.res, clinical.neo.hormOptAbema, followup.ui.abemaciclibMonarcheRhHer2)
 - [x] T6.42 Loperamide at first loose stool, not prophylactic (label): adverseEffects.abema.alert, cdk46Met loperamidePreventifDes1ere (×2)
+  APPLIED 511129c (adverseEffects.abema.alert, cdk46Met.firstlinedrugs.loperamidePreventifDes1ere, cdk46Met.secondlinedrugs.loperamidePreventifDes1ere; also protocoles.tgt.abe.note (edited under T6.26))
 - [x] T6.43 KEYNOTE-355 not "522/355" in metastatic lines: clinical.tx.meta.tnD2, cdk46Met tripleNegatifChimiotherapiePembrolizumab
+  APPLIED 511129c (clinical.tx.meta.tnD2, cdk46Met.result.tripleNegatifChimiotherapiePembrolizumab)
 - [x] T6.44 BI-RADS 4C = 50–95%: reference.sec.birads, clinical.birads.management4c
+  APPLIED 511129c (reference.sec.birads.r6r, clinical.birads.management4c)
 - [x] T6.45 Capivasertib only if PIK3CA/AKT1/PTEN altered: cdk46Met siEsr1NonMute, siEsr1MuteElacestrant
+  APPLIED 511129c (cdk46Met.result.siEsr1NonMute, cdk46Met.result.siEsr1MuteElacestrant)
 - [x] T6.46 Pembrolizumab only CPS ≥ 10 in metastatic: tnbcHub k1lGbrcaPdL1 "2L … or Pembro + Chemo"
+  APPLIED 511129c (tnbcHub.ui.k1lGbrcaPdL1)
 - [x] T6.47 Internal number mismatches: her2Met DB04 HR− OS 0.46 -> 0.48; ASCENT OS 0.59 -> 0.48 (brcaPathway, her2Met); tnbcHub olaparib eligibility "stage III" -> ≥ pT2 or ≥ pN1; geriatricBc capecitabine "CrCl < 60" -> < 50; tnbcHub "test TROP-2" (same screen says not required)
+  APPLIED 511129c (her2Met.result.osHr046, brcaPathway.result.sacituzumabGovitecanAscentEn, her2Met.result.tn2emeLigneSacituzumab, tnbcHub.ui.eligibiliteTnGbrca12, geriatricBc.ui.utiliserCockcroftGaultAvec, tnbcHub.ui.decisionDe1ereLigne)
 
 ### 6C — Trial facts / citations / wording (low risk, approve in bulk)
 - [ ] T6.48 reference.esmo.s2.i4 "(MAIA)" -> postMONARCH (C)
