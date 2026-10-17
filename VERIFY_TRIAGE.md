@@ -429,7 +429,9 @@ All pre-marked [x]. Apply in fr.ts AND en.ts (and code where stated). C = Confir
 
 ### Text leftovers
 - [x] T7.6 drugInteractions.urg.u5 (T-DXd + CYP3A4): move out of the "Life-Threatening Interactions" list into the moderate/monitor list (or remove the row); its text already says no dose adjustment (C, Enhertu label)
+  APPLIED eda7e10 (row removed from app/drug-interactions.tsx Urgences list and keys drugInteractions.urg.u5t/u5r/u5a deleted (no moderate list fits: the CYP3A4 inhibitor table is titled 'AVOID with CDK4/6i'))
 - [x] T7.7 cdk46Met.secondlinedrugs.reduireDoseSiDiarrhee -> "Grade 2 not resolving in 24 h: hold until ≤ grade 1, resume same dose; recurrent grade 2 or grade 3–4: resume one dose level lower" (C, Verzenio label)
+  APPLIED eda7e10 (cdk46Met.secondlinedrugs.reduireDoseSiDiarrhee)
 
 ### New findings from the guideline check
 - [x] T7.8 pregnancyBc.ui.insuffisanceOvariennePrecoce8 (PROMISE-GIM6): "goserelin" -> "triptorelin"; keep 8.9% vs 25.9%; "Pregnancy: 10% vs 2%" -> "Pregnancies: 8 vs 4 (5.4% vs 3.0%, NS)" (C, Del Mastro JAMA 2011; Lambertini JCO 2015). Also check partridgeAhEtAl reference text says triptorelin for PROMISE.
