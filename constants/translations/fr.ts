@@ -3188,8 +3188,10 @@ export const fr = {
     fish: {
       r1: 'Ratio HER2/CEP17 [Centromère Chr.17] ≥ 2,0 ET copies HER2 ≥ 4 signaux/cellule', i1: 'HER2 amplifié → POSITIF',
       r2: 'Ratio HER2/CEP17 ≥ 2,0 ET copies HER2 < 4 signaux/cellule', i2: 'HER2 non amplifié → NÉGATIF sauf IHC 3+ concomitante (groupe 2 ASCO/CAP [Collège des Pathologistes] 2018)',
-      r3: 'Ratio HER2/CEP17 < 2,0 ET copies HER2 ≥ 6 signaux/cellule', i3: 'ISH [Hybridation In Situ] dual — répéter IHC [Immunohistochimie] sur autre bloc',
-      r4: 'Ratio HER2/CEP17 < 2,0 ET copies HER2 < 4 signaux/cellule', i4: 'HER2 non amplifié → NÉGATIF',
+      r3: 'Ratio HER2/CEP17 < 2,0 ET copies HER2 ≥ 6 signaux/cellule', i3: 'Groupe 3 (ASCO/CAP 2018) : IHC 3+ → POSITIF · IHC 2+ → recomptage par un 2e observateur — POSITIF si toujours groupe 3 · IHC 0–1+ → NÉGATIF',
+      r4: 'Ratio HER2/CEP17 < 2,0 ET copies HER2 ≥ 4 et < 6 signaux/cellule', i4: 'Groupe 4 : NÉGATIF sauf IHC 3+ concomitante (avec commentaire)',
+      r5: 'Ratio HER2/CEP17 < 2,0 ET copies HER2 < 4 signaux/cellule',
+      i5: 'Groupe 5 : HER2 non amplifié → NÉGATIF',
     },
     ki67: {
       i1: 'Bas — en faveur du sous-type Luminal A', p1: 'Chimiothérapie non recommandée si N0 [ganglions négatifs]',

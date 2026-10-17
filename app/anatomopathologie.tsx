@@ -55,6 +55,7 @@ const buildFish = (t: (k: string) => string) => [
   { resultat: t('anatomopath.fish.r2'), interp: t('anatomopath.fish.i2') },
   { resultat: t('anatomopath.fish.r3'), interp: t('anatomopath.fish.i3') },
   { resultat: t('anatomopath.fish.r4'), interp: t('anatomopath.fish.i4') },
+  { resultat: t('anatomopath.fish.r5'), interp: t('anatomopath.fish.i5') },
 ];
 
 const buildKi67 = (t: (k: string) => string) => [

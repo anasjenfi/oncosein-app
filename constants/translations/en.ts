@@ -3188,8 +3188,10 @@ export const en = {
     fish: {
       r1: 'HER2/CEP17 ratio [chromosome 17 centromere] ≥ 2.0 AND HER2 copies ≥ 4 signals/cell', i1: 'HER2 amplified → POSITIVE',
       r2: 'HER2/CEP17 ratio ≥ 2.0 AND HER2 copies < 4 signals/cell', i2: 'HER2 not amplified → NEGATIVE unless concurrent IHC 3+ (ASCO/CAP [College of American Pathologists] 2018 group 2)',
-      r3: 'HER2/CEP17 ratio < 2.0 AND HER2 copies ≥ 6 signals/cell', i3: 'Dual-probe ISH [In Situ Hybridization] — repeat IHC [immunohistochemistry] on another block',
-      r4: 'HER2/CEP17 ratio < 2.0 AND HER2 copies < 4 signals/cell', i4: 'HER2 not amplified → NEGATIVE',
+      r3: 'HER2/CEP17 ratio < 2.0 AND HER2 copies ≥ 6 signals/cell', i3: 'Group 3 (ASCO/CAP 2018): IHC 3+ → POSITIVE · IHC 2+ → recount by a second observer — POSITIVE if still group 3 · IHC 0–1+ → NEGATIVE',
+      r4: 'HER2/CEP17 ratio < 2.0 AND HER2 copies ≥ 4 and < 6 signals/cell', i4: 'Group 4: NEGATIVE unless concurrent IHC 3+ (with comment)',
+      r5: 'HER2/CEP17 ratio < 2.0 AND HER2 copies < 4 signals/cell',
+      i5: 'Group 5: HER2 not amplified → NEGATIVE',
     },
     ki67: {
       i1: 'Low — favors the Luminal A subtype', p1: 'Chemotherapy not recommended if N0 [negative nodes]',
