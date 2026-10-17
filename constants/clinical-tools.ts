@@ -535,14 +535,6 @@ export function buildTREATMENT_MONITORS(t: (key: string) => string): TreatmentMo
           ],
         },
         {
-          timing: t('clinicalTools.monitors.quarterlyAfterM12'),
-          icon: 'bar-chart-2',
-          items: [
-            { label: t('clinicalTools.monitors.cbcLfts'), urgency: 'important' },
-            { label: t('clinicalTools.monitors.giTolerance'), urgency: 'routine' },
-          ],
-        },
-        {
           timing: t('clinicalTools.monitors.annual'),
           icon: 'calendar',
           items: [
@@ -864,7 +856,7 @@ export function buildTREATMENT_MONITORS(t: (key: string) => string): TreatmentMo
           timing: t('clinicalTools.monitors.drugInteractions'),
           icon: 'alert-triangle',
           items: [
-            { label: t('clinicalTools.monitors.cyp3a4Inhibitors'), detail: t('clinicalTools.monitors.abemaInhibitorsDetail'), urgency: 'critical' },
+            { label: t('clinicalTools.monitors.abemaCyp3a4Inhibitors'), detail: t('clinicalTools.monitors.abemaInhibitorsDetail'), urgency: 'critical' },
             { label: t('clinicalTools.monitors.cyp3a4Inducers'), detail: t('clinicalTools.monitors.abemaInducersDetail'), urgency: 'critical' },
           ],
         },
