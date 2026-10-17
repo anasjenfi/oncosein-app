@@ -419,6 +419,11 @@ function ToxCard({ entry }: { entry: ToxEntry }) {
                   ))}
                 </View>
               ))}
+              {entry.category === 'hemato' && (
+                <Text style={[s.reductionLevelTxt, { color: colors.mutedForeground, fontFamily: 'Inter-Regular', marginTop: 6 }]}>
+                  {t('toolScreens.labelGradesNote')}
+                </Text>
+              )}
             </View>
           )}
         </View>
