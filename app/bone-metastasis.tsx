@@ -314,7 +314,6 @@ function UrgencesContent({ colors }: { colors: ReturnType<typeof useColors> }) {
         <Row label={t('boneMets.ui.etape2AcideZoledronique')} detail={t('boneMets.ui.delaiDAction24')} level="critical" colors={colors} />
         <Row label={t('boneMets.ui.calcitonine48Ui')} detail={t('boneMets.ui.reductionRapideCa0')} level="highlight" colors={colors} />
         <Row label={t('boneMets.ui.denosumab120MgSc3')} detail={t('boneMets.ui.etudeAmg162Efficacite')} level="highlight" colors={colors} />
-        <Row label={t('boneMets.ui.cinacalcetMimparaSiPthrp')} detail={t('boneMets.ui.rareHypercalcemiePthrpMediee')} colors={colors} />
         <Row label={t('boneMets.ui.dialyseHypercalcemieRefractaireAvec')} detail={t('boneMets.ui.dernierRecoursCa4')} level="warning" colors={colors} />
       </SCard>
 
