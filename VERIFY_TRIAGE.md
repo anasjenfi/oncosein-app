@@ -399,13 +399,48 @@ Each change applies to fr.ts AND en.ts. Key paths are given so Claude Code can f
   APPLIED d79d810 (pregnancyBc.ui.bleuPatenteIsosulfanBlue)
 
 ### 6D — Questions only you can answer
-- [ ] T6.80 "MH" in your French source (followup examenNeurologiqueSiAntecedent, hticMhSymptomatic) — brain metastases (MC)? ______
-- [ ] T6.81 "DI" in recurrence contreIndiqueSiDi (alpelisib) — insulin-dependent diabetes? ______
-- [ ] T6.82 Geriatric title "≥ 60 years" vs ≥ 65 everywhere else ______
-- [ ] T6.83 Zoledronic acid adjuvant 3 years vs 5 years (two screens) ______
-- [ ] T6.84 Heart dose constraints: clinicalTools "V30 < 10%, MHD < 2 Gy" vs radiotherapy "Dmean < 4–8 Gy" — which one? ______
+- [x] T6.80 "MH" in your French source (followup examenNeurologiqueSiAntecedent, hticMhSymptomatic) — brain metastases (MC)? ______
+- [x] T6.81 "DI" in recurrence contreIndiqueSiDi (alpelisib) — insulin-dependent diabetes? ______
+- [x] T6.82 Geriatric title "≥ 60 years" vs ≥ 65 everywhere else ______
+- [x] T6.83 Zoledronic acid adjuvant 3 years vs 5 years (two screens) ______
+- [x] T6.84 Heart dose constraints: clinicalTools "V30 < 10%, MHD < 2 Gy" vs radiotherapy "Dmean < 4–8 Gy" — which one? ______
 - [ ] T6.85 Sources still cite "ANAM/SMSM 2022" (reference.sourcesText) — keep or remove? ______
-- [ ] T6.86 tnbcHub capecitabine "cap 1500 mg per intake" = same question as T5.22 ______
-- [ ] T6.87 S: CTCAE grade thresholds labelled "v6" (ANC G4 < 100; platelets G3 50–10k) differ from v5 — check against the official v6.0 table before release ______
-- [ ] T6.88 S: CREATE-X HR+ subgroup "HR 0.79 (0.58–1.08)" and PROMISE "pregnancy 10% vs 2%" — verify against the papers ______
-- [ ] T6.89 BRCA MRI from age 30 (INCa) vs 25 (NCCN) — keep INCa? ______
+- [x] T6.86 tnbcHub capecitabine "cap 1500 mg per intake" = same question as T5.22 ______
+- [x] T6.87 S: CTCAE grade thresholds labelled "v6" (ANC G4 < 100; platelets G3 50–10k) differ from v5 — check against the official v6.0 table before release ______
+- [x] T6.88 S: CREATE-X HR+ subgroup "HR 0.79 (0.58–1.08)" and PROMISE "pregnancy 10% vs 2%" — verify against the papers ______
+- [x] T6.89 BRCA MRI from age 30 (INCa) vs 25 (NCCN) — keep INCa? ______
+
+## TIER 7 — Leftovers + 6D answers (approved in chat 2026-10-17: "approve all as recommended")
+All pre-marked [x]. Apply in fr.ts AND en.ts (and code where stated). C = Confirmed, L = Likely.
+
+### Code
+- [x] T7.1 constants/clinical-tools.ts line ~205: delete `capMg: 360` on T-DM1 — label doses 3.6 mg/kg actual body weight, no maximum (C, Kadcyla label)
+- [x] T7.2 constants/clinical-tools.ts: remove all BSA-based capMg values (doxorubicin 120, epirubicin 200, docetaxel 200, paclitaxel 200, capecitabine 3000). Show the full computed dose and add a note key under the dose result: "Full weight-based dose recommended in obesity (ASCO); any cap is a clinician decision" (C, ASCO obesity dosing guideline). Keep the Calvert CrCl cap of 125 (different rule). Remove the then-unused cappedAt key only if nothing else uses it. Covers T5.22.
+- [x] T7.3 app/quiz.tsx: nothing — already done in T6.4 (verify QUIZ_CORRECT[11] = 1)
+
+### HER2 ISH table (anatomopath.fish) (C, ASCO/CAP 2018)
+- [x] T7.4 r3/i3 (ratio < 2.0, ≥ 6 copies = group 3) -> "IHC 3+: POSITIVE · IHC 2+: recount by a second observer — POSITIVE if still group 3 · IHC 0–1+: NEGATIVE"
+- [x] T7.5 add a missing row for group 4: "HER2/CEP17 ratio < 2.0 AND HER2 copies ≥ 4 and < 6 signals/cell" -> "NEGATIVE unless concurrent IHC 3+ (with comment)". Existing r4 (< 4 copies) becomes group 5, NEGATIVE. Add the row in the screen code too, in order 1–5.
+
+### Text leftovers
+- [x] T7.6 drugInteractions.urg.u5 (T-DXd + CYP3A4): move out of the "Life-Threatening Interactions" list into the moderate/monitor list (or remove the row); its text already says no dose adjustment (C, Enhertu label)
+- [x] T7.7 cdk46Met.secondlinedrugs.reduireDoseSiDiarrhee -> "Grade 2 not resolving in 24 h: hold until ≤ grade 1, resume same dose; recurrent grade 2 or grade 3–4: resume one dose level lower" (C, Verzenio label)
+
+### New findings from the guideline check
+- [x] T7.8 pregnancyBc.ui.insuffisanceOvariennePrecoce8 (PROMISE-GIM6): "goserelin" -> "triptorelin"; keep 8.9% vs 25.9%; "Pregnancy: 10% vs 2%" -> "Pregnancies: 8 vs 4 (5.4% vs 3.0%, NS)" (C, Del Mastro JAMA 2011; Lambertini JCO 2015). Also check partridgeAhEtAl reference text says triptorelin for PROMISE.
+- [x] T7.9 CTCAE v5/v6 mismatch: the ctcae screen uses v6 (ANC G2 1,000–500, G3 500–100, G4 < 100) but drug-label dose rules use v4/v5 grades. In every label-based dose rule that names a neutropenia or thrombocytopenia GRADE (palbociclib, ribociclib, abemaciclib, olaparib, talazoparib, T-DM1, sacituzumab, capecitabine; monitors.*, drugDoses.*, cdk46Met.*, tdm1Calc.*, ctcae k125Mg100Mg/k600Mg400Mg etc.), add the absolute count in brackets, e.g. "grade 3 (ANC 500–< 1,000/mm³)", "grade 4 (ANC < 500/mm³)", "platelets < 25,000/mm³". Add one note on the ctcae screen: "Drug labels use CTCAE v4/v5 thresholds — follow the counts written in each dose rule." (C v6 values; L wording)
+
+### 6D answers
+- [x] T7.10 (T6.80) "MH" -> French "MC", English "brain metastases" (followup examenNeurologiqueSiAntecedent, hticMhSymptomatic)
+- [x] T7.11 (T6.81) recurrence contreIndiqueSiDi -> EN "Not recommended in type 1 or uncontrolled type 2 diabetes (excluded from SOLAR-1); avoid after a severe skin reaction (SJS/TEN)" / FR equivalent (C, SOLAR-1 + label)
+- [x] T7.12 (T6.82) geriatric title "≥ 60" -> "≥ 65" (geriatricBc.ui.cancerDuSein60, tools_data.geriatric and any search/tool title); keep "SIOG ≥ 70, or ≥ 65 with comorbidities" detail (C, ASCO geriatric oncology 2018)
+- [x] T7.13 (T6.83) adjuvant zoledronic acid everywhere (lumA/lumBNeg/her2plus, clinical.neo.hormOptBisphos) -> "4 mg IV every 6 months for 3 years (ABCSG-12; ASCO–OH 2017); up to 5 years acceptable (AZURE)" (L)
+- [x] T7.14 (T6.84) heart constraint — unify clinicalTools constraint and radiotherapy dmean48Gy -> "Mean heart dose as low as reasonably achievable (≈ +7% major coronary events per Gy, no safe threshold — Darby 2013) · target < 4 Gy, ideally ≤ 2 Gy without IMN irradiation · conventional fractionation: V25 < 10% (QUANTEC)" (L)
+- [x] T7.15 (T6.86) remove "Cap per dose: 1500 mg (BSA > 1.43 m²)" from tnbcHub.ui.reduireA1000Mg and the per-dose cap from clinicalTools.protocols.capecitabinePerDose (C, Xeloda label: BSA-based, no per-dose cap)
+- [x] T7.16 (T6.87) CTCAE v6 table: no change (verified correct) — see T7.9
+- [x] T7.17 (T6.88) CREATE-X HR+ subgroup (capeCalc createXSousGroupe, capeCalc.ui.dfsHr079, evaluerLeBeneficeEn): remove the HR/CI numbers -> "HR+ subgroup: smaller benefit, not statistically significant" (S on exact numbers, so do not print them)
+- [x] T7.18 (T6.89) BRCA MRI start (brcaPathway.result.irmMammaireAnnuelleA, maleBc testCascadeProposeA) -> "annual breast MRI from age 25–30 (NCCN/ESMO: 25; INCa: 30)" (C)
+
+### Still open (your input)
+- [ ] T7.19 (T6.85) "ANAM/SMSM 2022" in reference.sourcesText — keep only if you have the document ______
+- [ ] T7.20 "SENOREF 2026 (National Breast Guideline)" vs "SENORIF 2026" — which name and source is right? ______
