@@ -437,6 +437,7 @@ export const fr = {
     importantNotes: 'Notes importantes',
     drug: 'MÉDICAMENT',
     calculatedDose: 'DOSE CALCULÉE',
+    fixedShort: 'fixe',
     route: 'VOIE',
     bsaFooter: 'BSA — Formule de Mosteller (1987). CrCl — Cockcroft & Gault (1976). Calvert et al. (1989).',
     doseWarning: '⚠ Toute dose prescrite engage la responsabilité du médecin. Vérifier les protocoles institutionnels.',
@@ -1999,11 +2000,11 @@ export const fr = {
       abemaInducersDetail: "Rifampicine, carbamazépine, phénytoïne → diminuent l'exposition → changer antiépileptique",
     },
     dose: {
-      cappedAt: ' (plafonné à {mg} mg)',
       seeNotesLoading: 'Voir notes (charge vs maintenance)',
       crclCapped: ' → plafonné à 125 mL/min',
       crclRequired: 'AUC {auc} — CrCl requis',
       fixedDose: 'Dose fixe',
+      obesityNote: "Dose pleine basée sur le poids réel recommandée en cas d'obésité (ASCO) ; tout plafonnement relève d'une décision du clinicien",
     },
     stage: {
       I: 'Stade I',

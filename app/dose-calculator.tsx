@@ -263,7 +263,7 @@ export default function DoseCalculatorScreen() {
                         <Text style={[f.doseValue, { color: '#6B7280', fontFamily: 'Inter-Bold' }]}>
                           {drug.computedMg} mg
                         </Text>
-                        <Text style={[f.fixedLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>fixe</Text>
+                        <Text style={[f.fixedLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>{t('toolScreens.fixedShort')}</Text>
                       </View>
                     ) : (
                       <Text style={[f.doseNA, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>—</Text>
@@ -280,6 +280,9 @@ export default function DoseCalculatorScreen() {
                 </View>
               ))}
             </View>
+            <Text style={[f.drugNote, { color: colors.mutedForeground, fontFamily: 'Inter-Regular', marginTop: 8 }]}>
+              {t('clinicalTools.dose.obesityNote')}
+            </Text>
 
             {selectedProtocol!.premedication.length > 0 && (
               <View style={[f.premed, { backgroundColor: '#F59E0B10', borderColor: '#F59E0B30' }]}>

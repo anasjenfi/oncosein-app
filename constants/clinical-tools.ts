@@ -5,7 +5,6 @@ export interface ProtocolDrug {
   fixedMg?: number;
   route: 'IV' | 'PO' | 'SC' | 'IM';
   timing: string;
-  capMg?: number;
   notes?: string;
 }
 
@@ -46,7 +45,7 @@ export function buildPROTOCOLS(t: (key: string) => string): Protocol[] {
       totalCycles: '4',
       color: '#8B5CF6',
       drugs: [
-        { name: t('clinicalTools.protocols.doxorubicine'), dose: 60, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1'), capMg: 120 },
+        { name: t('clinicalTools.protocols.doxorubicine'), dose: 60, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1') },
         { name: 'Cyclophosphamide', dose: 600, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1') },
       ],
       premedication: [t('clinicalTools.protocols.ondansetron8IvAvantChimio'), t('clinicalTools.protocols.dexamethasone8Iv'), t('clinicalTools.protocols.hyperhydratation')],
@@ -62,7 +61,7 @@ export function buildPROTOCOLS(t: (key: string) => string): Protocol[] {
       totalCycles: '4',
       color: '#8B5CF6',
       drugs: [
-        { name: t('clinicalTools.protocols.epirubicine'), dose: 100, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1'), capMg: 200 },
+        { name: t('clinicalTools.protocols.epirubicine'), dose: 100, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1') },
         { name: 'Cyclophosphamide', dose: 600, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1') },
       ],
       premedication: [t('clinicalTools.protocols.ondansetron8Iv'), t('clinicalTools.protocols.dexamethasone8Iv'), t('clinicalTools.protocols.hyperhydratation')],
@@ -78,7 +77,7 @@ export function buildPROTOCOLS(t: (key: string) => string): Protocol[] {
       totalCycles: '4–6',
       color: '#1A7B6E',
       drugs: [
-        { name: t('clinicalTools.protocols.docetaxel'), dose: 75, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1'), capMg: 200 },
+        { name: t('clinicalTools.protocols.docetaxel'), dose: 75, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1') },
         { name: 'Cyclophosphamide', dose: 600, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1') },
       ],
       premedication: [t('clinicalTools.protocols.dexa8PoBid'), t('clinicalTools.protocols.hyperhydrationCyclo')],
@@ -94,7 +93,7 @@ export function buildPROTOCOLS(t: (key: string) => string): Protocol[] {
       totalCycles: '4',
       color: '#3B82F6',
       drugs: [
-        { name: t('clinicalTools.protocols.docetaxel'), dose: 100, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1'), capMg: 200 },
+        { name: t('clinicalTools.protocols.docetaxel'), dose: 100, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1') },
       ],
       premedication: [t('clinicalTools.protocols.dexa8PoBid')],
       notes: [t('clinicalTools.protocols.docetaxelNote')],
@@ -109,7 +108,7 @@ export function buildPROTOCOLS(t: (key: string) => string): Protocol[] {
       totalCycles: '12',
       color: '#3B82F6',
       drugs: [
-        { name: 'Paclitaxel', dose: 80, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1Weekly'), capMg: 200 },
+        { name: 'Paclitaxel', dose: 80, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1Weekly') },
       ],
       premedication: [t('clinicalTools.protocols.dexamethasone10IvTaper'), t('clinicalTools.protocols.diphenhydramine50Iv'), t('clinicalTools.protocols.famotidine20Iv')],
       notes: [t('clinicalTools.protocols.paclitaxelLessNeuropathy'), t('clinicalTools.protocols.paclitaxelHypersensitivity')],
@@ -124,7 +123,7 @@ export function buildPROTOCOLS(t: (key: string) => string): Protocol[] {
       totalCycles: '6',
       color: '#F97316',
       drugs: [
-        { name: t('clinicalTools.protocols.docetaxel'), dose: 75, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1'), capMg: 200 },
+        { name: t('clinicalTools.protocols.docetaxel'), dose: 75, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1') },
         { name: t('clinicalTools.protocols.carboplatine'), dose: 6, doseUnit: 'AUC', route: 'IV', timing: t('clinicalTools.protocols.jour1'), notes: 'Calvert: Dose (mg) = AUC × (CrCl + 25)' },
         { name: 'Trastuzumab', dose: null, doseUnit: 'mg/kg', route: 'IV', timing: t('clinicalTools.protocols.jour1'), notes: t('clinicalTools.protocols.trastuzumabLoadingC1') },
       ],
@@ -146,7 +145,7 @@ export function buildPROTOCOLS(t: (key: string) => string): Protocol[] {
       totalCycles: '6',
       color: '#EC4899',
       drugs: [
-        { name: t('clinicalTools.protocols.docetaxel'), dose: 75, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1'), capMg: 200 },
+        { name: t('clinicalTools.protocols.docetaxel'), dose: 75, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1') },
         { name: t('clinicalTools.protocols.carboplatine'), dose: 6, doseUnit: 'AUC', route: 'IV', timing: t('clinicalTools.protocols.jour1'), notes: 'Calvert: Dose (mg) = AUC × (CrCl + 25)' },
         { name: 'Trastuzumab', dose: null, doseUnit: 'mg/kg', route: 'IV', timing: t('clinicalTools.protocols.jour1'), notes: t('clinicalTools.protocols.trastuzumabLoading') },
         { name: 'Pertuzumab', dose: null, fixedMg: 840, doseUnit: 'mg', route: 'IV', timing: t('clinicalTools.protocols.jour1'), notes: t('clinicalTools.protocols.pertuzumabLoading') },
@@ -172,7 +171,7 @@ export function buildPROTOCOLS(t: (key: string) => string): Protocol[] {
         { name: t('clinicalTools.protocols.fluorouracilFec'), dose: 500, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1') },
         { name: t('clinicalTools.protocols.epirubicineFec'), dose: 100, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1') },
         { name: 'Cyclophosphamide (FEC – cycles 1–3)', dose: 500, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1') },
-        { name: t('clinicalTools.protocols.docetaxelCycles46'), dose: 100, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1'), capMg: 200 },
+        { name: t('clinicalTools.protocols.docetaxelCycles46'), dose: 100, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1') },
       ],
       premedication: [t('clinicalTools.protocols.fecPremed'), t('clinicalTools.protocols.docetaxelPremed')],
       notes: [t('clinicalTools.protocols.fecDSeparateDoses'), t('clinicalTools.protocols.fecDSwitch')],
@@ -187,7 +186,7 @@ export function buildPROTOCOLS(t: (key: string) => string): Protocol[] {
       totalCycles: '8',
       color: '#F59E0B',
       drugs: [
-        { name: t('clinicalTools.protocols.capecitabine'), dose: 1250, doseUnit: 'mg/m² bid', route: 'PO', timing: t('clinicalTools.protocols.capecitabineTiming'), capMg: 3000, notes: t('clinicalTools.protocols.capecitabinePerDose') },
+        { name: t('clinicalTools.protocols.capecitabine'), dose: 1250, doseUnit: 'mg/m² bid', route: 'PO', timing: t('clinicalTools.protocols.capecitabineTiming'), notes: t('clinicalTools.protocols.capecitabinePerDose') },
       ],
       premedication: [],
       notes: [t('clinicalTools.protocols.takeWithMeals'), t('clinicalTools.protocols.capecitabineReduce'), t('clinicalTools.protocols.creatinineBeforeEachCycle'), t('clinicalTools.protocols.capecitabineCap')],
@@ -202,7 +201,7 @@ export function buildPROTOCOLS(t: (key: string) => string): Protocol[] {
       totalCycles: '14',
       color: '#EC4899',
       drugs: [
-        { name: 'T-DM1 (Trastuzumab emtansine)', dose: 3.6, doseUnit: 'mg/kg', route: 'IV', timing: t('clinicalTools.protocols.jour1'), capMg: 360 },
+        { name: 'T-DM1 (Trastuzumab emtansine)', dose: 3.6, doseUnit: 'mg/kg', route: 'IV', timing: t('clinicalTools.protocols.jour1') },
       ],
       premedication: [],
       notes: [t('clinicalTools.protocols.lvefEvery3Cycles'), t('clinicalTools.protocols.cbcLftsBeforeEachCycle'), t('clinicalTools.protocols.neuropathyEachVisit')],
@@ -246,14 +245,12 @@ export function computeProtocolDoses(
 
     if (drug.doseUnit === 'mg/m²' || drug.doseUnit === 'mg/m² bid') {
       if (drug.dose !== null) {
-        const raw = drug.dose * bsa;
-        computedMg = drug.capMg ? Math.min(raw, drug.capMg) : raw;
-        doseFormula = `${drug.dose} ${drug.doseUnit} × ${bsa.toFixed(2)} m²${drug.capMg && raw > drug.capMg ? t('clinicalTools.dose.cappedAt').replace('{mg}', String(drug.capMg)) : ''}`;
+        computedMg = drug.dose * bsa;
+        doseFormula = `${drug.dose} ${drug.doseUnit} × ${bsa.toFixed(2)} m²`;
       }
     } else if (drug.doseUnit === 'mg/kg') {
       if (drug.dose !== null) {
-        const raw = drug.dose * weightKg;
-        computedMg = drug.capMg ? Math.min(raw, drug.capMg) : raw;
+        computedMg = drug.dose * weightKg;
         doseFormula = `${drug.dose} mg/kg × ${weightKg} kg`;
       } else {
         doseFormula = t('clinicalTools.dose.seeNotesLoading');

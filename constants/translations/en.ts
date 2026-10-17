@@ -437,6 +437,7 @@ export const en = {
     importantNotes: 'Important Notes',
     drug: 'DRUG',
     calculatedDose: 'CALCULATED DOSE',
+    fixedShort: 'fixed',
     route: 'ROUTE',
     bsaFooter: 'BSA — Mosteller formula (1987). CrCl — Cockcroft & Gault (1976). Calvert et al. (1989).',
     doseWarning: '⚠ All prescribed doses are the prescribing physician\'s responsibility. Verify institutional protocols.',
@@ -1999,11 +2000,11 @@ export const en = {
       abemaInducersDetail: 'Rifampin, carbamazepine, phenytoin → reduce exposure → switch antiepileptic',
     },
     dose: {
-      cappedAt: ' (capped at {mg} mg)',
       seeNotesLoading: 'See notes (loading vs maintenance)',
       crclCapped: ' → capped at 125 mL/min',
       crclRequired: 'AUC {auc} — CrCl required',
       fixedDose: 'Fixed dose',
+      obesityNote: 'Full weight-based dose recommended in obesity (ASCO); any cap is a clinician decision',
     },
     stage: {
       I: 'Stage I',
