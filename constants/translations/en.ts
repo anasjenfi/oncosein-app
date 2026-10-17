@@ -1509,7 +1509,7 @@ export const en = {
         targetedTitleBrca: 'Targeted Therapies — Triple-Negative gBRCA1/2 Mutated',
         targetedTitle: 'Targeted Therapies — Triple-Negative',
         targetedDbrca: 'Olaparib (OlympiA): 300 mg × 2/day × 12 months adjuvant — gBRCA1/2 mutated TN after chemo. Indication: non-pCR after neoadjuvant OR pT2 or ≥ pN1 after adjuvant chemo. HR recurrence 0.57 (NEJM 2021)',
-        targetedDnoBrca: 'If gBRCA1/2 mutated (oncogenetic result): Olaparib 300 mg × 2/day × 12 months — OlympiA (iDFS HR 0.57)',
+        targetedDnoBrca: 'If gBRCA1/2 mutated (oncogenetic result): Olaparib 300 mg × 2/day × 12 months — OlympiA (iDFS HR 0.58)',
         targetedDNeoadjPembro: 'Adjuvant Pembrolizumab (if given neoadjuvant): 200 mg q3w × 9 cycles OR 400 mg q6w × 5 cycles — KEYNOTE-522 (regardless of pCR/residual)',
         targetedDNoPembro: 'If PD-L1 CPS ≥ 10: Pembrolizumab feasible in neoadjuvant setting (KEYNOTE-522) — discuss if stage II–III',
         targetedDBrcaRRSO: 'Discuss bilateral prophylactic salpingo-oophorectomy by age (BRCA1: 35–40, BRCA2: 40–45) after family planning complete',
@@ -4797,6 +4797,7 @@ export const en = {
     },
   },
   brcaPathway: {
+    doseHeading: 'DOSAGE',
     cascadeitems: {
       testPredictifRecommandeDes: 'Predictive {0} testing recommended from age 18 · Genetic counseling required before testing',
       freresSoeurs: 'Brothers & Sisters',
@@ -4961,6 +4962,7 @@ export const en = {
     },
   },
   her2Met: {
+    doseHeading: 'DOSAGE',
     firstlineher2pos: {
       pertuzumabTrastuzumabDocetaxel: 'Pertuzumab + Trastuzumab + Docetaxel',
       pertuzumab840MgLoading: 'Pertuzumab 840 mg loading → 420 mg Q3W · Trastuzumab 8 mg/kg → 6 mg/kg Q3W · Docetaxel 75–100 mg/m² Q3W',
@@ -6063,7 +6065,7 @@ export const en = {
       thrombopenieThrombocytopenia: 'Thrombocytopenia — Platelet count decreased',
       tDm1GemcitabineCarboplatine: 'T-DM1 · Gemcitabine · Carboplatin · Eribulin · Chemo',
       continuerEviterAinsEt: 'Continue · Avoid NSAIDs and aspirin · Monitor CBC',
-      continuerSaufSiHemorragie: 'Continue unless bleeding · Avoid invasive procedures · Reduce if T-DM1 (→ 3.0 mg/kg)',
+      continuerSaufSiHemorragie: 'Continue unless bleeding · Avoid invasive procedures · T-DM1: no dose reduction (early breast cancer: hold if < 75,000/mm³, resume at the same dose)',
       plaquettes5000010: 'Platelets <50,000–10,000/mm³; <50.0–10.0 × 10⁹/L; transfusion indicated (CTCAE v6)',
       pauseTraitementTransfusionSi: 'Hold treatment · Transfusion if < 20 × 10⁹/L or bleeding · T-DM1: resume at the same dose after recovery to ≤ grade 1',
       plaquettes10000Mm: 'Platelets <10,000/mm³; <10.0 × 10⁹/L; life-threatening consequences; urgent intervention indicated (CTCAE v6)',

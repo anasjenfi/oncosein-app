@@ -1509,7 +1509,7 @@ export const fr = {
         targetedTitleBrca: 'Thérapies Ciblées — Triple Négatif gBRCA1/2 Muté',
         targetedTitle: 'Thérapies Ciblées — Triple Négatif',
         targetedDbrca: 'Olaparib (OlympiA) : 300 mg × 2/j × 12 mois en adjuvant — gBRCA1/2 muté TN après chimio. Indication : non-pCR après néoadj. OU pT2 ou ≥ pN1 après chimio adjuvante. HR récidive 0,57 (NEJM 2021)',
-        targetedDnoBrca: "Si gBRCA1/2 muté (résultat oncogénétique) : Olaparib 300 mg × 2/j × 12 mois — OlympiA (iDFS HR 0,57)",
+        targetedDnoBrca: "Si gBRCA1/2 muté (résultat oncogénétique) : Olaparib 300 mg × 2/j × 12 mois — OlympiA (iDFS HR 0,58)",
         targetedDNeoadjPembro: 'Pembrolizumab adjuvant (si administré en néoadjuvant) : 200 mg q3w × 9 cycles OU 400 mg q6w × 5 cycles — KEYNOTE-522 (indépendamment pCR/résidu)',
         targetedDNoPembro: 'Si PD-L1 CPS ≥ 10 : Pembrolizumab envisageable en contexte néoadjuvant (KEYNOTE-522) — discuter si stade II-III',
         targetedDBrcaRRSO: "Discuter salpingo-ovariectomie bilatérale prophylactique selon l'âge (BRCA1 : 35-40 ans, BRCA2 : 40-45 ans) après accomplissement du projet parental",
@@ -4797,6 +4797,7 @@ export const fr = {
     },
   },
   brcaPathway: {
+    doseHeading: 'POSOLOGIE',
     cascadeitems: {
       testPredictifRecommandeDes: 'Test prédictif {0} recommandé dès 18 ans · Conseil génétique obligatoire avant test',
       freresSoeurs: 'Frères & Sœurs',
@@ -4961,6 +4962,7 @@ export const fr = {
     },
   },
   her2Met: {
+    doseHeading: 'POSOLOGIE',
     firstlineher2pos: {
       pertuzumabTrastuzumabDocetaxel: 'Pertuzumab + Trastuzumab + Docétaxel',
       pertuzumab840MgLoading: 'Pertuzumab 840 mg loading → 420 mg Q3W · Trastuzumab 8 mg/kg → 6 mg/kg Q3W · Docétaxel 75–100 mg/m² Q3W',
@@ -6063,7 +6065,7 @@ export const fr = {
       thrombopenieThrombocytopenia: 'Thrombopénie — Thrombocytopenia',
       tDm1GemcitabineCarboplatine: 'T-DM1 · Gemcitabine · Carboplatine · Éribuline · Chimio',
       continuerEviterAinsEt: 'Continuer · Éviter AINS et aspirine · Surveillance NFS',
-      continuerSaufSiHemorragie: 'Continuer sauf si hémorragie · Éviter gestes invasifs · Réduire si T-DM1 (→ 3,0 mg/kg)',
+      continuerSaufSiHemorragie: 'Continuer sauf si hémorragie · Éviter gestes invasifs · T-DM1 : pas de réduction de dose (cancer du sein précoce : suspendre si < 75 000/mm³, reprendre à la même dose)',
       plaquettes5000010: 'Plaquettes <50 000 – 10 000/mm³ ; <50,0 – 10,0 × 10⁹/L ; transfusion indiquée (CTCAE v6)',
       pauseTraitementTransfusionSi: 'Pause traitement · Transfusion si < 20 G/L ou hémorragie · T-DM1 : reprise à la même dose après retour ≤ grade 1',
       plaquettes10000Mm: 'Plaquettes <10 000/mm³ ; <10,0 × 10⁹/L ; conséquences menaçant le pronostic vital ; intervention urgente indiquée (CTCAE v6)',

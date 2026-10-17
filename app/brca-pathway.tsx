@@ -630,7 +630,7 @@ export default function BrcaPathway() {
                 </View>
                 <View style={s.parpBody}>
                   <View style={[s.doseBox, { backgroundColor: colors.muted }]}>
-                    <Text style={[s.doseLabel, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold' }]}>POSOLOGIE</Text>
+                    <Text style={[s.doseLabel, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold' }]}>{t('brcaPathway.doseHeading')}</Text>
                     <Text style={[s.doseText, { color: colors.text, fontFamily: 'Inter-Bold' }]}>{card.dose}</Text>
                   </View>
                   <View style={s.efficRow}>

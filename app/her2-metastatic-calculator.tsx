@@ -698,7 +698,7 @@ export default function Her2MetastaticCalculator() {
 
                 <View style={s.regBody}>
                   <View style={[s.doseBox, { backgroundColor: colors.muted, borderRadius: 10 }]}>
-                    <Text style={[s.doseLabel, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold' }]}>POSOLOGIE</Text>
+                    <Text style={[s.doseLabel, { color: colors.mutedForeground, fontFamily: 'Inter-SemiBold' }]}>{t('her2Met.doseHeading')}</Text>
                     <Text style={[s.doseText, { color: colors.text, fontFamily: 'Inter-Regular' }]}>{reg.dose}</Text>
                   </View>
 
