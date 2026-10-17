@@ -1675,7 +1675,7 @@ export const fr = {
     'tucat': { title: 'Tucatinib', subtitle: 'Tukysa · 300 mg 2×/j PO · HER2CLIMB · Diarrhée · Hépatique' },
     'lapa': { title: 'Lapatinib', subtitle: 'Tykerb · 1 250 mg/j PO · HER2+ · Capecitabine · Diarrhée' },
     'marget': { title: 'Margetuximab', subtitle: 'Margenza · 15 mg/kg IV · HER2+ · SOPHIA · FCyRn' },
-    'nerat': { title: 'Nératiniib', subtitle: 'Nerlynx · 240 mg/j PO · HER2+ · ExteNET · Diarrhée' },
+    'nerat': { title: 'Nératinib', subtitle: 'Nerlynx · 240 mg/j PO · HER2+ · ExteNET · Diarrhée' },
     'palbo': { title: 'Palbociclib', subtitle: 'Ibrance · 125 mg/j PO · CDK4/6i · Neutropénie · CYP3A4' },
     'ribo': { title: 'Ribociclib', subtitle: 'Kisqali · 600 mg/j PO · CDK4/6i · QTc · NATALEE · MONALEESA' },
     'abema': { title: 'Abemaciclib', subtitle: 'Verzenios · 150 mg 2×/j PO · CDK4/6i · Diarrhée · monarchE' },

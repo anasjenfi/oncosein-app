@@ -17,7 +17,7 @@ import { useColors } from '@/hooks/useColors';
 import { usePatient } from '@/context/PatientContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { MOLECULAR_SUBTYPE_COLORS } from '@/constants/clinical';
-import { ALL_SEARCHABLE_ITEMS } from '@/constants/search-index';
+import { ALL_SEARCH_ENTRIES } from '@/constants/search-index';
 import EmergencyFAB from '@/components/EmergencyFAB';
 import GlobalSearchModal from '@/components/GlobalSearchModal';
 import QuickDoseWidget from '@/components/QuickDoseWidget';
@@ -202,7 +202,7 @@ export default function HomeScreen() {
               contentContainerStyle={styles.recentlyUsedScroll}
             >
               {recentlyUsed.map((route) => {
-                const item = ALL_SEARCHABLE_ITEMS.find((i) => i.route === route || i.route.startsWith(route + '?'));
+                const item = ALL_SEARCH_ENTRIES.find((i) => i.route === route || i.route.startsWith(route + '?'));
                 if (!item) return null;
                 return (
                   <TouchableOpacity
@@ -213,7 +213,7 @@ export default function HomeScreen() {
                   >
                     <View style={[styles.recentlyUsedDot, { backgroundColor: item.color }]} />
                     <Text style={[styles.recentlyUsedText, { color: colors.text, fontFamily: 'Inter-SemiBold' }]} numberOfLines={1}>
-                      {item.title}
+                      {t(`searchIndex.${item.id}.title`)}
                     </Text>
                   </TouchableOpacity>
                 );

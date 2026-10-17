@@ -19,11 +19,12 @@ export interface SearchableItem {
   keywords: string[];
 }
 
-const TOOL_ITEMS: SearchableItem[] = [
+/** Static entry; title/subtitle come from the searchIndex.<id> translation keys. */
+export type SearchableEntry = Omit<SearchableItem, 'title' | 'subtitle'>;
+
+const TOOL_ITEMS: SearchableEntry[] = [
   {
     id: 'drug-doses',
-    title: 'Référence Doses — Hors Ligne',
-    subtitle: '37 agents · Chimio · Anti-HER2 · CDK4/6i · PARP · Immuno · HT · Ciblés · Surveillance · Précautions',
     type: 'tool',
     route: '/drug-doses',
     color: '#0F766E',
@@ -31,8 +32,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'ctcae-grading',
-    title: 'Toxicités NCI-CTCAE v6',
-    subtitle: '15 toxicités · Grades 1-4 · CTCAE v6.0 (MedDRA 28.0) · Juillet 2025 · Hors ligne',
     type: 'tool',
     route: '/ctcae-grading',
     color: '#DC2626',
@@ -40,8 +39,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'neoadjuvant-response',
-    title: 'Évaluation Post-Néoadjuvant',
-    subtitle: 'pCR vs Résidu · T-DM1 · Capécitabine · Pembrolizumab · Olaparib · Abemaciclib · KATHERINE · CREATE-X · KEYNOTE-522 · OlympiA',
     type: 'calculator',
     route: '/neoadjuvant-response?caseId=latest',
     color: '#059669',
@@ -49,8 +46,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'recurrence-decision',
-    title: 'Récurrence / Métastatique',
-    subtitle: 'Sous-type · Ligne · 1er/2ème/3ème+ · T-DXd · T-DM1 · CDK4/6i · PARP · Pembro · Endocrine · Chemio',
     type: 'calculator',
     route: '/recurrence-decision',
     color: '#B91C1C',
@@ -58,8 +53,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'dose-calculator',
-    title: 'Calculateur de Doses',
-    subtitle: '11 protocoles · BSA Mosteller · Calvert (Carboplatine) · T-DM1 · Olaparib',
     type: 'calculator',
     route: '/dose-calculator',
     color: '#1A7B6E',
@@ -67,8 +60,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'cdk46-calculator',
-    title: 'CDK4/6 Inhibiteurs Adjuvants',
-    subtitle: 'Abemaciclib (monarchE) · Ribociclib (NATALEE) · Éligibilité selon N+, grade, Ki67',
     type: 'calculator',
     route: '/cdk46-calculator',
     color: '#8B5CF6',
@@ -76,8 +67,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'cdk46-metastatic-calculator',
-    title: 'CDK4/6 Inhibiteurs Métastatique',
-    subtitle: 'Palbociclib · Ribociclib · Abemaciclib · OS HR 0,75–0,76 · ESR1 · PIK3CA',
     type: 'calculator',
     route: '/cdk46-metastatic-calculator',
     color: '#F97316',
@@ -85,8 +74,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'her2-metastatic-calculator',
-    title: 'HER2+/HER2-Low Métastatique',
-    subtitle: 'CLEOPATRA · DESTINY-Breast03/04 · HER2CLIMB · Tucatinib · Séquence par ligne',
     type: 'calculator',
     route: '/her2-metastatic-calculator',
     color: '#0EA5E9',
@@ -94,8 +81,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'tnbc-hub',
-    title: 'Triple Négatif — Hub Thérapeutique',
-    subtitle: 'KEYNOTE-522 · CREATE-X · ASCENT · DESTINY-Breast06 · Séquence néo/adj/mét',
     type: 'reference',
     route: '/tnbc-hub',
     color: '#DC2626',
@@ -103,8 +88,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'g8-calculator',
-    title: 'Score G8 — Calculateur Interactif',
-    subtitle: '8 items · Score max 17 · ≤ 14 → EGS complète · SIOG/ESMO Grade A · Bellera 2012',
     type: 'calculator',
     route: '/g8-calculator',
     color: '#0D9488',
@@ -112,8 +95,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'geriatric-breast-cancer',
-    title: 'Oncogériatrie — ≥ 60 Ans',
-    subtitle: 'G8 · EGS · SIOG Fit/Vulnérable/Fragile · Chimio adaptée · G-CSF · ESMO/NCCN 2024',
     type: 'reference',
     route: '/geriatric-breast-cancer',
     color: '#0D9488',
@@ -121,8 +102,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'pregnancy-breast-cancer',
-    title: 'Grossesse & Cancer du Sein',
-    subtitle: 'Agents sûrs T2-T3 · CI absolues · POSITIVE Trial · GnRH agoniste · Fertilité',
     type: 'reference',
     route: '/pregnancy-breast-cancer',
     color: '#BE185D',
@@ -130,8 +109,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'bone-metastasis',
-    title: 'Métastases Osseuses',
-    subtitle: 'Mirels · Acide zolédronique · Dénosumab · ONJ · Compression médullaire · Hypercalcémie',
     type: 'reference',
     route: '/bone-metastasis',
     color: '#B45309',
@@ -139,8 +116,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'brain-metastasis',
-    title: 'Métastases Cérébrales',
-    subtitle: 'SRS vs WBRT · GPA Breast · Tucatinib HER2+ · T-DXd · LMC · Pénétrance BHE',
     type: 'reference',
     route: '/brain-metastasis',
     color: '#4F46E5',
@@ -148,8 +123,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'brca-pathway',
-    title: 'Voie BRCA — PARP Inhibiteurs',
-    subtitle: 'gBRCA1/2 · Olaparib · Talazoparib · Cascade familiale · Risques cumulatifs',
     type: 'reference',
     route: '/brca-pathway',
     color: '#D946EF',
@@ -157,8 +130,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'olaparib-calculator',
-    title: 'Olaparib Adjuvant — OlympiA',
-    subtitle: 'Éligibilité iPARP · gBRCA1/2 · TN et RH+/HER2- · pCR · CPS-EG · pT/pN',
     type: 'calculator',
     route: '/olaparib-calculator',
     color: '#E05A8C',
@@ -166,8 +137,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'capecitabine-calculator',
-    title: 'Capécitabine Post-Néoadjuvant',
-    subtitle: 'CREATE-X · CBCSG010 · HER2- non-pCR · Dose BSA + ajustement CrCl',
     type: 'calculator',
     route: '/capecitabine-calculator',
     color: '#0EA8A0',
@@ -175,8 +144,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'tdm1-calculator',
-    title: 'T-DM1 Adjuvant — KATHERINE',
-    subtitle: 'HER2+ non-pCR · iDFS HR 0,50 · 14 cycles · Surveillance thrombo/hépato',
     type: 'calculator',
     route: '/tdm1-calculator',
     color: '#8B5CF6',
@@ -184,8 +151,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'pembrolizumab-calculator',
-    title: 'Pembrolizumab — KEYNOTE-522',
-    subtitle: 'Triple Négatif stade II–III · pCR 64,8 % · EFS HR 0,63 · OS HR 0,66',
     type: 'calculator',
     route: '/pembrolizumab-calculator',
     color: '#06B6D4',
@@ -193,8 +158,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'cardiotoxicity',
-    title: 'Cardiotoxicité — Surveillance',
-    subtitle: 'LVEF · QTcF Fridericia · Ribociclib · T-DXd · Anthracyclines · HFA-ICOS · ESC 2022',
     type: 'reference',
     route: '/cardiotoxicity',
     color: '#DC2626',
@@ -202,8 +165,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'drug-interactions',
-    title: 'Interactions Médicamenteuses',
-    subtitle: 'CYP3A4 CDK4/6i · CYP2D6 Tamoxifène · QTc · Antifongiques · Antiépileptiques',
     type: 'reference',
     route: '/drug-interactions',
     color: '#7C3AED',
@@ -211,8 +172,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'radiotherapy',
-    title: 'Radiothérapie du Sein',
-    subtitle: 'FAST-Forward 26 Gy · START B · PMRT · Post-NAC · Boost · OAR · DIBH',
     type: 'reference',
     route: '/radiotherapy',
     color: '#EA580C',
@@ -220,8 +179,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'followup-surveillance',
-    title: 'Surveillance Post-Traitement',
-    subtitle: 'Calendrier par sous-type · HT prolongée MA.17R/ATLAS · Signaux alarme · Nutrition',
     type: 'reference',
     route: '/followup-surveillance',
     color: '#0369A1',
@@ -229,8 +186,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'adverse-effects',
-    title: 'Effets Indésirables Ciblés',
-    subtitle: 'CDK4/6i · HT ostéoporose · T-DXd ILD · Pembro irAE · NCI-CTCAE v6',
     type: 'reference',
     route: '/adverse-effects',
     color: '#B45309',
@@ -238,8 +193,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'breast-reconstruction',
-    title: 'Reconstruction Mammaire',
-    subtitle: 'Immédiate vs différée · Implant vs DIEP/TRAM · Oncoplastie Gr I–IV · RT impact',
     type: 'reference',
     route: '/breast-reconstruction',
     color: '#BE185D',
@@ -247,8 +200,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'toxicity',
-    title: 'Suivi de Toxicité',
-    subtitle: '9 agents · Schéma de surveillance · NCI-CTCAE · Cardiaque, osseux, hématologique',
     type: 'reference',
     route: '/toxicity',
     color: '#D64E7B',
@@ -256,8 +207,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'stage-calculator',
-    title: 'Classificateur de Stade TNM',
-    subtitle: 'AJCC 8e éd. · T+N+M → Stade I–IV automatique · Survie 5 ans · NCCN/ESMO',
     type: 'calculator',
     route: '/stage-calculator',
     color: '#1A7B6E',
@@ -265,8 +214,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'predict-breast',
-    title: 'PREDICT Breast v2.2',
-    subtitle: 'Pronostic 5 et 10 ans · Bénéfice thérapeutique · Cambridge BCSP · SG / SSP',
     type: 'calculator',
     route: '/predict-breast',
     color: '#1A7B6E',
@@ -274,8 +221,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'prognosis',
-    title: 'Estimateur de Pronostic',
-    subtitle: 'SG et SSP à 5 et 10 ans selon stade et sous-type moléculaire · Données SEER / EBCTCG',
     type: 'calculator',
     route: '/prognosis',
     color: '#3B82F6',
@@ -283,8 +228,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'npi-calculator',
-    title: 'NPI — Nottingham Prognostic Index',
-    subtitle: 'Taille + Grade + Ganglions · 4 groupes pronostiques · SG à 5 ans',
     type: 'calculator',
     route: '/npi-calculator',
     color: '#6366F1',
@@ -292,8 +235,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'imaging-guide',
-    title: 'Guide d\'Imagerie',
-    subtitle: 'BI-RADS · IRM (kinetics, morphologie) · Ganglion sentinelle · Quadrants mammaires',
     type: 'reference',
     route: '/imaging-guide',
     color: '#0D9488',
@@ -301,8 +242,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'rt-dose-calculator',
-    title: 'RT — Protocoles & Doses OAR',
-    subtitle: '6 protocoles · FAST-Forward · START B · PMRT · Dose OAR · BED · Alertes',
     type: 'calculator',
     route: '/rt-dose-calculator',
     color: '#EA580C',
@@ -310,8 +249,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'oncology-emergency',
-    title: 'Urgences Oncologiques',
-    subtitle: 'SMC · Hypercalcémie · Effusion pleurale · TVP · Neutropénie fébrile · Tamponnade',
     type: 'emergency',
     route: '/oncology-emergency',
     color: '#EF4444',
@@ -319,8 +256,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'export-data',
-    title: 'Export & Statistiques',
-    subtitle: 'CSV/JSON anonymisé · Stats par stade/sous-type · Export presse-papiers',
     type: 'tool',
     route: '/export-data',
     color: '#1A7B6E',
@@ -328,8 +263,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'quiz',
-    title: 'Quiz Clinique',
-    subtitle: '15 questions · Guidelines ESMO/NCCN · Score · Explications détaillées',
     type: 'tool',
     route: '/quiz',
     color: '#8B5CF6',
@@ -337,8 +270,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'accessibility',
-    title: 'Accessibilité',
-    subtitle: 'Taille du texte · Contraste élevé · Adaptation visuelle',
     type: 'tool',
     route: '/accessibility',
     color: '#1A7B6E',
@@ -346,8 +277,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'staging-tnm',
-    title: 'Staging TNM — AJCC 2018',
-    subtitle: 'T · N · M · Stade I–IV · Taille · Grade · Ganglions',
     type: 'reference',
     route: '/staging-tnm',
     color: '#1A7B6E',
@@ -355,8 +284,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'sous-types',
-    title: 'Sous-types moléculaires',
-    subtitle: 'Luminal A · Luminal B · HER2+ · Triple Négatif · RE/RP/HER2/Ki67',
     type: 'reference',
     route: '/sous-types',
     color: '#D64E7B',
@@ -364,8 +291,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'anatomopathologie',
-    title: 'Anatomopathologie',
-    subtitle: 'Grade SBR · RE · RP · HER2 · Ki67 · PDL1 · TILs',
     type: 'reference',
     route: '/anatomopathologie',
     color: '#8B5CF6',
@@ -373,8 +298,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'protocoles',
-    title: 'Protocoles thérapeutiques',
-    subtitle: 'AC-T · TC · TCH · FEC · TAC · Tamoxifène · AI · Protocoles standards',
     type: 'reference',
     route: '/protocoles',
     color: '#F59E0B',
@@ -382,8 +305,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'trials',
-    title: 'Essais Cliniques — Breast Cancer',
-    subtitle: 'KEYNOTE-522 · MONARCH · PALOMA · DESTINY-Breast · OLYMPIA · CLEOPATRA',
     type: 'reference',
     route: '/trials',
     color: '#2563EB',
@@ -391,8 +312,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'male-breast-cancer',
-    title: 'Cancer du Sein Masculin',
-    subtitle: 'Particularités · BRCA2 · Tamoxifène · Orchidectomie · Surveillance',
     type: 'reference',
     route: '/male-breast-cancer',
     color: '#2563EB',
@@ -400,8 +319,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'assessment',
-    title: 'Nouvelle Évaluation',
-    subtitle: 'Paramètres cliniques → plan thérapeutique personnalisé',
     type: 'calculator',
     route: '/assessment',
     color: '#1A7B6E',
@@ -409,8 +326,6 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
   {
     id: 'result',
-    title: 'Résultat d\'Évaluation',
-    subtitle: 'Plan thérapeutique · Suivi · Recommandations personnalisées',
     type: 'calculator',
     route: '/result',
     color: '#1A7B6E',
@@ -418,63 +333,56 @@ const TOOL_ITEMS: SearchableItem[] = [
   },
 ];
 
-const DRUG_ITEMS: SearchableItem[] = [
-  { id: 'doxo', title: 'Doxorubicine', subtitle: 'Adriamycin · 60 mg/m² IV · Cardiotoxicité · Vésicant', type: 'drug', route: '/drug-doses', color: '#1A7B6E', keywords: ['doxorubicine', 'adriamycin', 'anthracycline', 'ac', 'fac', 'caf'] },
-  { id: 'epi', title: 'Épirubicine', subtitle: 'Farmorubicine · 100 mg/m² IV · FEC · EC', type: 'drug', route: '/drug-doses', color: '#1A7B6E', keywords: ['épirubicine', 'epirubicin', 'farmorubicine', 'anthracycline', 'fec', 'ec'] },
-  { id: 'cyclo', title: 'Cyclophosphamide', subtitle: 'Endoxan · 600 mg/m² IV · AC · FEC', type: 'drug', route: '/drug-doses', color: '#1A7B6E', keywords: ['cyclophosphamide', 'endoxan', 'alkylant', 'ac', 'fec'] },
-  { id: 'pacli', title: 'Paclitaxel', subtitle: 'Taxol · 80 mg/m² hebdo · Neuropathie · Hypersensibilité', type: 'drug', route: '/drug-doses', color: '#1A7B6E', keywords: ['paclitaxel', 'taxol', 'taxane', 'weekly', 'hebdomadaire', 'neuropathie'] },
-  { id: 'doce', title: 'Docétaxel', subtitle: 'Taxotère · 100 mg/m² q3sem · TAC · TC · Fluid rétention', type: 'drug', route: '/drug-doses', color: '#1A7B6E', keywords: ['docétaxel', 'docetaxel', 'taxotere', 'taxane', 'tac', 'tc'] },
-  { id: 'carbo', title: 'Carboplatine', subtitle: 'AUC 6 (Calvert) · AUC 5 · Néphrotoxique · Thrombopénie', type: 'drug', route: '/drug-doses', color: '#1A7B6E', keywords: ['carboplatine', 'carboplatin', 'calvert', 'auc', 'platine', 'platinum'] },
-  { id: 'capecit', title: 'Capécitabine', subtitle: 'Xeloda · 1 250 mg/m² 2×/j PO · CREATE-X · Hand-foot', type: 'drug', route: '/drug-doses', color: '#1A7B6E', keywords: ['capécitabine', 'capecitabine', 'xeloda', 'fluoropyrimidine', '5-fu', 'oral'] },
-  { id: 'gem', title: 'Gemcitabine', subtitle: 'Gemzar · 1 250 mg/m² IV · TPC · Métastatique · Myélosuppresion', type: 'drug', route: '/drug-doses', color: '#1A7B6E', keywords: ['gemcitabine', 'gemzar', 'antimétabolite', 'tpc', 'metastatic'] },
-  { id: 'vinor', title: 'Vinorelbine', subtitle: 'Navelbine · 25 mg/m² IV/semaine · Neuropathie · Myélosuppresion', type: 'drug', route: '/drug-doses', color: '#1A7B6E', keywords: ['vinorelbine', 'navelbine', 'vinca', 'neuropathie'] },
-  { id: 'erib', title: 'Éribuline', subtitle: 'Halaven · 1,23 mg/m² IV · Métastatique · Neutropénie', type: 'drug', route: '/drug-doses', color: '#1A7B6E', keywords: ['éribuline', 'eribulin', 'halaven', 'microtubule', 'metastatic'] },
-  { id: 'trast', title: 'Trastuzumab', subtitle: 'Herceptin · 6 mg/kg IV/SC · HER2+ · Cardiotoxicité · LVEF', type: 'drug', route: '/drug-doses', color: '#0EA5E9', keywords: ['trastuzumab', 'herceptin', 'anti-her2', 'her2', 'cardio', 'lvef'] },
-  { id: 'pert', title: 'Pertuzumab', subtitle: 'Perjeta · 840 mg → 420 mg IV · HER2+ · CLEOPATRA · PHEREXA', type: 'drug', route: '/drug-doses', color: '#0EA5E9', keywords: ['pertuzumab', 'perjeta', 'anti-her2', 'her2', 'cleopatra', 'pherexa'] },
-  { id: 'tdm1-drug', title: 'T-DM1 (Trastuzumab Emtansine)', subtitle: 'Kadcyla · 3,6 mg/kg IV · HER2+ · KATHERINE · Thrombopénie', type: 'drug', route: '/drug-doses', color: '#0EA5E9', keywords: ['tdm1', 'kadcyla', 'trastuzumab emtansine', 'adc', 'anti-her2', 'her2', 'katherine'] },
-  { id: 'tdxd-drug', title: 'T-DXd (Trastuzumab Deruxtecan)', subtitle: 'Enhertu · 5,4 mg/kg IV · HER2+/HER2-low · DESTINY', type: 'drug', route: '/drug-doses', color: '#0EA5E9', keywords: ['tdxd', 'enhertu', 'trastuzumab deruxtecan', 'adc', 'her2', 'destiny'] },
-  { id: 'tucat', title: 'Tucatinib', subtitle: 'Tukysa · 300 mg 2×/j PO · HER2CLIMB · Diarrhée · Hépatique', type: 'drug', route: '/drug-doses', color: '#0EA5E9', keywords: ['tucatinib', 'tukysa', 'tki', 'her2', 'her2climb'] },
-  { id: 'lapa', title: 'Lapatinib', subtitle: 'Tykerb · 1 250 mg/j PO · HER2+ · Capecitabine · Diarrhée', type: 'drug', route: '/drug-doses', color: '#0EA5E9', keywords: ['lapatinib', 'tykerb', 'tki', 'her2', 'capecitabine'] },
-  { id: 'marget', title: 'Margetuximab', subtitle: 'Margenza · 15 mg/kg IV · HER2+ · SOPHIA · FCyRn', type: 'drug', route: '/drug-doses', color: '#0EA5E9', keywords: ['margetuximab', 'margenza', 'anti-her2', 'her2', 'sophia'] },
-  { id: 'nerat', title: 'Nératiniib', subtitle: 'Nerlynx · 240 mg/j PO · HER2+ · ExteNET · Diarrhée', type: 'drug', route: '/drug-doses', color: '#0EA5E9', keywords: ['nératiniib', 'neratinib', 'nerlynx', 'tki', 'her2', 'extenet', 'loperamide'] },
-  { id: 'palbo', title: 'Palbociclib', subtitle: 'Ibrance · 125 mg/j PO · CDK4/6i · Neutropénie · CYP3A4', type: 'drug', route: '/drug-doses', color: '#8B5CF6', keywords: ['palbociclib', 'ibrance', 'cdk4/6', 'neutropénie', 'cyp3a4', 'rh+'] },
-  { id: 'ribo', title: 'Ribociclib', subtitle: 'Kisqali · 600 mg/j PO · CDK4/6i · QTc · NATALEE · MONALEESA', type: 'drug', route: '/drug-doses', color: '#8B5CF6', keywords: ['ribociclib', 'kisqali', 'cdk4/6', 'qtc', 'natalee', 'monaleesa'] },
-  { id: 'abema', title: 'Abemaciclib', subtitle: 'Verzenio · 150 mg 2×/j PO · CDK4/6i · Diarrhée · monarchE', type: 'drug', route: '/drug-doses', color: '#8B5CF6', keywords: ['abemaciclib', 'verzenio', 'cdk4/6', 'diarrhée', 'monarche'] },
-  { id: 'olapa', title: 'Olaparib', subtitle: 'Lynparza · 300 mg 2×/j PO · PARP · gBRCA · OlympiA · Anémie', type: 'drug', route: '/drug-doses', color: '#D946EF', keywords: ['olaparib', 'lynparza', 'parp', 'gbrca', 'olympia', 'anémie'] },
-  { id: 'talazo', title: 'Talazoparib', subtitle: 'Talzenna · 1 mg/j PO · PARP · gBRCA · EMBRACA · Anémie', type: 'drug', route: '/drug-doses', color: '#D946EF', keywords: ['talazoparib', 'talzenna', 'parp', 'gbrca', 'embraca', 'anémie'] },
-  { id: 'pembro-drug', title: 'Pembrolizumab', subtitle: 'Keytruda · 400 mg q6sem IV · PD-1 · TNBC · KEYNOTE-522', type: 'drug', route: '/drug-doses', color: '#DC2626', keywords: ['pembrolizumab', 'keytruda', 'pd-1', 'immunothérapie', 'tnbc', 'keynote-522', 'irae'] },
-  { id: 'atezo', title: 'Atezolizumab', subtitle: 'Tecentriq · 840 mg IV · PD-L1 · TNBC · IMpassion130', type: 'drug', route: '/drug-doses', color: '#DC2626', keywords: ['atezolizumab', 'tecentriq', 'pd-l1', 'immunothérapie', 'tnbc', 'impassion130'] },
-  { id: 'tamox', title: 'Tamoxifène', subtitle: 'Nolvadex · 20 mg/j PO · SERM · CYP2D6 · Thrombose · Endomètre', type: 'drug', route: '/drug-doses', color: '#D64E7B', keywords: ['tamoxifène', 'tamoxifen', 'nolvadex', 'serm', 'cyp2d6', 'thrombose', 'endomètre', 'ht'] },
-  { id: 'letro', title: 'Létrozole', subtitle: 'Femara · 2,5 mg/j PO · IA · Ostéoporose · Cholestérol · Arthralgie', type: 'drug', route: '/drug-doses', color: '#D64E7B', keywords: ['létrozole', 'letrozole', 'femara', 'ia', 'inhibiteur aromatase', 'ostéoporose', 'cholestérol'] },
-  { id: 'anastro', title: 'Anastrozole', subtitle: 'Arimidex · 1 mg/j PO · IA · Ostéoporose · Arthralgie · ATAC', type: 'drug', route: '/drug-doses', color: '#D64E7B', keywords: ['anastrozole', 'arimidex', 'ia', 'inhibiteur aromatase', 'ostéoporose', 'atac'] },
-  { id: 'exem', title: 'Exémestane', subtitle: 'Aromasin · 25 mg/j PO · IA stéroïdien · Ostéoporose · IES', type: 'drug', route: '/drug-doses', color: '#D64E7B', keywords: ['exémestane', 'exemestane', 'aromasin', 'ia', 'inhibiteur aromatase', 'ostéoporose', 'ies'] },
-  { id: 'fulve', title: 'Fulvestrant', subtitle: 'Faslodex · 500 mg IM · ER dégradant · FALCON · PADA-1 · ESR1', type: 'drug', route: '/drug-doses', color: '#D64E7B', keywords: ['fulvestrant', 'faslodex', 'serd', 'er', 'falcon', 'pada-1', 'esr1'] },
-  { id: 'goser', title: 'Goséréline', subtitle: 'Zoladex · 3,6 mg SC · GnRH · Désactivation ovarienne · Préménopausée', type: 'drug', route: '/drug-doses', color: '#D64E7B', keywords: ['goséréline', 'goserelin', 'zoladex', 'gnrh', 'ovaire', 'ovarian', 'suppression'] },
-  { id: 'evero', title: 'Évérolimus', subtitle: 'Afinitor · 10 mg/j PO · mTOR · BOLERO-3 · Mucite · Hyperlipidémie', type: 'drug', route: '/drug-doses', color: '#F59E0B', keywords: ['évérolimus', 'everolimus', 'afinitor', 'mtor', 'bolero-3', 'mucite'] },
-  { id: 'alpel', title: 'Alpelisib', subtitle: 'Piqray · 300 mg/j PO · PI3Kα · SOLAR-1 · Hyperglycémie · PIK3CA', type: 'drug', route: '/drug-doses', color: '#F59E0B', keywords: ['alpelisib', 'piqray', 'pi3k', 'solar-1', 'hyperglycémie', 'pik3ca'] },
-  { id: 'sacitu', title: 'Sacituzumab Govitecan', subtitle: 'Trodelvy · 10 mg/kg IV · TROP2 · ASCENT · Neutropénie', type: 'drug', route: '/drug-doses', color: '#F59E0B', keywords: ['sacituzumab', 'trodelvy', 'trop2', 'adc', 'ascent', 'neutropénie'] },
-  { id: 'bev', title: 'Bevacizumab', subtitle: 'Avastin · 10 mg/kg IV · VEGF · HTA · Protéinurie · Perforation', type: 'drug', route: '/drug-doses', color: '#F59E0B', keywords: ['bevacizumab', 'avastin', 'vegf', 'hta', 'proteinuria', 'perforation'] },
+const DRUG_ITEMS: SearchableEntry[] = [
+  { id: 'doxo', type: 'drug', route: '/drug-doses', color: '#1A7B6E', keywords: ['doxorubicine', 'adriamycin', 'anthracycline', 'ac', 'fac', 'caf'] },
+  { id: 'epi', type: 'drug', route: '/drug-doses', color: '#1A7B6E', keywords: ['épirubicine', 'epirubicin', 'farmorubicine', 'anthracycline', 'fec', 'ec'] },
+  { id: 'cyclo', type: 'drug', route: '/drug-doses', color: '#1A7B6E', keywords: ['cyclophosphamide', 'endoxan', 'alkylant', 'ac', 'fec'] },
+  { id: 'pacli', type: 'drug', route: '/drug-doses', color: '#1A7B6E', keywords: ['paclitaxel', 'taxol', 'taxane', 'weekly', 'hebdomadaire', 'neuropathie'] },
+  { id: 'doce', type: 'drug', route: '/drug-doses', color: '#1A7B6E', keywords: ['docétaxel', 'docetaxel', 'taxotere', 'taxane', 'tac', 'tc'] },
+  { id: 'carbo', type: 'drug', route: '/drug-doses', color: '#1A7B6E', keywords: ['carboplatine', 'carboplatin', 'calvert', 'auc', 'platine', 'platinum'] },
+  { id: 'capecit', type: 'drug', route: '/drug-doses', color: '#1A7B6E', keywords: ['capécitabine', 'capecitabine', 'xeloda', 'fluoropyrimidine', '5-fu', 'oral'] },
+  { id: 'gem', type: 'drug', route: '/drug-doses', color: '#1A7B6E', keywords: ['gemcitabine', 'gemzar', 'antimétabolite', 'tpc', 'metastatic'] },
+  { id: 'vinor', type: 'drug', route: '/drug-doses', color: '#1A7B6E', keywords: ['vinorelbine', 'navelbine', 'vinca', 'neuropathie'] },
+  { id: 'erib', type: 'drug', route: '/drug-doses', color: '#1A7B6E', keywords: ['éribuline', 'eribulin', 'halaven', 'microtubule', 'metastatic'] },
+  { id: 'trast', type: 'drug', route: '/drug-doses', color: '#0EA5E9', keywords: ['trastuzumab', 'herceptin', 'anti-her2', 'her2', 'cardio', 'lvef'] },
+  { id: 'pert', type: 'drug', route: '/drug-doses', color: '#0EA5E9', keywords: ['pertuzumab', 'perjeta', 'anti-her2', 'her2', 'cleopatra', 'pherexa'] },
+  { id: 'tdm1-drug', type: 'drug', route: '/drug-doses', color: '#0EA5E9', keywords: ['tdm1', 'kadcyla', 'trastuzumab emtansine', 'adc', 'anti-her2', 'her2', 'katherine'] },
+  { id: 'tdxd-drug', type: 'drug', route: '/drug-doses', color: '#0EA5E9', keywords: ['tdxd', 'enhertu', 'trastuzumab deruxtecan', 'adc', 'her2', 'destiny'] },
+  { id: 'tucat', type: 'drug', route: '/drug-doses', color: '#0EA5E9', keywords: ['tucatinib', 'tukysa', 'tki', 'her2', 'her2climb'] },
+  { id: 'lapa', type: 'drug', route: '/drug-doses', color: '#0EA5E9', keywords: ['lapatinib', 'tykerb', 'tki', 'her2', 'capecitabine'] },
+  { id: 'marget', type: 'drug', route: '/drug-doses', color: '#0EA5E9', keywords: ['margetuximab', 'margenza', 'anti-her2', 'her2', 'sophia'] },
+  { id: 'nerat', type: 'drug', route: '/drug-doses', color: '#0EA5E9', keywords: ['nératiniib', 'neratinib', 'nerlynx', 'tki', 'her2', 'extenet', 'loperamide'] },
+  { id: 'palbo', type: 'drug', route: '/drug-doses', color: '#8B5CF6', keywords: ['palbociclib', 'ibrance', 'cdk4/6', 'neutropénie', 'cyp3a4', 'rh+'] },
+  { id: 'ribo', type: 'drug', route: '/drug-doses', color: '#8B5CF6', keywords: ['ribociclib', 'kisqali', 'cdk4/6', 'qtc', 'natalee', 'monaleesa'] },
+  { id: 'abema', type: 'drug', route: '/drug-doses', color: '#8B5CF6', keywords: ['abemaciclib', 'verzenio', 'cdk4/6', 'diarrhée', 'monarche'] },
+  { id: 'olapa', type: 'drug', route: '/drug-doses', color: '#D946EF', keywords: ['olaparib', 'lynparza', 'parp', 'gbrca', 'olympia', 'anémie'] },
+  { id: 'talazo', type: 'drug', route: '/drug-doses', color: '#D946EF', keywords: ['talazoparib', 'talzenna', 'parp', 'gbrca', 'embraca', 'anémie'] },
+  { id: 'pembro-drug', type: 'drug', route: '/drug-doses', color: '#DC2626', keywords: ['pembrolizumab', 'keytruda', 'pd-1', 'immunothérapie', 'tnbc', 'keynote-522', 'irae'] },
+  { id: 'atezo', type: 'drug', route: '/drug-doses', color: '#DC2626', keywords: ['atezolizumab', 'tecentriq', 'pd-l1', 'immunothérapie', 'tnbc', 'impassion130'] },
+  { id: 'tamox', type: 'drug', route: '/drug-doses', color: '#D64E7B', keywords: ['tamoxifène', 'tamoxifen', 'nolvadex', 'serm', 'cyp2d6', 'thrombose', 'endomètre', 'ht'] },
+  { id: 'letro', type: 'drug', route: '/drug-doses', color: '#D64E7B', keywords: ['létrozole', 'letrozole', 'femara', 'ia', 'inhibiteur aromatase', 'ostéoporose', 'cholestérol'] },
+  { id: 'anastro', type: 'drug', route: '/drug-doses', color: '#D64E7B', keywords: ['anastrozole', 'arimidex', 'ia', 'inhibiteur aromatase', 'ostéoporose', 'atac'] },
+  { id: 'exem', type: 'drug', route: '/drug-doses', color: '#D64E7B', keywords: ['exémestane', 'exemestane', 'aromasin', 'ia', 'inhibiteur aromatase', 'ostéoporose', 'ies'] },
+  { id: 'fulve', type: 'drug', route: '/drug-doses', color: '#D64E7B', keywords: ['fulvestrant', 'faslodex', 'serd', 'er', 'falcon', 'pada-1', 'esr1'] },
+  { id: 'goser', type: 'drug', route: '/drug-doses', color: '#D64E7B', keywords: ['goséréline', 'goserelin', 'zoladex', 'gnrh', 'ovaire', 'ovarian', 'suppression'] },
+  { id: 'evero', type: 'drug', route: '/drug-doses', color: '#F59E0B', keywords: ['évérolimus', 'everolimus', 'afinitor', 'mtor', 'bolero-3', 'mucite'] },
+  { id: 'alpel', type: 'drug', route: '/drug-doses', color: '#F59E0B', keywords: ['alpelisib', 'piqray', 'pi3k', 'solar-1', 'hyperglycémie', 'pik3ca'] },
+  { id: 'sacitu', type: 'drug', route: '/drug-doses', color: '#F59E0B', keywords: ['sacituzumab', 'trodelvy', 'trop2', 'adc', 'ascent', 'neutropénie'] },
+  { id: 'bev', type: 'drug', route: '/drug-doses', color: '#F59E0B', keywords: ['bevacizumab', 'avastin', 'vegf', 'hta', 'proteinuria', 'perforation'] },
 ];
 
-export const ALL_SEARCHABLE_ITEMS: SearchableItem[] = [...TOOL_ITEMS, ...DRUG_ITEMS];
+export const ALL_SEARCH_ENTRIES: SearchableEntry[] = [...TOOL_ITEMS, ...DRUG_ITEMS];
 
 /**
- * Returns the full searchable item list with titles/subtitles translated via the
- * provided `t` function.  Falls back to the static (French) values for any item
- * whose id is not found in the translation dictionary.
+ * Returns the full searchable item list with titles/subtitles resolved via the
+ * provided `t` function (searchIndex.<id>.title / .subtitle).
  */
 export function getSearchableItems(t: (key: string) => string): SearchableItem[] {
-  return ALL_SEARCHABLE_ITEMS.map((item) => {
-    const titleKey = `searchIndex.${item.id}.title`;
-    const subtitleKey = `searchIndex.${item.id}.subtitle`;
-    const translatedTitle = t(titleKey);
-    const translatedSubtitle = t(subtitleKey);
-    return {
-      ...item,
-      title: translatedTitle !== titleKey ? translatedTitle : item.title,
-      subtitle: translatedSubtitle !== subtitleKey ? translatedSubtitle : item.subtitle,
-    };
-  });
+  return ALL_SEARCH_ENTRIES.map((item) => ({
+    ...item,
+    title: t(`searchIndex.${item.id}.title`),
+    subtitle: t(`searchIndex.${item.id}.subtitle`),
+  }));
 }
 
 /**
@@ -491,7 +399,7 @@ function normalize(s: string): string {
 /**
  * Score how well an item matches the query. Higher = better match.
  */
-export function searchItems(query: string, items: SearchableItem[] = ALL_SEARCHABLE_ITEMS): SearchableItem[] {
+export function searchItems(query: string, items: SearchableItem[]): SearchableItem[] {
   if (!query || query.trim().length === 0) return [];
   const q = normalize(query);
   const terms = q.split(/\s+/).filter(Boolean);
@@ -536,14 +444,6 @@ export function groupByType(items: SearchableItem[]): Record<SearchResultType, S
   }
   return groups;
 }
-
-export const SEARCH_TYPE_LABELS: Record<SearchResultType, string> = {
-  tool: 'Outils',
-  drug: 'Médicaments',
-  emergency: 'Urgences',
-  reference: 'Références',
-  calculator: 'Calculateurs',
-};
 
 export const SEARCH_TYPE_ICONS: Record<SearchResultType, string> = {
   tool: 'construct-outline',

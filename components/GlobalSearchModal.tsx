@@ -22,7 +22,6 @@ import {
   groupByType,
   searchItems,
   SEARCH_TYPE_ICONS,
-  SEARCH_TYPE_LABELS,
   type SearchResultType,
   type SearchableItem,
 } from '@/constants/search-index';
