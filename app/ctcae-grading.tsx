@@ -184,7 +184,7 @@ const buildTOXICITIES = (t: (key: string) => string): ToxEntry[] => [
     },
     doseReductions: [
       { drug: 'Trastuzumab', levels: [t('ctcae.toxicities.pauseSiLvef45')] },
-      { drug: 'Anthracyclines (Doxo)', levels: [t('ctcae.toxicities.doseCumulative360Mg')] },
+      { drug: 'Anthracyclines (Doxo)', levels: [t('ctcae.toxicities.doseCumulativeDoxo')] },
       { drug: t('ctcae.toxicities.anthracyclinesEpirubicine'), levels: [t('ctcae.toxicities.doseCumulative900Mg')] },
     ],
   },

@@ -111,7 +111,7 @@ export function buildPROTOCOLS(t: (key: string) => string): Protocol[] {
       drugs: [
         { name: 'Paclitaxel', dose: 80, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1Weekly'), capMg: 200 },
       ],
-      premedication: [t('clinicalTools.protocols.dexamethasone20Iv'), t('clinicalTools.protocols.diphenhydramine50Iv'), 'Ranitidine 50 mg IV'],
+      premedication: [t('clinicalTools.protocols.dexamethasone10IvTaper'), t('clinicalTools.protocols.diphenhydramine50Iv'), t('clinicalTools.protocols.famotidine20Iv')],
       notes: [t('clinicalTools.protocols.paclitaxelLessNeuropathy'), t('clinicalTools.protocols.paclitaxelHypersensitivity')],
     },
     {
@@ -526,16 +526,16 @@ export function buildTREATMENT_MONITORS(t: (key: string) => string): TreatmentMo
       colorHex: '#8B5CF6',
       schedule: [
         {
-          timing: t('clinicalTools.monitors.monthlyFirst6'),
+          timing: t('clinicalTools.monitors.monthlyFirst12'),
           icon: 'refresh-cw',
           items: [
-            { label: t('clinicalTools.monitors.fullCbc'), detail: t('clinicalTools.monitors.anemiaReduceHb9'), urgency: 'critical' },
+            { label: t('clinicalTools.monitors.fullCbc'), detail: t('clinicalTools.monitors.anemiaHoldHb8'), urgency: 'critical' },
             { label: t('clinicalTools.monitors.lfts'), urgency: 'important' },
             { label: t('clinicalTools.monitors.creatinine'), urgency: 'routine' },
           ],
         },
         {
-          timing: t('clinicalTools.monitors.quarterlyAfterM6'),
+          timing: t('clinicalTools.monitors.quarterlyAfterM12'),
           icon: 'bar-chart-2',
           items: [
             { label: t('clinicalTools.monitors.cbcLfts'), urgency: 'important' },
@@ -739,7 +739,7 @@ export function buildTREATMENT_MONITORS(t: (key: string) => string): TreatmentMo
           timing: t('clinicalTools.monitors.interactionsBeforeStart'),
           icon: 'alert-triangle',
           items: [
-            { label: t('clinicalTools.monitors.cyp3a4Inhibitors'), detail: t('clinicalTools.monitors.palboInhibitorsDetail'), urgency: 'critical' },
+            { label: t('clinicalTools.monitors.palboCyp3a4Inhibitors'), detail: t('clinicalTools.monitors.palboInhibitorsDetail'), urgency: 'critical' },
             { label: t('clinicalTools.monitors.cyp3a4Inducers'), detail: t('clinicalTools.monitors.palboInducersDetail'), urgency: 'critical' },
             { label: t('clinicalTools.monitors.stJohnsWort'), detail: t('clinicalTools.monitors.stJohnsWortDetail'), urgency: 'important' },
           ],
