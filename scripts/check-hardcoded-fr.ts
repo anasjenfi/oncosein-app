@@ -6,7 +6,8 @@
  *
  * check-i18n.ts only compares en.ts / fr.ts, so a screen whose text never goes
  * through t() is invisible to it. This walks the TypeScript AST of every .tsx/.ts
- * file in app/ and components/ and counts string literals, template literals and
+ * file in app/, components/, constants/ (minus constants/translations/), utils/,
+ * hooks/ and context/ and counts string literals, template literals and
  * JSX text that look French (accented letter or a common French function word).
  *
  * Excluded: comments (never reach the AST walk), t('key') arguments, import /
@@ -24,7 +25,9 @@ import * as path from 'path';
 import ts from 'typescript';
 
 const ROOT = path.resolve(__dirname, '..');
-const DIRS = ['app', 'components'];
+const DIRS = ['app', 'components', 'constants', 'utils', 'hooks', 'context'];
+// The dictionaries themselves are French on purpose.
+const EXCLUDE_DIRS = ['constants/translations/'];
 
 // Values used in logic, not shown as-is (or intentionally French). Per file,
 // exact match. Add here only with a reason.
@@ -46,6 +49,8 @@ const KNOWN_DATA: Record<string, string[]> = {
 const KNOWN_FR_PROPS: Record<string, string[]> = {
   // CHANGELOG: date/dateEn, changes/changesEn
   'app/(tabs)/contact.tsx': ['date', 'changes'],
+  // Search keywords are bilingual on purpose (matched against FR and EN queries)
+  'constants/search-index.ts': ['keywords'],
 };
 
 const ACCENTED = /[éèêëàâçôûîïùœÉÈÊËÀÂÇÔÛÎÏÙŒ]/;
@@ -134,10 +139,13 @@ function scanFile(file: string, rel: string): Hit[] {
   return hits;
 }
 
-const files = DIRS.flatMap((d) => walkDir(path.join(ROOT, d))).sort();
+const relPath = (f: string) => path.relative(ROOT, f).split(path.sep).join('/');
+const files = DIRS.flatMap((d) => walkDir(path.join(ROOT, d)))
+  .filter((f) => !EXCLUDE_DIRS.some((d) => relPath(f).startsWith(d)))
+  .sort();
 const results = files
   .map((f) => {
-    const rel = path.relative(ROOT, f).split(path.sep).join('/');
+    const rel = relPath(f);
     return { rel, hits: filter && !rel.includes(filter) ? [] : scanFile(f, rel) };
   })
   .filter((r) => r.hits.length)
