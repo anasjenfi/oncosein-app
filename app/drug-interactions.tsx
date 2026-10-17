@@ -250,12 +250,6 @@ export default function DrugInteractionsScreen() {
                   color: '#EF4444',
                 },
                 {
-                  title: t('drugInteractions.urg.u5t'),
-                  risk: t('drugInteractions.urg.u5r'),
-                  action: t('drugInteractions.urg.u5a'),
-                  color: '#F97316',
-                },
-                {
                   title: t('drugInteractions.urg.u6t'),
                   risk: t('drugInteractions.urg.u6r'),
                   action: t('drugInteractions.urg.u6a'),
