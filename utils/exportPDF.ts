@@ -460,7 +460,6 @@ export function generateReportText(sc: SavedCase, result: ClinicalResult, t: T):
 
   lines.push(line('═'));
   lines.push('   ' + t('exportPdf.text.reportHeader'));
-  lines.push('   ' + t('exportPdf.nationalRefText'));
   lines.push(line('═'));
   lines.push('');
   lines.push(`${t('exportPdf.text.patient')} : ${sc.patientRef}`);

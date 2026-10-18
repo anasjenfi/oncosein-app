@@ -1,3 +1,4 @@
+import { seerLabel, seerStageFromTNM } from '@/utils/seerSurvival';
 import { Ionicons } from '@expo/vector-icons';
 import { Stack, useRouter } from 'expo-router';
 import React, { useMemo, useState } from 'react';
@@ -22,15 +23,21 @@ type StageResult = {
   nccnCategory: string;
 };
 
-// prognosis5yr values stay literal (DATA), as in stagingTnm.
+// prognosis5yr = SEER 5-year relative survival by summary stage (utils/seerSurvival.ts).
 function computeStage(tumor: T, n: N, m: M, t: (key: string) => string): StageResult | null {
+  const r = computeStageBase(tumor, n, m, t);
+  if (!r) return r;
+  return { ...r, prognosis5yr: seerLabel(seerStageFromTNM(String(tumor), String(n), String(m)), t) };
+}
+
+function computeStageBase(tumor: T, n: N, m: M, t: (key: string) => string): StageResult | null {
   if (!tumor || !n || !m) return null;
   if (m === 'M1') return {
     stage: 'IV',
     color: '#EF4444',
     label: t('stageCalculator.labelIV'),
     description: t('stageCalculator.iv.description'),
-    prognosis5yr: '~ 28 %',
+    prognosis5yr: '',
     keyPoints: [
       t('stageCalculator.iv.kp1'),
       t('stageCalculator.iv.kp2'),
@@ -45,7 +52,7 @@ function computeStage(tumor: T, n: N, m: M, t: (key: string) => string): StageRe
     color: '#F97316',
     label: t('stageCalculator.labelIIIC'),
     description: t('stageCalculator.iiicT4N3.description'),
-    prognosis5yr: '~ 40 %',
+    prognosis5yr: '',
     keyPoints: [
       t('stageCalculator.iiicT4N3.kp1'),
       t('stageCalculator.iiicT4N3.kp2'),
@@ -59,7 +66,7 @@ function computeStage(tumor: T, n: N, m: M, t: (key: string) => string): StageRe
     color: '#F97316',
     label: t('stageCalculator.labelIIIB'),
     description: `${t('stageCalculator.iiib.description')} · ${n}`,
-    prognosis5yr: '~ 46 %',
+    prognosis5yr: '',
     keyPoints: [
       t('stageCalculator.iiib.kp1'),
       t('stageCalculator.iiib.kp2'),
@@ -73,7 +80,7 @@ function computeStage(tumor: T, n: N, m: M, t: (key: string) => string): StageRe
     color: '#F97316',
     label: t('stageCalculator.labelIIIC'),
     description: `${tumor} · ${t('stageCalculator.iiicN3.description')}`,
-    prognosis5yr: '~ 40 %',
+    prognosis5yr: '',
     keyPoints: [
       t('stageCalculator.iiicN3.kp1'),
       t('stageCalculator.iiicN3.kp2'),
@@ -87,7 +94,7 @@ function computeStage(tumor: T, n: N, m: M, t: (key: string) => string): StageRe
     color: '#F97316',
     label: t('stageCalculator.labelIIIA'),
     description: `${tumor} · ${t('stageCalculator.iiiaN2.description')}`,
-    prognosis5yr: '~ 57 %',
+    prognosis5yr: '',
     keyPoints: [
       t('stageCalculator.iiiaN2.kp1'),
       t('stageCalculator.iiiaN2.kp2'),
@@ -101,7 +108,7 @@ function computeStage(tumor: T, n: N, m: M, t: (key: string) => string): StageRe
     color: '#F97316',
     label: t('stageCalculator.labelIIIA'),
     description: t('stageCalculator.iiiaT3N1.description'),
-    prognosis5yr: '~ 57 %',
+    prognosis5yr: '',
     keyPoints: [
       t('stageCalculator.iiiaT3N1.kp1'),
       t('stageCalculator.iiiaT3N1.kp2'),
@@ -115,7 +122,7 @@ function computeStage(tumor: T, n: N, m: M, t: (key: string) => string): StageRe
     color: '#F59E0B',
     label: t('stageCalculator.labelIIB'),
     description: tumor === 'T3' ? 'T3 (> 5 cm) · N0' : t('stageCalculator.iib.descriptionT2N1'),
-    prognosis5yr: '~ 72 %',
+    prognosis5yr: '',
     keyPoints: [
       t('stageCalculator.iib.kp1'),
       t('stageCalculator.iib.kp2'),
@@ -130,7 +137,7 @@ function computeStage(tumor: T, n: N, m: M, t: (key: string) => string): StageRe
     color: '#F59E0B',
     label: t('stageCalculator.labelIIA'),
     description: tumor === 'T1' ? t('stageCalculator.iia.descriptionT1N1') : 'T2 (2–5 cm) · N0',
-    prognosis5yr: '~ 81 %',
+    prognosis5yr: '',
     keyPoints: [
       t('stageCalculator.iia.kp1'),
       t('stageCalculator.iia.kp2'),
@@ -145,7 +152,7 @@ function computeStage(tumor: T, n: N, m: M, t: (key: string) => string): StageRe
     color: '#16A34A',
     label: t('stageCalculator.labelIA'),
     description: 'T1 (≤ 2 cm) · N0 · M0',
-    prognosis5yr: '~ 99 %',
+    prognosis5yr: '',
     keyPoints: [
       t('stageCalculator.ia.kp1'),
       t('stageCalculator.ia.kp2'),
@@ -314,7 +321,7 @@ export default function StageCalculatorScreen() {
             <View style={[s.survivalRow, { backgroundColor: result.color + '15', borderRadius: 10, padding: 11, marginTop: 10 }]}>
               <Ionicons name="trending-up-outline" size={13} color={result.color} style={{ marginRight: 8 }} />
               <Text style={[s.survivalTxt, { color: colors.text, fontFamily: 'Inter-Medium' }]}>
-                {t('stageCalculator.os5')}<Text style={{ color: result.color, fontFamily: 'Inter-Bold' }}>{result.prognosis5yr.replace(' %', t('stageCalculator.pctSuffix'))}</Text>
+                {t('stageCalculator.os5')}<Text style={{ color: result.color, fontFamily: 'Inter-Bold' }}>{result.prognosis5yr}</Text>
               </Text>
             </View>
 

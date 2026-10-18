@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useColors } from '@/hooks/useColors';
 import { useLanguage } from '@/context/LanguageContext';
+import { seerPct } from '@/utils/seerSurvival';
 
 const buildT = (t: (k: string) => string) => [
   { code: 'Tx', desc: t('stagingTnm.t.tx') },
@@ -36,15 +37,15 @@ const buildM = (t: (k: string) => string) => [
 ];
 
 const buildStages = (t: (k: string) => string) => [
-  { stade: '0', tnm: 'Tis · N0 · M0', sg5: '~99 %', ttt: t('stagingTnm.stages.s0') },
-  { stade: 'IA', tnm: 'T1 · N0 · M0', sg5: '~99 %', ttt: t('stagingTnm.stages.sIA') },
-  { stade: 'IB', tnm: 'T0–T1 · N1mi · M0', sg5: '~99 %', ttt: t('stagingTnm.stages.sIB') },
-  { stade: 'IIA', tnm: t('stagingTnm.stages.tnmIIA'), sg5: '~81 %', ttt: t('stagingTnm.stages.sIIA') },
-  { stade: 'IIB', tnm: t('stagingTnm.stages.tnmIIB'), sg5: '~72 %', ttt: t('stagingTnm.stages.sIIB') },
-  { stade: 'IIIA', tnm: 'T3N1 · T1–T3N2 · M0', sg5: '~57 %', ttt: t('stagingTnm.stages.sIIIA') },
-  { stade: 'IIIB', tnm: 'T4 N0–N2 · M0', sg5: '~46 %', ttt: t('stagingTnm.stages.sIIIB') },
-  { stade: 'IIIC', tnm: t('stagingTnm.stages.tnmIIIC'), sg5: '~40 %', ttt: t('stagingTnm.stages.sIIIC') },
-  { stade: 'IV', tnm: t('stagingTnm.stages.tnmIV'), sg5: '~28 %', ttt: t('stagingTnm.stages.sIV') },
+  { stade: '0', tnm: 'Tis · N0 · M0', sg5: '—', ttt: t('stagingTnm.stages.s0') },
+  { stade: 'IA', tnm: 'T1 · N0 · M0', sg5: seerPct('localized', t), ttt: t('stagingTnm.stages.sIA') },
+  { stade: 'IB', tnm: 'T0–T1 · N1mi · M0', sg5: seerPct('regional', t), ttt: t('stagingTnm.stages.sIB') },
+  { stade: 'IIA', tnm: t('stagingTnm.stages.tnmIIA'), sg5: `${seerPct('localized', t)} / ${seerPct('regional', t)}`, ttt: t('stagingTnm.stages.sIIA') },
+  { stade: 'IIB', tnm: t('stagingTnm.stages.tnmIIB'), sg5: `${seerPct('localized', t)} / ${seerPct('regional', t)}`, ttt: t('stagingTnm.stages.sIIB') },
+  { stade: 'IIIA', tnm: 'T3N1 · T1–T3N2 · M0', sg5: seerPct('regional', t), ttt: t('stagingTnm.stages.sIIIA') },
+  { stade: 'IIIB', tnm: 'T4 N0–N2 · M0', sg5: seerPct('regional', t), ttt: t('stagingTnm.stages.sIIIB') },
+  { stade: 'IIIC', tnm: t('stagingTnm.stages.tnmIIIC'), sg5: seerPct('regional', t), ttt: t('stagingTnm.stages.sIIIC') },
+  { stade: 'IV', tnm: t('stagingTnm.stages.tnmIV'), sg5: seerPct('distant', t), ttt: t('stagingTnm.stages.sIV') },
 ];
 
 const buildBilan = (t: (k: string) => string) => [
@@ -128,7 +129,7 @@ export default function StagingTNMScreen() {
         ))}
         <View style={{ paddingHorizontal: 14, paddingTop: 6, paddingBottom: 10 }}>
           <Text style={[styles.desc, { color: colors.mutedForeground, fontFamily: 'Inter-Regular', fontSize: 11 }]}>
-            {t('stagingTnm.tttHint')}
+            {t('stagingTnm.seerNote')}{'\n'}{t('stagingTnm.tttHint')}
           </Text>
           {STAGES.map(s => (
             <View key={s.stade + '_ttt'} style={[styles.row, { borderBottomColor: colors.border }]}>

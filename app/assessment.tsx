@@ -1,3 +1,4 @@
+import { seerLabel, seerStageFromTNM } from '@/utils/seerSurvival';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { Stack, useRouter } from 'expo-router';
@@ -451,15 +452,16 @@ export default function AssessmentScreen() {
               let stage = '';
               let color = '#16A34A';
               let survie = '';
-              if (m === 'M1') { stage = 'IV'; color = '#EF4444'; survie = '~28 %'; }
-              else if (tS === 'T4' && n === 'N3') { stage = 'IIIC'; color = '#F97316'; survie = '~40 %'; }
-              else if (tS === 'T4') { stage = 'IIIB'; color = '#F97316'; survie = '~46 %'; }
-              else if (n === 'N3') { stage = 'IIIC'; color = '#F97316'; survie = '~40 %'; }
-              else if (n === 'N2') { stage = 'IIIA'; color = '#F97316'; survie = '~57 %'; }
-              else if (tS === 'T3' && n === 'N1') { stage = 'IIIA'; color = '#F97316'; survie = '~57 %'; }
-              else if ((tS === 'T2' && n === 'N1') || (tS === 'T3' && n === 'N0')) { stage = 'IIB'; color = '#F59E0B'; survie = '~72 %'; }
-              else if ((tS === 'T1' && n === 'N1') || (tS === 'T2' && n === 'N0')) { stage = 'IIA'; color = '#F59E0B'; survie = '~81 %'; }
-              else { stage = 'IA'; color = '#16A34A'; survie = '~99 %'; }
+              if (m === 'M1') { stage = 'IV'; color = '#EF4444'; }
+              else if (tS === 'T4' && n === 'N3') { stage = 'IIIC'; color = '#F97316'; }
+              else if (tS === 'T4') { stage = 'IIIB'; color = '#F97316'; }
+              else if (n === 'N3') { stage = 'IIIC'; color = '#F97316'; }
+              else if (n === 'N2') { stage = 'IIIA'; color = '#F97316'; }
+              else if (tS === 'T3' && n === 'N1') { stage = 'IIIA'; color = '#F97316'; }
+              else if ((tS === 'T2' && n === 'N1') || (tS === 'T3' && n === 'N0')) { stage = 'IIB'; color = '#F59E0B'; }
+              else if ((tS === 'T1' && n === 'N1') || (tS === 'T2' && n === 'N0')) { stage = 'IIA'; color = '#F59E0B'; }
+              else { stage = 'IA'; color = '#16A34A'; }
+              survie = seerLabel(seerStageFromTNM(String(tS), String(n), String(m)), t);
               return (
                 <View style={[styles.stageBanner, { backgroundColor: color + '12', borderColor: color + '40' }]}>
                   <View style={[styles.stageBadge, { backgroundColor: color }]}>
