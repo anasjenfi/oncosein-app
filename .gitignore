@@ -39,3 +39,9 @@ yarn-error.*
 .vercel
 
 .env
+
+# Build outputs and archives (kept out of the backup repo)
+*.aab
+*.apk
+*.tgz
+build[0-9]*.json
