@@ -470,7 +470,8 @@ All pre-marked [x]. Apply in fr.ts AND en.ts (and code where stated). C = Confir
 
 ### Still open (your input)
 - [ ] T7.19 (T6.85) "ANAM/SMSM 2022" in reference.sourcesText — keep only if you have the document ______
-- [ ] T7.20 "SENOREF 2026 (National Breast Guideline)" vs "SENORIF 2026" — which name and source is right? ______
+- [x] T7.20 "SENOREF 2026 (National Breast Guideline)" vs "SENORIF 2026" — which name and source is right? ______
+  APPLIED c637742 (SENOREF does not exist -> SENORIF 2025-2026, Île-de-France référentiel AP-HP; the "Moroccan guideline" glosses removed)
 
 ### Extra fixes outside the tiers (Claude, 2026-10-18)
 - [x] B4 clinical.tx.meta.tnDwild wording (wild type said 'if gBRCA mutated') — APPLIED 55d8953
