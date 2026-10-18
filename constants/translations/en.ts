@@ -3188,7 +3188,7 @@ export const en = {
     },
     fish: {
       r1: 'HER2/CEP17 ratio [chromosome 17 centromere] ≥ 2.0 AND HER2 copies ≥ 4 signals/cell', i1: 'HER2 amplified → POSITIVE',
-      r2: 'HER2/CEP17 ratio ≥ 2.0 AND HER2 copies < 4 signals/cell', i2: 'HER2 not amplified → NEGATIVE unless concurrent IHC 3+ (ASCO/CAP [College of American Pathologists] 2018 group 2)',
+      r2: 'HER2/CEP17 ratio ≥ 2.0 AND HER2 copies < 4 signals/cell', i2: 'Group 2 (ASCO/CAP [College of American Pathologists] 2018): IHC 3+ → POSITIVE · IHC 2+ → recount by a second observer — NEGATIVE (with comment) if still group 2 · IHC 0–1+ → NEGATIVE',
       r3: 'HER2/CEP17 ratio < 2.0 AND HER2 copies ≥ 6 signals/cell', i3: 'Group 3 (ASCO/CAP 2018): IHC 3+ → POSITIVE · IHC 2+ → recount by a second observer — POSITIVE if still group 3 · IHC 0–1+ → NEGATIVE',
       r4: 'HER2/CEP17 ratio < 2.0 AND HER2 copies ≥ 4 and < 6 signals/cell', i4: 'Group 4: NEGATIVE unless concurrent IHC 3+ (with comment)',
       r5: 'HER2/CEP17 ratio < 2.0 AND HER2 copies < 4 signals/cell',
@@ -3603,7 +3603,8 @@ export const en = {
     ref: 'Ref: Lim SH, et al. — Drugs 2019 · Sideras K, et al. J Natl Cancer Inst 2010 · Prescribing Information Palbociclib/Ribociclib/Abemaciclib FDA/EMA · Credible Meds QTdrugs.org',
     cyp3a4: {
       intro: 'Palbociclib, ribociclib and abemaciclib are CYP3A4 substrates. Inhibitors increase their plasma exposure (toxicity) · inducers reduce it (loss of efficacy).',
-      inhibTitle: 'Strong CYP3A4 Inhibitors — AVOID with CDK4/6i',
+      inhibTitle: 'CYP3A4 Inhibitors (strong and moderate) — CDK4/6i',
+      qtTitle: 'QTc-Prolonging Drugs (not CYP3A4) — AVOID with ribociclib',
       i1d: 'Azithromycin', i1m: 'Macrolide antibiotic', i1e: 'ADDITIVE QTc prolongation with ribociclib (pharmacodynamic, not CYP3A4) → risk of torsades de pointes. Alternative: amoxicillin.',
       i2d: 'Clarithromycin', i2m: 'Macrolide — strong CYP3A4 inhibitor', i2e: 'Strong CYP3A4 inhibitor AND QTc prolongation → dual interaction with ribociclib: accumulation + QTc',
       i3d: 'Ketoconazole / Itraconazole', i3m: 'Azole antifungal', i3e: 'Increases palbociclib AUC by ~87% → severe neutropenia',

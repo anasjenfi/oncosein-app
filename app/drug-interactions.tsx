@@ -124,7 +124,6 @@ export default function DrugInteractionsScreen() {
 
             <SCard title={t('drugInteractions.cyp3a4.inhibTitle')} icon="warning-outline" >
               <InterTable rows={[
-                { drug: t('drugInteractions.cyp3a4.i1d'), molecule: t('drugInteractions.cyp3a4.i1m'), effect: t('drugInteractions.cyp3a4.i1e'), action: 'Éviter' },
                 { drug: t('drugInteractions.cyp3a4.i2d'), molecule: t('drugInteractions.cyp3a4.i2m'), effect: t('drugInteractions.cyp3a4.i2e'), action: 'Éviter' },
                 { drug: t('drugInteractions.cyp3a4.i3d'), molecule: t('drugInteractions.cyp3a4.i3m'), effect: t('drugInteractions.cyp3a4.i3e'), action: 'Éviter' },
                 { drug: t('drugInteractions.cyp3a4.i4d'), molecule: t('drugInteractions.cyp3a4.i4m'), effect: t('drugInteractions.cyp3a4.i4e'), action: 'Éviter' },
@@ -132,6 +131,12 @@ export default function DrugInteractionsScreen() {
                 { drug: t('drugInteractions.cyp3a4.i6d'), molecule: t('drugInteractions.cyp3a4.i6m'), effect: t('drugInteractions.cyp3a4.i6e'), action: 'Précaution' },
                 { drug: t('drugInteractions.cyp3a4.i7d'), molecule: t('drugInteractions.cyp3a4.i7m'), effect: t('drugInteractions.cyp3a4.i7e'), action: 'Éviter' },
                 { drug: t('drugInteractions.cyp3a4.i8d'), molecule: t('drugInteractions.cyp3a4.i8m'), effect: t('drugInteractions.cyp3a4.i8e'), action: 'Éviter' },
+              ]} />
+            </SCard>
+
+            <SCard title={t('drugInteractions.cyp3a4.qtTitle')} icon="pulse-outline" >
+              <InterTable rows={[
+                { drug: t('drugInteractions.cyp3a4.i1d'), molecule: t('drugInteractions.cyp3a4.i1m'), effect: t('drugInteractions.cyp3a4.i1e'), action: 'Éviter' },
               ]} />
             </SCard>
 

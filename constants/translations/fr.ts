@@ -3188,7 +3188,7 @@ export const fr = {
     },
     fish: {
       r1: 'Ratio HER2/CEP17 [Centromère Chr.17] ≥ 2,0 ET copies HER2 ≥ 4 signaux/cellule', i1: 'HER2 amplifié → POSITIF',
-      r2: 'Ratio HER2/CEP17 ≥ 2,0 ET copies HER2 < 4 signaux/cellule', i2: 'HER2 non amplifié → NÉGATIF sauf IHC 3+ concomitante (groupe 2 ASCO/CAP [Collège des Pathologistes] 2018)',
+      r2: 'Ratio HER2/CEP17 ≥ 2,0 ET copies HER2 < 4 signaux/cellule', i2: 'Groupe 2 (ASCO/CAP [Collège des Pathologistes] 2018) : IHC 3+ → POSITIF · IHC 2+ → recomptage par un 2e observateur — NÉGATIF (avec commentaire) si toujours groupe 2 · IHC 0–1+ → NÉGATIF',
       r3: 'Ratio HER2/CEP17 < 2,0 ET copies HER2 ≥ 6 signaux/cellule', i3: 'Groupe 3 (ASCO/CAP 2018) : IHC 3+ → POSITIF · IHC 2+ → recomptage par un 2e observateur — POSITIF si toujours groupe 3 · IHC 0–1+ → NÉGATIF',
       r4: 'Ratio HER2/CEP17 < 2,0 ET copies HER2 ≥ 4 et < 6 signaux/cellule', i4: 'Groupe 4 : NÉGATIF sauf IHC 3+ concomitante (avec commentaire)',
       r5: 'Ratio HER2/CEP17 < 2,0 ET copies HER2 < 4 signaux/cellule',
@@ -3603,7 +3603,8 @@ export const fr = {
     ref: 'Ref : Lim SH, et al. — Drugs 2019 · Sideras K, et al. J Natl Cancer Inst 2010 · Prescribing Information Palbociclib/Ribociclib/Abemaciclib FDA/EMA · Credible Meds QTdrugs.org',
     cyp3a4: {
       intro: 'Palbociclib, ribociclib et abemaciclib sont des substrats CYP3A4. Les inhibiteurs augmentent leur exposition plasmatique (toxicité) · les inducteurs la réduisent (perte d\'efficacité).',
-      inhibTitle: 'Inhibiteurs Puissants CYP3A4 — À ÉVITER avec CDK4/6i',
+      inhibTitle: 'Inhibiteurs CYP3A4 (puissants et modérés) — CDK4/6i',
+      qtTitle: 'Médicaments allongeant le QTc (hors CYP3A4) — À ÉVITER avec le ribociclib',
       i1d: 'Azithromycine', i1m: 'Macrolide antibiotique', i1e: 'Allongement QTc ADDITIF avec ribociclib (pharmacodynamique, pas CYP3A4) → risque torsades de pointes. Alternative : amoxicilline.',
       i2d: 'Clarithromycine', i2m: 'Macrolide — Inhib. CYP3A4 puissant', i2e: 'Inhib. CYP3A4 puissant ET allongement QTc → double interaction avec ribociclib : accumulation + QTc',
       i3d: 'Kétoconazole / Itraconazole', i3m: 'Antifongique azolé', i3e: "Augmente l'AUC du palbociclib d'environ 87 % → neutropénie sévère",

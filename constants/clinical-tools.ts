@@ -48,7 +48,7 @@ export function buildPROTOCOLS(t: (key: string) => string): Protocol[] {
         { name: t('clinicalTools.protocols.doxorubicine'), dose: 60, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1') },
         { name: 'Cyclophosphamide', dose: 600, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1') },
       ],
-      premedication: [t('clinicalTools.protocols.ondansetron8IvAvantChimio'), t('clinicalTools.protocols.dexamethasone8Iv'), t('clinicalTools.protocols.hyperhydratation')],
+      premedication: [t('clinicalTools.protocols.ondansetron8IvAvantChimio'), t('clinicalTools.protocols.dexamethasone8Iv')],
       notes: [t('clinicalTools.protocols.acCumDose'), t('clinicalTools.protocols.lvefBaselineMandatory'), t('clinicalTools.protocols.noConcurrentTrastuzumab')],
     },
     {
@@ -64,7 +64,7 @@ export function buildPROTOCOLS(t: (key: string) => string): Protocol[] {
         { name: t('clinicalTools.protocols.epirubicine'), dose: 100, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1') },
         { name: 'Cyclophosphamide', dose: 600, doseUnit: 'mg/m²', route: 'IV', timing: t('clinicalTools.protocols.jour1') },
       ],
-      premedication: [t('clinicalTools.protocols.ondansetron8Iv'), t('clinicalTools.protocols.dexamethasone8Iv'), t('clinicalTools.protocols.hyperhydratation')],
+      premedication: [t('clinicalTools.protocols.ondansetron8Iv'), t('clinicalTools.protocols.dexamethasone8Iv')],
       notes: [t('clinicalTools.protocols.ecCumDose'), t('clinicalTools.protocols.lvefBaselineMandatory')],
     },
     {
