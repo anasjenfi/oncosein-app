@@ -752,7 +752,7 @@ function computeRecurrence(data: RecurrenceData, t: (key: string) => string): Re
     blocks,
     supportive,
     monitoring,
-    reference: 'ESMO 2024 / SENORIF 2026 / NCCN 2025 · CLEOPATRA · DESTINY-Breast03/04 · HER2CLIMB · PALOMA-2 · MONALEESA-2/7 · MONARCH-3 · SOLAR-1 · TROPiCS-02 · ASCENT · KEYNOTE-355 · OlympiAD · EMBRACA · EMERALD',
+    reference: 'ESMO 2024 / SENORIF 2025-2026 / NCCN 2025 · CLEOPATRA · DESTINY-Breast03/04 · HER2CLIMB · PALOMA-2 · MONALEESA-2/7 · MONARCH-3 · SOLAR-1 · TROPiCS-02 · ASCENT · KEYNOTE-355 · OlympiAD · EMBRACA · EMERALD',
     urgency,
   };
 }

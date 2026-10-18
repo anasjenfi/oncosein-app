@@ -193,7 +193,7 @@ export default function FollowupScreen() {
               {t('followup.ui.surveillancePostTraitement')}
             </Text>
             <Text style={[s.heroSub, { color: colors.mutedForeground, fontFamily: "Inter-Regular" }]}>
-              ESMO 2023 · SENOREF 2026 · monarchE · OlympiA · KEYNOTE-522 · MA.17R · ATLAS
+              ESMO 2023 · SENORIF 2025-2026 · monarchE · OlympiA · KEYNOTE-522 · MA.17R · ATLAS
             </Text>
           </View>
         </View>
