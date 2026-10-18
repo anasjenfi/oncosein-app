@@ -962,7 +962,11 @@ export function computeNeoadjuvantAdjuvantPlan(
     : isTN
     ? response.rcbClass === 'rcb3'
       ? tFn('clinical.neo.progResTnRcb3')
-      : tFn('clinical.neo.progResTnRcb2')
+      : response.rcbClass === 'rcb2'
+      ? tFn('clinical.neo.progResTnRcb2')
+      : response.rcbClass === 'rcb1'
+      ? tFn('clinical.neo.progResTnRcb1')
+      : tFn('clinical.neo.progResTnRcbUnknown')
     : isHER2pos
     ? tFn('clinical.neo.progResHer2')
     : tFn('clinical.neo.progResOther');

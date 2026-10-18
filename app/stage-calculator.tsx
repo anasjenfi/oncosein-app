@@ -121,6 +121,7 @@ function computeStage(tumor: T, n: N, m: M, t: (key: string) => string): StageRe
       t('stageCalculator.iib.kp2'),
       t('stageCalculator.iib.kp3'),
       t('stageCalculator.iib.kp4'),
+      t('stageCalculator.iib.kp5'),
     ],
     nccnCategory: t('stageCalculator.iib.nccn'),
   };
