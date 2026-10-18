@@ -413,7 +413,8 @@ Each change applies to fr.ts AND en.ts. Key paths are given so Claude Code can f
 - [x] T6.82 Geriatric title "≥ 60 years" vs ≥ 65 everywhere else ______
 - [x] T6.83 Zoledronic acid adjuvant 3 years vs 5 years (two screens) ______
 - [x] T6.84 Heart dose constraints: clinicalTools "V30 < 10%, MHD < 2 Gy" vs radiotherapy "Dmean < 4–8 Gy" — which one? ______
-- [ ] T6.85 Sources still cite "ANAM/SMSM 2022" (reference.sourcesText) — keep or remove? ______
+- [x] T6.85 Sources still cite "ANAM/SMSM 2022" (reference.sourcesText) — keep or remove? ______
+  see T7.19
 - [x] T6.86 tnbcHub capecitabine "cap 1500 mg per intake" = same question as T5.22 ______
 - [x] T6.87 S: CTCAE grade thresholds labelled "v6" (ANC G4 < 100; platelets G3 50–10k) differ from v5 — check against the official v6.0 table before release ______
 - [x] T6.88 S: CREATE-X HR+ subgroup "HR 0.79 (0.58–1.08)" and PROMISE "pregnancy 10% vs 2%" — verify against the papers ______
@@ -469,10 +470,12 @@ All pre-marked [x]. Apply in fr.ts AND en.ts (and code where stated). C = Confir
   APPLIED 3187bd4 (brcaPathway.result.irmMammaireAnnuelleA, maleBc.sections.testCascadeProposeA)
 
 ### Still open (your input)
-- [ ] T7.19 (T6.85) "ANAM/SMSM 2022" in reference.sourcesText — keep only if you have the document ______
+- [x] T7.19 (T6.85) "ANAM/SMSM 2022" in reference.sourcesText — keep only if you have the document ______
+  APPLIED 9cb1066 (removed by author decision: ANAM/SMSM 2022 and ALD39 citations)
 - [x] T7.20 "SENOREF 2026 (National Breast Guideline)" vs "SENORIF 2026" — which name and source is right? ______
   APPLIED c637742 (SENOREF does not exist -> SENORIF 2025-2026, Île-de-France référentiel AP-HP; the "Moroccan guideline" glosses removed)
 
 ### Extra fixes outside the tiers (Claude, 2026-10-18)
 - [x] B4 clinical.tx.meta.tnDwild wording (wild type said 'if gBRCA mutated') — APPLIED 55d8953
 - [x] K9 tnbcHub sacituzumab pneumonitis row carried T-DXd ILD rules — APPLIED 55d8953
+- [x] Stage 5-year survival -> SEER summary stage (localized 100 / regional 87.5 / distant 33.8 %, 2016–2022) — APPLIED 9cb1066
