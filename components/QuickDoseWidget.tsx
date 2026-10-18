@@ -1,3 +1,4 @@
+import { calvertDose } from '@/utils/clinicalCalc';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
@@ -37,8 +38,8 @@ export default function QuickDoseWidget() {
   const c = parseFloat(creat);
   const validCrCl = bsa !== null && !isNaN(a) && !isNaN(c) && a > 0 && a < 120 && c > 0;
   const crCl = validCrCl ? computeCrCl(a, w, c, sex === 'female') : undefined;
-  const auc5 = crCl !== undefined ? Math.round((Math.min(crCl, 125) + 25) * 5) : undefined;
-  const auc6 = crCl !== undefined ? Math.round((Math.min(crCl, 125) + 25) * 6) : undefined;
+  const auc5 = crCl !== undefined ? Math.round(calvertDose(5, crCl)) : undefined;
+  const auc6 = crCl !== undefined ? Math.round(calvertDose(6, crCl)) : undefined;
 
   return (
     <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>

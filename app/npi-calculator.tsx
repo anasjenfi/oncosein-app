@@ -1,3 +1,4 @@
+import { computeNPI, npiGroup } from '@/utils/clinicalCalc';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { Stack } from 'expo-router';
@@ -82,13 +83,14 @@ export default function NPICalculatorScreen() {
   const calculate = () => {
     const s = parseFloat(size);
     if (isNaN(s) || grade === null || nodes === null) return;
-    const npi = 0.2 * (s / 10) + grade + nodes; // size entered in mm; NPI uses cm
+    const npi = computeNPI(s, grade, nodes);
+    const g = npiGroup(npi);
     let group = '';
     let color = '';
     let sg = '';
-    if (npi <= 2.4) { group = t('npi.groupExcellent'); color = GREEN; sg = t('npi.sgExcellent'); }
-    else if (npi <= 3.4) { group = t('npi.groupGood'); color = TEAL; sg = t('npi.sgGood'); }
-    else if (npi <= 5.4) { group = t('npi.groupModerate'); color = AMBER; sg = t('npi.sgModerate'); }
+    if (g === 'excellent') { group = t('npi.groupExcellent'); color = GREEN; sg = t('npi.sgExcellent'); }
+    else if (g === 'good') { group = t('npi.groupGood'); color = TEAL; sg = t('npi.sgGood'); }
+    else if (g === 'moderate') { group = t('npi.groupModerate'); color = AMBER; sg = t('npi.sgModerate'); }
     else { group = t('npi.groupPoor'); color = RED; sg = t('npi.sgPoor'); }
     setResult({ npi, group, color, sg });
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);

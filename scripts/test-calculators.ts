@@ -1,0 +1,98 @@
+/**
+ * Regression tests for every OncoSein calculation.
+ * Run:  npx tsx scripts/test-calculators.ts   (exit code 1 if any test fails)
+ * Expected values are computed by hand from the published formulas, not from the app.
+ */
+import { computeBSA, computeCrCl, buildPROTOCOLS, computeProtocolDoses } from '../constants/clinical-tools';
+import { computeNPI, npiGroup, calvertDose } from '../utils/clinicalCalc';
+import { seerStageFromTNM, seerPct, SEER_5Y } from '../utils/seerSurvival';
+import { anatomicStageGroup, computeStage } from '../constants/staging';
+import { t as translate } from '../constants/translations';
+import { fr } from '../constants/translations/fr';
+import { en } from '../constants/translations/en';
+
+let pass = 0;
+const failures: string[] = [];
+function check(name: string, actual: unknown, expected: unknown, tol = 0) {
+  const ok = typeof expected === 'number' && typeof actual === 'number'
+    ? Math.abs(actual - expected) <= tol
+    : JSON.stringify(actual) === JSON.stringify(expected);
+  if (ok) pass++; else failures.push(`✗ ${name}: expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`);
+}
+const tEn = (k: string) => translate('en', k);
+const tFr = (k: string) => translate('fr', k);
+
+// ── BSA (Mosteller: √(H × W / 3600)) ──
+check('BSA 180 cm / 120 kg', computeBSA(180, 120), 2.4495, 0.0005);
+check('BSA 170 cm / 70 kg', computeBSA(170, 70), 1.8181, 0.0005);
+check('BSA 160 cm / 55 kg', computeBSA(160, 55), 1.5635, 0.0005);
+
+// ── Cockcroft-Gault ((140 − age) × W × 0.85 if F) / (72 × Cr mg/dL) ──
+check('CrCl F 60 y 70 kg Cr 1.0', computeCrCl(60, 70, 1.0, true), 66.11, 0.01);
+check('CrCl M 50 y 80 kg Cr 1.2', computeCrCl(50, 80, 1.2, false), 83.33, 0.01);
+
+// ── Calvert (CrCl capped at 125) ──
+check('Calvert AUC 5, CrCl 80', calvertDose(5, 80), 525);
+check('Calvert AUC 6, CrCl 150 → capped 125', calvertDose(6, 150), 900);
+check('Calvert AUC 2, CrCl 125', calvertDose(2, 125), 300);
+
+// ── Protocol doses (no BSA/weight caps; T7.1–T7.2) ──
+const protocols = buildPROTOCOLS(tEn);
+const find = (pred: (name: string) => boolean) => {
+  for (const p of protocols) for (const d of p.drugs) if (pred(d.name)) return { p, d };
+  throw new Error('drug not found');
+};
+const tdm1 = find(n => n.includes('T-DM1'));
+const tdm1Dose = computeProtocolDoses(tEn, tdm1.p, 2.45, 120).find(d => d.name.includes('T-DM1'))!;
+check('T-DM1 3.6 mg/kg × 120 kg = 432 mg (no cap)', tdm1Dose.computedMg, 432);
+const ac = protocols.find(p => p.drugs.some(d => d.name === tEn('clinicalTools.protocols.doxorubicine')))!;
+const acDoses = computeProtocolDoses(tEn, ac, computeBSA(180, 120), 120);
+check('AC doxorubicin 60 mg/m² × 2.45 = 147 mg (no cap)', acDoses[0].computedMg, 147);
+check('AC cyclophosphamide 600 mg/m² × 2.45 = 1470 mg', acDoses[1].computedMg, 1470);
+const carbo = protocols.find(p => p.drugs.some(d => d.doseUnit === 'AUC'));
+if (carbo) {
+  const auc = carbo.drugs.find(d => d.doseUnit === 'AUC')!;
+  const cd = computeProtocolDoses(tEn, carbo, 1.8, 70, 160).find(d => d.needsCrCl)!;
+  check(`Protocol carboplatin AUC ${auc.dose} with CrCl 160 → capped`, cd.computedMg, Math.round((auc.dose as number) * 150));
+}
+
+// ── NPI (0.2 × size cm + grade + nodal score) ──
+check('NPI 25 mm, G2, 1–3 nodes = 4.5', computeNPI(25, 2, 2), 4.5, 1e-9);
+check('NPI 25 mm, G2, 1–3 nodes → moderate', npiGroup(computeNPI(25, 2, 2)), 'moderate');
+check('NPI 10 mm, G1, N0 = 2.2 → excellent', npiGroup(computeNPI(10, 1, 1)), 'excellent');
+check('NPI 15 mm, G1, 1–3 nodes = 3.3 → good', npiGroup(computeNPI(15, 1, 2)), 'good');
+check('NPI 50 mm, G3, ≥ 4 nodes = 7 → poor', npiGroup(computeNPI(50, 3, 3)), 'poor');
+check('NPI boundary 2.4 → excellent', npiGroup(2.4), 'excellent');
+check('NPI boundary 5.4 → moderate', npiGroup(5.4), 'moderate');
+
+// ── AJCC 8th anatomic stage: full T × N × M grid ──
+const oracle: Record<string, string> = {
+  T1N0: 'IA', T1N1: 'IIA', T1N2: 'IIIA', T1N3: 'IIIC',
+  T2N0: 'IIA', T2N1: 'IIB', T2N2: 'IIIA', T2N3: 'IIIC',
+  T3N0: 'IIB', T3N1: 'IIIA', T3N2: 'IIIA', T3N3: 'IIIC',
+  T4N0: 'IIIB', T4N1: 'IIIB', T4N2: 'IIIB', T4N3: 'IIIC',
+};
+for (const T of ['T1', 'T2', 'T3', 'T4'] as const) for (const N of ['N0', 'N1', 'N2', 'N3'] as const) {
+  check(`Stage ${T}${N}M0 (shared function)`, anatomicStageGroup(T, N, 'M0'), oracle[T + N]);
+  check(`Stage ${T}${N}M0 (stage calculator)`, computeStage(T, N, 'M0', tEn)?.stage, oracle[T + N]);
+  check(`Stage ${T}${N}M1`, computeStage(T, N, 'M1', tEn)?.stage, 'IV');
+  // SEER summary stage
+  const seer = N !== 'N0' || T === 'T4' ? 'regional' : 'localized';
+  check(`SEER ${T}${N}M0`, seerStageFromTNM(T, N, 'M0'), seer);
+}
+check('SEER M1 → distant', seerStageFromTNM('T1', 'N0', 'M1'), 'distant');
+check('SEER figures', SEER_5Y, { localized: '100', regional: '87.5', distant: '33.8' });
+check('SEER FR decimal comma', seerPct('regional', tFr), '87,5 %');
+check('SEER EN', seerPct('regional', tEn), '87.5%');
+
+// ── Translation keys used by the calculators exist in both languages ──
+const has = (obj: any, key: string) => key.split('.').reduce((o, k) => (o == null ? o : o[k]), obj) !== undefined;
+for (const k of ['npi.groupExcellent', 'npi.groupGood', 'npi.groupModerate', 'npi.groupPoor', 'seer.localized', 'seer.regional', 'seer.distant',
+  'stageCalculator.os5', 'clinicalTools.dose.obesityNote', 'toolScreens.cyclesInterval', 'common.reportError', 'common.contentReviewed']) {
+  check(`key ${k} (fr)`, has(fr, k), true);
+  check(`key ${k} (en)`, has(en, k), true);
+}
+
+console.log(`\n${pass} passed, ${failures.length} failed`);
+if (failures.length) { console.log(failures.join('\n')); process.exit(1); }
+console.log('✓ All calculator tests passed');

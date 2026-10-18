@@ -1,4 +1,5 @@
 import { seerLabel, seerStageFromTNM } from '@/utils/seerSurvival';
+import { anatomicStageGroup } from '@/constants/staging';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { Stack, useRouter } from 'expo-router';
@@ -452,15 +453,8 @@ export default function AssessmentScreen() {
               let stage = '';
               let color = '#16A34A';
               let survie = '';
-              if (m === 'M1') { stage = 'IV'; color = '#EF4444'; }
-              else if (tS === 'T4' && n === 'N3') { stage = 'IIIC'; color = '#F97316'; }
-              else if (tS === 'T4') { stage = 'IIIB'; color = '#F97316'; }
-              else if (n === 'N3') { stage = 'IIIC'; color = '#F97316'; }
-              else if (n === 'N2') { stage = 'IIIA'; color = '#F97316'; }
-              else if (tS === 'T3' && n === 'N1') { stage = 'IIIA'; color = '#F97316'; }
-              else if ((tS === 'T2' && n === 'N1') || (tS === 'T3' && n === 'N0')) { stage = 'IIB'; color = '#F59E0B'; }
-              else if ((tS === 'T1' && n === 'N1') || (tS === 'T2' && n === 'N0')) { stage = 'IIA'; color = '#F59E0B'; }
-              else { stage = 'IA'; color = '#16A34A'; }
+              stage = anatomicStageGroup(String(tS), String(n), String(m));
+              color = stage === 'IV' ? '#EF4444' : stage.startsWith('III') ? '#F97316' : stage.startsWith('II') ? '#F59E0B' : '#16A34A';
               survie = seerLabel(seerStageFromTNM(String(tS), String(n), String(m)), t);
               return (
                 <View style={[styles.stageBanner, { backgroundColor: color + '12', borderColor: color + '40' }]}>

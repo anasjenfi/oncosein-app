@@ -1,0 +1,21 @@
+// Pure clinical formulas shared by screens and tested by scripts/test-calculators.ts.
+
+/** Nottingham Prognostic Index: 0.2 × size (cm) + grade (1–3) + nodal score (1 = N0, 2 = 1–3 nodes, 3 = ≥ 4 nodes). Size is entered in mm. */
+export function computeNPI(sizeMm: number, grade: number, nodeScore: number): number {
+  return 0.2 * (sizeMm / 10) + grade + nodeScore;
+}
+
+export type NpiGroup = 'excellent' | 'good' | 'moderate' | 'poor';
+
+/** Galea 1992 groups: ≤ 2.4 excellent, ≤ 3.4 good, ≤ 5.4 moderate, > 5.4 poor. */
+export function npiGroup(npi: number): NpiGroup {
+  if (npi <= 2.4) return 'excellent';
+  if (npi <= 3.4) return 'good';
+  if (npi <= 5.4) return 'moderate';
+  return 'poor';
+}
+
+/** Calvert formula with the GFR (CrCl) capped at 125 mL/min. */
+export function calvertDose(auc: number, crCl: number): number {
+  return auc * (Math.min(crCl, 125) + 25);
+}
