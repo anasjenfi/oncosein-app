@@ -3,10 +3,12 @@ import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import React, { useEffect, useState } from 'react';
+import { View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { ContentFooter } from '@/components/ContentFooter';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { LanguageProvider, useLanguage } from '@/context/LanguageContext';
 import { ThemeProvider } from '@/context/ThemeContext';
@@ -20,6 +22,7 @@ function RootLayoutNav() {
   const colors = useColors();
   const { t } = useLanguage();
   return (
+    <View style={{ flex: 1, backgroundColor: colors.background }}>
     <Stack
       screenOptions={{
         headerBackTitle: t('nav.back'),
@@ -72,6 +75,8 @@ function RootLayoutNav() {
       <Stack.Screen name="npi-calculator" options={{ title: t('nav.npi'), headerShown: true, presentation: 'card' }} />
       <Stack.Screen name="rt-dose-calculator" options={{ title: t('nav.rtDose'), headerShown: true, presentation: 'card' }} />
     </Stack>
+    <ContentFooter />
+    </View>
   );
 }
 

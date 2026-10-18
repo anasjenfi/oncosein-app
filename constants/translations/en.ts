@@ -54,6 +54,10 @@ export const en = {
     rtDose: 'RT — Protocols & OAR Doses',
   },
   common: {
+    contentReviewed: 'Content reviewed October 2026',
+    reportError: 'Report an error',
+    reportSubject: '[OncoSein v{0}] Content error — {1}',
+    reportBody: 'Screen: {0}\nVersion: {1}\nLanguage: {2}\nPlatform: {3}\n\nWhat is wrong (quote the text if possible):\n\n\nWhat it should say (source or guideline if known):\n',
     cancel: 'Cancel',
     delete: 'Delete',
     calculate: 'Calculate',
@@ -312,6 +316,9 @@ export const en = {
     sourcesText: '• NCCN Guidelines Breast Cancer v4.2024\n• ESMO Early Breast Cancer Guidelines — Senkus E, et al. Ann Oncol 2019\n• ESMO Advanced Breast Cancer — Cardoso F, et al. Ann Oncol 2020\n• ESC/ESMO Cardio-Oncology — Lyon AR, et al. Eur Heart J 2022\n• ONCOLOGIK — Breast v23/12/2024\n• AJCC Cancer Staging Manual, 8th edition, 2018',
   },
   contact: {
+    contentReviewTitle: 'Content review & sources',
+    contentReviewSub: 'Full medical review: October 2026 (version 1.4.0)',
+    contentReviewList: '• NCCN Breast Cancer Guidelines (v3–v4.2024) · ESMO Early & Metastatic Breast Cancer\n• ASCO/CAP HER2 testing 2018, HER2-low/ultralow update 2023\n• AJCC Cancer Staging Manual, 8th edition\n• SEER 5-year relative survival 2016–2022 (summary stage)\n• NCI CTCAE v6.0 (2025) — drug-label dose rules use CTCAE v4/v5 thresholds\n• SENORIF 2025–2026 (Île-de-France) · INCa\n• PREDICT Breast v3 (Grootes 2024)\n• Prescribing information (FDA / EMA labels) for every dose rule',
     title: 'Contact',
     subtitle: 'Bugs, suggestions, questions',
     author: 'AUTHOR',

@@ -18,10 +18,36 @@ import { useColors } from '@/hooks/useColors';
 import { useLanguage, LANGUAGE_SWITCHER_ENABLED } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
 import type { Lang } from '@/constants/translations';
+import { CONTACT_EMAIL } from '@/constants/app-info';
 
 const APP_VERSION = Constants.expoConfig?.version ?? '1.0.0';
 
 const CHANGELOG: { version: string; date: string; dateEn: string; changes: string[]; changesEn: string[] }[] = [
+  {
+    version: '1.4.0',
+    date: 'Octobre 2026',
+    dateEn: 'October 2026',
+    changes: [
+      'Version anglaise complète (anglais médical américain), relue médicalement',
+      'Calculateur NPI corrigé (taille convertie en cm, score ganglionnaire 1–3 / ≥ 4 ganglions) — les scores précédents étaient surestimés',
+      'Calculateur de doses : plus de plafonnement (T-DM1, anthracyclines, taxanes, capécitabine) ; Calvert plafonné à une clairance de 125 mL/min',
+      'HER2 : définitions ASCO/CAP 2018–2023 (IHC 1+, groupes ISH 1 à 5)',
+      'Survie à 5 ans : chiffres SEER 2016–2022 par stade résumé',
+      'Toxicités et interactions alignées sur les RCP des médicaments ; seuils en valeurs absolues (CTCAE v6)',
+      'Revue médicale complète de tous les écrans (plus de 150 corrections)',
+      '« Signaler une erreur » et date de revue du contenu sur chaque écran',
+    ],
+    changesEn: [
+      'Complete English version (US medical English), medically reviewed',
+      'NPI calculator fixed (size converted to cm, nodal score 1–3 / ≥ 4 nodes) — previous scores were overestimated',
+      'Dose calculator: no more dose capping (T-DM1, anthracyclines, taxanes, capecitabine); Calvert capped at a clearance of 125 mL/min',
+      'HER2: ASCO/CAP 2018–2023 definitions (IHC 1+, ISH groups 1–5)',
+      '5-year survival: SEER 2016–2022 figures by summary stage',
+      'Toxicity and interaction rules aligned with drug labels; absolute count thresholds (CTCAE v6)',
+      'Full medical review of every screen (more than 150 corrections)',
+      '"Report an error" and content review date on every screen',
+    ],
+  },
   {
     version: '1.3.1',
     date: 'Août 2026',
@@ -117,7 +143,7 @@ export default function ContactScreen() {
   const { isDark, toggleDark } = useTheme();
 
   const handleEmail = () => {
-    Linking.openURL('mailto:anas.jenfi@gmail.com').catch(() => {
+    Linking.openURL(`mailto:${CONTACT_EMAIL}`).catch(() => {
       Alert.alert(t('common.close'), t('contact.errorEmail'));
     });
   };
@@ -133,7 +159,7 @@ export default function ContactScreen() {
       `${t('contact.bugBodyObserved')}\n\n` +
       `${t('contact.bugBodyExpected')}\n`
     );
-    Linking.openURL(`mailto:anas.jenfi@gmail.com?subject=${subject}&body=${body}`).catch(() => {
+    Linking.openURL(`mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`).catch(() => {
       Alert.alert(t('common.close'), t('contact.errorEmail'));
     });
   };
@@ -145,7 +171,7 @@ export default function ContactScreen() {
       `${t('contact.bugBodyPrefix')}${platform}\n${t('contact.bugBodyVersion')}${APP_VERSION}\n\n` +
       `${t('contact.suggestionBodyLabel')}\n\n`
     );
-    Linking.openURL(`mailto:anas.jenfi@gmail.com?subject=${subject}&body=${body}`).catch(() => {
+    Linking.openURL(`mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`).catch(() => {
       Alert.alert(t('common.close'), t('contact.errorEmail'));
     });
   };
@@ -287,7 +313,7 @@ export default function ContactScreen() {
                 {t('contact.emailLabel')}
               </Text>
               <Text style={[styles.cardValue, { color: colors.primary, fontFamily: 'Inter-SemiBold' }]}>
-                anas.jenfi@gmail.com
+                {CONTACT_EMAIL}
               </Text>
               <Text style={[styles.cardSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
                 {t('contact.emailSub')}
@@ -407,6 +433,25 @@ export default function ContactScreen() {
                 {t('contact.exportData')}
               </Text>
             </TouchableOpacity>
+          </View>
+        </View>
+
+        <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+          <View style={styles.cardRow}>
+            <View style={[styles.cardIconWrap, { backgroundColor: colors.primary + '18' }]}>
+              <Ionicons name="shield-checkmark-outline" size={18} color={colors.primary} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={[styles.cardLabel, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>
+                {t('contact.contentReviewTitle')}
+              </Text>
+              <Text style={[styles.cardValue, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>
+                {t('contact.contentReviewSub')}
+              </Text>
+              <Text style={[styles.cardSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular', lineHeight: 18 }]}>
+                {t('contact.contentReviewList')}
+              </Text>
+            </View>
           </View>
         </View>
 

@@ -54,6 +54,10 @@ export const fr = {
     rtDose: 'RT — Protocoles & Doses OAR',
   },
   common: {
+    contentReviewed: 'Contenu revu en octobre 2026',
+    reportError: 'Signaler une erreur',
+    reportSubject: '[OncoSein v{0}] Erreur de contenu — {1}',
+    reportBody: 'Écran : {0}\nVersion : {1}\nLangue : {2}\nPlateforme : {3}\n\nCe qui est faux (citez le texte si possible) :\n\n\nCe qui devrait être écrit (source ou recommandation si connue) :\n',
     cancel: 'Annuler',
     delete: 'Supprimer',
     calculate: 'Calculer',
@@ -312,6 +316,9 @@ export const fr = {
     sourcesText: '• NCCN Guidelines Breast Cancer v4.2024\n• ESMO Early Breast Cancer Guidelines — Senkus E, et al. Ann Oncol 2019\n• ESMO Advanced Breast Cancer — Cardoso F, et al. Ann Oncol 2020\n• ESC/ESMO Cardio-Oncology — Lyon AR, et al. Eur Heart J 2022\n• ONCOLOGIK — Sein v23/12/2024\n• AJCC Cancer Staging Manual, 8e édition, 2018',
   },
   contact: {
+    contentReviewTitle: 'Revue du contenu et sources',
+    contentReviewSub: 'Revue médicale complète : octobre 2026 (version 1.4.0)',
+    contentReviewList: '• Recommandations NCCN Cancer du sein (v3–v4.2024) · ESMO cancer du sein précoce et métastatique\n• ASCO/CAP test HER2 2018, mise à jour HER2-low/ultralow 2023\n• Classification AJCC, 8e édition\n• Survie relative à 5 ans SEER 2016–2022 (stade résumé)\n• NCI CTCAE v6.0 (2025) — les règles de dose des RCP utilisent les seuils CTCAE v4/v5\n• SENORIF 2025–2026 (Île-de-France) · INCa\n• PREDICT Breast v3 (Grootes 2024)\n• Résumés des caractéristiques du produit (RCP FDA / EMA) pour chaque règle de dose',
     title: 'Contact',
     subtitle: 'Bugs, suggestions, questions',
     author: 'AUTEUR',
