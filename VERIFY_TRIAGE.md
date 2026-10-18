@@ -137,19 +137,26 @@ S = Speculation (check before approving).
   APPLIED 8d42d17 (no text change: app already uses mmol/L)
 - [x] D2 Hypercalcemia threshold: unify `bone-mets` 2.75 and emergency 2.6 -> 2.6 mmol/L (approved)
   APPLIED 8d42d17
-- [ ] D3 CTCAE neutropenia/platelet bands: CTCAE **v6.0 changed neutrophil grading**, so the "shifted" bands may be correct v6 values. Check the NCI v6.0 PDF, then align the management text to whichever version the app cites. (C that v6 changed; exact values NOT verified)
+- [x] D3 CTCAE neutropenia/platelet bands: CTCAE **v6.0 changed neutrophil grading**, so the "shifted" bands may be correct v6 values. Check the NCI v6.0 PDF, then align the management text to whichever version the app cites. (C that v6 changed; exact values NOT verified)
+  APPLIED (verified: app uses CTCAE v6.0; label rules carry absolute counts — T7.9)
 - [x] D4 Eribulin: show "1.23 mg/m² (eribulin, EU) = 1.4 mg/m² (mesylate, US)" everywhere (L)
   APPLIED 8d42d17
-- [ ] D5 Brain MRI screening in asymptomatic HER2+/TNBC MBC: keep as "consider" or remove (S)
-- [ ] D6 Stage IIB axilla text covers cN0 only; add a cN1 line? (your wording)
+- [x] D5 Brain MRI screening in asymptomatic HER2+/TNBC MBC: keep as "consider" or remove (S)
+  APPLIED 55d8953 (stageCalculator.iv.kp5: "may be considered (ESMO) — not routine (ASCO)")
+- [x] D6 Stage IIB axilla text covers cN0 only; add a cN1 line? (your wording)
+  APPLIED 55d8953 (stageCalculator.iib.kp5 cN1 line + screen)
 - [x] D7 Zoledronic acid "CrCl > 35" (that is the 5 mg osteoporosis rule) -> use the 4 mg oncology renal table, not recommended < 30 (L)
   APPLIED 8d42d17
 - [x] D8 Time-sensitive regulatory lines ("en attente EMA", "résultats 2025–2026", T-DXd HER2-low "AMM août 2023" -> EMA Jan 2023): update or delete (C for the Jan 2023 date)
   APPLIED 8d42d17
-- [ ] D9 monarchE Ki-67 ≥ 20% (`followup`): cohort 1 did not require it; FDA removed the restriction (L)
-- [ ] D10 Talazoparib CBC weekly × 3 months vs monthly (label) (L)
-- [ ] D11 Oktay protocol letrozole 5 mg/day throughout stimulation (L); SLNB fetal dose 5 mGy -> < 0.5 mGy (L)
-- [ ] D12 Unclear abbreviations: "MH", "DI", "J1 IRM", "Cap 1500 mg (BSA > 1,43)", "QT" = quadrantectomy
+- [x] D9 monarchE Ki-67 ≥ 20% (`followup`): cohort 1 did not require it; FDA removed the restriction (L)
+  APPLIED earlier (T6.41)
+- [x] D10 Talazoparib CBC weekly × 3 months vs monthly (label) (L)
+  APPLIED 55d8953 (brcaPathway nfsHebdomadaireLes3 -> monthly)
+- [x] D11 Oktay protocol letrozole 5 mg/day throughout stimulation (L); SLNB fetal dose 5 mGy -> < 0.5 mGy (L)
+  APPLIED 55d8953 (pregnancyBc letrozole255); fetal dose done in T6.79
+- [x] D12 Unclear abbreviations: "MH", "DI", "J1 IRM", "Cap 1500 mg (BSA > 1,43)", "QT" = quadrantectomy
+  APPLIED (MH/DI T7.10–T7.11, cap T7.15, "J1 IRM" 55d8953; "QT = quadrantectomy" no longer present)
 
 ## TIER 4 — Citations / wording (low risk, approve in bulk)
 
@@ -211,8 +218,10 @@ another file); untick any you disagree with. Unmarked items are new.
   APPLIED 9888cc1 (clinical.neo.pembroMonitor + monImmuno)
 - [x] T5.20 Pembrolizumab + capecitabine -> "sequential; concurrent combination not evaluated in phase III" (L)
   APPLIED 9888cc1 (clinical.neo.pembroContSeq)
-- [ ] T5.21 DECISION: "(RCB II)" shown for every non-RCB III case -> show the actual RCB class computed (logic fix) ______
-- [ ] T5.22 DECISION: capecitabine note "cap 1500 mg per intake" vs code cap 3,000 mg -> which cap? ______ (S: no standard per-intake cap; BSA-based dosing)
+- [x] T5.21 DECISION: "(RCB II)" shown for every non-RCB III case -> show the actual RCB class computed (logic fix) ______
+  APPLIED 55d8953 (clinical.ts: RCB I / II / III / not reported)
+- [x] T5.22 DECISION: capecitabine note "cap 1500 mg per intake" vs code cap 3,000 mg -> which cap? ______ (S: no standard per-intake cap; BSA-based dosing)
+  APPLIED (T7.2 + T7.15: no per-dose cap)
 - [x] T5.23 Ribociclib QTcF 481–500 ms "resume at reduced 400 mg/day" -> "interrupt; resume at the SAME dose once ≤ 480 ms; if it recurs, resume one dose level lower" (L, label)
   APPLIED 9888cc1 (monitors.ecgD14Detail)
 - [x] T5.24 Olaparib anemia trigger "Hb < 9 g/dL" -> "Hb < 8 g/dL: hold until recovery; resume 250 mg BID, then 200 mg BID; CBC monthly for the first 12 months" (L, label)
@@ -462,3 +471,7 @@ All pre-marked [x]. Apply in fr.ts AND en.ts (and code where stated). C = Confir
 ### Still open (your input)
 - [ ] T7.19 (T6.85) "ANAM/SMSM 2022" in reference.sourcesText — keep only if you have the document ______
 - [ ] T7.20 "SENOREF 2026 (National Breast Guideline)" vs "SENORIF 2026" — which name and source is right? ______
+
+### Extra fixes outside the tiers (Claude, 2026-10-18)
+- [x] B4 clinical.tx.meta.tnDwild wording (wild type said 'if gBRCA mutated') — APPLIED 55d8953
+- [x] K9 tnbcHub sacituzumab pneumonitis row carried T-DXd ILD rules — APPLIED 55d8953
