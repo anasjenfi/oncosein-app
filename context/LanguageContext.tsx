@@ -7,7 +7,7 @@ const LANG_KEY = '@oncosein_lang_v1';
 // Language switcher is OFF for this release until the English translation is
 // complete. Flip to `true` (one line) to re-enable the FR/EN selector in
 // Settings and restore persisted language choices.
-export const LANGUAGE_SWITCHER_ENABLED = false;
+export const LANGUAGE_SWITCHER_ENABLED = true;
 
 interface LanguageContextValue {
   language: Lang;
