@@ -40,6 +40,8 @@ type PD_L1 = 'positive' | 'negative' | 'unknown';
 
 type BRCAStatus = 'positive' | 'negative' | 'unknown';
 
+type Biomarker = 'true' | 'false' | 'unknown'; // mutated / wild type / not tested
+
 type ECOGStatus = '0_1' | '2' | '3_4';
 
 type MetSites = '1_2' | '3_plus';
@@ -62,8 +64,8 @@ interface RecurrenceData {
   visceralCrisis: VisceralCrisis | null;
   brainMets: BrainMeta | null;
   priorTreatments: PriorTreatment[];
-  esr1: 'true' | 'false' | null;
-  pik3ca: 'true' | 'false' | null;
+  esr1: Biomarker | null;
+  pik3ca: Biomarker | null;
   pd_l1: PD_L1 | null;
   brca: BRCAStatus | null;
   boneMets: boolean;
@@ -240,6 +242,22 @@ function computeRecurrence(data: RecurrenceData, t: (key: string) => string): Re
   let urgency: 'routine' | 'urgent' | 'semi_urgent' = 'urgent';
   let title = t('recurrence.recurrence.traitementDeLaRecurrence');
   let subtitle = '';
+
+  // gBRCA HR+/HER2−: olaparib or talazoparib from the second line (OlympiAD, EMBRACA)
+  const parpLine = (isPreferred = true): TreatmentLine => ({
+    name: 'Olaparib / Talazoparib (gBRCA+ Luminal) — OlympiAD / EMBRACA',
+    regimen: t('recurrence.recurrence.olaparib300Mg2'),
+    evidence: t('recurrence.recurrence.pfs70Mois'),
+    duration: t('recurrence.recurrence.jusquAProgression'),
+    notes: [
+      t('recurrence.recurrence.indicationGbrca12Mute'),
+      t('recurrence.recurrence.nfsMensuelleSurveillanceHepatique'),
+      t('recurrence.recurrence.alternativeTalazoparibSiIntolerance'),
+    ],
+    color: PARP_ACCENT,
+    icon: 'dna',
+    isPreferred,
+  });
 
   // ── HER2+ / HER2-Low ──────────────────────────────────────────────
   if (isHER2) {
@@ -483,8 +501,24 @@ function computeRecurrence(data: RecurrenceData, t: (key: string) => string): Re
       }
       blocks.push({ subtitle: t('recurrence.recurrence.k1ereLigneRhHer2'), lines });
     } else if (line === 'second') {
+      // Endocrine-based options first; chemotherapy only for visceral crisis or rapid progression (ESMO MBC, NCCN)
       const lines: TreatmentLine[] = [];
-      if (priorCdk46) {
+      if (!priorCdk46) {
+        lines.push({
+          name: t('recurrence.recurrence.cdk46FulvName'),
+          regimen: t('recurrence.recurrence.cdk46FulvRegimen'),
+          evidence: t('recurrence.recurrence.cdk46FulvEvidence'),
+          source: 'MONALEESA-3 (NEJM 2020) · MONARCH-2 (JAMA Oncol 2020) · PALOMA-3 (NEJM 2015)',
+          duration: t('recurrence.recurrence.jusquAProgression'),
+          notes: [
+            t('recurrence.recurrence.nfsJ14J21Du'),
+            t('recurrence.recurrence.surveillanceQtcSiRibociclib'),
+          ],
+          color: LUMINAL_ACCENT,
+          icon: 'cell-cycle',
+          isPreferred: !isVisceralCrisis,
+        });
+      } else {
         if (esr1 === 'true') {
           lines.push({
             name: t('recurrence.recurrence.elacestrantEmeraldEsr1Mute'),
@@ -500,10 +534,21 @@ function computeRecurrence(data: RecurrenceData, t: (key: string) => string): Re
             ],
             color: '#7C3AED',
             icon: 'flash',
-            isPreferred: true,
+            isPreferred: !isVisceralCrisis,
           });
         }
         if (pik3ca === 'true') {
+          lines.push({
+            name: t('recurrence.recurrence.capiName'),
+            regimen: t('recurrence.recurrence.capiRegimen'),
+            evidence: t('recurrence.recurrence.capiEvidence'),
+            source: 'CAPItello-291 (NEJM 2023)',
+            duration: t('recurrence.recurrence.jusquAProgression'),
+            notes: [t('recurrence.recurrence.capiNote')],
+            color: '#7C3AED',
+            icon: 'flash',
+            isPreferred: !isVisceralCrisis,
+          });
           lines.push({
             name: t('recurrence.recurrence.alpelisibFulvestrantPik3caMute'),
             regimen: t('recurrence.recurrence.alpelisib300MgJ2'),
@@ -512,41 +557,42 @@ function computeRecurrence(data: RecurrenceData, t: (key: string) => string): Re
             notes: [t('recurrence.recurrence.hyperglycemieRashSurveillanceEtroite')],
             color: '#7C3AED',
             icon: 'flash',
-            isPreferred: esr1 === 'false',
+            isPreferred: false,
           });
         }
-        // Endocrine exhausted
-        if (lines.length === 0 || esr1 === 'false') {
-          lines.push({
-            name: t('recurrence.recurrence.chimiotherapieEndocrineEpuise'),
-            regimen: t('recurrence.recurrence.capecitabine1000MgM'),
-            evidence: t('recurrence.recurrence.chimiotherapieStandardApresEpuisement'),
-            duration: t('recurrence.recurrence.k68CyclesPuis2'),
-            notes: [
-              t('recurrence.recurrence.alternativeEribuline14'),
-              t('recurrence.recurrence.siPatienteFragileVinorelbine'),
-            ],
-            color: '#DC2626',
-            icon: 'water',
-            isPreferred: esr1 === 'false',
-          });
-        }
-      } else {
         lines.push({
-          name: t('recurrence.recurrence.chimiotherapiePostCdk46i'),
-          regimen: t('recurrence.recurrence.capecitabineEribulineVinorelbineOu'),
-          evidence: t('recurrence.recurrence.postCdk46iChimiotherapie'),
-          duration: t('recurrence.recurrence.selonAgentChoisi'),
-          notes: [
-            t('recurrence.recurrence.premenopauseeMaintenirOfsHt'),
-            t('recurrence.recurrence.biphosphonateOuDenosumabSi'),
-          ],
-          color: '#DC2626',
-          icon: 'water',
-          isPreferred: true,
+          name: t('recurrence.recurrence.everoName'),
+          regimen: t('recurrence.recurrence.everoRegimen'),
+          evidence: t('recurrence.recurrence.everoEvidence'),
+          source: 'BOLERO-2 (NEJM 2012)',
+          duration: t('recurrence.recurrence.jusquAProgression'),
+          notes: [t('recurrence.recurrence.everoNote')],
+          color: LUMINAL_ACCENT,
+          icon: 'cell-cycle',
+          isPreferred: !isVisceralCrisis && esr1 !== 'true' && pik3ca !== 'true',
         });
       }
-      blocks.push({ subtitle: t('recurrence.recurrence.k2emeLigneRhHer2'), lines });
+      if (brca === 'positive' && !priorParp) lines.push(parpLine(priorCdk46 && !isVisceralCrisis));
+      lines.push({
+        name: t('recurrence.recurrence.chimiotherapiePostCdk46i'),
+        regimen: t('recurrence.recurrence.capecitabine1000MgM'),
+        evidence: t('recurrence.recurrence.postCdk46iChimiotherapie'),
+        duration: t('recurrence.recurrence.k68CyclesPuis2'),
+        notes: [
+          t('recurrence.recurrence.alternativeEribuline14'),
+          t('recurrence.recurrence.siPatienteFragileVinorelbine'),
+          t('recurrence.recurrence.premenopauseeMaintenirOfsHt'),
+        ],
+        color: '#DC2626',
+        icon: 'water',
+        isPreferred: isVisceralCrisis,
+      });
+      const untested = (v: Biomarker | null) => v !== 'true' && v !== 'false';
+      blocks.push({
+        subtitle: t('recurrence.recurrence.k2emeLigneRhHer2'),
+        lines,
+        warning: priorCdk46 && (untested(esr1) || untested(pik3ca)) ? t('recurrence.recurrence.testCtdnaWarning') : undefined,
+      });
     } else if (line === 'third_plus') {
       const lines: TreatmentLine[] = [];
       if (her2Status === 'her2low' && !priorTdxd) {
@@ -564,22 +610,7 @@ function computeRecurrence(data: RecurrenceData, t: (key: string) => string): Re
           isPreferred: true,
         });
       }
-      if (brca === 'positive' && !priorParp) {
-        lines.push({
-          name: 'Olaparib / Talazoparib (gBRCA+ Luminal) — OlympiAD / EMBRACA',
-          regimen: t('recurrence.recurrence.olaparib300Mg2'),
-          evidence: t('recurrence.recurrence.pfs70Mois'),
-          duration: t('recurrence.recurrence.jusquAProgression'),
-          notes: [
-            t('recurrence.recurrence.indicationGbrca12Mute'),
-            t('recurrence.recurrence.nfsMensuelleSurveillanceHepatique'),
-            t('recurrence.recurrence.alternativeTalazoparibSiIntolerance'),
-          ],
-          color: PARP_ACCENT,
-          icon: 'dna',
-          isPreferred: true,
-        });
-      }
+      if (brca === 'positive' && !priorParp) lines.push(parpLine());
       lines.push({
         name: t('recurrence.recurrence.sacituzumabGovitecanTrop2'),
         regimen: t('recurrence.recurrence.sacituzumabGovitecan10Mg'),
@@ -773,8 +804,8 @@ export default function RecurrenceDecisionScreen() {
   const [brainMets, setBrainMets] = useState<BrainMeta | null>(null);
   const [boneMets, setBoneMets] = useState<boolean>(false);
   const [priorTreatments, setPriorTreatments] = useState<PriorTreatment[]>([]);
-  const [esr1, setEsr1] = useState<'true' | 'false' | null>(null);
-  const [pik3ca, setPik3ca] = useState<'true' | 'false' | null>(null);
+  const [esr1, setEsr1] = useState<Biomarker | null>(null);
+  const [pik3ca, setPik3ca] = useState<Biomarker | null>(null);
   const [pd_l1, setPd_l1] = useState<PD_L1 | null>(null);
   const [brca, setBrca] = useState<BRCAStatus | null>(null);
   const [ecog, setEcog] = useState<ECOGStatus | null>(null);
@@ -1242,10 +1273,11 @@ export default function RecurrenceDecisionScreen() {
                 onChange={(v) => setEsr1(v)}
                 colors={colors}
                 accent={LUMINAL_ACCENT}
-                columns={2}
+                columns={3}
                 options={[
                   { value: 'true', label: t('recurrence.ui.mute'), color: '#7C3AED' },
-                  { value: 'false', label: t('recurrence.ui.nonMuteInconnu') },
+                  { value: 'false', label: t('recurrence.ui.nonMute') },
+                  { value: 'unknown', label: t('recurrence.ui.nonTeste') },
                 ]}
               />
               <RadioGroup
@@ -1254,10 +1286,11 @@ export default function RecurrenceDecisionScreen() {
                 onChange={(v) => setPik3ca(v)}
                 colors={colors}
                 accent={LUMINAL_ACCENT}
-                columns={2}
+                columns={3}
                 options={[
                   { value: 'true', label: t('recurrence.ui.mute'), color: '#7C3AED' },
-                  { value: 'false', label: t('recurrence.ui.nonMuteInconnu') },
+                  { value: 'false', label: t('recurrence.ui.nonMute') },
+                  { value: 'unknown', label: t('recurrence.ui.nonTeste') },
                 ]}
               />
               <RadioGroup
