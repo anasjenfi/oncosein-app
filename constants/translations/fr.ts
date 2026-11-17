@@ -1067,7 +1067,7 @@ export const fr = {
     stepsLabel: 'étapes',
     priorityLabel: 'PRIORITÉ — Initier en premier',
     stepPrefix: 'Étape',
-    afterStepPrefix: 'Après étape',
+    sequenceNote: 'Ordre de prise en charge : traitement néoadjuvant, chirurgie, chimiothérapie adjuvante, radiothérapie, puis hormonothérapie et traitements d\'entretien. Certains traitements sont concomitants (ex. trastuzumab pendant la radiothérapie).',
     followupTitle: 'Suivi & Surveillance',
     doctorView: 'Médecin',
     patientView: 'Patient',
@@ -3707,7 +3707,6 @@ export const fr = {
     priority: 'PRIORITÉ — Initier en premier',
     step: 'Étape',
     stepUpper: 'ÉTAPE',
-    afterStep: 'Après étape',
     share: 'Partager',
     disclaimer: 'Outil d\'aide à la décision clinique — ne remplace pas le jugement médical du clinicien. Toute décision thérapeutique doit être validée en Réunion de Concertation Pluridisciplinaire (RCP).',
     badge: {

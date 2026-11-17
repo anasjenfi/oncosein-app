@@ -640,7 +640,17 @@ export function computeTreatmentPlan(tFn: (key: string) => string, data: Assessm
     });
   }
 
-  return items;
+  // Order of care: neoadjuvant → surgery → adjuvant chemotherapy (anti-HER2 starts with it) → RT → endocrine/maintenance.
+  const phase = (item: TreatmentItem, i: number) =>
+    preferNeoadjuvant && i === 0 ? 0
+      : item.type === 'surgery' ? 1
+      : item.type === 'chemo' || (item.type === 'targeted' && isHER2pos) ? 2
+      : item.type === 'radio' ? 3
+      : 4;
+  return items
+    .map((item, i) => ({ item, i, p: phase(item, i) }))
+    .sort((a, b) => a.p - b.p || a.i - b.i)
+    .map(({ item }) => item);
 }
 
 export function computeFollowUp(tFn: (key: string) => string, data: AssessmentData): FollowUpPeriod[] {

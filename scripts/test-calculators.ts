@@ -7,6 +7,7 @@ import { computeBSA, computeCrCl, buildPROTOCOLS, computeProtocolDoses } from '.
 import { computeNPI, npiGroup, calvertDose, parseDecimal, creatinineMgDl, capecitabineRenalCategory, CAPECITABINE_RENAL_DOSE_MG_M2 } from '../utils/clinicalCalc';
 import { seerStageFromTNM, seerPct, SEER_5Y } from '../utils/seerSurvival';
 import { anatomicStageGroup, computeStage } from '../constants/staging';
+import { computeClinicalResult, type AssessmentData } from '../constants/clinical';
 import { t as translate } from '../constants/translations';
 import { fr } from '../constants/translations/fr';
 import { en } from '../constants/translations/en';
@@ -115,6 +116,19 @@ for (const k of ['npi.groupExcellent', 'npi.groupGood', 'npi.groupModerate', 'np
   check(`key ${k} (fr)`, has(fr, k), true);
   check(`key ${k} (en)`, has(en, k), true);
 }
+
+// ── Decision engine (main assessment): one reference case per fixed rule ──
+const caseBase: AssessmentData = {
+  patientAge: 55, menoStatus: 'postmenopausal', familyHistory: false, personalHistory: false, brcaStatus: 'negative',
+  birads: '5', histotype: 'cci', gradeSBR: 2, reStatus: 'positive', rpStatus: 'positive', her2Status: 'negative',
+  ki67: 'low', tStage: 'T1', nStage: 'N0', mStage: 'M0',
+};
+const caseOf = (o: Partial<AssessmentData>) => computeClinicalResult({ ...caseBase, ...o }, tEn);
+const planTypes = (o: Partial<AssessmentData>) => caseOf(o).treatmentPlan.map((i) => i.type).join(' > ');
+// CL-01: order of care (chemotherapy before RT, endocrine therapy last)
+check('Order Luminal B HER2− T1N1 upfront', planTypes({ ki67: 'high', nStage: 'N1' }), 'surgery > chemo > radio > hormone');
+check('Order HER2+ T1N0 upfront', planTypes({ her2Status: 'positive' }), 'surgery > chemo > targeted > radio > hormone');
+check('Order TNBC T2N0 neoadjuvant', planTypes({ reStatus: 'negative', rpStatus: 'negative', tStage: 'T2' }), 'chemo > surgery > radio > targeted');
 
 console.log(`\n${pass} passed, ${failures.length} failed`);
 if (failures.length) { console.log(failures.join('\n')); process.exit(1); }

@@ -484,6 +484,9 @@ export default function ResultScreen() {
                 </Text>
               </View>
             </View>
+            <Text style={{ color: colors.mutedForeground, fontFamily: 'Inter-Regular', fontSize: 12, lineHeight: 17, marginBottom: 10 }}>
+              {t('result.sequenceNote')}
+            </Text>
 
             {result.treatmentPlan.map((item, i) => {
               const typeColor = TREATMENT_TYPE_COLORS[item.type];
@@ -527,7 +530,7 @@ export default function ResultScreen() {
                     {!isFirst && (
                       <View style={[styles.sequenceBanner, { backgroundColor: colors.muted, borderBottomColor: colors.border }]}>
                         <Text style={[styles.sequenceText, { color: colors.mutedForeground, fontFamily: 'Inter-Medium' }]}>
-                          {t('result.stepPrefix')} {i + 1} — {t('result.afterStepPrefix')} {i}
+                          {t('result.stepPrefix')} {i + 1}
                         </Text>
                       </View>
                     )}

@@ -124,6 +124,7 @@ export function generateReportHTML(sc: SavedCase, result: ClinicalResult, t: T):
   const treatmentHtml = result.treatmentPlan.length > 0 ? `
     <div class="section">
       <div class="section-title">${t('exportPdf.sec.plan')}</div>
+      <div style="font-size:10px;color:#6B7280;margin-bottom:10px;">${t('result.sequenceNote')}</div>
       ${result.treatmentPlan.map((item, i) => {
         const tc = TREAT_COLORS[item.type] ?? '#6B7280';
         const tl = treatLabel(item.type, t);
@@ -134,7 +135,7 @@ export function generateReportHTML(sc: SavedCase, result: ClinicalResult, t: T):
               ${i < result.treatmentPlan.length - 1 ? `<div style="width:2px;flex:1;min-height:12px;background:${tc}30;margin-top:4px;"></div>` : ''}
             </div>
             <div style="flex:1;border:1px solid ${hex(tc, '30')};border-radius:10px;overflow:hidden;">
-              ${i === 0 ? `<div style="background:${hex(tc, '12')};border-bottom:1px solid ${hex(tc, '25')};padding:5px 12px;display:flex;align-items:center;"><span style="width:5px;height:5px;border-radius:50%;background:${tc};display:inline-block;margin-right:6px;"></span><span style="font-size:10px;font-weight:600;color:${tc};letter-spacing:0.5px;">${t('exportPdf.priority')}</span></div>` : `<div style="background:#F9FAFB;border-bottom:1px solid #E5E7EB;padding:4px 12px;"><span style="font-size:10px;color:#9CA3AF;">${t('exportPdf.step')} ${i + 1} — ${t('exportPdf.afterStep')} ${i}</span></div>`}
+              ${i === 0 ? `<div style="background:${hex(tc, '12')};border-bottom:1px solid ${hex(tc, '25')};padding:5px 12px;display:flex;align-items:center;"><span style="width:5px;height:5px;border-radius:50%;background:${tc};display:inline-block;margin-right:6px;"></span><span style="font-size:10px;font-weight:600;color:${tc};letter-spacing:0.5px;">${t('exportPdf.priority')}</span></div>` : `<div style="background:#F9FAFB;border-bottom:1px solid #E5E7EB;padding:4px 12px;"><span style="font-size:10px;color:#9CA3AF;">${t('exportPdf.step')} ${i + 1}</span></div>`}
               <div style="padding:10px 12px;background:${hex(tc, '08')};">
                 <div style="font-size:10px;font-weight:600;color:${tc};text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px;">${tl}</div>
                 <div style="font-size:12px;font-weight:600;color:#111827;margin-bottom:8px;">${item.title}</div>

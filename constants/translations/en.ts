@@ -1067,7 +1067,7 @@ export const en = {
     stepsLabel: 'steps',
     priorityLabel: 'PRIORITY — Initiate first',
     stepPrefix: 'Step',
-    afterStepPrefix: 'After step',
+    sequenceNote: 'Order of care: neoadjuvant treatment, surgery, adjuvant chemotherapy, radiotherapy, then endocrine and maintenance therapy. Some treatments run concurrently (e.g. trastuzumab during radiotherapy).',
     followupTitle: 'Follow-up & Monitoring',
     doctorView: 'Physician',
     patientView: 'Patient',
@@ -3707,7 +3707,6 @@ export const en = {
     priority: 'PRIORITY — Start first',
     step: 'Step',
     stepUpper: 'STEP',
-    afterStep: 'After step',
     share: 'Share',
     disclaimer: 'Clinical decision support tool — does not replace the clinician\'s medical judgment. Every therapeutic decision must be validated at a multidisciplinary team meeting (MDT).',
     badge: {
