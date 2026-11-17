@@ -4,7 +4,7 @@
  * Expected values are computed by hand from the published formulas, not from the app.
  */
 import { computeBSA, computeCrCl, buildPROTOCOLS, computeProtocolDoses } from '../constants/clinical-tools';
-import { computeNPI, npiGroup, calvertDose, parseDecimal, creatinineMgDl } from '../utils/clinicalCalc';
+import { computeNPI, npiGroup, calvertDose, parseDecimal, creatinineMgDl, capecitabineRenalCategory, CAPECITABINE_RENAL_DOSE_MG_M2 } from '../utils/clinicalCalc';
 import { seerStageFromTNM, seerPct, SEER_5Y } from '../utils/seerSurvival';
 import { anatomicStageGroup, computeStage } from '../constants/staging';
 import { t as translate } from '../constants/translations';
@@ -48,6 +48,11 @@ check('Creat 1.2 mg/dL', creatinineMgDl(1.2, 'mg/dL'), 1.2, 1e-9);
 check('Creat 70 typed as mg/dL (µmol/L value) → rejected', creatinineMgDl(70, 'mg/dL'), null);
 check('Creat 0.05 mg/dL → rejected', creatinineMgDl(0.05, 'mg/dL'), null);
 check('Creat NaN → rejected', creatinineMgDl(NaN, 'µmol/L'), null);
+
+// ── Capecitabine renal cut-offs (Xeloda SmPC §4.2/4.3: > 50 full, 30–50 → 950 mg/m², < 30 contraindicated) (CL-13) ──
+for (const [crcl, cat] of [[80, 'normal'], [50.5, 'normal'], [50, 'moderate'], [30.5, 'moderate'], [30, 'moderate'], [29.9, 'severe']] as const)
+  check(`Capecitabine CrCl ${crcl} → ${cat}`, capecitabineRenalCategory(crcl), cat);
+check('Capecitabine renal dose = 75 % of 1250 mg/m² (label 950)', CAPECITABINE_RENAL_DOSE_MG_M2, 950);
 
 // ── Calvert (CrCl capped at 125) ──
 check('Calvert AUC 5, CrCl 80', calvertDose(5, 80), 525);

@@ -13,7 +13,7 @@ import {
 } from 'react-native';
 import { useColors } from '@/hooks/useColors';
 import { useLanguage } from '@/context/LanguageContext';
-import { parseDecimal } from '@/utils/clinicalCalc';
+import { CAPECITABINE_RENAL_DOSE_MG_M2, capecitabineRenalCategory, parseDecimal } from '@/utils/clinicalCalc';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 type HER2Status = 'negative' | 'positive';
@@ -42,14 +42,6 @@ interface CapecitabineResult {
 // ─── BSA Mosteller ────────────────────────────────────────────────────────────
 function calcBSA(weightKg: number, heightCm: number): number {
   return Math.sqrt((weightKg * heightCm) / 3600);
-}
-
-// ─── CrCl Category ────────────────────────────────────────────────────────────
-function getCrClCategory(crcl: number): CrClCategory {
-  if (crcl >= 51) return 'normal';
-  if (crcl >= 31) return 'moderate';
-  if (crcl >= 10) return 'severe';
-  return 'severe';
 }
 
 // ─── CREATE-X / CBCSG010 Eligibility Logic ────────────────────────────────────
@@ -140,7 +132,7 @@ function computeCapecitabine(
   }
 
   // CrCl check
-  const crclCat: CrClCategory | null = crcl !== null ? getCrClCategory(crcl) : null;
+  const crclCat: CrClCategory | null = crcl !== null ? capecitabineRenalCategory(crcl) : null;
   if (crclCat === 'severe') {
     return {
       eligible: false,
@@ -159,7 +151,7 @@ function computeCapecitabine(
   const isTN = subtype === 'triple_negative';
   const stdDose1250 = bsa ? `${Math.round(1250 * bsa)} mg` : '1250 mg/m²';
   const stdDose1000 = bsa ? `${Math.round(1000 * bsa)} mg` : '1000 mg/m²';
-  const reducedDose = bsa ? `${Math.round(1000 * bsa * 0.75)} mg` : '750 mg/m²';
+  const reducedDose = bsa ? `${Math.round(CAPECITABINE_RENAL_DOSE_MG_M2 * bsa)} mg` : `${CAPECITABINE_RENAL_DOSE_MG_M2} mg/m²`;
 
   const doseNote75 = crclCat === 'moderate'
     ? t('capeCalc.capecitabine.crcl3050Ml')
@@ -315,6 +307,7 @@ export default function CapecitabineCalculator() {
   const height = heightStr ? parseDecimal(heightStr) : null;
   const bsa = weight && height ? calcBSA(weight, height) : null;
   const crcl = crclStr ? parseDecimal(crclStr) : null;
+  const renalCat = crcl !== null ? capecitabineRenalCategory(crcl) : null;
 
   const showSubtype = her2 === 'negative';
   const showChemo = showSubtype && subtype !== null;
@@ -443,7 +436,7 @@ export default function CapecitabineCalculator() {
                 <Text style={[s.bsaResultSub, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
                   {t('capeCalc.ui.dose1250MgM')}{Math.round(1250 * bsa)}{t('capeCalc.ui.mgBid')}{'\n'}
                   {t('capeCalc.ui.dose1000MgM')}{Math.round(1000 * bsa)}{t('capeCalc.ui.mgBid')}{'\n'}
-                  {t('capeCalc.ui.dose75IrModeree')}{Math.round(1250 * bsa * 0.75)}{t('capeCalc.ui.mgBid')}
+                  {t('capeCalc.ui.dose75IrModeree')}{Math.round(CAPECITABINE_RENAL_DOSE_MG_M2 * bsa)}{t('capeCalc.ui.mgBid')}
                 </Text>
               </View>
             )}
@@ -452,16 +445,16 @@ export default function CapecitabineCalculator() {
               hint={t('capeCalc.ui.adapteAutomatiquementLaDose')}
               value={crclStr} onChangeText={setCrclStr} unit="mL/min" placeholder={t('capeCalc.ui.ex75')}
               colors={colors} accent={ACCENT} />
-            {crcl !== null && (
+            {renalCat && (
               <View style={[s.bsaResult, {
-                backgroundColor: crcl < 30 ? '#EF444415' : crcl < 51 ? '#F59E0B15' : colors.muted,
-                borderColor: crcl < 30 ? '#EF444440' : crcl < 51 ? '#F59E0B40' : colors.border,
+                backgroundColor: renalCat === 'severe' ? '#EF444415' : renalCat === 'moderate' ? '#F59E0B15' : colors.muted,
+                borderColor: renalCat === 'severe' ? '#EF444440' : renalCat === 'moderate' ? '#F59E0B40' : colors.border,
               }]}>
                 <Text style={[s.bsaResultText, {
-                  color: crcl < 30 ? '#EF4444' : crcl < 51 ? '#F59E0B' : colors.text,
+                  color: renalCat === 'severe' ? '#EF4444' : renalCat === 'moderate' ? '#F59E0B' : colors.text,
                   fontFamily: 'Inter-Bold',
                 }]}>
-                  CrCl = {crcl} mL/min — {crcl >= 51 ? t('capeCalc.ui.normaleDosePleine') : crcl >= 30 ? t('capeCalc.ui.modereeDose75') : t('capeCalc.ui.severeContreIndique')}
+                  CrCl = {crcl} mL/min — {renalCat === 'normal' ? t('capeCalc.ui.normaleDosePleine') : renalCat === 'moderate' ? t('capeCalc.ui.modereeDose75') : t('capeCalc.ui.severeContreIndique')}
                 </Text>
               </View>
             )}

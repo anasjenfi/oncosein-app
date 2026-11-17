@@ -29,6 +29,14 @@ export function npiGroup(npi: number): NpiGroup {
   return 'poor';
 }
 
+/** Capecitabine and renal function (Xeloda SmPC §4.2, §4.3): CrCl > 50 mL/min full dose; 30–50 → 75 % of the 1250 mg/m² starting dose = 950 mg/m² BID; < 30 contraindicated. */
+export function capecitabineRenalCategory(crcl: number): 'normal' | 'moderate' | 'severe' {
+  if (crcl > 50) return 'normal';
+  if (crcl >= 30) return 'moderate';
+  return 'severe';
+}
+export const CAPECITABINE_RENAL_DOSE_MG_M2 = 950;
+
 /** Calvert formula with the GFR (CrCl) capped at 125 mL/min. */
 export function calvertDose(auc: number, crCl: number): number {
   return auc * (Math.min(crCl, 125) + 25);
