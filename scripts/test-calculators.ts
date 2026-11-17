@@ -156,6 +156,13 @@ check('Luminal B HER2− T1N0 → chemotherapy to discuss', lumBChemo({}).title,
 check('Luminal B HER2− T1N0 → no regimen line', lumBChemo({}).details.some((d) => /EC|AC60|TC/.test(d)), false);
 check('Luminal B HER2− T1N1 → regimen kept', lumBChemo({ nStage: 'N1' }).details[0], tEn('clinical.tx.lumBNeg.chemoDNodePos'));
 
+// CL-26: men → tamoxifen (AI only with a GnRH agonist), genetics always offered
+const man = caseOf({ sex: 'male', menoStatus: 'unknown' });
+check('Man: endocrine therapy = male tamoxifen line', man.treatmentPlan.find((i) => i.type === 'hormone')?.details[0], tEn('clinical.tx.male.adjuvantEt'));
+check('Man: no "AI alone" line', man.treatmentPlan.some((i) => i.details.includes(tEn('clinical.tx.lumA.hormoneDPostMeno'))), false);
+check('Man: genetics offered', man.additionalExams.some((e) => e.indication === tEn('clinical.exam.geneticsIndicationMale')), true);
+check('Man metastatic: male endocrine line', caseOf({ sex: 'male', menoStatus: 'unknown', mStage: 'M1' }).treatmentPlan.find((i) => i.type === 'hormone')?.details[0], tEn('clinical.tx.male.metaEt'));
+
 console.log(`\n${pass} passed, ${failures.length} failed`);
 if (failures.length) { console.log(failures.join('\n')); process.exit(1); }
 console.log('✓ All calculator tests passed');

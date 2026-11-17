@@ -21,6 +21,7 @@ export type BRCAStatus = 'positive' | 'negative' | 'unknown';
 
 export interface AssessmentData {
   patientAge: number;
+  sex?: 'female' | 'male'; // absent in cases saved before CL-26 = female
   menoStatus: MenoStatus;
   familyHistory: boolean;
   personalHistory: boolean;
@@ -175,7 +176,9 @@ export function computeAdditionalExams(tFn: (key: string) => string, data: Asses
     exams.push({ name: tFn('clinical.exam.biologyName'), indication: tFn('clinical.exam.biologyIndication'), urgency: 'semi_urgent', category: 'biology' });
   }
 
+  const isMale = data.sex === 'male';
   const needsGenetics = isInvasive && (
+    isMale ||
     data.patientAge < 40 ||
     data.familyHistory ||
     (subtype === 'triple_negative' && data.patientAge < 60) ||
@@ -183,7 +186,7 @@ export function computeAdditionalExams(tFn: (key: string) => string, data: Asses
   );
 
   if (needsGenetics) {
-    exams.push({ name: tFn('clinical.exam.geneticsName'), indication: data.patientAge < 40 ? tFn('clinical.exam.geneticsIndicationAge') : data.familyHistory ? tFn('clinical.exam.geneticsIndicationFamily') : tFn('clinical.exam.geneticsIndicationOther'), urgency: 'semi_urgent', category: 'genetics' });
+    exams.push({ name: tFn('clinical.exam.geneticsName'), indication: isMale ? tFn('clinical.exam.geneticsIndicationMale') : data.patientAge < 40 ? tFn('clinical.exam.geneticsIndicationAge') : data.familyHistory ? tFn('clinical.exam.geneticsIndicationFamily') : tFn('clinical.exam.geneticsIndicationOther'), urgency: 'semi_urgent', category: 'genetics' });
   }
 
   if (isInvasive && data.menoStatus === 'premenopausal' && data.patientAge < 40) {
@@ -212,6 +215,8 @@ export function computeTreatmentPlan(tFn: (key: string) => string, data: Assessm
   const isYoung = data.patientAge > 0 && data.patientAge < 40;
   const isElderly = data.patientAge >= 70;
   const isBRCA = data.brcaStatus === 'positive';
+  // Men: tamoxifen first; an AI only with a GnRH agonist (testicular estrogen) — ASCO male breast cancer 2020
+  const isMale = data.sex === 'male';
 
   // Subtype booleans
   const isHER2pos = subtype === 'her2_enriched' || subtype === 'luminal_b_her2_pos';
@@ -245,7 +250,7 @@ export function computeTreatmentPlan(tFn: (key: string) => string, data: Assessm
         title: tFn('clinical.tx.dcis.hormoneTitle'),
         type: 'hormone',
         details: [
-          isPreMeno ? tFn('clinical.tx.dcis.hormoneDPreMeno') : tFn('clinical.tx.dcis.hormoneDPostMeno'),
+          isMale ? tFn('clinical.tx.male.adjuvantEt') : isPreMeno ? tFn('clinical.tx.dcis.hormoneDPreMeno') : tFn('clinical.tx.dcis.hormoneDPostMeno'),
           tFn('clinical.tx.dcis.hormoneD2'),
         ],
       });
@@ -300,7 +305,7 @@ export function computeTreatmentPlan(tFn: (key: string) => string, data: Assessm
         title: tFn('clinical.tx.meta.lumHormoneTitle'),
         type: 'hormone',
         details: [
-          isPreMeno ? tFn('clinical.tx.meta.lumHormoneDPreMeno') : tFn('clinical.tx.meta.lumHormoneDPostMeno'),
+          isMale ? tFn('clinical.tx.male.metaEt') : isPreMeno ? tFn('clinical.tx.meta.lumHormoneDPreMeno') : tFn('clinical.tx.meta.lumHormoneDPostMeno'),
           tFn('clinical.tx.meta.lumHormoneD2'),
           isBRCA ? tFn('clinical.tx.meta.lumHormoneDbrca') : '',
           tFn('clinical.tx.meta.lumHormoneD4'),
@@ -456,7 +461,7 @@ export function computeTreatmentPlan(tFn: (key: string) => string, data: Assessm
       title: tFn('clinical.tx.lumA.hormoneTitle'),
       type: 'hormone',
       details: [
-        isPreMeno
+        isMale ? tFn('clinical.tx.male.adjuvantEt') : isPreMeno
           ? (isHighStage || isNodePos || isYoung
             ? tFn('clinical.tx.lumA.hormoneDPreMenoHigh')
             : tFn('clinical.tx.lumA.hormoneDPreMenoLow'))
@@ -544,7 +549,7 @@ export function computeTreatmentPlan(tFn: (key: string) => string, data: Assessm
       title: tFn('clinical.tx.lumBNeg.hormoneTitle'),
       type: 'hormone',
       details: [
-        isPreMeno
+        isMale ? tFn('clinical.tx.male.adjuvantEt') : isPreMeno
           ? (isHighStage || isNodePos || isYoung
             ? tFn('clinical.tx.lumBNeg.hormoneDPreMenoHigh')
             : tFn('clinical.tx.lumBNeg.hormoneDPreMenoLow'))
@@ -613,7 +618,7 @@ export function computeTreatmentPlan(tFn: (key: string) => string, data: Assessm
         title: tFn('clinical.tx.her2plus.hormoneTitle'),
         type: 'hormone',
         details: [
-          isPreMeno
+          isMale ? tFn('clinical.tx.male.adjuvantEt') : isPreMeno
             ? (isHighStage || isNodePos || isYoung
               ? tFn('clinical.tx.her2plus.hormoneDPreMenoHigh')
               : tFn('clinical.tx.her2plus.hormoneDPreMenoLow'))
@@ -873,7 +878,7 @@ export function computeClinicalResult(data: AssessmentData, tFn: (key: string) =
   }
   if (youngPatientRisk) {
     notes.push(tFn('clinical.notes.youngPatient'));
-    if (subtype && ['luminal_a', 'luminal_b_her2_neg', 'luminal_b_her2_pos'].includes(subtype)) {
+    if (data.sex !== 'male' && subtype && ['luminal_a', 'luminal_b_her2_neg', 'luminal_b_her2_pos'].includes(subtype)) {
       notes.push(tFn('clinical.notes.youngHormone'));
     }
     notes.push(tFn('clinical.notes.youngMRI'));
@@ -985,6 +990,7 @@ export function computeNeoadjuvantAdjuvantPlan(
   const isLuminal = subtype === 'luminal_a' || subtype === 'luminal_b_her2_neg' || subtype === 'luminal_b_her2_pos';
   const isTN = subtype === 'triple_negative';
   const isPreMeno = original.menoStatus === 'premenopausal';
+  const isMale = original.sex === 'male'; // tamoxifen first in men (ASCO 2020)
   const initiallyNodePos = original.nStage !== 'N0';
   const highInitialStage = original.tStage === 'T3' || original.tStage === 'T4' || original.nStage === 'N2' || original.nStage === 'N3';
   const residualNodePos = response.ypN === 'ypN1' || response.ypN === 'ypN2' || response.ypN === 'ypN3';
@@ -1049,7 +1055,7 @@ export function computeNeoadjuvantAdjuvantPlan(
         title: tFn('clinical.neo.hormTitle'),
         type: 'hormone',
         details: [
-          isPCR
+          isMale ? tFn('clinical.tx.male.adjuvantEt') : isPCR
             ? (isPreMeno
               ? tFn('clinical.neo.hormPcrPre')
               : tFn('clinical.neo.hormPcrPost'))
@@ -1132,7 +1138,7 @@ export function computeNeoadjuvantAdjuvantPlan(
         title: tFn('clinical.neo.hormStdTitle'),
         type: 'hormone',
         details: [
-          isPreMeno
+          isMale ? tFn('clinical.tx.male.adjuvantEt') : isPreMeno
             ? tFn('clinical.neo.hormStdPre')
             : tFn('clinical.neo.hormStdPost'),
           initiallyNodePos
@@ -1145,7 +1151,7 @@ export function computeNeoadjuvantAdjuvantPlan(
         title: tFn('clinical.neo.hormOptTitle'),
         type: 'hormone',
         details: [
-          isPreMeno
+          isMale ? tFn('clinical.tx.male.adjuvantEt') : isPreMeno
             ? tFn('clinical.neo.hormOptPre')
             : tFn('clinical.neo.hormOptPost'),
           residualNodePos || highInitialStage

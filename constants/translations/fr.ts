@@ -959,6 +959,7 @@ export const fr = {
     ageLabel: 'Âge de la patiente',
     agePlaceholder: 'Ex: 45',
     menoStatusLabel: 'Statut ménopausique',
+    sexLabel: 'Sexe',
     premenopausal: 'Préménopausée',
     postmenopausal: 'Postménopausée',
     familyHistoryLabel: 'Antécédents familiaux',
@@ -1323,6 +1324,7 @@ export const fr = {
       geneticsIndicationAge: 'Age < 40 ans — indication systématique',
       geneticsIndicationFamily: 'Antécédents familiaux de cancer du sein / ovaire',
       geneticsIndicationOther: 'Triple négatif < 60 ans ou ATCD personnels',
+      geneticsIndicationMale: 'Cancer du sein de l\'homme — test constitutionnel (BRCA2, BRCA1, PALB2…) pour tout homme',
       fertilityName: 'Consultation préservation de la fertilité',
       fertilityIndication: 'Patiente préménopausée jeune avant chimiothérapie gonadotoxique — indication urgente avant tout traitement',
     },
@@ -1372,6 +1374,10 @@ export const fr = {
         d1: 'HER2 IHC 2+ (équivoque) : une hybridation in situ (FISH/CISH) réflexe est nécessaire pour classer la tumeur (ASCO/CAP 2023)',
         d2: 'Le traitement systémique, et le choix entre chirurgie première et traitement néoadjuvant, dépendent du statut HER2 — aucun plan n\'est proposé tant qu\'il n\'est pas connu',
         d3: 'Refaire une évaluation dès que le résultat de l\'hybridation in situ est disponible',
+      },
+      male: {
+        adjuvantEt: 'Homme : tamoxifène 20 mg/j × 5 ans (5 ans supplémentaires à discuter si haut risque) — inhibiteur de l\'aromatase uniquement associé à un agoniste de la GnRH, si le tamoxifène est contre-indiqué (ASCO 2020)',
+        metaEt: 'Homme : inhibiteur CDK4/6 + hormonothérapie comme chez la femme — inhibiteur de l\'aromatase toujours associé à un agoniste de la GnRH, ou fulvestrant ; le tamoxifène est une alternative (ASCO 2020)',
       },
       meta: {
         supportTitle: 'Prise en charge métastatique — RCP Obligatoire',

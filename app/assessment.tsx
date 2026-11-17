@@ -41,6 +41,7 @@ const NEED_ANAPATH_BIRADS: BiRads[] = ['4A', '4B', '4C', '5', '6'];
 
 const initialData = (): AssessmentData => ({
   patientAge: 0,
+  sex: 'female',
   menoStatus: 'unknown' as MenoStatus,
   familyHistory: false,
   personalHistory: false,
@@ -107,7 +108,7 @@ export default function AssessmentScreen() {
   };
 
   const canAdvance = (): boolean => {
-    if (step === 0) return ageText.length > 0 && Number(ageText) > 0 && data.menoStatus !== 'unknown';
+    if (step === 0) return ageText.length > 0 && Number(ageText) > 0 && (data.sex === 'male' || data.menoStatus !== 'unknown');
     if (step === 1) return data.birads !== null;
     if (step === 2) {
       if (isInSitu) return data.reStatus !== null;
@@ -233,6 +234,20 @@ export default function AssessmentScreen() {
             )}
 
             <OptionSelector
+              label={t('assessment.sexLabel')}
+              required
+              value={data.sex ?? 'female'}
+              onChange={(v) => setData((prev) => ({ ...prev, sex: v as 'female' | 'male', menoStatus: v === 'male' ? 'unknown' : prev.menoStatus }))}
+              columns={2}
+              style={{ marginBottom: 20 }}
+              options={[
+                { value: 'female', label: t('quickDose.female') },
+                { value: 'male', label: t('quickDose.male') },
+              ]}
+            />
+
+            {data.sex !== 'male' && (
+            <OptionSelector
               label={t('assessment.menoStatusLabel')}
               required
               value={data.menoStatus}
@@ -244,6 +259,7 @@ export default function AssessmentScreen() {
                 { value: 'postmenopausal', label: t('assessment.postmenopausal') },
               ]}
             />
+            )}
 
             <OptionSelector
               label={t('assessment.familyHistoryLabel')}

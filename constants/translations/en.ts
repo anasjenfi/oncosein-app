@@ -959,6 +959,7 @@ export const en = {
     ageLabel: 'Patient age',
     agePlaceholder: 'e.g. 45',
     menoStatusLabel: 'Menopausal status',
+    sexLabel: 'Sex',
     premenopausal: 'Premenopausal',
     postmenopausal: 'Postmenopausal',
     familyHistoryLabel: 'Family history',
@@ -1323,6 +1324,7 @@ export const en = {
       geneticsIndicationAge: 'Age < 40 — systematic indication',
       geneticsIndicationFamily: 'Family history of breast/ovarian cancer',
       geneticsIndicationOther: 'Triple-negative < 60 years or personal history',
+      geneticsIndicationMale: 'Male breast cancer — germline testing (BRCA2, BRCA1, PALB2…) for every man',
       fertilityName: 'Fertility preservation counselling',
       fertilityIndication: 'Young premenopausal patient before gonadotoxic chemotherapy — urgent indication before any treatment',
     },
@@ -1372,6 +1374,10 @@ export const en = {
         d1: 'HER2 IHC 2+ (equivocal): reflex in situ hybridization (ISH) is required to classify the tumour (ASCO/CAP 2023)',
         d2: 'Systemic treatment, and the choice between upfront surgery and neoadjuvant treatment, depend on HER2 status — no plan is proposed until it is known',
         d3: 'Run a new assessment once the ISH result is available',
+      },
+      male: {
+        adjuvantEt: 'Men: tamoxifen 20 mg/day × 5 years (a further 5 years may be discussed if high risk) — an aromatase inhibitor only together with a GnRH agonist, if tamoxifen is contraindicated (ASCO 2020)',
+        metaEt: 'Men: CDK4/6 inhibitor + endocrine therapy as in women — aromatase inhibitor always with a GnRH agonist, or fulvestrant; tamoxifen is an alternative (ASCO 2020)',
       },
       meta: {
         supportTitle: 'Metastatic Management — MDT Mandatory',

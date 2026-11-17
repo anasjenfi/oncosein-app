@@ -123,7 +123,7 @@ function PatientSummaryCard({
 
       <View style={sc.body}>
         <Text style={[sc.patientLine, { color: colors.text, fontFamily: 'Inter-SemiBold' }]}>
-          {t('result.patientAgePrefix')} {data.patientAge} {t('result.patientAgeSuffix')}  ·  {menoLabels[data.menoStatus]}
+          {t('result.patientAgePrefix')} {data.patientAge} {t('result.patientAgeSuffix')}  ·  {data.sex === 'male' ? t('quickDose.male') : menoLabels[data.menoStatus]}
         </Text>
 
         {data.histotype && (
