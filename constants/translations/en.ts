@@ -383,7 +383,7 @@ export const en = {
       },
       tools: {
         title: 'Clinical Tools',
-        body: 'Access 15+ tools: dose calculators, PREDICT prognosis, oncology emergencies, imaging guide, training quiz.',
+        body: 'Access 15+ tools: dose calculators, a link to the official PREDICT website, oncology emergencies, imaging guide, training quiz.',
         highlight: 'PREDICT · NPI · Emergencies · Quiz',
       },
       export: {
@@ -1224,7 +1224,7 @@ export const en = {
     },
     'predict-breast': {
       title: 'PREDICT Breast',
-      subtitle: 'Chemo/HT/HER2 benefit · 5/10/15-year survival · Grootes 2024',
+      subtitle: 'Official website — internet required; nothing is sent from OncoSein',
       badge: 'PREDICT v3',
     },
     'prognosis': {
@@ -2063,7 +2063,7 @@ export const en = {
     'breast-reconstruction': { title: 'Breast Reconstruction', subtitle: 'Immediate vs delayed · Implant vs DIEP/TRAM · Oncoplastic Gr I–IV · RT impact' },
     'toxicity': { title: 'Toxicity Tracking', subtitle: '9 agents · Monitoring schedule · NCI-CTCAE · Cardiac, bone, hematologic' },
     'stage-calculator': { title: 'TNM Stage Classifier', subtitle: 'AJCC 8th ed. · T+N+M → Stage I–IV automatic · 5-year survival · NCCN/ESMO' },
-    'predict-breast': { title: 'PREDICT Breast v3', subtitle: '5 and 10-year prognosis · Treatment benefit · Cambridge BCSP · OS / PFS' },
+    'predict-breast': { title: 'PREDICT Breast v3', subtitle: 'Official Cambridge website (internet required) · Survival and treatment-benefit estimates' },
     'prognosis': { title: 'Prognosis Estimator', subtitle: 'OS and PFS at 5 and 10 years by stage and molecular subtype · SEER / EBCTCG data' },
     'npi-calculator': { title: 'NPI — Nottingham Prognostic Index', subtitle: 'Size + Grade + Nodes · 4 prognostic groups · 5-year OS' },
     'imaging-guide': { title: 'Imaging Guide', subtitle: 'BI-RADS · MRI (kinetics, morphology) · Sentinel node · Breast quadrants' },
@@ -2775,14 +2775,14 @@ export const en = {
     },
   },
   predictBreast: {
-    heroSub: 'Official prognostic tool — University of Cambridge',
+    heroSub: 'Official University of Cambridge website — PREDICT is not computed inside OncoSein',
     aboutTitle: 'About PREDICT Breast',
     desc: 'PREDICT Breast is the reference tool for estimating prognosis and treatment benefit after surgery for invasive breast cancer. Developed and maintained by the University of Cambridge, it is continuously updated with the latest clinical data.',
     feature1: 'Overall survival at 5 and 10 years by tumor profile',
     feature2: 'Estimated benefit of each treatment (endocrine therapy, chemotherapy, trastuzumab, bisphosphonates)',
     feature3: 'Calibrated on Cambridge BCSP data + international validation',
     feature4: 'PREDICT v3 algorithm · Cambridge Breast Cancer Study Group',
-    noteText: 'Internet connection required. The official tool is hosted by the University of Cambridge and will open in your browser.',
+    noteText: 'Internet connection required. The official tool is hosted by the University of Cambridge and will open in your browser. OncoSein sends no patient data: enter the values on the official site.',
     refLabel: 'REFERENCE',
     refText: 'Candido dos Reis FJ et al. Individualized prediction of breast cancer survival. Breast Cancer Res. 2017;19(1):58. · Wishart GC et al. PREDICT: a new UK prognostic model. Breast Cancer Res. 2010;12(1):R1. · Grootes I et al. An updated PREDICT breast cancer prognostic model including the benefits and harms of radiotherapy. NPJ Breast Cancer. 2024.',
     linkErrorTitle: 'Unable to open the link',
