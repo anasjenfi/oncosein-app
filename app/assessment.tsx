@@ -5,6 +5,7 @@ import * as Haptics from 'expo-haptics';
 import { Stack, useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import {
+  Alert,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -60,7 +61,7 @@ export default function AssessmentScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const router = useRouter();
-  const { saveCase } = usePatient();
+  const { saveCase, storageError } = usePatient();
   const { t } = useLanguage();
 
   const [step, setStep] = useState(0);
@@ -148,6 +149,10 @@ export default function AssessmentScreen() {
     const result = computeClinicalResult(finalData, t);
     const ref = `Patient #${Date.now().toString().slice(-5)}`;
     await saveCase(ref, finalData, result);
+    // Unreadable stored cases block every write (PatientContext): say so instead of losing the case silently.
+    if (storageError && storageError !== 'write-failed') {
+      Alert.alert(t('history.caseNotSavedTitle'), t('history.caseNotSavedMessage'));
+    }
     router.replace({ pathname: '/result', params: { caseId: 'latest' } });
   };
 
