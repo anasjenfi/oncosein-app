@@ -487,7 +487,7 @@ export function computeTreatmentPlan(tFn: (key: string) => string, data: Assessm
     const lumaChemoIndicated = !isTNM_LowRisk && !lumaT2N0GradeII && (
       isHighStage || isNodePos || isYoung || data.gradeSBR === 3
     );
-    if (lumaChemoIndicated) {
+    if (lumaChemoIndicated && !preferNeoadjuvant) { // a full neoadjuvant course is not repeated after surgery
       items.push({
         title: tFn('clinical.tx.lumA.chemoTitle'),
         type: 'chemo',

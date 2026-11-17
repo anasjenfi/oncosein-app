@@ -1416,7 +1416,7 @@ export const fr = {
         tnD4: '→ pCR : continuer Pembrolizumab adjuvant × 9 cycles (200 mg q3w ou 400 mg q6w) — KEYNOTE-522',
         tnD5: '→ Résidu tumoral — gBRCAm : Olaparib 300 mg × 2/j × 12 mois (OlympiA) ; gBRCAwt : Capécitabine 1250 mg/m² × 2/j J1-14/q3w × 8 cycles (CREATE-X)',
         tnD6: '→ Résidu tumoral + Pembrolizumab administré : pembrolizumab adjuvant × 9 cycles ; capécitabine en séquentiel (association concomitante non évaluée en phase III)',
-        lumTitle: 'Chimiothérapie Néoadjuvante — Luminal B HER2- (SENORIF 2025-2026)',
+        lumTitle: 'Chimiothérapie Néoadjuvante — Luminal HER2- (SENORIF 2025-2026)',
         lumD1: 'Schéma préféré (dose-dense) : 4 cycles AC60/EC90 q14j → Paclitaxel 80 heb. × 12',
         lumD2: 'Alternative : 3-4 cycles EC100 q3w → 3-4 cycles Docétaxel 100 q3w (ou Paclitaxel 175 q2w)',
         lumD3: 'CI aux anthracyclines : TC × 6 (Docétaxel 75 + Cyclophosphamide 600 q3w)',

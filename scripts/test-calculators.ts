@@ -145,6 +145,11 @@ check('HER2 equivocal → single pending item', equivocal.map((i) => i.title), [
 check('HER2+ without Ki-67 still classified', caseOf({ her2Status: 'positive', ki67: null }).molecularSubtype, 'luminal_b_her2_pos');
 check('TNBC without Ki-67 still classified', caseOf({ reStatus: 'negative', rpStatus: 'negative', ki67: null }).molecularSubtype, 'triple_negative');
 
+// CL-04: Luminal A high stage → one chemotherapy item (neoadjuvant), subtype-neutral title
+const lumAT3 = caseOf({ tStage: 'T3' }).treatmentPlan.filter((i) => i.type === 'chemo');
+check('Luminal A T3N0 → single (neoadjuvant) chemotherapy item', lumAT3.map((i) => i.title), [tEn('clinical.tx.neoadj.lumTitle')]);
+check('Neoadjuvant luminal title not "Luminal B"', tEn('clinical.tx.neoadj.lumTitle').includes('Luminal B'), false);
+
 console.log(`\n${pass} passed, ${failures.length} failed`);
 if (failures.length) { console.log(failures.join('\n')); process.exit(1); }
 console.log('✓ All calculator tests passed');
