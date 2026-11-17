@@ -163,6 +163,13 @@ check('Man: no "AI alone" line', man.treatmentPlan.some((i) => i.details.include
 check('Man: genetics offered', man.additionalExams.some((e) => e.indication === tEn('clinical.exam.geneticsIndicationMale')), true);
 check('Man metastatic: male endocrine line', caseOf({ sex: 'male', menoStatus: 'unknown', mStage: 'M1' }).treatmentPlan.find((i) => i.type === 'hormone')?.details[0], tEn('clinical.tx.male.metaEt'));
 
+// CL-22: ASCO-SSO 2024 germline testing (≤ 65 all; > 65 if TNBC, PARP candidate, male, family/personal history)
+const genetics = (o: Partial<AssessmentData>) => caseOf(o).additionalExams.find((e) => e.category === 'genetics')?.indication ?? null;
+check('Genetics: 60 y, HR+ T1N0 → offered (≤ 65)', genetics({ patientAge: 60 }), tEn('clinical.exam.geneticsIndicationAge'));
+check('Genetics: 70 y, HR+ T1N0, no history → not triggered', genetics({ patientAge: 70 }), null);
+check('Genetics: 70 y, TNBC → offered', genetics({ patientAge: 70, reStatus: 'negative', rpStatus: 'negative' }), tEn('clinical.exam.geneticsIndicationOther'));
+check('Genetics: 70 y, HR+ N2 (PARP candidate) → offered', genetics({ patientAge: 70, nStage: 'N2' }), tEn('clinical.exam.geneticsIndicationOther'));
+
 console.log(`\n${pass} passed, ${failures.length} failed`);
 if (failures.length) { console.log(failures.join('\n')); process.exit(1); }
 console.log('✓ All calculator tests passed');

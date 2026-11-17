@@ -177,16 +177,19 @@ export function computeAdditionalExams(tFn: (key: string) => string, data: Asses
   }
 
   const isMale = data.sex === 'male';
+  // ASCO-SSO 2024: BRCA1/2 testing for all ≤ 65; above 65 if TNBC, PARP-inhibitor candidate, male, family or personal history
+  const parpCandidate = (subtype === 'luminal_a' || subtype === 'luminal_b_her2_neg') && (isMetastatic || hasHighNStage);
   const needsGenetics = isInvasive && (
     isMale ||
-    data.patientAge < 40 ||
+    data.patientAge <= 65 ||
+    subtype === 'triple_negative' ||
+    parpCandidate ||
     data.familyHistory ||
-    (subtype === 'triple_negative' && data.patientAge < 60) ||
     data.personalHistory
   );
 
   if (needsGenetics) {
-    exams.push({ name: tFn('clinical.exam.geneticsName'), indication: isMale ? tFn('clinical.exam.geneticsIndicationMale') : data.patientAge < 40 ? tFn('clinical.exam.geneticsIndicationAge') : data.familyHistory ? tFn('clinical.exam.geneticsIndicationFamily') : tFn('clinical.exam.geneticsIndicationOther'), urgency: 'semi_urgent', category: 'genetics' });
+    exams.push({ name: tFn('clinical.exam.geneticsName'), indication: isMale ? tFn('clinical.exam.geneticsIndicationMale') : data.patientAge <= 65 ? tFn('clinical.exam.geneticsIndicationAge') : data.familyHistory ? tFn('clinical.exam.geneticsIndicationFamily') : tFn('clinical.exam.geneticsIndicationOther'), urgency: 'semi_urgent', category: 'genetics' });
   }
 
   if (isInvasive && data.menoStatus === 'premenopausal' && data.patientAge < 40) {
