@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import { useColors } from '@/hooks/useColors';
 import { useLanguage } from '@/context/LanguageContext';
+import { parseDecimal } from '@/utils/clinicalCalc';
 import {
   buildPROTOCOLS,
   computeBSA,
@@ -93,13 +94,13 @@ export default function DoseCalculatorScreen() {
   const [selectedProtocolId, setSelectedProtocolId] = useState<string | null>(null);
   const selectedProtocol: Protocol | null = protocols.find((p) => p.id === selectedProtocolId) ?? null;
 
-  const h = parseFloat(height);
-  const w = parseFloat(weight);
+  const h = parseDecimal(height);
+  const w = parseDecimal(weight);
   const validBSA = !isNaN(h) && !isNaN(w) && h > 50 && h < 250 && w > 20 && w < 300;
   const bsa = validBSA ? computeBSA(h, w) : null;
 
-  const a = parseInt(age, 10);
-  const c = parseFloat(creat);
+  const a = parseDecimal(age);
+  const c = parseDecimal(creat);
   const validCrCl = bsa !== null && !isNaN(a) && !isNaN(c) && a > 0 && a < 120 && c > 0;
   const crCl = validCrCl ? computeCrCl(a, w, c, sex === 'female') : undefined;
 

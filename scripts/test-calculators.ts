@@ -4,7 +4,7 @@
  * Expected values are computed by hand from the published formulas, not from the app.
  */
 import { computeBSA, computeCrCl, buildPROTOCOLS, computeProtocolDoses } from '../constants/clinical-tools';
-import { computeNPI, npiGroup, calvertDose } from '../utils/clinicalCalc';
+import { computeNPI, npiGroup, calvertDose, parseDecimal } from '../utils/clinicalCalc';
 import { seerStageFromTNM, seerPct, SEER_5Y } from '../utils/seerSurvival';
 import { anatomicStageGroup, computeStage } from '../constants/staging';
 import { t as translate } from '../constants/translations';
@@ -30,6 +30,16 @@ check('BSA 160 cm / 55 kg', computeBSA(160, 55), 1.5635, 0.0005);
 // ── Cockcroft-Gault ((140 − age) × W × 0.85 if F) / (72 × Cr mg/dL) ──
 check('CrCl F 60 y 70 kg Cr 1.0', computeCrCl(60, 70, 1.0, true), 66.11, 0.01);
 check('CrCl M 50 y 80 kg Cr 1.2', computeCrCl(50, 80, 1.2, false), 83.33, 0.01);
+
+// ── Typed numbers: decimal comma accepted, malformed input rejected (SA-01) ──
+check('parse "1,5"', parseDecimal('1,5'), 1.5);
+check('parse "1.5"', parseDecimal('1.5'), 1.5);
+check('parse " 0,82 "', parseDecimal(' 0,82 '), 0.82);
+check('parse ",5"', parseDecimal(',5'), 0.5);
+check('parse "70"', parseDecimal('70'), 70);
+for (const bad of ['1.5.2', '1,5,2', '', ',', 'abc', '-1', '1e3', '70kg'])
+  check(`parse "${bad}" → NaN`, Number.isNaN(parseDecimal(bad)), true);
+check('CrCl F 60 y 70 kg Cr "1,5" = 44.07', computeCrCl(60, 70, parseDecimal('1,5'), true), 44.07, 0.01);
 
 // ── Calvert (CrCl capped at 125) ──
 check('Calvert AUC 5, CrCl 80', calvertDose(5, 80), 525);

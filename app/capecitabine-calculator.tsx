@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import { useColors } from '@/hooks/useColors';
 import { useLanguage } from '@/context/LanguageContext';
+import { parseDecimal } from '@/utils/clinicalCalc';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 type HER2Status = 'negative' | 'positive';
@@ -310,10 +311,10 @@ export default function CapecitabineCalculator() {
   function handleHer2Change(v: HER2Status) { setHer2(v); if (v !== 'negative') { setSubtype(null); setPriorChemo(null); setPCR(null); } }
   function handlePriorChemoChange(v: PriorChemo) { setPriorChemo(v); setPCR(null); }
 
-  const weight = weightStr ? parseFloat(weightStr) : null;
-  const height = heightStr ? parseFloat(heightStr) : null;
+  const weight = weightStr ? parseDecimal(weightStr) : null;
+  const height = heightStr ? parseDecimal(heightStr) : null;
   const bsa = weight && height ? calcBSA(weight, height) : null;
-  const crcl = crclStr ? parseFloat(crclStr) : null;
+  const crcl = crclStr ? parseDecimal(crclStr) : null;
 
   const showSubtype = her2 === 'negative';
   const showChemo = showSubtype && subtype !== null;

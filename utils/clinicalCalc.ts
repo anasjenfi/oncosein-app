@@ -1,5 +1,11 @@
 // Pure clinical formulas shared by screens and tested by scripts/test-calculators.ts.
 
+/** Reads a typed number. Accepts "," or "." as the decimal separator (French keyboards); anything else gives NaN, never a truncated prefix (parseFloat("1,5") = 1). */
+export function parseDecimal(text: string): number {
+  const s = text.trim();
+  return /^(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(s) ? Number(s.replace(',', '.')) : NaN;
+}
+
 /** Nottingham Prognostic Index: 0.2 × size (cm) + grade (1–3) + nodal score (1 = N0, 2 = 1–3 nodes, 3 = ≥ 4 nodes). Size is entered in mm. */
 export function computeNPI(sizeMm: number, grade: number, nodeScore: number): number {
   return 0.2 * (sizeMm / 10) + grade + nodeScore;

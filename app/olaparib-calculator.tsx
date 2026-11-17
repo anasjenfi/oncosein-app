@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import { useColors } from '@/hooks/useColors';
 import { useLanguage } from '@/context/LanguageContext';
+import { parseDecimal } from '@/utils/clinicalCalc';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 type BRCAStatus = 'positive' | 'negative' | 'unknown';
@@ -338,7 +339,7 @@ export default function OlaparibCalculator() {
   const [tStage, setTStage] = useState<TStage | null>(null);
   const [nStage, setNStage] = useState<NStage | null>(null);
 
-  const cpseEG = cpseEGStr !== '' ? parseFloat(cpseEGStr) : null;
+  const cpseEG = cpseEGStr !== '' ? parseDecimal(cpseEGStr) : null;
 
   // Reset dependent fields when upstream changes
   function handleBrcaChange(v: BRCAStatus) {

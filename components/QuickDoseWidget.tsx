@@ -1,4 +1,4 @@
-import { calvertDose } from '@/utils/clinicalCalc';
+import { calvertDose, parseDecimal } from '@/utils/clinicalCalc';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
@@ -29,13 +29,13 @@ export default function QuickDoseWidget() {
   const [creat, setCreat] = useState('');
   const [sex, setSex] = useState<'female' | 'male'>('female');
 
-  const h = parseFloat(height);
-  const w = parseFloat(weight);
+  const h = parseDecimal(height);
+  const w = parseDecimal(weight);
   const validBSA = !isNaN(h) && !isNaN(w) && h > 50 && h < 250 && w > 20 && w < 300;
   const bsa = validBSA ? computeBSA(h, w) : null;
 
-  const a = parseInt(age, 10);
-  const c = parseFloat(creat);
+  const a = parseDecimal(age);
+  const c = parseDecimal(creat);
   const validCrCl = bsa !== null && !isNaN(a) && !isNaN(c) && a > 0 && a < 120 && c > 0;
   const crCl = validCrCl ? computeCrCl(a, w, c, sex === 'female') : undefined;
   const auc5 = crCl !== undefined ? Math.round(calvertDose(5, crCl)) : undefined;
