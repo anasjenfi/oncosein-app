@@ -1462,7 +1462,7 @@ export const fr = {
         chemoDDenseDose: 'Dose-dense : 4 AC60/EC90 q14j → 12 Paclitaxel 80 heb. (N2-N3)',
         chemoDStandard: '3-4 EC100 q3w → 3-4 Docétaxel q3w (schéma séquentiel standard)',
         chemoDNoAnthracy: "4 cycles TC (Docétaxel 75 + Cyclophosphamide 600 q3w) — option si pas d'anthracyclines",
-        chemoDGenomic: 'Tests génomiques (Oncotype DX RS, Mammaprint, EndoPredict, Prosigna) : validés N0-N1 pré-mén. pour guider la décision de chimiothérapie (HAS 2023)',
+        chemoDGenomic: 'Tests génomiques (Oncotype DX RS, Mammaprint, EndoPredict, Prosigna) : validés en N0 (TAILORx, MINDACT) et en N1 post-ménopause (RxPONDER) pour guider la décision de chimiothérapie (HAS 2023)',
         chemoDRxponder: "Non-ménopausée N1 : pas de désescalade par signature génomique (RxPONDER/MINDACT) — chimiothérapie recommandée",
         cdk46Title: 'Inhibiteur CDK4/6 adjuvant — Abemaciclib (monarchE)',
         cdk46D1: "Indication (AMM) : RH+/HER2- N+ haut risque — ≥ 4 ganglions envahis (pN2+) OU 1-3 N+ + [grade III ou pT3+] (SENORIF 2025-2026)",
