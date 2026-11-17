@@ -1480,8 +1480,9 @@ export const en = {
       },
       lumBNeg: {
         chemoTitle: 'Adjuvant Chemotherapy — Luminal B HER2- (SENORIF 2025-2026)',
+        chemoTitleN0: 'Chemotherapy — to discuss (genomic test)',
         chemoDNodePos: 'N+ standard: dose-dense 4 AC60/EC90 q14d → 12 weekly Paclitaxel 80 (SENORIF reference)',
-        chemoDN0: '3–4 EC100 q3w → 3–4 Docetaxel 100 q3w OR 3–4 EC100 q3w → 9–12 weekly Paclitaxel 80 (N0 reference regimen)',
+        chemoDN0: 'N0: chemotherapy is decided at MDT on clinical risk (tumour size, grade, Ki-67, age) and genomic risk — no regimen by default',
         chemoDNeoadjDone: 'Neoadjuvant chemotherapy already planned — no additional standard adjuvant chemotherapy',
         chemoDElderly: 'Women ≥ 70 years: hormone therapy alone remains the reference (ER+); if high risk and good performance status (G8 ≥ 14): 4 TC q3w or 4 AC q3w after geriatric oncology review',
         chemoDNoAnthracy: 'Anthracycline contraindication (comorbidities, frailty): 4–6 TC (Docetaxel 75 + Cyclophosphamide 600 q3w)',

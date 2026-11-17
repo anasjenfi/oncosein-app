@@ -525,17 +525,19 @@ export function computeTreatmentPlan(tFn: (key: string) => string, data: Assessm
 
   // ── LUMINAL B HER2- ───────────────────────────────────────
   if (subtype === 'luminal_b_her2_neg') {
+    // N0: chemotherapy depends on clinical and genomic risk, so no default regimen (ESMO 2024, St Gallen 2023)
+    const chemoToDiscuss = !preferNeoadjuvant && !isNodePos;
     items.push({
-      title: tFn('clinical.tx.lumBNeg.chemoTitle'),
+      title: tFn(chemoToDiscuss ? 'clinical.tx.lumBNeg.chemoTitleN0' : 'clinical.tx.lumBNeg.chemoTitle'),
       type: 'chemo',
-      details: [
-        !preferNeoadjuvant
-          ? (isNodePos ? tFn('clinical.tx.lumBNeg.chemoDNodePos') : tFn('clinical.tx.lumBNeg.chemoDN0'))
-          : tFn('clinical.tx.lumBNeg.chemoDNeoadjDone'),
-        isElderly ? tFn('clinical.tx.lumBNeg.chemoDElderly') : tFn('clinical.tx.lumBNeg.chemoDNoAnthracy'),
-        tFn('clinical.tx.lumBNeg.chemoDGenomic'),
-        isPreMeno && isNodePos ? tFn('clinical.tx.lumBNeg.chemoDRxponder') : '',
-      ].filter(Boolean) as string[],
+      details: chemoToDiscuss
+        ? [tFn('clinical.tx.lumBNeg.chemoDN0'), tFn('clinical.tx.lumBNeg.chemoDGenomic')]
+        : [
+          !preferNeoadjuvant ? tFn('clinical.tx.lumBNeg.chemoDNodePos') : tFn('clinical.tx.lumBNeg.chemoDNeoadjDone'),
+          isElderly ? tFn('clinical.tx.lumBNeg.chemoDElderly') : tFn('clinical.tx.lumBNeg.chemoDNoAnthracy'),
+          tFn('clinical.tx.lumBNeg.chemoDGenomic'),
+          isPreMeno && isNodePos ? tFn('clinical.tx.lumBNeg.chemoDRxponder') : '',
+        ].filter(Boolean) as string[],
     });
 
     items.push({

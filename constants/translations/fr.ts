@@ -1480,8 +1480,9 @@ export const fr = {
       },
       lumBNeg: {
         chemoTitle: 'Chimiothérapie adjuvante — Luminal B HER2- (SENORIF 2025-2026)',
+        chemoTitleN0: 'Chimiothérapie — à discuter (test génomique)',
         chemoDNodePos: 'N+ standard : dose-dense 4 AC60/EC90 q14j → 12 Paclitaxel 80 heb. (référence SENORIF)',
-        chemoDN0: '3-4 EC100 q3w → 3-4 Docétaxel 100 q3w OU 3-4 EC100 q3w → 9-12 Paclitaxel 80 heb. (schéma de référence N0)',
+        chemoDN0: 'N0 : décision de chimiothérapie en RCP selon le risque clinique (taille, grade, Ki-67, âge) et génomique — pas de schéma par défaut',
         chemoDNeoadjDone: 'Chimiothérapie néoadjuvante déjà planifiée — pas de chimiothérapie adjuvante supplémentaire standard',
         chemoDElderly: "Femme ≥ 70 ans : hormonothérapie seule reste la référence (RE+) ; si haut risque et bon état général (G8 ≥ 14) : 4 TC q3w ou 4 AC q3w après avis oncogériatrique",
         chemoDNoAnthracy: "CI aux anthracyclines (comorbidités, fragilité) : 4-6 TC (Docétaxel 75 + Cyclophosphamide 600 q3w)",

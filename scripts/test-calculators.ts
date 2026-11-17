@@ -150,6 +150,12 @@ const lumAT3 = caseOf({ tStage: 'T3' }).treatmentPlan.filter((i) => i.type === '
 check('Luminal A T3N0 → single (neoadjuvant) chemotherapy item', lumAT3.map((i) => i.title), [tEn('clinical.tx.neoadj.lumTitle')]);
 check('Neoadjuvant luminal title not "Luminal B"', tEn('clinical.tx.neoadj.lumTitle').includes('Luminal B'), false);
 
+// CL-05: Luminal B HER2− N0 → "to discuss (genomic test)", no regimen; N+ keeps the regimen
+const lumBChemo = (o: Partial<AssessmentData>) => caseOf({ ki67: 'high', ...o }).treatmentPlan.find((i) => i.type === 'chemo')!;
+check('Luminal B HER2− T1N0 → chemotherapy to discuss', lumBChemo({}).title, tEn('clinical.tx.lumBNeg.chemoTitleN0'));
+check('Luminal B HER2− T1N0 → no regimen line', lumBChemo({}).details.some((d) => /EC|AC60|TC/.test(d)), false);
+check('Luminal B HER2− T1N1 → regimen kept', lumBChemo({ nStage: 'N1' }).details[0], tEn('clinical.tx.lumBNeg.chemoDNodePos'));
+
 console.log(`\n${pass} passed, ${failures.length} failed`);
 if (failures.length) { console.log(failures.join('\n')); process.exit(1); }
 console.log('✓ All calculator tests passed');
