@@ -1709,6 +1709,8 @@ export const en = {
       olaBenefit: '42% reduction in the risk of invasive recurrence in BRCA1/2-mutated patients (OlympiA)',
       olaTox: 'Toxicities: anemia, nausea, fatigue — monthly CBC monitoring',
       olaIndication: 'Indication: germline BRCA1/2 mutation + high risk of recurrence',
+      olaHrIndication: 'HR+/HER2− residual disease after neoadjuvant chemotherapy: eligible if germline BRCA1/2 mutation AND CPS-EG score ≥ 3 (OlympiA criterion) — compute CPS-EG from clinical stage, ER status, grade and pathological stage',
+      olaHrDose: 'Olaparib 300 mg BID × 12 months, together with adjuvant endocrine therapy (after surgery and radiotherapy)',
       noteBrcaUnknown: 'BRCA result not available: obtain the genetic counseling result — olaparib indicated if BRCA1/2-mutated.',
       hormStdTitle: 'Standard adjuvant endocrine therapy',
       hormStdPre: 'Tamoxifen 20 mg/day × 5–10 years ± LHRH agonist if high risk',

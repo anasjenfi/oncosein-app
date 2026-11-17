@@ -1709,6 +1709,8 @@ export const fr = {
       olaBenefit: 'Réduction du risque de récidive invasive de 42% chez les patientes BRCA1/2 mutées (OlympiA)',
       olaTox: 'Toxicités : anémie, nausées, fatigue — surveillance NFS tous les mois',
       olaIndication: 'Indication : germline BRCA1/2 muté + haut risque de récidive',
+      olaHrIndication: 'RH+/HER2- avec résidu après chimiothérapie néoadjuvante : éligible si mutation constitutionnelle BRCA1/2 ET score CPS-EG ≥ 3 (critère OlympiA) — calculer le CPS-EG à partir du stade clinique, du statut RE, du grade et du stade pathologique',
+      olaHrDose: 'Olaparib 300 mg × 2/j × 12 mois, en association avec l\'hormonothérapie adjuvante (après chirurgie et radiothérapie)',
       noteBrcaUnknown: "Résultat BRCA non disponible : obtenir le résultat de la consultation d'oncogénétique — olaparib indiqué si BRCA1/2 muté.",
       hormStdTitle: 'Hormonothérapie adjuvante standard',
       hormStdPre: 'Tamoxifène 20 mg/j × 5-10 ans ± agoniste LH-RH si haut risque',

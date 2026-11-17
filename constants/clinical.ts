@@ -1166,6 +1166,19 @@ export function computeNeoadjuvantAdjuvantPlan(
       if (residualNodePos || highInitialStage) {
         notes.push(tFn('clinical.neo.noteAbemaEligibility'));
       }
+      // OlympiA also enrolled HR+/HER2− non-pCR with CPS-EG ≥ 3 (OS benefit)
+      if (response.brcaStatus === 'positive') {
+        adjuvantPlan.push({
+          title: tFn('clinical.neo.olaTitle'),
+          type: 'targeted',
+          details: [
+            tFn('clinical.neo.olaHrIndication'),
+            tFn('clinical.neo.olaHrDose'),
+            tFn('clinical.neo.olaBenefit'),
+            tFn('clinical.neo.olaTox'),
+          ],
+        });
+      }
     }
   }
 

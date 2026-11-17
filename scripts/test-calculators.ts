@@ -7,7 +7,7 @@ import { computeBSA, computeCrCl, buildPROTOCOLS, computeProtocolDoses } from '.
 import { computeNPI, npiGroup, calvertDose, parseDecimal, creatinineMgDl, capecitabineRenalCategory, CAPECITABINE_RENAL_DOSE_MG_M2 } from '../utils/clinicalCalc';
 import { seerStageFromTNM, seerPct, SEER_5Y } from '../utils/seerSurvival';
 import { anatomicStageGroup, computeStage } from '../constants/staging';
-import { computeClinicalResult, type AssessmentData } from '../constants/clinical';
+import { computeClinicalResult, computeNeoadjuvantAdjuvantPlan, type AssessmentData, type NeoadjuvantResponseData } from '../constants/clinical';
 import { t as translate } from '../constants/translations';
 import { fr } from '../constants/translations/fr';
 import { en } from '../constants/translations/en';
@@ -169,6 +169,14 @@ check('Genetics: 60 y, HR+ T1N0 → offered (≤ 65)', genetics({ patientAge: 60
 check('Genetics: 70 y, HR+ T1N0, no history → not triggered', genetics({ patientAge: 70 }), null);
 check('Genetics: 70 y, TNBC → offered', genetics({ patientAge: 70, reStatus: 'negative', rpStatus: 'negative' }), tEn('clinical.exam.geneticsIndicationOther'));
 check('Genetics: 70 y, HR+ N2 (PARP candidate) → offered', genetics({ patientAge: 70, nStage: 'N2' }), tEn('clinical.exam.geneticsIndicationOther'));
+
+// CL-17: HR+/HER2− residual disease + gBRCA → olaparib card (CPS-EG ≥ 3 stated)
+const residual: NeoadjuvantResponseData = { surgeryType: 'mastectomy', pathResponse: 'residual', ypT: 'ypT2', ypN: 'ypN1', rcbClass: 'rcb2', pembrolizumabGiven: false, pertuzumabGiven: false, brcaStatus: 'positive' };
+const lumBT2N1 = { ...caseBase, ki67: 'high' as const, tStage: 'T2' as const, nStage: 'N1' as const };
+const olaTitles = (b: NeoadjuvantResponseData['brcaStatus']) => computeNeoadjuvantAdjuvantPlan(tEn, lumBT2N1, { ...residual, brcaStatus: b }).adjuvantPlan.filter((i) => i.title === tEn('clinical.neo.olaTitle'));
+check('HR+ residual gBRCA+ → olaparib card', olaTitles('positive').length, 1);
+check('HR+ olaparib card states CPS-EG ≥ 3', olaTitles('positive')[0]?.details[0], tEn('clinical.neo.olaHrIndication'));
+check('HR+ residual gBRCA− → no olaparib', olaTitles('negative').length, 0);
 
 console.log(`\n${pass} passed, ${failures.length} failed`);
 if (failures.length) { console.log(failures.join('\n')); process.exit(1); }
