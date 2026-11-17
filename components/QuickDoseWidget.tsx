@@ -1,4 +1,4 @@
-import { calvertDose, parseDecimal } from '@/utils/clinicalCalc';
+import { calvertDose, creatinineMgDl, parseDecimal, type CreatUnit } from '@/utils/clinicalCalc';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
@@ -27,6 +27,8 @@ export default function QuickDoseWidget() {
   const [weight, setWeight] = useState('');
   const [age, setAge] = useState('');
   const [creat, setCreat] = useState('');
+  // No default unit: µmol/L, mg/L and mg/dL are all in use, and a wrong guess changes the dose silently.
+  const [creatUnit, setCreatUnit] = useState<CreatUnit | null>(null);
   const [sex, setSex] = useState<'female' | 'male'>('female');
 
   const h = parseDecimal(height);
@@ -35,9 +37,10 @@ export default function QuickDoseWidget() {
   const bsa = validBSA ? computeBSA(h, w) : null;
 
   const a = parseDecimal(age);
-  const c = parseDecimal(creat);
-  const validCrCl = bsa !== null && !isNaN(a) && !isNaN(c) && a > 0 && a < 120 && c > 0;
+  const c = creatUnit ? creatinineMgDl(parseDecimal(creat), creatUnit) : null;
+  const validCrCl = bsa !== null && !isNaN(a) && a > 0 && a < 120 && c !== null;
   const crCl = validCrCl ? computeCrCl(a, w, c, sex === 'female') : undefined;
+  const creatHint = creat.trim() === '' ? null : !creatUnit ? t('quickDose.pickCreatUnit') : c === null ? t('quickDose.creatImplausible') : null;
   const auc5 = crCl !== undefined ? Math.round(calvertDose(5, crCl)) : undefined;
   const auc6 = crCl !== undefined ? Math.round(calvertDose(6, crCl)) : undefined;
 
@@ -107,11 +110,40 @@ export default function QuickDoseWidget() {
             value={creat}
             onChangeText={setCreat}
             keyboardType="decimal-pad"
-            placeholder="mg/dL"
+            placeholder={creatUnit ?? ''}
             placeholderTextColor={colors.mutedForeground}
           />
         </View>
       </View>
+
+      <View style={styles.sexRow}>
+        {(['mg/dL', 'mg/L', 'µmol/L'] as const).map((u) => (
+          <TouchableOpacity
+            key={u}
+            style={[
+              styles.sexChip,
+              {
+                borderColor: creatUnit === u ? TEAL : colors.border,
+                backgroundColor: creatUnit === u ? TEAL + '12' : colors.background,
+              },
+            ]}
+            onPress={() => setCreatUnit(u)}
+            activeOpacity={0.8}
+          >
+            <Text
+              style={[
+                styles.sexChipText,
+                { color: creatUnit === u ? TEAL : colors.mutedForeground, fontFamily: creatUnit === u ? 'Inter-SemiBold' : 'Inter-Regular' },
+              ]}
+            >
+              {t('quickDose.creat')} {u}
+            </Text>
+          </TouchableOpacity>
+        ))}
+      </View>
+      {creatHint && (
+        <Text style={[styles.hint, { fontFamily: 'Inter-Medium' }]}>{creatHint}</Text>
+      )}
 
       <View style={styles.sexRow}>
         {(['female', 'male'] as const).map((s) => (
@@ -186,6 +218,7 @@ const styles = StyleSheet.create({
   sexRow: { flexDirection: 'row', marginBottom: 10 },
   sexChip: { flex: 1, alignItems: 'center', paddingVertical: 6, borderRadius: 8, borderWidth: 1, marginRight: 8 },
   sexChipText: { fontSize: 12 },
+  hint: { fontSize: 11, color: '#B45309', marginBottom: 10 },
   resultsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   resultPill: { flex: 1, minWidth: 70, alignItems: 'center', paddingVertical: 8, paddingHorizontal: 6, borderRadius: 10, borderWidth: 1 },
   resultLabel: { fontSize: 9, fontFamily: 'Inter-Medium', marginBottom: 2, textTransform: 'uppercase' as const },

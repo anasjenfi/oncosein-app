@@ -6,6 +6,14 @@ export function parseDecimal(text: string): number {
   return /^(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(s) ? Number(s.replace(',', '.')) : NaN;
 }
 
+export type CreatUnit = 'mg/dL' | 'mg/L' | 'µmol/L';
+
+/** Creatinine converted to mg/dL (1 mg/dL = 10 mg/L = 88.4 µmol/L), or null outside a plausible 0.2–15 mg/dL (wrong unit or typo). */
+export function creatinineMgDl(value: number, unit: CreatUnit): number | null {
+  const mgDl = unit === 'µmol/L' ? value / 88.4 : unit === 'mg/L' ? value / 10 : value;
+  return mgDl >= 0.2 && mgDl <= 15 ? mgDl : null;
+}
+
 /** Nottingham Prognostic Index: 0.2 × size (cm) + grade (1–3) + nodal score (1 = N0, 2 = 1–3 nodes, 3 = ≥ 4 nodes). Size is entered in mm. */
 export function computeNPI(sizeMm: number, grade: number, nodeScore: number): number {
   return 0.2 * (sizeMm / 10) + grade + nodeScore;

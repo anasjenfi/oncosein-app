@@ -441,6 +441,8 @@ export const en = {
     creat: 'Creat.',
     female: 'Female',
     male: 'Male',
+    pickCreatUnit: 'Select the creatinine unit',
+    creatImplausible: 'Implausible creatinine (outside 0.2–15 mg/dL) — check the value and the unit',
   },
   toolScreens: {
     // === SHARED ===

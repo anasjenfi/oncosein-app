@@ -4,7 +4,7 @@
  * Expected values are computed by hand from the published formulas, not from the app.
  */
 import { computeBSA, computeCrCl, buildPROTOCOLS, computeProtocolDoses } from '../constants/clinical-tools';
-import { computeNPI, npiGroup, calvertDose, parseDecimal } from '../utils/clinicalCalc';
+import { computeNPI, npiGroup, calvertDose, parseDecimal, creatinineMgDl } from '../utils/clinicalCalc';
 import { seerStageFromTNM, seerPct, SEER_5Y } from '../utils/seerSurvival';
 import { anatomicStageGroup, computeStage } from '../constants/staging';
 import { t as translate } from '../constants/translations';
@@ -40,6 +40,14 @@ check('parse "70"', parseDecimal('70'), 70);
 for (const bad of ['1.5.2', '1,5,2', '', ',', 'abc', '-1', '1e3', '70kg'])
   check(`parse "${bad}" → NaN`, Number.isNaN(parseDecimal(bad)), true);
 check('CrCl F 60 y 70 kg Cr "1,5" = 44.07', computeCrCl(60, 70, parseDecimal('1,5'), true), 44.07, 0.01);
+
+// ── Creatinine units (1 mg/dL = 10 mg/L = 88.4 µmol/L) and plausible range 0.2–15 mg/dL (SA-02) ──
+check('Creat 88.4 µmol/L = 1 mg/dL', creatinineMgDl(88.4, 'µmol/L'), 1, 1e-9);
+check('Creat 8 mg/L = 0.8 mg/dL', creatinineMgDl(8, 'mg/L'), 0.8, 1e-9);
+check('Creat 1.2 mg/dL', creatinineMgDl(1.2, 'mg/dL'), 1.2, 1e-9);
+check('Creat 70 typed as mg/dL (µmol/L value) → rejected', creatinineMgDl(70, 'mg/dL'), null);
+check('Creat 0.05 mg/dL → rejected', creatinineMgDl(0.05, 'mg/dL'), null);
+check('Creat NaN → rejected', creatinineMgDl(NaN, 'µmol/L'), null);
 
 // ── Calvert (CrCl capped at 125) ──
 check('Calvert AUC 5, CrCl 80', calvertDose(5, 80), 525);

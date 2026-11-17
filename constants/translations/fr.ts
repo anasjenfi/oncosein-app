@@ -441,6 +441,8 @@ export const fr = {
     creat: 'Créat.',
     female: 'Femme',
     male: 'Homme',
+    pickCreatUnit: 'Choisir l\'unité de la créatinine',
+    creatImplausible: 'Créatinine non plausible (hors 0,2–15 mg/dL) — vérifier la valeur et l\'unité',
   },
   toolScreens: {
     // === SHARED ===
