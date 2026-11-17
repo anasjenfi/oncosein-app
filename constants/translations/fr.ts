@@ -1367,6 +1367,12 @@ export const fr = {
         d4: "Chimioprévention à discuter chez les femmes à haut risque : Tamoxifène 5 ans (prémén.) ou Raloxifène / IA (postmén.)",
         d5: "Consultation oncogénétique si antécédents familiaux ou âge < 40 ans",
       },
+      pending: {
+        title: 'Plan incomplet — résultat de l\'hybridation in situ HER2 requis',
+        d1: 'HER2 IHC 2+ (équivoque) : une hybridation in situ (FISH/CISH) réflexe est nécessaire pour classer la tumeur (ASCO/CAP 2023)',
+        d2: 'Le traitement systémique, et le choix entre chirurgie première et traitement néoadjuvant, dépendent du statut HER2 — aucun plan n\'est proposé tant qu\'il n\'est pas connu',
+        d3: 'Refaire une évaluation dès que le résultat de l\'hybridation in situ est disponible',
+      },
       meta: {
         supportTitle: 'Prise en charge métastatique — RCP Obligatoire',
         supportD1: 'Présentation en Réunion de Concertation Pluridisciplinaire (RCP) obligatoire avant toute décision',

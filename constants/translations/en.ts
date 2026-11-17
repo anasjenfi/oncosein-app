@@ -1367,6 +1367,12 @@ export const en = {
         d4: 'Chemoprevention discussed in high-risk women: Tamoxifen 5 years (premenopause) or Raloxifene / AI (postmenopause)',
         d5: 'Oncogenetic counselling if family history or age < 40',
       },
+      pending: {
+        title: 'Plan incomplete — HER2 ISH result required',
+        d1: 'HER2 IHC 2+ (equivocal): reflex in situ hybridization (ISH) is required to classify the tumour (ASCO/CAP 2023)',
+        d2: 'Systemic treatment, and the choice between upfront surgery and neoadjuvant treatment, depend on HER2 status — no plan is proposed until it is known',
+        d3: 'Run a new assessment once the ISH result is available',
+      },
       meta: {
         supportTitle: 'Metastatic Management — MDT Mandatory',
         supportD1: 'Multidisciplinary Team (MDT) presentation mandatory before any decision',

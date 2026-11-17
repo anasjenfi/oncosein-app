@@ -78,7 +78,7 @@ export interface ClinicalResult {
 }
 
 export function getMolecularSubtype(data: AssessmentData): MolecularSubtype | null {
-  if (!data.reStatus || !data.rpStatus || !data.her2Status || !data.ki67) return null;
+  if (!data.reStatus || !data.rpStatus || !data.her2Status) return null;
   const hrPositive = data.reStatus === 'positive' || data.rpStatus === 'positive';
   const her2Pos = data.her2Status === 'positive';
   const her2Neg = data.her2Status === 'negative';
@@ -89,6 +89,7 @@ export function getMolecularSubtype(data: AssessmentData): MolecularSubtype | nu
   if (!hrPositive && her2Pos) return 'her2_enriched';
   if (hrPositive && her2Pos) return 'luminal_b_her2_pos';
   if (hrPositive && her2Neg) {
+    if (!data.ki67) return null; // Ki-67 only separates Luminal A from B
     if (ki67Low && data.rpStatus === 'positive' && (data.gradeSBR === 1 || data.gradeSBR === 2)) {
       return 'luminal_a';
     }
@@ -269,6 +270,16 @@ export function computeTreatmentPlan(tFn: (key: string) => string, data: Assessm
   }
 
   if (!isInvasive) return items;
+
+  // HER2 equivocal (IHC 2+ awaiting ISH): no subtype, so no systemic or sequencing advice yet (ASCO/CAP 2023)
+  if (!subtype) {
+    items.push({
+      title: tFn('clinical.tx.pending.title'),
+      type: 'supportive',
+      details: [tFn('clinical.tx.pending.d1'), tFn('clinical.tx.pending.d2'), tFn('clinical.tx.pending.d3')],
+    });
+    return items;
+  }
 
   // ── STAGE IV — METASTATIC ─────────────────────────────────
   if (isMetastatic) {

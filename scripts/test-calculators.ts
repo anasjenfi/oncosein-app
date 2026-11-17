@@ -139,6 +139,12 @@ check('DCIS no young-invasive risk banner', dcis.youngPatientRisk, false);
 check('DCIS in situ follow-up only', dcis.followUpSchedule?.map((p) => p.period), [tEn('clinical.fu.insituPeriod')]);
 check('LCIS not staged', caseOf({ histotype: 'lcis' }).stage, undefined);
 
+// CL-03: HER2 equivocal → explicit "plan incomplete"; Ki-67 not needed for HER2+ or TNBC
+const equivocal = caseOf({ her2Status: 'equivocal', tStage: 'T3' }).treatmentPlan;
+check('HER2 equivocal → single pending item', equivocal.map((i) => i.title), [tEn('clinical.tx.pending.title')]);
+check('HER2+ without Ki-67 still classified', caseOf({ her2Status: 'positive', ki67: null }).molecularSubtype, 'luminal_b_her2_pos');
+check('TNBC without Ki-67 still classified', caseOf({ reStatus: 'negative', rpStatus: 'negative', ki67: null }).molecularSubtype, 'triple_negative');
+
 console.log(`\n${pass} passed, ${failures.length} failed`);
 if (failures.length) { console.log(failures.join('\n')); process.exit(1); }
 console.log('✓ All calculator tests passed');
