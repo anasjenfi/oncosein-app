@@ -137,7 +137,7 @@ export function computeAdditionalExams(tFn: (key: string) => string, data: Asses
   const exams: AdditionalExam[] = [];
   const isInvasive = data.histotype && data.histotype !== 'dcis' && data.histotype !== 'lcis';
 
-  if (data.her2Status === 'equivocal') {
+  if (isInvasive && data.her2Status === 'equivocal') {
     exams.push({ name: tFn('clinical.exam.fishHer2Name'), indication: tFn('clinical.exam.fishHer2Indication'), urgency: 'urgent', category: 'pathology' });
   }
 
@@ -663,6 +663,21 @@ export function computeFollowUp(tFn: (key: string) => string, data: AssessmentDa
   const onAromataseInhibitor = hasHormone && data.menoStatus === 'postmenopausal';
   const onTamoxifen = hasHormone && data.menoStatus === 'premenopausal';
 
+  // In situ disease: no systemic-treatment phases (NCCN DCIS surveillance)
+  if (data.histotype === 'dcis' || data.histotype === 'lcis') {
+    return [{
+      phase: 'early',
+      period: tFn('clinical.fu.insituPeriod'),
+      interval: tFn('clinical.fu.insituInterval'),
+      doctorTasks: [
+        tFn('clinical.fu.insituDT1'),
+        tFn('clinical.fu.insituDT2'),
+        ...(data.histotype === 'dcis' && data.reStatus === 'positive' ? [tFn('clinical.fu.insituDT3ET')] : []),
+      ],
+      patientAlerts: [tFn('clinical.fu.insituPA1')],
+    }];
+  }
+
   if (isMetastatic) {
     return [{
       phase: 'treatment',
@@ -817,8 +832,12 @@ export function computeFollowUp(tFn: (key: string) => string, data: AssessmentDa
 export function computeClinicalResult(data: AssessmentData, tFn: (key: string) => string): ClinicalResult {
   const biRadsInfo = getBiRadsManagement(tFn, data.birads);
   const isConfirmedCancer = ['4A', '4B', '4C', '5', '6'].includes(data.birads) && data.histotype !== null;
-  const subtype = isConfirmedCancer ? getMolecularSubtype(data) : null;
-  const stage = isConfirmedCancer ? getStage(tFn, data.tStage, data.nStage, data.mStage) : undefined;
+  // In situ: no molecular subtype; DCIS = stage 0 (Tis), LCIS is not staged (AJCC 8th)
+  const isInSitu = data.histotype === 'dcis' || data.histotype === 'lcis';
+  const subtype = isConfirmedCancer && !isInSitu ? getMolecularSubtype(data) : null;
+  const stage = !isConfirmedCancer || data.histotype === 'lcis' ? undefined
+    : data.histotype === 'dcis' ? tFn('clinical.stage.zero')
+    : getStage(tFn, data.tStage, data.nStage, data.mStage);
   const additionalExams = isConfirmedCancer ? computeAdditionalExams(tFn, data) : [];
   const treatmentPlan = isConfirmedCancer ? computeTreatmentPlan(tFn, data) : [];
   const followUpSchedule = isConfirmedCancer ? computeFollowUp(tFn, data) : undefined;
@@ -832,7 +851,7 @@ export function computeClinicalResult(data: AssessmentData, tFn: (key: string) =
     subtype === 'her2_enriched'
   );
 
-  const youngPatientRisk = isConfirmedCancer && data.patientAge > 0 && data.patientAge < 40;
+  const youngPatientRisk = isConfirmedCancer && !isInSitu && data.patientAge > 0 && data.patientAge < 40;
   const brcaPositive = isConfirmedCancer && data.brcaStatus === 'positive';
 
   const notes: string[] = [];

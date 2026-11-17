@@ -147,7 +147,7 @@ function PatientSummaryCard({
           </View>
         )}
 
-        {tnmParts.length > 0 && (
+        {(tnmParts.length > 0 || stage) && (
           <View style={[sc.tnmRow, { borderTopColor: colors.border }]}>
             {tnmParts.map((tn, i) => (
               <View key={i} style={[sc.tnmPill, { backgroundColor: colors.muted, marginRight: 6 }]}>
@@ -156,7 +156,7 @@ function PatientSummaryCard({
             ))}
             {stage && (
               <>
-                <Ionicons name="arrow-forward-outline" size={12} color={colors.mutedForeground} style={{ marginRight: 6 }} />
+                {tnmParts.length > 0 && <Ionicons name="arrow-forward-outline" size={12} color={colors.mutedForeground} style={{ marginRight: 6 }} />}
                 <View style={[sc.stagePill, { backgroundColor: colors.primary + '14', borderColor: colors.primary + '40' }]}>
                   <Text style={[sc.stageText, { color: colors.primary, fontFamily: 'Inter-Bold' }]}>{stage}</Text>
                 </View>

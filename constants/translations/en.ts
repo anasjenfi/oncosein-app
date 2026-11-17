@@ -1283,6 +1283,7 @@ export const en = {
       iib: 'Stage IIB',
       iia: 'Stage IIA',
       ia: 'Stage IA',
+      zero: 'Stage 0 (Tis N0 M0)',
     },
     birads: {
       management0: 'Incomplete workup — additional imaging required',
@@ -1622,6 +1623,12 @@ export const en = {
       longtermPA2: 'Late recurrence risk persists for luminal tumours — do not overlook symptoms',
       longtermPA3: 'Maintain a healthy lifestyle: physical activity, balanced diet, smoking cessation',
       longtermPA4: 'Inform any new consulting physician of your breast cancer history',
+      insituPeriod: 'In situ carcinoma — surveillance',
+      insituInterval: 'Every 6–12 months for 5 years, then yearly',
+      insituDT1: 'History and clinical breast examination at each visit',
+      insituDT2: 'Mammography every 12 months (after breast-conserving radiotherapy: first one 6–12 months after it)',
+      insituDT3ET: 'If endocrine therapy: adherence and side effects at each visit',
+      insituPA1: 'New lump, nipple discharge or skin change in either breast: consult without waiting for the next visit',
     },
     notes: {
       completeBiopsy: 'Complete pathological assessment before finalising the management plan.',

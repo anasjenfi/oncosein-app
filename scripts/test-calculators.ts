@@ -130,6 +130,15 @@ check('Order Luminal B HER2− T1N1 upfront', planTypes({ ki67: 'high', nStage: 
 check('Order HER2+ T1N0 upfront', planTypes({ her2Status: 'positive' }), 'surgery > chemo > targeted > radio > hormone');
 check('Order TNBC T2N0 neoadjuvant', planTypes({ reStatus: 'negative', rpStatus: 'negative', tStage: 'T2' }), 'chemo > surgery > radio > targeted');
 
+// CL-02: in situ disease gets no invasive outputs
+const dcis = caseOf({ histotype: 'dcis', her2Status: 'equivocal', patientAge: 35, menoStatus: 'premenopausal', tStage: 'T1', nStage: 'N0', mStage: 'M0' });
+check('DCIS stage 0', dcis.stage, 'Stage 0 (Tis N0 M0)');
+check('DCIS no subtype', dcis.molecularSubtype, undefined);
+check('DCIS no invasive exams (no ISH, no fertility)', dcis.additionalExams.length, 0);
+check('DCIS no young-invasive risk banner', dcis.youngPatientRisk, false);
+check('DCIS in situ follow-up only', dcis.followUpSchedule?.map((p) => p.period), [tEn('clinical.fu.insituPeriod')]);
+check('LCIS not staged', caseOf({ histotype: 'lcis' }).stage, undefined);
+
 console.log(`\n${pass} passed, ${failures.length} failed`);
 if (failures.length) { console.log(failures.join('\n')); process.exit(1); }
 console.log('✓ All calculator tests passed');

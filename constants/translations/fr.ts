@@ -1283,6 +1283,7 @@ export const fr = {
       iib: 'Stade IIB',
       iia: 'Stade IIA',
       ia: 'Stade IA',
+      zero: 'Stade 0 (Tis N0 M0)',
     },
     birads: {
       management0: 'Bilan incomplet — imagerie complémentaire nécessaire',
@@ -1622,6 +1623,12 @@ export const fr = {
       longtermPA2: 'Le risque de récidive tardive persiste pour les tumeurs luminales : ne pas négliger les symptômes',
       longtermPA3: 'Maintenir un mode de vie sain : activité physique, alimentation équilibrée, sevrage tabagique',
       longtermPA4: "Informer tout nouveau médecin consultant de l'historique de cancer du sein",
+      insituPeriod: 'Carcinome in situ — surveillance',
+      insituInterval: 'Tous les 6–12 mois pendant 5 ans, puis annuelle',
+      insituDT1: 'Interrogatoire et examen clinique mammaire à chaque visite',
+      insituDT2: 'Mammographie tous les 12 mois (après radiothérapie conservatrice : la première 6–12 mois après celle-ci)',
+      insituDT3ET: 'Si hormonothérapie : observance et effets indésirables à chaque visite',
+      insituPA1: 'Nouvelle masse, écoulement mamelonnaire ou modification cutanée d\'un sein : consulter sans attendre la prochaine visite',
     },
     notes: {
       completeBiopsy: 'Compléter le bilan anatomopathologique avant de finaliser la prise en charge.',
