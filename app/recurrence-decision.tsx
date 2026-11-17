@@ -280,6 +280,20 @@ function computeRecurrence(data: RecurrenceData, t: (key: string) => string): Re
           icon: 'water',
           isPreferred: true,
         });
+        lines.push({
+          name: t('recurrence.recurrence.db09Name'),
+          regimen: t('recurrence.recurrence.db09Regimen'),
+          evidence: t('recurrence.recurrence.db09Evidence'),
+          source: 'DESTINY-Breast09',
+          duration: t('recurrence.recurrence.jusquAProgression'),
+          notes: [
+            t('recurrence.recurrence.checkAvailability'),
+            t('recurrence.recurrence.ildPneumopathieSurveillanceClinique'),
+          ],
+          color: HER2_ACCENT,
+          icon: 'locate',
+          isPreferred: true,
+        });
       } else {
         lines.push({
           name: t('recurrence.recurrence.trastuzumabTaxaneCriseViscerale'),
@@ -536,6 +550,17 @@ function computeRecurrence(data: RecurrenceData, t: (key: string) => string): Re
             icon: 'flash',
             isPreferred: !isVisceralCrisis,
           });
+          lines.push({
+            name: t('recurrence.recurrence.imluName'),
+            regimen: t('recurrence.recurrence.imluRegimen'),
+            evidence: t('recurrence.recurrence.imluEvidence'),
+            source: 'EMBER-3',
+            duration: t('recurrence.recurrence.jusquAProgression'),
+            notes: [t('recurrence.recurrence.checkAvailability')],
+            color: '#7C3AED',
+            icon: 'flash',
+            isPreferred: !isVisceralCrisis,
+          });
         }
         if (pik3ca === 'true') {
           lines.push({
@@ -612,6 +637,20 @@ function computeRecurrence(data: RecurrenceData, t: (key: string) => string): Re
       }
       if (brca === 'positive' && !priorParp) lines.push(parpLine());
       lines.push({
+        name: t('recurrence.recurrence.datoName'),
+        regimen: t('recurrence.recurrence.datoRegimen'),
+        evidence: t('recurrence.recurrence.datoEvidence'),
+        source: 'TROPION-Breast01',
+        duration: t('recurrence.recurrence.jusquAProgression'),
+        notes: [
+          t('recurrence.recurrence.checkAvailability'),
+          t('recurrence.recurrence.datoNote'),
+        ],
+        color: '#8B5CF6',
+        icon: 'shield',
+        isPreferred: false,
+      });
+      lines.push({
         name: t('recurrence.recurrence.sacituzumabGovitecanTrop2'),
         regimen: t('recurrence.recurrence.sacituzumabGovitecan10Mg'),
         evidence: t('recurrence.recurrence.pfs55Mois'),
@@ -668,7 +707,39 @@ function computeRecurrence(data: RecurrenceData, t: (key: string) => string): Re
           icon: 'shield',
           isPreferred: true,
         });
+        lines.push({
+          name: t('recurrence.recurrence.sgPembroName'),
+          regimen: t('recurrence.recurrence.sgPembroRegimen'),
+          evidence: t('recurrence.recurrence.sgPembroEvidence'),
+          source: 'ASCENT-04/KEYNOTE-D19',
+          duration: t('recurrence.recurrence.jusquAProgression'),
+          notes: [
+            t('recurrence.recurrence.checkAvailability'),
+            t('recurrence.recurrence.gCsfProphylaxieRecommandee'),
+          ],
+          color: '#8B5CF6',
+          icon: 'shield',
+          isPreferred: true,
+        });
       } else if (pd_l1 === 'negative' || pd_l1 === 'unknown' || priorPembro) {
+        // ASCENT-03: sacituzumab for patients who are not PD-(L)1 candidates; chemotherapy stays as alternative
+        const sgFirst = pd_l1 === 'negative' || priorPembro;
+        if (sgFirst) {
+          lines.push({
+            name: t('recurrence.recurrence.sgMonoName'),
+            regimen: t('recurrence.recurrence.sgMonoRegimen'),
+            evidence: t('recurrence.recurrence.sgMonoEvidence'),
+            source: 'ASCENT-03',
+            duration: t('recurrence.recurrence.jusquAProgression'),
+            notes: [
+              t('recurrence.recurrence.checkAvailability'),
+              t('recurrence.recurrence.gCsfProphylaxieRecommandee'),
+            ],
+            color: '#8B5CF6',
+            icon: 'shield',
+            isPreferred: true,
+          });
+        }
         lines.push({
           name: t('recurrence.recurrence.chimiotherapie1ereLigne'),
           regimen: t('recurrence.recurrence.capecitabineEribulineNabPaclitaxel'),
@@ -680,7 +751,7 @@ function computeRecurrence(data: RecurrenceData, t: (key: string) => string): Re
           ],
           color: '#DC2626',
           icon: 'water',
-          isPreferred: true,
+          isPreferred: !sgFirst,
         });
       }
       blocks.push({ subtitle: t('recurrence.recurrence.k1ereLigneTripleNegatif'), lines });

@@ -178,6 +178,15 @@ check('HR+ residual gBRCA+ → olaparib card', olaTitles('positive').length, 1);
 check('HR+ olaparib card states CPS-EG ≥ 3', olaTitles('positive')[0]?.details[0], tEn('clinical.neo.olaHrIndication'));
 check('HR+ residual gBRCA− → no olaparib', olaTitles('negative').length, 0);
 
+// CL-09: 2025–2026 approvals shown, flagged, older options kept
+const her2Residual = computeNeoadjuvantAdjuvantPlan(tEn, { ...caseBase, her2Status: 'positive', tStage: 'T2', nStage: 'N1' }, { ...residual, brcaStatus: 'negative' }).adjuvantPlan.map((i) => i.title);
+check('HER2+ residual → T-DXd (DESTINY-Breast05) then T-DM1 alternative', her2Residual.slice(0, 2), [tEn('clinical.neo.tdxdTitle'), tEn('clinical.neo.tdm1Title')]);
+const metaDetails = (o: Partial<AssessmentData>) => caseOf({ mStage: 'M1', ...o }).treatmentPlan.flatMap((i) => i.details);
+check('Metastatic HER2+ lists T-DXd + pertuzumab (DB-09)', metaDetails({ her2Status: 'positive' }).includes(tEn('clinical.tx.meta.her2DDb09')), true);
+check('Metastatic TNBC lists first-line sacituzumab', metaDetails({ reStatus: 'negative', rpStatus: 'negative' }).includes(tEn('clinical.tx.meta.tnDSacituzumab')), true);
+for (const k of ['clinical.tx.neoadj.her2D7', 'clinical.neo.tdxdDose', 'recurrence.recurrence.db09Name', 'recurrence.recurrence.imluName', 'recurrence.recurrence.datoName', 'recurrence.recurrence.sgMonoName'])
+  check(`approval flag in ${k} (EN/FR)`, /FDA/.test(tEn(k)) && /FDA/.test(tFr(k)), true);
+
 console.log(`\n${pass} passed, ${failures.length} failed`);
 if (failures.length) { console.log(failures.join('\n')); process.exit(1); }
 console.log('✓ All calculator tests passed');

@@ -323,6 +323,7 @@ export function computeTreatmentPlan(tFn: (key: string) => string, data: Assessm
         type: 'targeted',
         details: [
           tFn('clinical.tx.meta.her2D1'),
+          tFn('clinical.tx.meta.her2DDb09'),
           tFn('clinical.tx.meta.her2D2'),
           tFn('clinical.tx.meta.her2D3'),
           tFn('clinical.tx.meta.her2D4'),
@@ -338,6 +339,7 @@ export function computeTreatmentPlan(tFn: (key: string) => string, data: Assessm
         details: [
           tFn('clinical.tx.meta.tnD1'),
           tFn('clinical.tx.meta.tnD2'),
+          tFn('clinical.tx.meta.tnDSacituzumab'),
           isBRCA ? tFn('clinical.tx.meta.tnDbrca') : tFn('clinical.tx.meta.tnDwild'),
           tFn('clinical.tx.meta.tnD4'),
           tFn('clinical.tx.meta.tnD5'),
@@ -374,6 +376,7 @@ export function computeTreatmentPlan(tFn: (key: string) => string, data: Assessm
           tFn('clinical.tx.neoadj.her2D4'),
           tFn('clinical.tx.neoadj.her2D5'),
           tFn('clinical.tx.neoadj.her2D6'),
+          tFn('clinical.tx.neoadj.her2D7'),
         ],
       });
     } else if (isTN) {
@@ -1038,10 +1041,21 @@ export function computeNeoadjuvantAdjuvantPlan(
         ],
       });
     } else {
+      // DESTINY-Breast05: T-DXd beat T-DM1 for residual disease (FDA May 2026); T-DM1 stays as the alternative
+      adjuvantPlan.push({
+        title: tFn('clinical.neo.tdxdTitle'),
+        type: 'targeted',
+        details: [
+          tFn('clinical.neo.tdxdDose'),
+          tFn('clinical.neo.tdxdBenefit'),
+          tFn('clinical.neo.tdxdTox'),
+        ],
+      });
       adjuvantPlan.push({
         title: tFn('clinical.neo.tdm1Title'),
         type: 'targeted',
         details: [
+          tFn('clinical.neo.tdm1Alt'),
           tFn('clinical.neo.tdm1Dose'),
           tFn('clinical.neo.tdm1Replace'),
           tFn('clinical.neo.tdm1Benefit'),

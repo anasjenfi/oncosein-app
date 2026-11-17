@@ -129,6 +129,22 @@ function firstLineHer2Pos(brainMets: BrainMets, rh: RhStatus | null, t: (key: st
       color: '#0EA5E9',
       preferred: true,
     },
+    {
+      name: t('her2Met.firstlineher2pos.db09Name'),
+      components: t('her2Met.firstlineher2pos.db09Components'),
+      dose: t('her2Met.firstlineher2pos.db09Dose'),
+      trial: 'DESTINY-Breast09',
+      pfsBenefit: t('her2Met.firstlineher2pos.db09Pfs'),
+      keyToxicity: t('her2Met.firstlineher2pos.db09Tox'),
+      monitoring: [
+        t('her2Met.secondlineher2pos.ildTdmThoraxSi'),
+        t('her2Met.firstlineher2pos.fevgEttAvantInitiation'),
+        t('her2Met.secondlineher2pos.nfsAvantChaqueCycle'),
+      ],
+      color: '#0EA5E9',
+      preferred: true,
+      note: t('her2Met.firstlineher2pos.db09Note'),
+    },
   ];
 
   if (rh === 'positive') {
