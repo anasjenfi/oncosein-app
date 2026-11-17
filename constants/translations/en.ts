@@ -1082,6 +1082,7 @@ export const en = {
     notesPlaceholder: 'Add clinical observations, therapeutic reflections, MDT notes...',
     saveNote: 'Save note',
     newAssessment: 'New Assessment',
+    recomputedNote: 'Recommendations recomputed from the saved data with the current rules (OncoSein v{0}); they may differ from those shown when the case was saved.',
   },
   exportData: {
     screenTitle: 'Export & Statistics',

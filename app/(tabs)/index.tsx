@@ -16,7 +16,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
 import { usePatient } from '@/context/PatientContext';
 import { useLanguage } from '@/context/LanguageContext';
-import { MOLECULAR_SUBTYPE_COLORS } from '@/constants/clinical';
+import { MOLECULAR_SUBTYPE_COLORS, computeClinicalResult } from '@/constants/clinical';
 import { ALL_SEARCH_ENTRIES } from '@/constants/search-index';
 import EmergencyFAB from '@/components/EmergencyFAB';
 import GlobalSearchModal from '@/components/GlobalSearchModal';
@@ -286,7 +286,7 @@ export default function HomeScreen() {
               </TouchableOpacity>
             </View>
             {recent.map((c) => {
-              const sub = c.result.molecularSubtype;
+              const sub = computeClinicalResult(c.data, t).molecularSubtype;
               const subColor = sub ? MOLECULAR_SUBTYPE_COLORS[sub] : colors.mutedForeground;
               const subLabel = sub ? t(`subtypes.${sub}`) : t('home.toComplete');
             return (

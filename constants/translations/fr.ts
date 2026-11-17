@@ -1082,6 +1082,7 @@ export const fr = {
     notesPlaceholder: 'Ajouter des observations cliniques, réflexions thérapeutiques, remarques RCP...',
     saveNote: 'Enregistrer la note',
     newAssessment: 'Nouvelle évaluation',
+    recomputedNote: 'Recommandations recalculées à partir des données enregistrées avec les règles actuelles (OncoSein v{0}) ; elles peuvent différer de celles affichées lors de l\'enregistrement du dossier.',
   },
   exportData: {
     screenTitle: 'Export & Statistiques',

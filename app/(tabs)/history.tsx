@@ -15,7 +15,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
 import { usePatient, type SavedCase } from '@/context/PatientContext';
 import { useLanguage } from '@/context/LanguageContext';
-import { MOLECULAR_SUBTYPE_COLORS } from '@/constants/clinical';
+import { MOLECULAR_SUBTYPE_COLORS, computeClinicalResult } from '@/constants/clinical';
 import { exportCaseAsPDF, shareCase } from '@/utils/exportPDF';
 
 export default function HistoryScreen() {
@@ -43,10 +43,12 @@ export default function HistoryScreen() {
     if (sharingId) return;
     setSharingId(c.id);
     try {
+      // Same recomputed result as the result screen, never the stored snapshot (SA-05).
+      const result = computeClinicalResult(c.data, t);
       if (Platform.OS === 'web') {
-        await exportCaseAsPDF(c, c.result, t);
+        await exportCaseAsPDF(c, result, t);
       } else {
-        await shareCase(c, c.result, t);
+        await shareCase(c, result, t);
       }
     } finally {
       setSharingId(null);
@@ -78,10 +80,11 @@ export default function HistoryScreen() {
   };
 
   const renderItem = ({ item }: { item: SavedCase }) => {
-    const sub = item.result.molecularSubtype;
+    const result = computeClinicalResult(item.data, t);
+    const sub = result.molecularSubtype;
     const subColor = sub ? MOLECULAR_SUBTYPE_COLORS[sub] : colors.mutedForeground;
     const subLabel = sub ? t(`subtypes.${sub}`) : t('history.undefined');
-    const stage = item.result.stage ?? '—';
+    const stage = result.stage ?? '—';
     return (
       <TouchableOpacity
         style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}
@@ -132,7 +135,7 @@ export default function HistoryScreen() {
                 {stage}
               </Text>
             </View>
-            {item.result.multidisciplinaryRequired && (
+            {result.multidisciplinaryRequired && (
               <View style={[styles.badge, { backgroundColor: colors.warning + '18' }]}>
                 <Text style={[styles.badgeText, { color: colors.warning, fontFamily: 'Inter-Medium' }]}>
                   RCP
@@ -150,7 +153,7 @@ export default function HistoryScreen() {
           )}
           <View style={styles.cardFooter}>
             <Text style={[styles.footerText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-              {item.result.treatmentPlan.length} {t('history.therapeuticSteps')}
+              {result.treatmentPlan.length} {t('history.therapeuticSteps')}
             </Text>
             <Ionicons name="chevron-forward" size={14} color={colors.mutedForeground} />
           </View>

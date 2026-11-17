@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import Constants from 'expo-constants';
 import * as Haptics from 'expo-haptics';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
@@ -39,6 +40,8 @@ function hasNeoadjuvantInPlan(result: ClinicalResult): boolean {
     (item) => item.title.toLowerCase().includes('néoadjuvant') || item.title.toLowerCase().includes('neoadjuvant')
   );
 }
+
+const APP_VERSION = Constants.expoConfig?.version ?? '';
 
 const URGENCY_COLORS: Record<string, string> = {
   urgent: '#EF4444',
@@ -237,8 +240,8 @@ export default function ResultScreen() {
     setNoteDraft(currentCase?.notes ?? '');
   }, [currentCase?.id]);
 
-  const result = currentCase?.result;
-  const displayResult = currentCase ? computeClinicalResult(currentCase.data, t) : null;
+  // One source for the screen and every export: recomputed from the saved inputs with the current rules and language.
+  const result = currentCase ? computeClinicalResult(currentCase.data, t) : null;
 
   const subtypeLabels: Record<string, string> = {
     luminal_a: t('clinical.subtype.luminalA'),
@@ -259,10 +262,10 @@ export default function ResultScreen() {
   };
 
   useEffect(() => {
-    if (result) {
+    if (currentCase) {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     }
-  }, [result]);
+  }, [currentCase?.id]);
 
   const topPad = Platform.OS === 'web' ? 67 : insets.top;
   const bottomPad = Platform.OS === 'web' ? 100 : insets.bottom + 20;
@@ -328,9 +331,9 @@ export default function ResultScreen() {
                 <Text style={[styles.subtypeLabel, { color: subColor, fontFamily: 'Inter-Bold' }]}>
                   {subLabel}
                 </Text>
-                {displayResult?.stage && (
+                {result.stage && (
                   <Text style={[styles.stageText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-                    {displayResult.stage}
+                    {result.stage}
                   </Text>
                 )}
               </View>
@@ -373,17 +376,17 @@ export default function ResultScreen() {
             </View>
           )}
 
-          {displayResult?.imagingManagement && (
+          {result.imagingManagement && (
             <View style={[styles.managementBox, { backgroundColor: colors.primary + '10', borderRadius: 10, padding: 12 }]}>
               <Text style={[styles.managementTitle, { color: colors.primary, fontFamily: 'Inter-SemiBold' }]}>
                 {t('result.managementTitle')}
               </Text>
               <Text style={[styles.managementText, { color: colors.text, fontFamily: 'Inter-Regular' }]}>
-                {displayResult.imagingManagement}
+                {result.imagingManagement}
               </Text>
-              {displayResult.followUpRecommendation && (
+              {result.followUpRecommendation && (
                 <Text style={[styles.followupText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-                  {displayResult.followUpRecommendation}
+                  {result.followUpRecommendation}
                 </Text>
               )}
             </View>
@@ -399,7 +402,7 @@ export default function ResultScreen() {
           )}
         </View>
 
-        <PatientSummaryCard data={currentCase.data} stage={displayResult?.stage} colors={colors} />
+        <PatientSummaryCard data={currentCase.data} stage={result.stage} colors={colors} />
 
         {currentCase.data.patientAge >= 65 && (
           <TouchableOpacity
@@ -426,7 +429,7 @@ export default function ResultScreen() {
           </TouchableOpacity>
         )}
 
-        {(displayResult?.additionalExams ?? []).length > 0 && (
+        {result.additionalExams.length > 0 && (
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
               <Ionicons name="search-outline" size={16} color={colors.warning} style={styles.sectionHeaderIcon} />
@@ -435,12 +438,12 @@ export default function ResultScreen() {
               </Text>
               <View style={[styles.countPill, { backgroundColor: colors.warning + '18' }]}>
                 <Text style={[styles.countPillText, { color: colors.warning, fontFamily: 'Inter-SemiBold' }]}>
-                  {(displayResult?.additionalExams ?? []).length}
+                  {result.additionalExams.length}
                 </Text>
               </View>
             </View>
 
-            {(displayResult?.additionalExams ?? []).map((exam, i) => (
+            {result.additionalExams.map((exam, i) => (
               <View
                 key={i}
                 style={[styles.examCard, { backgroundColor: colors.card, borderColor: colors.border }]}
@@ -468,7 +471,7 @@ export default function ResultScreen() {
           </View>
         )}
 
-        {(displayResult?.treatmentPlan ?? []).length > 0 && (
+        {result.treatmentPlan.length > 0 && (
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
               <Ionicons name="git-commit-outline" size={16} color={colors.primary} style={styles.sectionHeaderIcon} />
@@ -477,15 +480,15 @@ export default function ResultScreen() {
               </Text>
               <View style={[styles.countPill, { backgroundColor: colors.primary + '18' }]}>
                 <Text style={[styles.countPillText, { color: colors.primary, fontFamily: 'Inter-SemiBold' }]}>
-                  {(displayResult?.treatmentPlan ?? []).length} {t('result.stepsLabel')}
+                  {result.treatmentPlan.length} {t('result.stepsLabel')}
                 </Text>
               </View>
             </View>
 
-            {(displayResult?.treatmentPlan ?? []).map((item, i) => {
+            {result.treatmentPlan.map((item, i) => {
               const typeColor = TREATMENT_TYPE_COLORS[item.type];
               const isFirst = i === 0;
-              const isLast = i === (displayResult?.treatmentPlan ?? []).length - 1;
+              const isLast = i === result.treatmentPlan.length - 1;
               return (
                 <View key={i} style={[styles.treatStep, isLast ? {} : { marginBottom: 0 }]}>
                   <View style={styles.stepLeft}>
@@ -642,6 +645,8 @@ export default function ResultScreen() {
           <Ionicons name="book-outline" size={12} color={colors.mutedForeground} style={styles.refBoxIcon} />
           <Text style={[styles.refText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
             {result.reference}
+            {'\n'}
+            {t('result.recomputedNote').replace('{0}', APP_VERSION)}
           </Text>
         </View>
 
@@ -677,7 +682,7 @@ export default function ResultScreen() {
                 if (!currentCase) return;
                 setExporting(true);
                 try {
-                  await exportCaseAsPDF(currentCase, currentCase.result, t);
+                  await exportCaseAsPDF(currentCase, result, t);
                 } finally {
                   setExporting(false);
                 }
@@ -696,7 +701,7 @@ export default function ResultScreen() {
                 if (!currentCase) return;
                 setExporting(true);
                 try {
-                  await exportRCPAsPDF(currentCase, currentCase.result, t);
+                  await exportRCPAsPDF(currentCase, result, t);
                 } finally {
                   setExporting(false);
                 }
@@ -719,7 +724,7 @@ export default function ResultScreen() {
               if (!currentCase) return;
               setSharing(true);
               try {
-                await shareCase(currentCase, currentCase.result, t);
+                await shareCase(currentCase, result, t);
               } finally {
                 setSharing(false);
               }
