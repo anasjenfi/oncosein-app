@@ -25,6 +25,8 @@ type CrClCategory = 'normal' | 'mild' | 'moderate' | 'severe';
 
 interface CapecitabineResult {
   eligible: boolean;
+  notStandard?: boolean; // shown amber: off-guideline option left to the MDT
+
   mainReason: string;
   pathway: string;
   criteriaDetail: string[];
@@ -195,10 +197,12 @@ function computeCapecitabine(
     };
   }
 
-  // RH+/HER2-
+  // RH+/HER2-: CREATE-X HR+ subgroup not significant; guidelines reserve post-neoadjuvant capecitabine for TNBC
   return {
-    eligible: true,
+    eligible: false,
+    notStandard: true,
     mainReason: t('capeCalc.capecitabine.rhHer2NonPcr'),
+    priority: t('capeCalc.capecitabine.rhHer2Alternatives'),
     pathway: t('capeCalc.capecitabine.rhHer2PostNeoadjuvant'),
     criteriaDetail: [
       t('capeCalc.capecitabine.her2'),
@@ -464,11 +468,11 @@ export default function CapecitabineCalculator() {
         {/* Result */}
         {result && (
           <View style={[s.resultCard, { backgroundColor: colors.card, borderColor: result.eligible ? ACCENT + '55' : colors.border, borderWidth: result.eligible ? 1.5 : 1 }]}>
-            <View style={[s.resultHeader, { backgroundColor: result.eligible ? ACCENT + '12' : colors.muted }]}>
-              <Ionicons name={result.eligible ? 'checkmark-circle-outline' : 'close-circle-outline'} size={18} color={result.eligible ? ACCENT : colors.mutedForeground} style={{ marginRight: 10 }} />
+            <View style={[s.resultHeader, { backgroundColor: result.eligible ? ACCENT + '12' : result.notStandard ? '#F59E0B12' : colors.muted }]}>
+              <Ionicons name={result.eligible ? 'checkmark-circle-outline' : result.notStandard ? 'alert-circle-outline' : 'close-circle-outline'} size={18} color={result.eligible ? ACCENT : result.notStandard ? '#F59E0B' : colors.mutedForeground} style={{ marginRight: 10 }} />
               <View style={{ flex: 1 }}>
-                <Text style={[s.verdictText, { color: result.eligible ? ACCENT : colors.mutedForeground, fontFamily: 'Inter-Bold' }]}>
-                  {result.eligible ? t('capeCalc.ui.eligibleCapecitabineIndiquee') : t('capeCalc.ui.nonEligible')}
+                <Text style={[s.verdictText, { color: result.eligible ? ACCENT : result.notStandard ? '#B45309' : colors.mutedForeground, fontFamily: 'Inter-Bold' }]}>
+                  {result.eligible ? t('capeCalc.ui.eligibleCapecitabineIndiquee') : result.notStandard ? t('capeCalc.ui.nonStandardRcp') : t('capeCalc.ui.nonEligible')}
                 </Text>
                 {result.pathway ? <Text style={[s.pathwayText, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>{result.pathway}</Text> : null}
               </View>
