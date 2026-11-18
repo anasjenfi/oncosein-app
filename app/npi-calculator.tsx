@@ -1,4 +1,4 @@
-import { computeNPI, npiGroup } from '@/utils/clinicalCalc';
+import { computeNPI, npiGroup, parseDecimal } from '@/utils/clinicalCalc';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { Stack } from 'expo-router';
@@ -81,7 +81,7 @@ export default function NPICalculatorScreen() {
   const [result, setResult] = useState<{ npi: number; group: string; color: string; sg: string } | null>(null);
 
   const calculate = () => {
-    const s = parseFloat(size);
+    const s = parseDecimal(size);
     if (isNaN(s) || grade === null || nodes === null) return;
     const npi = computeNPI(s, grade, nodes);
     const g = npiGroup(npi);

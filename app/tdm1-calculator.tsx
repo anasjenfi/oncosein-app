@@ -215,6 +215,7 @@ function compute(
             t('tdm1Calc.compute.k14CyclesAuTotal'),
             t('tdm1Calc.compute.initiationDesQuePossible'),
             t('tdm1Calc.compute.reductionDosePalier1'),
+            t('tdm1Calc.compute.tdxdAlternative'),
           ],
         },
         {
@@ -255,6 +256,7 @@ function compute(
           t('tdm1Calc.compute.demarrerDansLes12'),
           t('tdm1Calc.compute.reductionDosePalier12'),
           t('tdm1Calc.compute.pasDePreparationBsa'),
+          t('tdm1Calc.compute.tdxdAlternative'),
         ],
       },
       {

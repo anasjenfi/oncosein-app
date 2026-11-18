@@ -154,14 +154,16 @@ function EvalContent({ colors }: { colors: ReturnType<typeof useColors> }) {
       <SCard title={t('brainMets.ui.scoreGpaBreastGraded')} icon="bar-chart-outline" colors={colors}>
         <TrialBadge name={t('brainMets.ui.sperdutoPwEtAl')} colors={colors} />
         <View style={[s.gpaTable, { backgroundColor: colors.muted, borderColor: colors.border }]}>
+          {/* Published Breast GPA worksheet: Sperduto, J Clin Oncol 2020;38:3773, Table 3 */}
           {[
-            ['Variable', '0 point', t('brainMets.ui.k05Point'), '1 point'],
-            [t('brainMets.ui.age'), t('brainMets.ui.k60Ans'), '—', t('brainMets.ui.k60Ans2')],
-            ['KPS', '60', '70–80', '90–100'],
-            [t('brainMets.ui.nbMc'), '> 3', '2–3', '1'],
-            [t('brainMets.ui.sousType'), 'TN', t('brainMets.ui.rhHer2'), 'HER2+'],
+            ['Variable', '0 point', t('brainMets.ui.k05Point'), '1 point', t('brainMets.ui.k15Point')],
+            [t('brainMets.ui.age'), t('brainMets.ui.k60Ans'), t('brainMets.ui.k60Ans2'), '—', '—'],
+            ['KPS', '≤ 60', '70–80', '90–100', '—'],
+            [t('brainMets.ui.nbMc'), '≥ 2', '1', '—', '—'],
+            [t('brainMets.ui.ecm'), t('brainMets.ui.ecmPresent'), t('brainMets.ui.ecmAbsent'), '—', '—'],
+            [t('brainMets.ui.sousType'), 'TN', t('brainMets.ui.rhHer2'), '—', 'HER2+'],
           ].map((r, ri) => (
-            <View key={ri} style={[s.gpaTableRow, ri === 0 && { backgroundColor: ACCENT_LIGHT }, { borderBottomColor: colors.border, borderBottomWidth: ri < 4 ? 1 : 0 }]}>
+            <View key={ri} style={[s.gpaTableRow, ri === 0 && { backgroundColor: ACCENT_LIGHT }, { borderBottomColor: colors.border, borderBottomWidth: ri < 5 ? 1 : 0 }]}>
               {r.map((cell, ci) => (
                 <Text key={ci} style={[s.gpaCell, {
                   color: ri === 0 ? ACCENT : colors.text,
@@ -194,7 +196,7 @@ function EvalContent({ colors }: { colors: ReturnType<typeof useColors> }) {
 
       <View style={[s.refBox, { backgroundColor: colors.muted }]}>
         <Text style={[s.refTxt, { color: colors.mutedForeground, fontFamily: 'Inter-Regular' }]}>
-          Sperduto PW, et al. GPA Breast — JCO 2020;38:3484 · ESMO Metastatic Breast Cancer CPG 2021 · NCCN Breast Cancer v3.2024 · Mulvenna P, et al. QUARTZ Trial — Lancet 2016;388:2004
+          Sperduto PW, et al. GPA Breast — JCO 2020;38:3773 · ESMO Metastatic Breast Cancer CPG 2021 · NCCN Breast Cancer v3.2024 · Mulvenna P, et al. QUARTZ Trial — Lancet 2016;388:2004
         </Text>
       </View>
     </>

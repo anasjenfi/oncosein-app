@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import { useColors } from '@/hooks/useColors';
 import { useLanguage } from '@/context/LanguageContext';
+import { creatinineMgDl, parseDecimal, type CreatUnit } from '@/utils/clinicalCalc';
 import {
   buildPROTOCOLS,
   computeBSA,
@@ -88,20 +89,23 @@ export default function DoseCalculatorScreen() {
   const [weight, setWeight] = useState('');
   const [age, setAge] = useState('');
   const [creat, setCreat] = useState('');
+  // No default unit: µmol/L, mg/L and mg/dL are all in use, and a wrong guess changes the dose silently.
+  const [creatUnit, setCreatUnit] = useState<CreatUnit | null>(null);
   const [sex, setSex] = useState<'female' | 'male'>('female');
   const protocols = useMemo(() => buildPROTOCOLS(t), [t]);
   const [selectedProtocolId, setSelectedProtocolId] = useState<string | null>(null);
   const selectedProtocol: Protocol | null = protocols.find((p) => p.id === selectedProtocolId) ?? null;
 
-  const h = parseFloat(height);
-  const w = parseFloat(weight);
+  const h = parseDecimal(height);
+  const w = parseDecimal(weight);
   const validBSA = !isNaN(h) && !isNaN(w) && h > 50 && h < 250 && w > 20 && w < 300;
   const bsa = validBSA ? computeBSA(h, w) : null;
 
-  const a = parseInt(age, 10);
-  const c = parseFloat(creat);
-  const validCrCl = bsa !== null && !isNaN(a) && !isNaN(c) && a > 0 && a < 120 && c > 0;
+  const a = parseDecimal(age);
+  const c = creatUnit ? creatinineMgDl(parseDecimal(creat), creatUnit) : null;
+  const validCrCl = bsa !== null && !isNaN(a) && a > 0 && a < 120 && c !== null;
   const crCl = validCrCl ? computeCrCl(a, w, c, sex === 'female') : undefined;
+  const creatHint = creat.trim() === '' ? null : !creatUnit ? t('quickDose.pickCreatUnit') : c === null ? t('quickDose.creatImplausible') : null;
 
   const needsCrCl = selectedProtocol ? protocolNeedsCrCl(selectedProtocol) : false;
   const doses: ComputedDrug[] = bsa && selectedProtocol
@@ -153,9 +157,30 @@ export default function DoseCalculatorScreen() {
                 <InputField label={t('quickDose.age')} value={age} onChange={setAge} unit={t('quickDose.agePlaceholder')} placeholder={`${t('toolScreens.exAbbr')} 52`} colors={colors} />
               </View>
               <View style={{ flex: 1 }}>
-                <InputField label={t('toolScreens.creatineLabel')} value={creat} onChange={setCreat} unit="mg/dL" placeholder={`${t('toolScreens.exAbbr')} 0.82`} colors={colors} />
+                <InputField label={t('toolScreens.creatineLabel')} value={creat} onChange={setCreat} unit={creatUnit ?? ''} placeholder={`${t('toolScreens.exAbbr')} ${creatUnit === 'µmol/L' ? '72' : creatUnit === 'mg/L' ? '8.2' : '0.82'}`} colors={colors} />
               </View>
             </View>
+
+            <View style={f.sexRow}>
+              {(['mg/dL', 'mg/L', 'µmol/L'] as const).map((u) => (
+                <TouchableOpacity
+                  key={u}
+                  style={[
+                    f.sexBtn,
+                    { borderColor: creatUnit === u ? colors.primary : colors.border, backgroundColor: creatUnit === u ? colors.primary + '12' : colors.card },
+                  ]}
+                  onPress={() => setCreatUnit(u)}
+                  activeOpacity={0.8}
+                >
+                  <Text style={[f.sexBtnText, { color: creatUnit === u ? colors.primary : colors.mutedForeground, fontFamily: creatUnit === u ? 'Inter-SemiBold' : 'Inter-Regular' }]}>
+                    {u}
+                  </Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+            {creatHint && (
+              <Text style={[f.creatHint, { fontFamily: 'Inter-Medium' }]}>{creatHint}</Text>
+            )}
 
             <View style={f.sexRow}>
               {(['female', 'male'] as const).map((s) => (
@@ -346,6 +371,7 @@ const f = StyleSheet.create({
   sexRow: { flexDirection: 'row', marginBottom: 10 },
   sexBtn: { flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: 10, borderWidth: 1, marginRight: 8 },
   sexBtnText: { fontSize: 14 },
+  creatHint: { fontSize: 12, color: '#B45309', marginBottom: 10 },
   protocolCard: { flexDirection: 'row', alignItems: 'center', padding: 12, borderRadius: 12, borderWidth: 1 },
   protocolDot: { width: 10, height: 10, borderRadius: 5, marginRight: 10 },
   protocolShort: { fontSize: 14 },

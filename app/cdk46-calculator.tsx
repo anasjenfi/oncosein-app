@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import { useColors } from '@/hooks/useColors';
 import { useLanguage } from '@/context/LanguageContext';
+import { parseDecimal } from '@/utils/clinicalCalc';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 type NStage = 'N0' | 'N1' | 'N2plus';
@@ -343,8 +344,8 @@ export default function CDK46Calculator() {
   const [ki67Str, setKi67Str] = useState('');
   const [oncotypeStr, setOncotypeStr] = useState('');
 
-  const ki67 = ki67Str !== '' ? parseFloat(ki67Str) : null;
-  const oncotype = oncotypeStr !== '' ? parseFloat(oncotypeStr) : null;
+  const ki67 = ki67Str !== '' ? parseDecimal(ki67Str) : null;
+  const oncotype = oncotypeStr !== '' ? parseDecimal(oncotypeStr) : null;
 
   const canCompute = nStage !== null && grade !== null && tStage !== null;
 

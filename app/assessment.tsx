@@ -5,6 +5,7 @@ import * as Haptics from 'expo-haptics';
 import { Stack, useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import {
+  Alert,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -40,6 +41,7 @@ const NEED_ANAPATH_BIRADS: BiRads[] = ['4A', '4B', '4C', '5', '6'];
 
 const initialData = (): AssessmentData => ({
   patientAge: 0,
+  sex: 'female',
   menoStatus: 'unknown' as MenoStatus,
   familyHistory: false,
   personalHistory: false,
@@ -60,7 +62,7 @@ export default function AssessmentScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const router = useRouter();
-  const { saveCase } = usePatient();
+  const { saveCase, storageError } = usePatient();
   const { t } = useLanguage();
 
   const [step, setStep] = useState(0);
@@ -68,7 +70,9 @@ export default function AssessmentScreen() {
   const [ageText, setAgeText] = useState('');
 
   const needsAnapath = NEED_ANAPATH_BIRADS.includes(data.birads);
-  const maxStep = needsAnapath ? 3 : 1;
+  // In situ (DCIS/LCIS): no grade/PR/HER2/Ki-67 and no TNM step — only ER drives the DCIS endocrine decision.
+  const isInSitu = data.histotype === 'dcis' || data.histotype === 'lcis';
+  const maxStep = needsAnapath ? (isInSitu ? 2 : 3) : 1;
 
   const STEPS = [
     t('assessment.stepPatient'),
@@ -97,16 +101,17 @@ export default function AssessmentScreen() {
     { value: 'other_invasive', label: t('assessment.otherInvasiveLabel'), sublabel: t('assessment.otherInvasiveSub') },
   ];
 
-  const visibleSteps = needsAnapath ? STEPS : [STEPS[0], STEPS[1]];
+  const visibleSteps = needsAnapath ? STEPS.slice(0, maxStep + 1) : [STEPS[0], STEPS[1]];
 
   const set = <K extends keyof AssessmentData>(key: K, val: AssessmentData[K]) => {
     setData((prev) => ({ ...prev, [key]: val }));
   };
 
   const canAdvance = (): boolean => {
-    if (step === 0) return ageText.length > 0 && Number(ageText) > 0 && data.menoStatus !== 'unknown';
+    if (step === 0) return ageText.length > 0 && Number(ageText) > 0 && (data.sex === 'male' || data.menoStatus !== 'unknown');
     if (step === 1) return data.birads !== null;
     if (step === 2) {
+      if (isInSitu) return data.reStatus !== null;
       return (
         data.histotype !== null &&
         data.gradeSBR !== null &&
@@ -144,10 +149,17 @@ export default function AssessmentScreen() {
 
   const handleFinish = async () => {
     const age = Number(ageText);
-    const finalData: AssessmentData = { ...data, patientAge: age };
+    // Drop invasive-only answers left over from a histotype change.
+    const finalData: AssessmentData = isInSitu
+      ? { ...data, patientAge: age, gradeSBR: null, rpStatus: null, her2Status: null, ki67: null, tStage: null, nStage: null, mStage: null }
+      : { ...data, patientAge: age };
     const result = computeClinicalResult(finalData, t);
     const ref = `Patient #${Date.now().toString().slice(-5)}`;
     await saveCase(ref, finalData, result);
+    // Unreadable stored cases block every write (PatientContext): say so instead of losing the case silently.
+    if (storageError && storageError !== 'write-failed') {
+      Alert.alert(t('history.caseNotSavedTitle'), t('history.caseNotSavedMessage'));
+    }
     router.replace({ pathname: '/result', params: { caseId: 'latest' } });
   };
 
@@ -222,6 +234,20 @@ export default function AssessmentScreen() {
             )}
 
             <OptionSelector
+              label={t('assessment.sexLabel')}
+              required
+              value={data.sex ?? 'female'}
+              onChange={(v) => setData((prev) => ({ ...prev, sex: v as 'female' | 'male', menoStatus: v === 'male' ? 'unknown' : prev.menoStatus }))}
+              columns={2}
+              style={{ marginBottom: 20 }}
+              options={[
+                { value: 'female', label: t('quickDose.female') },
+                { value: 'male', label: t('quickDose.male') },
+              ]}
+            />
+
+            {data.sex !== 'male' && (
+            <OptionSelector
               label={t('assessment.menoStatusLabel')}
               required
               value={data.menoStatus}
@@ -233,6 +259,7 @@ export default function AssessmentScreen() {
                 { value: 'postmenopausal', label: t('assessment.postmenopausal') },
               ]}
             />
+            )}
 
             <OptionSelector
               label={t('assessment.familyHistoryLabel')}
@@ -325,6 +352,7 @@ export default function AssessmentScreen() {
               options={HISTOTYPE_OPTIONS}
             />
 
+            {!isInSitu && (
             <OptionSelector
               label={t('assessment.gradeSBRLabel')}
               required
@@ -338,6 +366,7 @@ export default function AssessmentScreen() {
                 { value: 3, label: 'Grade III', sublabel: t('assessment.gradeHighSub'), color: '#EF4444' },
               ]}
             />
+            )}
 
             <OptionSelector
               label={t('assessment.reLabel')}
@@ -352,6 +381,7 @@ export default function AssessmentScreen() {
               ]}
             />
 
+            {!isInSitu && (<>
             <OptionSelector
               label={t('assessment.rpLabel')}
               required
@@ -391,6 +421,7 @@ export default function AssessmentScreen() {
                 { value: 'high', label: t('assessment.ki67HighLabel'), sublabel: '>20%', color: '#EF4444' },
               ]}
             />
+            </>)}
           </View>
         )}
 

@@ -15,14 +15,17 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
 import { useLanguage } from '@/context/LanguageContext';
 import { usePatient } from '@/context/PatientContext';
+import { computeClinicalResult } from '@/constants/clinical';
 
 const TEAL = '#1A7B6E';
 
 export default function ExportDataScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
-  const { savedCases } = usePatient();
+  const { savedCases: stored } = usePatient();
   const { t } = useLanguage();
+  // Exports use the same recomputed result as the result screen, never the stored snapshot (SA-05).
+  const savedCases = stored.map((c) => ({ ...c, result: computeClinicalResult(c.data, t) }));
   const [exported, setExported] = useState(false);
   const topPad = Platform.OS === 'web' ? 67 : insets.top;
 

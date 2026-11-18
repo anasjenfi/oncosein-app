@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import type { AssessmentData, ClinicalResult, NeoadjuvantAdjuvantResult } from '@/constants/clinical';
 import {
   decodeLegacyClinicalData,
@@ -80,6 +80,8 @@ export function PatientProvider({ children }: { children: React.ReactNode }) {
   const [favorites, setFavorites] = useState<string[]>([]);
   const [recentlyUsed, setRecentlyUsed] = useState<string[]>([]);
   const [storageError, setStorageError] = useState<ClinicalStorageError | null>(null);
+  // True while stored cases exist but could not be read: they may be recoverable, so nothing may overwrite them.
+  const casesLocked = useRef(false);
 
   useEffect(() => {
     Promise.all([
@@ -101,14 +103,17 @@ export function PatientProvider({ children }: { children: React.ReactNode }) {
               AsyncStorage.removeItem(LEGACY_STORAGE_KEY).catch(() => {});
             }
           } catch {
+            casesLocked.current = true;
             setStorageError('corrupt');
           }
         } else {
+          casesLocked.current = true;
           setStorageError(decrypted.status);
         }
       } else if (legacyCasesRaw) {
         const legacyPlaintext = decodeLegacyClinicalData(legacyCasesRaw);
         if (!legacyPlaintext) {
+          casesLocked.current = true;
           setStorageError('corrupt');
         } else {
           try {
@@ -121,6 +126,7 @@ export function PatientProvider({ children }: { children: React.ReactNode }) {
             AsyncStorage.removeItem(LEGACY_STORAGE_KEY).catch(() => {});
           } catch {
             // Preserve the legacy record for recovery or a later retry.
+            casesLocked.current = true;
             setStorageError('migration-failed');
           }
         }
@@ -153,6 +159,7 @@ export function PatientProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const persist = useCallback(async (cases: SavedCase[]) => {
+    if (casesLocked.current) return; // only the explicit reset (History) may replace unreadable cases
     try {
       const encrypted = await encryptClinicalData(JSON.stringify(cases));
       await AsyncStorage.setItem(STORAGE_KEY, encrypted);
@@ -169,6 +176,7 @@ export function PatientProvider({ children }: { children: React.ReactNode }) {
       AsyncStorage.removeItem(LEGACY_STORAGE_KEY),
       resetClinicalEncryptionKey(),
     ]);
+    casesLocked.current = false;
     setSavedCases([]);
     setStorageError(null);
   }, []);
