@@ -45,3 +45,11 @@ yarn-error.*
 *.apk
 *.tgz
 build[0-9]*.json
+
+# Secrets
+*.keystore
+credentials.json
+
+# Replit uploads and local Claude Code notes
+attached_assets/
+*_PROMPT.md
