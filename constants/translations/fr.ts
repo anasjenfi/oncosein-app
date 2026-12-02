@@ -3784,7 +3784,6 @@ export const fr = {
     rcp: {
       header: 'RCP — Compte-rendu de Concertation Pluridisciplinaire',
       evalDate: 'Date de l\'évaluation :',
-      scanToShare: 'Scan pour partager',
       sec1: '1. Résumé Clinique & Éléments pour la RCP',
       sec2: '2. Examens Complémentaires à Discuter',
       sec3: '3. Proposition Thérapeutique à Valider en RCP',

@@ -4,18 +4,6 @@ import type { ClinicalResult } from '@/constants/clinical';
 
 type T = (key: string) => string;
 
-/**
- * Generate a simple QR code as SVG string using data URI.
- * Uses a 21x21 QR pattern for short URLs/data.
- */
-function generateQRCodeSVG(data: string): string {
-  // For medical reports, encode a short summary with patient ref + date hash
-  const encoded = encodeURIComponent(data).substring(0, 80);
-  // Use Google Chart API QR code generator (reliable, no external dep needed)
-  const qrUrl = `https://chart.googleapis.com/chart?cht=qr&chs=120x120&chld=M|0&chl=${encoded}`;
-  return `<img src="${qrUrl}" width="100" height="100" style="border-radius:8px;" alt="QR Code" />`;
-}
-
 // Colors are data (not localized). Subtype labels reuse the shared `subtypes.*`
 // namespace; the other label sets live under `exportPdf.*`.
 const SUB_COLORS: Record<string, string> = {
@@ -281,21 +269,12 @@ export function generateRCPHTML(sc: SavedCase, result: ClinicalResult, t: T): st
   const sLabel = subLabel(result.molecularSubtype, t);
   const sColor = subColor(result.molecularSubtype);
   const now = new Date().toLocaleString(t('exportPdf.dateLocale'), { day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-  const qrCode = generateQRCodeSVG(`OncoSein-RCP-${sc.patientRef}-${sc.date.substring(0,10)}`);
 
   const rcpHeader = `
     <div style="border:2px solid #1A7B6E;border-radius:12px;padding:16px 20px;margin-bottom:24px;background:#F0FDFA;">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
-        <div>
-          <div style="font-size:12px;font-weight:700;color:#1A7B6E;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">✈ ${t('exportPdf.rcp.header')}</div>
-          <div style="font-size:18px;font-weight:700;color:#111827;">${sc.patientRef}</div>
-          <div style="font-size:11px;color:#6B7280;margin-top:3px;">${t('exportPdf.rcp.evalDate')} ${fmtDate(sc.date, t)} · ${t('exportPdf.generatedOn')} ${now}</div>
-        </div>
-        <div style="text-align:center;">
-          ${qrCode}
-          <div style="font-size:8px;color:#9CA3AF;margin-top:4px;">${t('exportPdf.rcp.scanToShare')}</div>
-        </div>
-      </div>
+      <div style="font-size:12px;font-weight:700;color:#1A7B6E;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">✈ ${t('exportPdf.rcp.header')}</div>
+      <div style="font-size:18px;font-weight:700;color:#111827;">${sc.patientRef}</div>
+      <div style="font-size:11px;color:#6B7280;margin-top:3px;">${t('exportPdf.rcp.evalDate')} ${fmtDate(sc.date, t)} · ${t('exportPdf.generatedOn')} ${now}</div>
     </div>
   `;
 

@@ -3784,7 +3784,6 @@ export const en = {
     rcp: {
       header: 'MDT — Multidisciplinary Team Meeting Report',
       evalDate: 'Assessment date:',
-      scanToShare: 'Scan to share',
       sec1: '1. Clinical Summary & Items for the MDT',
       sec2: '2. Additional Workup to Discuss',
       sec3: '3. Treatment Proposal to Validate at MDT',
