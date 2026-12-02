@@ -84,7 +84,7 @@ All screens live in [`app/`](app/). Calculation logic lives in [`utils/clinicalC
 - **Clinical content works without a connection.** All content and calculators are bundled in the app, and the app has no backend or API calls. An internet connection is needed only for:
   - external links (PREDICT Breast, the MD Anderson CPS+EG calculator, CTS5)
   - email contact
-  - the web font and QR code in exported PDFs
+  - the web font in exported PDFs
 
   See `context/OfflineContext.tsx`.
 - **Case history stored only on the device**:
@@ -144,6 +144,7 @@ Then scan the QR code with Expo Go, or press `a` for Android or `i` for iOS.
 
 ```bash
 pnpm typecheck                         # TypeScript
+pnpm dlx expo-doctor                   # Expo project health checks
 npx tsx scripts/test-calculators.ts    # regression tests for every calculator
 npx tsx scripts/check-i18n.ts          # FR/EN translation key parity
 ```
