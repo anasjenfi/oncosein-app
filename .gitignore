@@ -53,3 +53,7 @@ credentials.json
 # Replit uploads and local Claude Code notes
 attached_assets/
 *_PROMPT.md
+
+# Build outputs
+*.aab
+*.apk
